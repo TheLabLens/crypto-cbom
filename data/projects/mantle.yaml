@@ -1,0 +1,11 @@
+project_id: mantle
+name: Mantle
+category: L2
+repositories:
+- repo_id: mantle/mantlenetworkio/mantle
+  repo_url: https://github.com/mantlenetworkio/mantle
+  role: other
+claims: []
+website_url: https://mantle.xyz
+docs_url: https://docs-v2.mantle.xyz/
+github_org: mantlenetworkio

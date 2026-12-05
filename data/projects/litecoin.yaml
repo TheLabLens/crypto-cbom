@@ -1,0 +1,9 @@
+project_id: litecoin
+name: Litecoin
+category: L1
+repositories:
+- repo_id: litecoin/litecoin-project/litecoin
+  repo_url: https://github.com/litecoin-project/litecoin
+  role: other
+claims: []
+github_org: litecoin-project

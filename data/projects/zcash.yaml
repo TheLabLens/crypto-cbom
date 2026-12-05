@@ -1,0 +1,9 @@
+project_id: zcash
+name: Zcash
+category: L1
+repositories:
+- repo_id: zcash/zcash/zcash
+  repo_url: https://github.com/zcash/zcash
+  role: other
+claims: []
+github_org: zcash

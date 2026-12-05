@@ -1,0 +1,40 @@
+- lib_id: pkg:github/bitcoin-core/secp256k1
+  name: bitcoin-core/secp256k1
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/bitcoin-core/secp256k1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://github.com/bitcoin-core/secp256k1
+- lib_id: pkg:github/ethereum-optimism/lib-keccak
+  name: ethereum-optimism/lib-keccak
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/ethereum-optimism/lib-keccak
+  mappings:
+  - algo_id: keccak-f1600
+    confidence: high
+    evidence_url: https://github.com/ethereum-optimism/lib-keccak
+- lib_id: pkg:github/jedisct1/libsodium
+  name: jedisct1/libsodium
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/jedisct1/libsodium
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://github.com/jedisct1/libsodium
+- lib_id: pkg:github/openssl/openssl
+  name: openssl/openssl
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/openssl/openssl
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://github.com/openssl/openssl
+- lib_id: pkg:github/stellar/libsodium
+  name: stellar/libsodium
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/stellar/libsodium
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://github.com/stellar/libsodium

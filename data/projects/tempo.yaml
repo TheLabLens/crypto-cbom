@@ -1,0 +1,10 @@
+project_id: tempo
+name: Tempo
+category: L1
+repositories:
+- repo_id: tempo/tempoxyz/tempo
+  repo_url: https://github.com/tempoxyz/tempo
+  role: other
+claims: []
+website_url: https://tempo.xyz
+github_org: tempoxyz

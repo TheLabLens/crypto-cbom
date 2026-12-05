@@ -1,0 +1,10 @@
+project_id: evmos
+name: Evmos
+category: L1
+repositories:
+- repo_id: evmos/evmos/evmos
+  repo_url: https://github.com/evmos/evmos
+  role: other
+claims: []
+website_url: https://evmos.org
+github_org: evmos

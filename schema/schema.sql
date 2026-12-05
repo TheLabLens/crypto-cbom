@@ -1,0 +1,140 @@
+-- 1. 项目表
+CREATE TABLE IF NOT EXISTS projects (
+    project_id TEXT NOT NULL PRIMARY KEY,          -- 唯一标识，如 'ethereum', 'solana', 'zksync'
+    name TEXT NOT NULL,
+    category TEXT NOT NULL,               -- L1 / L2 / ZK / Wallet / Bridge / Privacy / Infra
+    ecosystem TEXT,                       -- 所属大生态，如 'Ethereum', 'Cosmos', 'Bitcoin'
+    website_url TEXT,
+    docs_url TEXT,
+    github_org TEXT,
+    description TEXT,
+    updated_at TEXT
+);
+
+-- 2. 仓库与组件表（解决一个项目下多个核心组件的问题）
+CREATE TABLE IF NOT EXISTS repositories (
+    repo_id TEXT NOT NULL PRIMARY KEY,             -- 项目文件中登记的全局仓库 ID
+    project_id TEXT NOT NULL REFERENCES projects(project_id),
+    repo_url TEXT NOT NULL,
+    role TEXT NOT NULL,                   -- node / execution_client / consensus_client / prover / sdk / contracts / wallet / other
+    primary_lang TEXT,                    -- Rust / Go / TypeScript / C++ / Solidity
+    default_branch TEXT,
+    last_commit_sha TEXT,
+    stars INTEGER,
+    is_active INTEGER CHECK (is_active IN (0, 1))
+);
+
+-- 3. 密码学算法原语标准表
+CREATE TABLE IF NOT EXISTS algorithms (
+    algo_id TEXT NOT NULL PRIMARY KEY,             -- 如 'ecdsa-secp256k1', 'bls-bls12-381', 'groth16-bn254', 'ml-dsa-65'
+    name TEXT NOT NULL,                   -- 如 'ECDSA (secp256k1)'
+    family TEXT NOT NULL,                 -- ECC / Pairing / Lattice / Hash-based / Symmetric / RSA / Isogeny
+    primitive TEXT NOT NULL,              -- Signature / Hash / ZK-Proof / Commitment / KDF / Encryption / VRF / MPC-TSS
+    curve_or_params TEXT,                 -- 如 'secp256k1', 'BLS12-381', 'BN254', 'Goldilocks', '256-bit'
+    quantum_status TEXT NOT NULL,         -- vulnerable_shor / vulnerable_grover / quantum_safe / unknown
+    math_assumption TEXT,
+    risk_tags TEXT,
+    standard_ref TEXT                     -- 如 'SEC2', 'NIST FIPS 204', 'IETF RFC 8032'
+);
+
+-- 4. 加密库标准目录表
+CREATE TABLE IF NOT EXISTS crypto_libs (
+    lib_id TEXT NOT NULL PRIMARY KEY,              -- 标准 PURL，如 'pkg:cargo/k256', 'pkg:golang/github.com/consensys/gnark-crypto'
+    name TEXT NOT NULL,
+    pkg_ecosystem TEXT NOT NULL,          -- cargo / golang / npm / pypi / cpp / solidity
+    repo_url TEXT,
+    is_multi_algo INTEGER CHECK (is_multi_algo IN (0, 1)),      -- 1 表示聚合大库（如 openssl/ring/arkworks），需后续做 AST 下钻
+    description TEXT
+);
+
+-- 5. 加密库 → 底层密码算法映射表（二次关联核心）
+CREATE TABLE IF NOT EXISTS lib_algorithm_map (
+    lib_id TEXT NOT NULL REFERENCES crypto_libs(lib_id),
+    algo_id TEXT NOT NULL REFERENCES algorithms(algo_id),
+    module_or_feature TEXT NOT NULL DEFAULT '',    -- 子模块或 Cargo feature，如 'ark-bls12-381'
+    confidence TEXT NOT NULL,             -- high / medium / low
+    evidence_url TEXT,
+    notes TEXT,
+    PRIMARY KEY (lib_id, algo_id, module_or_feature)
+);
+
+-- 6. 仓库 → 依赖库扫描结果表（代码解析证据轨）
+CREATE TABLE IF NOT EXISTS repo_lib_deps (
+    dep_id TEXT NOT NULL PRIMARY KEY,              -- hash(repo_id + package_purl + manifest_path + dep_type)
+    repo_id TEXT NOT NULL REFERENCES repositories(repo_id),
+    package_purl TEXT NOT NULL REFERENCES crypto_libs(lib_id),           -- 原始扫描到的 PURL，与 crypto_libs.lib_id 关联
+    version TEXT,
+    dep_type TEXT NOT NULL,               -- direct / transitive / submodule / vendored / unresolved
+    is_dev_dep INTEGER CHECK (is_dev_dep IN (0, 1)),         -- 1 表示测试/开发依赖
+    manifest_path TEXT,                   -- 如 'Cargo.lock', 'go.mod'
+    scanned_commit_sha TEXT,
+    scanned_at TEXT
+);
+
+-- 7. 项目官网/文档宣称算法表（文档证据轨，用于与代码扫描交叉验证）
+CREATE TABLE IF NOT EXISTS project_algo_claims (
+    claim_id TEXT NOT NULL PRIMARY KEY,
+    project_id TEXT NOT NULL REFERENCES projects(project_id),
+    repo_id TEXT REFERENCES repositories(repo_id),
+    algo_id TEXT NOT NULL REFERENCES algorithms(algo_id),
+    usage_context TEXT NOT NULL,          -- consensus / tx_signature / zk_prover / state_hash / p2p_transport / wallet_key
+    source_type TEXT NOT NULL,            -- official_docs / whitepaper / audit_report / manual_review
+    evidence_url TEXT NOT NULL,
+    confidence TEXT NOT NULL,             -- high / medium / low
+    notes TEXT,
+    verbatim_quote TEXT
+);
+
+-- Each observed project/algorithm pair contributes once, across all recorded commits.
+CREATE VIEW v_project_detected_algos AS
+SELECT DISTINCT p.project_id, a.algo_id, a.family, a.quantum_status
+FROM projects p
+JOIN repositories r ON r.project_id = p.project_id
+JOIN repo_lib_deps d ON d.repo_id = r.repo_id
+JOIN crypto_libs l ON l.lib_id = d.package_purl
+JOIN lib_algorithm_map m ON m.lib_id = l.lib_id
+JOIN algorithms a ON a.algo_id = m.algo_id;
+
+CREATE VIEW v_claim_vs_detected AS
+WITH evidence AS (
+    SELECT project_id, algo_id, 1 AS claimed, 0 AS detected FROM project_algo_claims
+    UNION ALL
+    SELECT project_id, algo_id, 0, 1 FROM v_project_detected_algos
+)
+SELECT project_id, algo_id, MAX(claimed) AS claimed, MAX(detected) AS detected,
+       CASE WHEN MAX(claimed) = 1 AND MAX(detected) = 1 THEN 'both'
+            WHEN MAX(claimed) = 1 THEN 'claimed_only' ELSE 'detected_only' END AS status
+FROM evidence GROUP BY project_id, algo_id;
+
+CREATE VIEW v_quantum_exposure AS
+SELECT e.project_id, a.family, COUNT(*) AS algorithm_count,
+       SUM(e.claimed) AS claimed_count, SUM(e.detected) AS detected_count,
+       SUM(CASE WHEN a.quantum_status IN ('vulnerable_shor','vulnerable_grover')
+                THEN e.detected ELSE 0 END) AS detected_vulnerable_count,
+       SUM(CASE WHEN a.quantum_status IN ('vulnerable_shor','vulnerable_grover')
+                THEN e.claimed ELSE 0 END) AS claimed_vulnerable_count
+FROM v_claim_vs_detected e JOIN algorithms a ON a.algo_id = e.algo_id
+GROUP BY e.project_id, a.family;
+
+-- Scope and denominator of the latest full manifest scan, including zero-hit repos.
+CREATE TABLE scan_snapshots (
+    repo_id TEXT PRIMARY KEY REFERENCES repositories(repo_id),
+    commit_sha TEXT NOT NULL,
+    manifest_count INTEGER NOT NULL CHECK (manifest_count >= 0),
+    tree_truncated INTEGER NOT NULL CHECK (tree_truncated IN (0, 1))
+);
+
+CREATE TABLE scan_candidates (
+    repo_id TEXT NOT NULL REFERENCES scan_snapshots(repo_id),
+    package_purl TEXT NOT NULL,
+    PRIMARY KEY (repo_id, package_purl)
+);
+
+CREATE VIEW v_project_lib_coverage AS
+SELECT r.project_id, c.package_purl,
+       MAX(CASE WHEN d.dep_id IS NULL THEN 0 ELSE 1 END) AS recognized
+FROM scan_candidates c JOIN repositories r ON r.repo_id = c.repo_id
+JOIN scan_snapshots s ON s.repo_id = c.repo_id
+LEFT JOIN repo_lib_deps d ON d.repo_id = c.repo_id AND d.package_purl = c.package_purl
+                         AND d.scanned_commit_sha = s.commit_sha
+GROUP BY r.project_id, c.package_purl;

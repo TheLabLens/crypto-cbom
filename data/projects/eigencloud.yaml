@@ -1,0 +1,10 @@
+project_id: eigencloud
+name: EigenCloud
+category: DeFi
+repositories:
+- repo_id: eigencloud/layr-labs/eigenlayer-contracts
+  repo_url: https://github.com/layr-labs/eigenlayer-contracts
+  role: other
+claims: []
+website_url: https://www.eigencloud.xyz
+github_org: Layr-Labs

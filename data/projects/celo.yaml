@@ -1,0 +1,11 @@
+project_id: celo
+name: Celo
+category: L2
+repositories:
+- repo_id: celo/celo-org/celo-blockchain
+  repo_url: https://github.com/celo-org/celo-blockchain
+  role: other
+claims: []
+website_url: https://docs.celo.org/
+docs_url: https://docs.celo.org/
+github_org: celo-org

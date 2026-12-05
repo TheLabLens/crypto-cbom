@@ -1,0 +1,41 @@
+# Python and frontend build products
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+/web/dist/
+
+# Downloaded evidence, transient files, and reproducible databases
+/data/staging/
+raw_cache/
+*.tmp
+*.log
+*.bak
+.DS_Store
+/dist/*
+!/dist/README.md
+!/dist/graph.json
+
+# Local editors and assistant sessions
+.codex/
+.claude/
+.agents/
+.cursor/
+.vscode/
+.idea/
+AGENTS.md
+CLAUDE.md
+.cursorrules
+.cursorignore
+
+# Local credentials
+.env
+.env.*
+!/.env.example
+*.pem
+*.key

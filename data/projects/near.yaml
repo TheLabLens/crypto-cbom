@@ -1,0 +1,11 @@
+project_id: near
+name: Near
+category: L1
+repositories:
+- repo_id: near/near/nearcore
+  repo_url: https://github.com/near/nearcore
+  role: other
+claims: []
+website_url: https://near.org/
+docs_url: https://docs.near.org/build/chain-abstraction/data-availability
+github_org: near

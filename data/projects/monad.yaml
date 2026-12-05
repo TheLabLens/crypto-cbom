@@ -1,0 +1,10 @@
+project_id: monad
+name: Monad
+category: L1
+repositories:
+- repo_id: monad/category-labs/monad-bft
+  repo_url: https://github.com/category-labs/monad-bft
+  role: other
+claims: []
+website_url: https://monad.xyz
+github_org: category-labs

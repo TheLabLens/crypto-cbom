@@ -1,0 +1,9 @@
+project_id: ton
+name: TON
+category: L1
+repositories:
+- repo_id: ton/ton-blockchain/ton
+  repo_url: https://github.com/ton-blockchain/ton
+  role: other
+claims: []
+github_org: ton-blockchain

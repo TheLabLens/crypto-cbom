@@ -1,0 +1,9 @@
+project_id: sei
+name: Sei
+category: L1
+repositories:
+- repo_id: sei/sei-protocol/sei-chain
+  repo_url: https://github.com/sei-protocol/sei-chain
+  role: other
+claims: []
+github_org: sei-protocol

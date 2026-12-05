@@ -1,0 +1,79 @@
+project_id: sui
+name: Sui
+category: L1
+repositories:
+- repo_id: sui/mystenlabs/sui
+  repo_url: https://github.com/mystenlabs/sui
+  role: other
+claims:
+- claim_id: sui-ed25519-tx-signature
+  algo_id: ed25519
+  usage_context: tx_signature
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://docs.sui.io/develop/cryptography/
+  verbatim_quote: User transactions authenticate with Ed25519, ECDSA (secp256k1 and
+    secp256r1), or passkeys, and multisig addresses can combine different schemes
+    in a single address.
+- claim_id: sui-ecdsa-secp256k1-tx-signature
+  algo_id: ecdsa-secp256k1
+  usage_context: tx_signature
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://docs.sui.io/develop/cryptography/
+  verbatim_quote: User transactions authenticate with Ed25519, ECDSA (secp256k1 and
+    secp256r1), or passkeys, and multisig addresses can combine different schemes
+    in a single address.
+- claim_id: sui-ecdsa-p256-tx-signature
+  algo_id: ecdsa-p256
+  usage_context: tx_signature
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://docs.sui.io/develop/cryptography/
+  verbatim_quote: User transactions authenticate with Ed25519, ECDSA (secp256k1 and
+    secp256r1), or passkeys, and multisig addresses can combine different schemes
+    in a single address.
+- claim_id: sui-sha3-256-move-hash
+  algo_id: sha3-256
+  usage_context: move_hash
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://docs.sui.io/develop/cryptography/
+  verbatim_quote: 'Hashing: Move modules can compute SHA2-256, SHA3-256, Keccak-256,
+    and Blake2b-256 hashes onchain for data integrity verification, commitment schemes,
+    and cross-chain interoperability.'
+- claim_id: sui-blake2b-256-move-hash
+  algo_id: blake2b-256
+  usage_context: move_hash
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://docs.sui.io/develop/cryptography/
+  verbatim_quote: 'Hashing: Move modules can compute SHA2-256, SHA3-256, Keccak-256,
+    and Blake2b-256 hashes onchain for data integrity verification, commitment schemes,
+    and cross-chain interoperability.'
+- claim_id: sui-keccak-256-move-hash
+  algo_id: keccak-256
+  usage_context: move_hash
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://docs.sui.io/develop/cryptography/
+  verbatim_quote: 'Hashing: Move modules can compute SHA2-256, SHA3-256, Keccak-256,
+    and Blake2b-256 hashes onchain for data integrity verification, commitment schemes,
+    and cross-chain interoperability.'
+- claim_id: sui-groth16-proof-verification
+  algo_id: groth16
+  usage_context: proof_verification
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://docs.sui.io/develop/cryptography/
+  verbatim_quote: 'Groth16 verification: Verify zero-knowledge proofs onchain using
+    the Groth16 proof system over BN254 and BLS12-381 curves.'
+- claim_id: sui-ml-dsa-65-planned-signature
+  algo_id: ml-dsa-65
+  usage_context: planned_signature
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://www.sui.io/blog/suis-post-quantum-signature-schemes.md
+  verbatim_quote: '-   Sui is going with ML-DSA-65 at NIST Level 3, not the cheaper
+    level.'
+github_org: MystenLabs

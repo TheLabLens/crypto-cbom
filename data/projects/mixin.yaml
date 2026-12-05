@@ -1,0 +1,9 @@
+project_id: mixin
+name: Mixin
+category: L1
+repositories:
+- repo_id: mixin/mixinnetwork/mixin
+  repo_url: https://github.com/mixinnetwork/mixin
+  role: other
+claims: []
+github_org: MixinNetwork

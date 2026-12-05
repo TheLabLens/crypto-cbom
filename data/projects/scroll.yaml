@@ -1,0 +1,11 @@
+project_id: scroll
+name: Scroll
+category: L2
+repositories:
+- repo_id: scroll/scroll-tech/go-ethereum
+  repo_url: https://github.com/scroll-tech/go-ethereum
+  role: other
+claims: []
+website_url: https://scroll.io
+docs_url: https://docs.scroll.io/en/home/
+github_org: scroll-tech

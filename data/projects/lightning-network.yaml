@@ -1,0 +1,10 @@
+project_id: lightning-network
+name: Lightning Network
+category: L2
+repositories:
+- repo_id: lightning-network/lightningnetwork/lnd
+  repo_url: https://github.com/lightningnetwork/lnd
+  role: other
+claims: []
+website_url: https://lightning.network/
+github_org: lightningnetwork

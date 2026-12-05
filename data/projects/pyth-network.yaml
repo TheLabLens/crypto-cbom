@@ -1,0 +1,10 @@
+project_id: pyth-network
+name: Pyth Network
+category: Infra
+repositories:
+- repo_id: pyth-network/pyth-network/pyth-crosschain
+  repo_url: https://github.com/pyth-network/pyth-crosschain
+  role: other
+claims: []
+website_url: https://pyth.network/
+github_org: pyth-network

@@ -1,0 +1,11 @@
+project_id: hop-protocol
+name: Hop Protocol
+category: Bridge
+repositories:
+- repo_id: hop-protocol/hop-protocol/hop
+  repo_url: https://github.com/hop-protocol/hop
+  role: other
+claims: []
+website_url: https://hop.exchange/
+docs_url: https://docs.hop.exchange/
+github_org: hop-protocol

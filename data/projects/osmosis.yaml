@@ -1,0 +1,9 @@
+project_id: osmosis
+name: Osmosis
+category: L1
+repositories:
+- repo_id: osmosis/osmosis-labs/osmosis
+  repo_url: https://github.com/osmosis-labs/osmosis
+  role: other
+claims: []
+github_org: osmosis-labs

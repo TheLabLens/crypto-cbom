@@ -1,0 +1,11 @@
+project_id: debridge
+name: deBridge
+category: Bridge
+repositories:
+- repo_id: debridge/debridge-finance/debridge-contracts-v1
+  repo_url: https://github.com/debridge-finance/debridge-contracts-v1
+  role: other
+claims: []
+website_url: https://app.debridge.com
+docs_url: https://docs.debridge.com
+github_org: debridge-finance

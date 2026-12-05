@@ -1,0 +1,10 @@
+project_id: hedera
+name: Hedera
+category: L1
+repositories:
+- repo_id: hedera/hiero-ledger/hiero-consensus-node
+  repo_url: https://github.com/hiero-ledger/hiero-consensus-node
+  role: other
+claims: []
+website_url: https://hedera.com
+github_org: hiero-ledger

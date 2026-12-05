@@ -1,0 +1,11 @@
+project_id: base
+name: Base
+category: L2
+repositories:
+- repo_id: base/base/base
+  repo_url: https://github.com/base/base
+  role: other
+claims: []
+website_url: https://base.org
+docs_url: https://docs.base.org/
+github_org: base

@@ -1,0 +1,10 @@
+project_id: dogecoin
+name: Dogecoin
+category: DeFi
+repositories:
+- repo_id: dogecoin/dogecoin/dogecoin
+  repo_url: https://github.com/dogecoin/dogecoin
+  role: other
+claims: []
+website_url: https://dogecoin.com
+github_org: dogecoin

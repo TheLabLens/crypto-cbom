@@ -1,0 +1,11 @@
+project_id: gnosis
+name: Gnosis
+category: L2
+repositories:
+- repo_id: gnosis/gnosischain/nethermind
+  repo_url: https://github.com/gnosischain/nethermind
+  role: other
+claims: []
+website_url: https://docs.gnosischain.com
+docs_url: https://docs.gnosischain.com/
+github_org: gnosischain

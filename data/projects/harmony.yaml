@@ -1,0 +1,10 @@
+project_id: harmony
+name: Harmony
+category: L1
+repositories:
+- repo_id: harmony/harmony-one/harmony
+  repo_url: https://github.com/harmony-one/harmony
+  role: other
+claims: []
+website_url: https://www.harmony.one/
+github_org: harmony-one

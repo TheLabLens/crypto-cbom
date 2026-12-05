@@ -1,0 +1,43 @@
+docs_url: https://ethereum.org/en/developers/docs/
+github_org: ethereum
+project_id: ethereum
+name: Ethereum
+category: L1
+ecosystem: Ethereum
+website_url: https://ethereum.org/
+description: 支持智能合约的公共区块链，采用权益证明共识。
+repositories:
+- repo_id: ethereum-go-ethereum
+  repo_url: https://github.com/ethereum/go-ethereum
+  role: execution_client
+  primary_lang: Go
+- repo_id: ethereum-lighthouse
+  repo_url: https://github.com/sigp/lighthouse
+  role: consensus_client
+  primary_lang: Rust
+claims:
+- claim_id: ethereum-validator-bls
+  algo_id: bls12-381-signature
+  usage_context: consensus
+  source_type: official_docs
+  evidence_url: https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/keys/
+  confidence: high
+  notes: 共识层验证者使用 BLS 签名，可聚合多名验证者的签名。
+- claim_id: ethereum-bip32-key-derivation
+  algo_id: bip32
+  usage_context: key_derivation
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://ercs.ethereum.org/ERCS/erc-2333
+  verbatim_quote: The most commonly used scheme for key derivation within Ethereum
+    for secp256k1 keys is BIP32 (also known as HD derivation) which deems keys greater
+    than the curve order invalid.
+- claim_id: ethereum-kzg-data-availability
+  algo_id: kzg
+  usage_context: data_availability
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://ethereum.org/roadmap/security/
+  verbatim_quote: 'Four areas have been identified as requiring post-quantum upgrades:
+    validator consensus signatures (BLS), the commitment schemes used for data availability
+    (KZG), account signatures (ECDSA), and the ZK-proof systems used by rollups.'

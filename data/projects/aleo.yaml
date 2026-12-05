@@ -1,0 +1,9 @@
+project_id: aleo
+name: ALEO
+category: L1
+repositories:
+- repo_id: aleo/aleo-labs-protocol/snarkvm
+  repo_url: https://github.com/aleo-labs-protocol/snarkvm
+  role: other
+claims: []
+github_org: aleo-labs-protocol

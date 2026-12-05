@@ -1,0 +1,10 @@
+project_id: uniswap-v4
+name: Uniswap V4
+category: DeFi
+repositories:
+- repo_id: uniswap-v4/uniswap/v4-core
+  repo_url: https://github.com/uniswap/v4-core
+  role: other
+claims: []
+website_url: https://app.uniswap.org/
+github_org: Uniswap

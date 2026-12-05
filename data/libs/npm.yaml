@@ -1,0 +1,1085 @@
+- lib_id: pkg:npm/%40noble/hashes
+  name: '@noble/hashes'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@noble/hashes
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@noble/hashes
+  - algo_id: sha3-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@noble/hashes
+  is_multi_algo: 1
+- lib_id: pkg:npm/elliptic
+  name: elliptic
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/elliptic
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/elliptic
+  - algo_id: ecdsa-p256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/elliptic
+  is_multi_algo: 1
+- lib_id: pkg:npm/hash.js
+  name: hash.js
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/hash.js
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/hash.js
+  - algo_id: sha-1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/hash.js
+  - algo_id: ripemd-160
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/hash.js
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/hash.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/hmac-drbg
+  name: hmac-drbg
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hmac-drbg
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/hmac-drbg
+- lib_id: pkg:npm/%40scure/bip39
+  name: '@scure/bip39'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip39
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@scure/bip39
+- lib_id: pkg:npm/aes-js
+  name: aes-js
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/aes-js
+- lib_id: pkg:npm/ethereum-cryptography
+  name: ethereum-cryptography
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/ethereum-cryptography
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/ethereum-cryptography
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/ethereum-cryptography
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40scure/bip32
+  name: '@scure/bip32'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip32
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@scure/bip32
+- lib_id: pkg:npm/js-sha3
+  name: js-sha3
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/js-sha3
+  - algo_id: sha3-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/js-sha3
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40ethersproject/keccak256
+  name: '@ethersproject/keccak256'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@ethersproject/keccak256
+- lib_id: pkg:npm/scrypt-js
+  name: scrypt-js
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: scrypt
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/scrypt-js
+- lib_id: pkg:npm/%40noble/curves
+  name: '@noble/curves'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@noble/curves
+  - algo_id: ecdsa-p256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@noble/curves
+  is_multi_algo: 1
+- lib_id: pkg:npm/keccak
+  name: keccak
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/keccak
+- lib_id: pkg:npm/sha.js
+  name: sha.js
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/sha.js
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/sha.js
+  - algo_id: sha-1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/sha.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/secp256k1
+  name: secp256k1
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/secp256k1
+- lib_id: pkg:npm/blakejs
+  name: blakejs
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: blake2b
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/blakejs
+- lib_id: pkg:npm/browserify-aes
+  name: browserify-aes
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/browserify-aes
+- lib_id: pkg:npm/create-hash
+  name: create-hash
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/create-hash
+  - algo_id: md5
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/create-hash
+  is_multi_algo: 1
+- lib_id: pkg:npm/create-hmac
+  name: create-hmac
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/create-hmac
+- lib_id: pkg:npm/md5.js
+  name: md5.js
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: md5
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/md5.js
+- lib_id: pkg:npm/pbkdf2
+  name: pbkdf2
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: pbkdf2
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/pbkdf2
+- lib_id: pkg:npm/ripemd160
+  name: ripemd160
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ripemd-160
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/ripemd160
+- lib_id: pkg:npm/tweetnacl
+  name: tweetnacl
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/tweetnacl
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/tweetnacl
+  - algo_id: x25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/tweetnacl
+  - algo_id: salsa20
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/tweetnacl
+  - algo_id: poly1305
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/tweetnacl
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40ethersproject/hdnode
+  name: '@ethersproject/hdnode'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip32
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@ethersproject/hdnode
+- lib_id: pkg:npm/%40ethersproject/pbkdf2
+  name: '@ethersproject/pbkdf2'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: pbkdf2
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@ethersproject/pbkdf2
+- lib_id: pkg:npm/%40ethersproject/sha2
+  name: '@ethersproject/sha2'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@ethersproject/sha2
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@ethersproject/sha2
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40noble/secp256k1
+  name: '@noble/secp256k1'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@noble/secp256k1
+- lib_id: pkg:npm/bcrypt-pbkdf
+  name: bcrypt-pbkdf
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bcrypt-pbkdf
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/bcrypt-pbkdf
+- lib_id: pkg:npm/sha1
+  name: sha1
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/sha1
+- lib_id: pkg:npm/bip39
+  name: bip39
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip39
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/bip39
+- lib_id: pkg:npm/%40noble/ciphers
+  name: '@noble/ciphers'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@noble/ciphers
+  - algo_id: aes-gcm
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@noble/ciphers
+  - algo_id: chacha20
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@noble/ciphers
+  is_multi_algo: 1
+- lib_id: pkg:npm/browserify-sign
+  name: browserify-sign
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/browserify-sign
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/browserify-sign
+  is_multi_algo: 1
+- lib_id: pkg:npm/crypto-browserify
+  name: crypto-browserify
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/crypto-browserify
+- lib_id: pkg:npm/des.js
+  name: des.js
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: des
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/des.js
+- lib_id: pkg:npm/diffie-hellman
+  name: diffie-hellman
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: finite-field-dh
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/diffie-hellman
+- lib_id: pkg:npm/public-encrypt
+  name: public-encrypt
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: rsa-encryption
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/public-encrypt
+- lib_id: pkg:npm/crypto-js
+  name: crypto-js
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/crypto-js
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/crypto-js
+  is_multi_algo: 1
+- lib_id: pkg:npm/mcl-wasm
+  name: mcl-wasm
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bn254-pairing
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/mcl-wasm
+- lib_id: pkg:npm/%40aws-crypto/sha256-js
+  name: '@aws-crypto/sha256-js'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@aws-crypto/sha256-js
+- lib_id: pkg:npm/node-forge
+  name: node-forge
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/node-forge
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/node-forge
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/node-forge
+  is_multi_algo: 1
+- lib_id: pkg:npm/scryptsy
+  name: scryptsy
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: scrypt
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/scryptsy
+- lib_id: pkg:npm/%40aws-crypto/sha256-browser
+  name: '@aws-crypto/sha256-browser'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@aws-crypto/sha256-browser
+- lib_id: pkg:npm/%40chainsafe/as-sha256
+  name: '@chainsafe/as-sha256'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@chainsafe/as-sha256
+- lib_id: pkg:npm/jose
+  name: jose
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/jose
+- lib_id: pkg:npm/ripemd160-min
+  name: ripemd160-min
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ripemd-160
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/ripemd160-min
+- lib_id: pkg:npm/sha3
+  name: sha3
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha3-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/sha3
+- lib_id: pkg:npm/%40cosmjs/crypto
+  name: '@cosmjs/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@cosmjs/crypto
+- lib_id: pkg:npm/%40stablelib/ed25519
+  name: '@stablelib/ed25519'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@stablelib/ed25519
+- lib_id: pkg:npm/%40stablelib/sha512
+  name: '@stablelib/sha512'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@stablelib/sha512
+- lib_id: pkg:npm/bip32
+  name: bip32
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip32
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/bip32
+- lib_id: pkg:npm/blake-hash
+  name: blake-hash
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: blake-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/blake-hash
+- lib_id: pkg:npm/eciesjs
+  name: eciesjs
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecies
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/eciesjs
+- lib_id: pkg:npm/libsodium-sumo
+  name: libsodium-sumo
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/libsodium-sumo
+- lib_id: pkg:npm/libsodium-wrappers-sumo
+  name: libsodium-wrappers-sumo
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/libsodium-wrappers-sumo
+- lib_id: pkg:npm/poseidon-lite
+  name: poseidon-lite
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: poseidon
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/poseidon-lite
+- lib_id: pkg:npm/tiny-secp256k1
+  name: tiny-secp256k1
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/tiny-secp256k1
+- lib_id: pkg:npm/%40noble/ed25519
+  name: '@noble/ed25519'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@noble/ed25519
+- lib_id: pkg:npm/%40stablelib/chacha
+  name: '@stablelib/chacha'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: chacha20
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@stablelib/chacha
+- lib_id: pkg:npm/%40stablelib/chacha20poly1305
+  name: '@stablelib/chacha20poly1305'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: chacha20-poly1305
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@stablelib/chacha20poly1305
+- lib_id: pkg:npm/%40stablelib/hkdf
+  name: '@stablelib/hkdf'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hkdf
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@stablelib/hkdf
+- lib_id: pkg:npm/%40stablelib/hmac
+  name: '@stablelib/hmac'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@stablelib/hmac
+- lib_id: pkg:npm/%40stablelib/poly1305
+  name: '@stablelib/poly1305'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: poly1305
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@stablelib/poly1305
+- lib_id: pkg:npm/%40stablelib/sha256
+  name: '@stablelib/sha256'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@stablelib/sha256
+  repo_url: https://github.com/StableLib/stablelib
+- lib_id: pkg:npm/%40stablelib/x25519
+  name: '@stablelib/x25519'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: x25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@stablelib/x25519
+- lib_id: pkg:npm/%40ton/crypto
+  name: '@ton/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@ton/crypto
+- lib_id: pkg:npm/%40ton/crypto-primitives
+  name: '@ton/crypto-primitives'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@ton/crypto-primitives
+- lib_id: pkg:npm/blake2b
+  name: blake2b
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: blake2b
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/blake2b
+- lib_id: pkg:npm/blake2b-wasm
+  name: blake2b-wasm
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: blake2b
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/blake2b-wasm
+- lib_id: pkg:npm/fast-sha256
+  name: fast-sha256
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/fast-sha256
+- lib_id: pkg:npm/hasha
+  name: hasha
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/hasha
+- lib_id: pkg:npm/js-sha256
+  name: js-sha256
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/js-sha256
+- lib_id: pkg:npm/jsonwebtoken
+  name: jsonwebtoken
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/jsonwebtoken
+- lib_id: pkg:npm/jssha
+  name: jssha
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/jssha
+- lib_id: pkg:npm/keccak256
+  name: keccak256
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/keccak256
+- lib_id: pkg:npm/sha256-uint8array
+  name: sha256-uint8array
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/sha256-uint8array
+- lib_id: pkg:npm/spark-md5
+  name: spark-md5
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: md5
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/spark-md5
+- lib_id: pkg:npm/%40aws-crypto/sha1-browser
+  name: '@aws-crypto/sha1-browser'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@aws-crypto/sha1-browser
+- lib_id: pkg:npm/%40bitcoinerlab/secp256k1
+  name: '@bitcoinerlab/secp256k1'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@bitcoinerlab/secp256k1
+- lib_id: pkg:npm/%40chainsafe/hashtree
+  name: '@chainsafe/hashtree'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@chainsafe/hashtree
+- lib_id: pkg:npm/%40chainsafe/hashtree-linux-x64-gnu
+  name: '@chainsafe/hashtree-linux-x64-gnu'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@chainsafe/hashtree-linux-x64-gnu
+- lib_id: pkg:npm/%40peculiar/webcrypto
+  name: '@peculiar/webcrypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@peculiar/webcrypto
+- lib_id: pkg:npm/%40scure/starknet
+  name: '@scure/starknet'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: poseidon
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@scure/starknet
+- lib_id: pkg:npm/%40textile/crypto
+  name: '@textile/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: xsalsa20-poly1305
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@textile/crypto
+- lib_id: pkg:npm/c-kzg
+  name: c-kzg
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: kzg
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/c-kzg
+- lib_id: pkg:npm/crypto-hash
+  name: crypto-hash
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/crypto-hash
+- lib_id: pkg:npm/eccrypto
+  name: eccrypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/eccrypto
+- lib_id: pkg:npm/hash-wasm
+  name: hash-wasm
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/hash-wasm
+- lib_id: pkg:npm/libp2p-crypto
+  name: libp2p-crypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/libp2p-crypto
+- lib_id: pkg:npm/md5
+  name: md5
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: md5
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/md5
+- lib_id: pkg:npm/scrypt-async
+  name: scrypt-async
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: scrypt
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/scrypt-async
+- lib_id: pkg:npm/snarkjs
+  name: snarkjs
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: groth16
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/snarkjs
+- lib_id: pkg:npm/%40aws-sdk/md5-js
+  name: '@aws-sdk/md5-js'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: md5
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@aws-sdk/md5-js
+- lib_id: pkg:npm/%40fuel-ts/hasher
+  name: '@fuel-ts/hasher'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@fuel-ts/hasher
+- lib_id: pkg:npm/%40hpke/chacha20poly1305
+  name: '@hpke/chacha20poly1305'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: chacha20-poly1305
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@hpke/chacha20poly1305
+- lib_id: pkg:npm/%40hpke/dhkem-x25519
+  name: '@hpke/dhkem-x25519'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: x25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@hpke/dhkem-x25519
+- lib_id: pkg:npm/%40hpke/dhkem-x448
+  name: '@hpke/dhkem-x448'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: x448
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@hpke/dhkem-x448
+- lib_id: pkg:npm/%40keplr-wallet/crypto
+  name: '@keplr-wallet/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@keplr-wallet/crypto
+- lib_id: pkg:npm/%40libp2p/crypto
+  name: '@libp2p/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@libp2p/crypto
+- lib_id: pkg:npm/%40near-js/crypto
+  name: '@near-js/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@near-js/crypto
+- lib_id: pkg:npm/%40polkadot/util-crypto
+  name: '@polkadot/util-crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@polkadot/util-crypto
+- lib_id: pkg:npm/%40polkadot/wasm-crypto
+  name: '@polkadot/wasm-crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@polkadot/wasm-crypto
+- lib_id: pkg:npm/%40polkadot/wasm-crypto-asmjs
+  name: '@polkadot/wasm-crypto-asmjs'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@polkadot/wasm-crypto-asmjs
+- lib_id: pkg:npm/%40polkadot/wasm-crypto-wasm
+  name: '@polkadot/wasm-crypto-wasm'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@polkadot/wasm-crypto-wasm
+- lib_id: pkg:npm/%40railgun-community/poseidon-hash-wasm
+  name: '@railgun-community/poseidon-hash-wasm'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: poseidon
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@railgun-community/poseidon-hash-wasm
+- lib_id: pkg:npm/%40smithy/md5-js
+  name: '@smithy/md5-js'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: md5
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@smithy/md5-js
+- lib_id: pkg:npm/%40toruslabs/eccrypto
+  name: '@toruslabs/eccrypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@toruslabs/eccrypto
+- lib_id: pkg:npm/%40web3-js/scrypt-shim
+  name: '@web3-js/scrypt-shim'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: scrypt
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@web3-js/scrypt-shim
+- lib_id: pkg:npm/%40zk-kit/baby-jubjub
+  name: '@zk-kit/baby-jubjub'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: baby-jubjub
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@zk-kit/baby-jubjub
+- lib_id: pkg:npm/%40zk-kit/eddsa-poseidon
+  name: '@zk-kit/eddsa-poseidon'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: eddsa-poseidon
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@zk-kit/eddsa-poseidon
+- lib_id: pkg:npm/bcrypto
+  name: bcrypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/bcrypto
+- lib_id: pkg:npm/bip-schnorr
+  name: bip-schnorr
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip340
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/bip-schnorr
+- lib_id: pkg:npm/blake3-wasm
+  name: blake3-wasm
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: blake3
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/blake3-wasm
+- lib_id: pkg:npm/crypto-es
+  name: crypto-es
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/crypto-es
+- lib_id: pkg:npm/eth-crypto
+  name: eth-crypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecies
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/eth-crypto
+- lib_id: pkg:npm/futoin-hkdf
+  name: futoin-hkdf
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hkdf
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/futoin-hkdf
+- lib_id: pkg:npm/hpke-js
+  name: hpke-js
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hpke
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/hpke-js
+- lib_id: pkg:npm/js-sha512
+  name: js-sha512
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/js-sha512
+- lib_id: pkg:npm/jscrypto
+  name: jscrypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/jscrypto
+- lib_id: pkg:npm/keccakjs
+  name: keccakjs
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/keccakjs
+- lib_id: pkg:npm/libsodium
+  name: libsodium
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/libsodium
+- lib_id: pkg:npm/libsodium-wrappers
+  name: libsodium-wrappers
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/libsodium-wrappers
+- lib_id: pkg:npm/maci-crypto
+  name: maci-crypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: poseidon
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/maci-crypto
+- lib_id: pkg:npm/md5-hex
+  name: md5-hex
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: md5
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/md5-hex
+- lib_id: pkg:npm/poseidon-solidity
+  name: poseidon-solidity
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: poseidon
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/poseidon-solidity
+- lib_id: pkg:npm/rust-verkle-wasm
+  name: rust-verkle-wasm
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: verkle-ipa
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/rust-verkle-wasm
+- lib_id: pkg:npm/sjcl
+  name: sjcl
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/sjcl
+- lib_id: pkg:npm/ton-crypto
+  name: ton-crypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/ton-crypto
+- lib_id: pkg:npm/ton-crypto-primitives
+  name: ton-crypto-primitives
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/ton-crypto-primitives
+- lib_id: pkg:npm/%40aws-crypto/sha256-universal
+  name: '@aws-crypto/sha256-universal'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@aws-crypto/sha256-universal
+- lib_id: pkg:npm/%40noble/post-quantum
+  name: '@noble/post-quantum'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ml-kem
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@noble/post-quantum
+  - algo_id: ml-dsa-65
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@noble/post-quantum
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40node-rs/argon2
+  name: '@node-rs/argon2'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: argon2
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@node-rs/argon2
+- lib_id: pkg:npm/%40node-rs/bcrypt
+  name: '@node-rs/bcrypt'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bcrypt
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@node-rs/bcrypt
+- lib_id: pkg:npm/%40panva/hkdf
+  name: '@panva/hkdf'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hkdf
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/@panva/hkdf
+- lib_id: pkg:npm/argon2
+  name: argon2
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: argon2
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/argon2
+- lib_id: pkg:npm/bcrypt
+  name: bcrypt
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bcrypt
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/bcrypt
+- lib_id: pkg:npm/bcryptjs
+  name: bcryptjs
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bcrypt
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/bcryptjs
+- lib_id: pkg:npm/chacha
+  name: chacha
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: chacha20
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/chacha
+- lib_id: pkg:npm/cross-sha256
+  name: cross-sha256
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/cross-sha256
+- lib_id: pkg:npm/pbkdf2-hmac
+  name: pbkdf2-hmac
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: pbkdf2
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/pbkdf2-hmac
+- lib_id: pkg:npm/sha256
+  name: sha256
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/sha256
+  repo_url: https://github.com/cryptocoinjs/sha256
+- lib_id: pkg:npm/tweetnacl-ts
+  name: tweetnacl-ts
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://www.npmjs.com/package/tweetnacl-ts

@@ -1,0 +1,10 @@
+project_id: berachain
+name: Berachain
+category: L1
+repositories:
+- repo_id: berachain/berachain/beacon-kit
+  repo_url: https://github.com/berachain/beacon-kit
+  role: other
+claims: []
+website_url: https://www.berachain.com
+github_org: berachain

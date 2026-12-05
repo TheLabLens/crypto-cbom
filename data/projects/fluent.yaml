@@ -1,0 +1,11 @@
+project_id: fluent
+name: Fluent
+category: L2
+repositories:
+- repo_id: fluent/fluentlabs-xyz/fluentbase
+  repo_url: https://github.com/fluentlabs-xyz/fluentbase
+  role: other
+claims: []
+website_url: https://www.fluent.xyz/
+docs_url: https://docs.fluent.xyz/
+github_org: fluentlabs-xyz

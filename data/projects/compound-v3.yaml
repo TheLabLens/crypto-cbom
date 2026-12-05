@@ -1,0 +1,10 @@
+project_id: compound-v3
+name: Compound V3
+category: DeFi
+repositories:
+- repo_id: compound-v3/compound-finance/comet
+  repo_url: https://github.com/compound-finance/comet
+  role: other
+claims: []
+website_url: https://www.compound.xyz/
+github_org: compound-finance

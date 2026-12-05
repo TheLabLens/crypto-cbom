@@ -1,0 +1,10 @@
+project_id: tornado-cash
+name: Tornado Cash
+category: ZK
+repositories:
+- repo_id: tornado-cash/tornadocash/tornado-core
+  repo_url: https://github.com/tornadocash/tornado-core
+  role: other
+claims: []
+website_url: https://tornadocash.eth.limo/
+github_org: tornadocash

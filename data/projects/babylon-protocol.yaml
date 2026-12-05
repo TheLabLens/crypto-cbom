@@ -1,0 +1,10 @@
+project_id: babylon-protocol
+name: Babylon Protocol
+category: DeFi
+repositories:
+- repo_id: babylon-protocol/babylonlabs-io/babylon
+  repo_url: https://github.com/babylonlabs-io/babylon
+  role: other
+claims: []
+website_url: https://babylonlabs.io
+github_org: babylonlabs-io

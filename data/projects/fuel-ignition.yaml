@@ -1,0 +1,11 @@
+project_id: fuel-ignition
+name: Fuel Ignition
+category: L2
+repositories:
+- repo_id: fuel-ignition/fuellabs/fuel-core
+  repo_url: https://github.com/fuellabs/fuel-core
+  role: other
+claims: []
+website_url: https://fuel.network/
+docs_url: https://docs.fuel.network/
+github_org: FuelLabs

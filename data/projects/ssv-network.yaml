@@ -1,0 +1,10 @@
+project_id: ssv-network
+name: SSV Network
+category: DeFi
+repositories:
+- repo_id: ssv-network/ssvlabs/ssv
+  repo_url: https://github.com/ssvlabs/ssv
+  role: other
+claims: []
+website_url: https://ssv.network/
+github_org: ssvlabs

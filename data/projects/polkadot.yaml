@@ -1,0 +1,10 @@
+project_id: polkadot
+name: Polkadot
+category: Other
+repositories:
+- repo_id: polkadot/paritytech/polkadot-sdk
+  repo_url: https://github.com/paritytech/polkadot-sdk
+  role: other
+claims: []
+website_url: https://polkadot.com
+github_org: paritytech

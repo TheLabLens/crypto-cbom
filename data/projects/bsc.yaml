@@ -1,0 +1,10 @@
+project_id: bsc
+name: BSC
+category: L1
+repositories:
+- repo_id: bsc/bnb-chain/bsc
+  repo_url: https://github.com/bnb-chain/bsc
+  role: other
+claims: []
+website_url: https://www.bnbchain.org/en
+github_org: bnb-chain

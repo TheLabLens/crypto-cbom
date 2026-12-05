@@ -1,0 +1,9 @@
+project_id: agoric
+name: Agoric
+category: L1
+repositories:
+- repo_id: agoric/agoric/agoric-sdk
+  repo_url: https://github.com/agoric/agoric-sdk
+  role: other
+claims: []
+github_org: Agoric

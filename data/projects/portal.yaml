@@ -1,0 +1,11 @@
+project_id: portal
+name: Portal
+category: Bridge
+repositories:
+- repo_id: portal/wormhole-foundation/wormhole
+  repo_url: https://github.com/wormhole-foundation/wormhole
+  role: other
+claims: []
+website_url: https://portalbridge.com
+docs_url: https://portalbridge.com/docs/
+github_org: wormhole-foundation

@@ -1,0 +1,9 @@
+project_id: cardano
+name: Cardano
+category: L1
+repositories:
+- repo_id: cardano/intersectmbo/cardano-node
+  repo_url: https://github.com/intersectmbo/cardano-node
+  role: other
+claims: []
+github_org: IntersectMBO

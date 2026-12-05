@@ -1,0 +1,10 @@
+project_id: filecoin
+name: Filecoin
+category: L1
+repositories:
+- repo_id: filecoin/filecoin-project/lotus
+  repo_url: https://github.com/filecoin-project/lotus
+  role: other
+claims: []
+website_url: https://filecoin.io
+github_org: filecoin-project

@@ -1,0 +1,9 @@
+project_id: dydx
+name: dYdX
+category: L1
+repositories:
+- repo_id: dydx/dydxprotocol/v4-chain
+  repo_url: https://github.com/dydxprotocol/v4-chain
+  role: other
+claims: []
+github_org: dydxprotocol

@@ -1,0 +1,9 @@
+project_id: dash
+name: Dash
+category: L1
+repositories:
+- repo_id: dash/dashpay/dash
+  repo_url: https://github.com/dashpay/dash
+  role: other
+claims: []
+github_org: dashpay

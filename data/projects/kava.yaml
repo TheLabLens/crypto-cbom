@@ -1,0 +1,10 @@
+project_id: kava
+name: Kava
+category: L1
+repositories:
+- repo_id: kava/kava-labs/kava
+  repo_url: https://github.com/kava-labs/kava
+  role: other
+claims: []
+website_url: https://www.kava.io
+github_org: Kava-Labs
