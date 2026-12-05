@@ -1,0 +1,9 @@
+project_id: stellar
+name: Stellar
+category: L1
+repositories:
+- repo_id: stellar/stellar/stellar-core
+  repo_url: https://github.com/stellar/stellar-core
+  role: other
+claims: []
+github_org: stellar

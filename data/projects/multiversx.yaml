@@ -1,0 +1,9 @@
+project_id: multiversx
+name: MultiversX
+category: L1
+repositories:
+- repo_id: multiversx/multiversx/mx-chain-go
+  repo_url: https://github.com/multiversx/mx-chain-go
+  role: other
+claims: []
+github_org: multiversx

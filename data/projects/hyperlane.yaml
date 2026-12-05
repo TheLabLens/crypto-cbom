@@ -1,0 +1,11 @@
+project_id: hyperlane
+name: Hyperlane
+category: Bridge
+repositories:
+- repo_id: hyperlane/hyperlane-xyz/hyperlane-monorepo
+  repo_url: https://github.com/hyperlane-xyz/hyperlane-monorepo
+  role: other
+claims: []
+website_url: https://www.hyperlane.xyz/
+docs_url: https://docs.hyperlane.xyz/
+github_org: hyperlane-xyz

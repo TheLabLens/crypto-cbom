@@ -1,0 +1,10 @@
+project_id: fantom
+name: Fantom
+category: L1
+repositories:
+- repo_id: fantom/fantom-foundation/go-opera
+  repo_url: https://github.com/fantom-foundation/go-opera
+  role: other
+claims: []
+website_url: https://fantom.foundation
+github_org: Fantom-foundation

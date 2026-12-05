@@ -1,0 +1,10 @@
+project_id: layerzero-v2
+name: LayerZero V2
+category: Bridge
+repositories:
+- repo_id: layerzero-v2/layerzero-labs/layerzero-v2
+  repo_url: https://github.com/layerzero-labs/layerzero-v2
+  role: other
+claims: []
+website_url: https://layerzero.network/
+github_org: LayerZero-Labs

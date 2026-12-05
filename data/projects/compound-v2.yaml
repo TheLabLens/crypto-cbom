@@ -1,0 +1,10 @@
+project_id: compound-v2
+name: Compound V2
+category: DeFi
+repositories:
+- repo_id: compound-v2/compound-finance/compound-protocol
+  repo_url: https://github.com/compound-finance/compound-protocol
+  role: other
+claims: []
+website_url: https://www.compound.xyz/
+github_org: compound-finance

@@ -1,0 +1,11 @@
+project_id: ink
+name: Ink
+category: L2
+repositories:
+- repo_id: ink/inkonchain/ink-kit
+  repo_url: https://github.com/inkonchain/ink-kit
+  role: other
+claims: []
+website_url: https://inkonchain.com
+docs_url: https://docs.inkonchain.com
+github_org: inkonchain

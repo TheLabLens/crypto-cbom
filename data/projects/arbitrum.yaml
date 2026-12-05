@@ -1,0 +1,11 @@
+project_id: arbitrum
+name: Arbitrum
+category: L2
+repositories:
+- repo_id: arbitrum/offchainlabs/nitro
+  repo_url: https://github.com/offchainlabs/nitro
+  role: other
+claims: []
+website_url: https://arbitrum.io
+docs_url: https://docs.arbitrum.io
+github_org: OffchainLabs

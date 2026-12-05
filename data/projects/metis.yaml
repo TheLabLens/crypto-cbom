@@ -1,0 +1,11 @@
+project_id: metis
+name: Metis
+category: L2
+repositories:
+- repo_id: metis/metisprotocol/mvm
+  repo_url: https://github.com/metisprotocol/mvm
+  role: other
+claims: []
+website_url: https://www.metis.io
+docs_url: https://docs.metis.io
+github_org: MetisProtocol

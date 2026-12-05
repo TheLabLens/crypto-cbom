@@ -1,0 +1,41 @@
+project_id: starknet
+name: Starknet
+category: L2
+repositories:
+- repo_id: starknet/software-mansion/pathfinder
+  repo_url: https://github.com/software-mansion/pathfinder
+  role: other
+claims:
+- claim_id: starknet-sha-384-system-call
+  algo_id: sha-384
+  usage_context: system_call
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://www.starknet.io/cairo-book/appendix-08-system-calls.html
+  verbatim_quote: It also backs SHA-384, which uses the same block function with a
+    different initial state.
+- claim_id: starknet-sha-512-system-call
+  algo_id: sha-512
+  usage_context: system_call
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://www.starknet.io/cairo-book/appendix-08-system-calls.html
+  verbatim_quote: Computes the next SHA-512 state of the input with the given state.
+- claim_id: starknet-keccak-256-system-call
+  algo_id: keccak-256
+  usage_context: system_call
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://www.starknet.io/cairo-book/appendix-08-system-calls.html
+  verbatim_quote: Computes the Keccak-256 hash of a given input.
+- claim_id: starknet-stark-pedersen-protocol-hash
+  algo_id: stark-pedersen
+  usage_context: protocol_hash
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://docs.starknet.io/learn/protocol/cryptography
+  verbatim_quote: 'Starknet’s version of the Pedersen hash function is then defined
+    by: h(a,b)=([shiftpoint+alow⋅P0+ahigh⋅P1+blow⋅P2+bhigh⋅P3])xh \left(\right.'
+website_url: https://starknet.io/
+docs_url: https://docs.starknet.io
+github_org: software-mansion

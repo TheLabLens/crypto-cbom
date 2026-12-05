@@ -1,0 +1,11 @@
+project_id: unichain
+name: Unichain
+category: L2
+repositories:
+- repo_id: unichain/uniswap/unichain-node
+  repo_url: https://github.com/uniswap/unichain-node
+  role: other
+claims: []
+website_url: https://unichain.org
+docs_url: https://docs.unichain.org/docs
+github_org: Uniswap

@@ -1,0 +1,9 @@
+project_id: tron
+name: Tron
+category: L1
+repositories:
+- repo_id: tron/tronprotocol/java-tron
+  repo_url: https://github.com/tronprotocol/java-tron
+  role: other
+claims: []
+github_org: tronprotocol

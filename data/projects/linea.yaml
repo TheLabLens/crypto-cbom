@@ -1,0 +1,11 @@
+project_id: linea
+name: Linea
+category: L2
+repositories:
+- repo_id: linea/lfdt-lineth/lineth-monorepo
+  repo_url: https://github.com/lfdt-lineth/lineth-monorepo
+  role: other
+claims: []
+website_url: https://linea.build
+docs_url: https://docs.linea.build/
+github_org: LFDT-Lineth

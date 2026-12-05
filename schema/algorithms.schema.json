@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "algo_id",
+      "name",
+      "family",
+      "primitive",
+      "quantum_status"
+    ],
+    "properties": {
+      "algo_id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z0-9][a-z0-9._/-]*$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "family": {
+        "enum": [
+          "ECC",
+          "Pairing",
+          "Lattice",
+          "Hash-based",
+          "Symmetric",
+          "RSA",
+          "Isogeny",
+          "Code-based",
+          "Finite-field",
+          "Other"
+        ]
+      },
+      "primitive": {
+        "enum": [
+          "Signature",
+          "Hash",
+          "ZK-Proof",
+          "Commitment",
+          "KDF",
+          "Encryption",
+          "VRF",
+          "MPC-TSS",
+          "KEM",
+          "MAC",
+          "Key-Agreement",
+          "Other"
+        ]
+      },
+      "curve_or_params": {
+        "type": "string",
+        "minLength": 1
+      },
+      "quantum_status": {
+        "enum": [
+          "vulnerable_shor",
+          "vulnerable_grover",
+          "quantum_safe",
+          "unknown"
+        ]
+      },
+      "standard_ref": {
+        "type": "string",
+        "minLength": 1
+      },
+      "math_assumption": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "risk_tags": {
+        "oneOf": [
+          {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,9 @@
+project_id: tezos
+name: Tezos
+category: L1
+repositories:
+- repo_id: tezos/tezos/tezos-mirror
+  repo_url: https://github.com/tezos/tezos-mirror
+  role: other
+claims: []
+github_org: tezos

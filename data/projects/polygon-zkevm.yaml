@@ -1,0 +1,11 @@
+project_id: polygon-zkevm
+name: Polygon zkEVM
+category: L2
+repositories:
+- repo_id: polygon-zkevm/0xpolygon/zkevm-node
+  repo_url: https://github.com/0xpolygon/zkevm-node
+  role: other
+claims: []
+website_url: https://polygon.technology/polygon-zkevm
+docs_url: https://docs.polygon.technology/zkEVM/
+github_org: 0xPolygon

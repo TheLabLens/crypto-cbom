@@ -1,0 +1,9 @@
+project_id: kaspa
+name: Kaspa
+category: L1
+repositories:
+- repo_id: kaspa/kaspanet/rusty-kaspa
+  repo_url: https://github.com/kaspanet/rusty-kaspa
+  role: other
+claims: []
+github_org: kaspanet

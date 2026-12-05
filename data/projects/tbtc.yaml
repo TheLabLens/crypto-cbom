@@ -1,0 +1,10 @@
+project_id: tbtc
+name: tBTC
+category: DeFi
+repositories:
+- repo_id: tbtc/threshold-network/tbtc-v2
+  repo_url: https://github.com/threshold-network/tbtc-v2
+  role: other
+claims: []
+website_url: https://threshold.network/
+github_org: threshold-network

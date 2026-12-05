@@ -1,0 +1,11 @@
+project_id: across
+name: Across
+category: Bridge
+repositories:
+- repo_id: across/across-protocol/contracts
+  repo_url: https://github.com/across-protocol/contracts
+  role: other
+claims: []
+website_url: https://across.to
+docs_url: https://docs.across.to/
+github_org: across-protocol

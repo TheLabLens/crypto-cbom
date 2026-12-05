@@ -1,0 +1,9 @@
+project_id: thorchain
+name: THORChain
+category: L1
+repositories:
+- repo_id: thorchain/thorchain/thornode
+  repo_url: https://github.com/thorchain/thornode
+  role: other
+claims: []
+github_org: thorchain

@@ -1,0 +1,11 @@
+project_id: morph
+name: Morph
+category: L2
+repositories:
+- repo_id: morph/morph-l2/morph
+  repo_url: https://github.com/morph-l2/morph
+  role: other
+claims: []
+website_url: https://morph.network
+docs_url: https://docs.morphl2.io
+github_org: morph-l2

@@ -1,0 +1,10 @@
+project_id: internet-computer
+name: Internet Computer
+category: DeFi
+repositories:
+- repo_id: internet-computer/dfinity/ic
+  repo_url: https://github.com/dfinity/ic
+  role: other
+claims: []
+website_url: https://internetcomputer.org/
+github_org: dfinity

@@ -1,0 +1,11 @@
+project_id: stargate
+name: StarGate
+category: Bridge
+repositories:
+- repo_id: stargate/stargate-protocol/stargate
+  repo_url: https://github.com/stargate-protocol/stargate
+  role: other
+claims: []
+website_url: https://stargate.vechain.org/
+docs_url: https://docs.stargate.finance/
+github_org: stargate-protocol

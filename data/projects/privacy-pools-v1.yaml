@@ -1,0 +1,11 @@
+project_id: privacy-pools-v1
+name: Privacy Pools V1
+category: ZK
+repositories:
+- repo_id: privacy-pools-v1/0xbow-io/privacy-pools-core
+  repo_url: https://github.com/0xbow-io/privacy-pools-core
+  role: other
+claims: []
+website_url: https://privacypools.com/
+docs_url: https://docs.privacypools.com
+github_org: 0xbow-io

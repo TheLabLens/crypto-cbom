@@ -1,0 +1,11 @@
+project_id: polygon
+name: Polygon
+category: L2
+repositories:
+- repo_id: polygon/0xpolygon/bor
+  repo_url: https://github.com/0xpolygon/bor
+  role: other
+claims: []
+website_url: https://polygon.technology/
+docs_url: https://docs.polygon.technology/pos/
+github_org: 0xPolygon

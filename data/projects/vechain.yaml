@@ -1,0 +1,10 @@
+project_id: vechain
+name: VeChain
+category: L1
+repositories:
+- repo_id: vechain/vechain/thor
+  repo_url: https://github.com/vechain/thor
+  role: other
+claims: []
+website_url: https://vechain.org
+github_org: vechain

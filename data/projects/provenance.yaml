@@ -1,0 +1,9 @@
+project_id: provenance
+name: Provenance
+category: L1
+repositories:
+- repo_id: provenance/provenance-io/provenance
+  repo_url: https://github.com/provenance-io/provenance
+  role: other
+claims: []
+github_org: provenance-io

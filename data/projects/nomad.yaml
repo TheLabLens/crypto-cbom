@@ -1,0 +1,11 @@
+project_id: nomad
+name: Nomad
+category: Bridge
+repositories:
+- repo_id: nomad/nomad-xyz/monorepo
+  repo_url: https://github.com/nomad-xyz/monorepo
+  role: other
+claims: []
+website_url: https://nomad.xyz
+docs_url: https://docs.nomad.xyz/
+github_org: nomad-xyz

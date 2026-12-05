@@ -1,0 +1,10 @@
+project_id: flow
+name: Flow
+category: L1
+repositories:
+- repo_id: flow/onflow/flow-go
+  repo_url: https://github.com/onflow/flow-go
+  role: other
+claims: []
+website_url: https://developers.flow.com/evm/about
+github_org: onflow

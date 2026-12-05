@@ -1,0 +1,10 @@
+project_id: morpho-blue
+name: Morpho Blue
+category: DeFi
+repositories:
+- repo_id: morpho-blue/morpho-org/morpho-blue
+  repo_url: https://github.com/morpho-org/morpho-blue
+  role: other
+claims: []
+website_url: https://app.morpho.org
+github_org: morpho-org

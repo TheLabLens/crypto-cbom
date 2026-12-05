@@ -1,0 +1,9 @@
+project_id: iota
+name: IOTA
+category: L1
+repositories:
+- repo_id: iota/iotaledger/iota
+  repo_url: https://github.com/iotaledger/iota
+  role: other
+claims: []
+github_org: iotaledger

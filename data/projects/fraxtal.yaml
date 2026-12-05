@@ -1,0 +1,11 @@
+project_id: fraxtal
+name: Fraxtal
+category: L2
+repositories:
+- repo_id: fraxtal/fraxfinance/fraxtal-contracts
+  repo_url: https://github.com/fraxfinance/fraxtal-contracts
+  role: other
+claims: []
+website_url: https://mainnet.frax.com
+docs_url: https://docs.frax.com/
+github_org: FraxFinance

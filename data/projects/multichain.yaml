@@ -1,0 +1,9 @@
+project_id: multichain
+name: Multichain
+category: Bridge
+repositories:
+- repo_id: multichain/anyswap/crosschain-router
+  repo_url: https://github.com/anyswap/crosschain-router
+  role: other
+claims: []
+github_org: anyswap

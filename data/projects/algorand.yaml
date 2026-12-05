@@ -1,0 +1,10 @@
+project_id: algorand
+name: Algorand
+category: L1
+repositories:
+- repo_id: algorand/algorand/go-algorand
+  repo_url: https://github.com/algorand/go-algorand
+  role: other
+claims: []
+website_url: https://algorand.co
+github_org: algorand

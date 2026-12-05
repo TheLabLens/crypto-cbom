@@ -1,0 +1,11 @@
+project_id: manta
+name: Manta
+category: L2
+repositories:
+- repo_id: manta/manta-network/manta
+  repo_url: https://github.com/manta-network/manta
+  role: other
+claims: []
+website_url: https://pacific-info.manta.network
+docs_url: https://docs.manta.network/
+github_org: Manta-Network

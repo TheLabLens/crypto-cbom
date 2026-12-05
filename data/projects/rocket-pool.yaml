@@ -1,0 +1,10 @@
+project_id: rocket-pool
+name: Rocket Pool
+category: DeFi
+repositories:
+- repo_id: rocket-pool/rocket-pool/rocketpool
+  repo_url: https://github.com/rocket-pool/rocketpool
+  role: other
+claims: []
+website_url: https://rocketpool.net
+github_org: rocket-pool

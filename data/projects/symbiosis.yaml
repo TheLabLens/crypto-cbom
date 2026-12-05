@@ -1,0 +1,11 @@
+project_id: symbiosis
+name: Symbiosis
+category: Bridge
+repositories:
+- repo_id: symbiosis/symbiosis-finance/js-sdk
+  repo_url: https://github.com/symbiosis-finance/js-sdk
+  role: other
+claims: []
+website_url: https://symbiosis.finance
+docs_url: https://docs.symbiosis.finance
+github_org: symbiosis-finance

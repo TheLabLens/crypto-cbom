@@ -1,0 +1,30 @@
+project_id: solana
+name: Solana
+category: L1
+repositories:
+- repo_id: solana/anza-xyz/agave
+  repo_url: https://github.com/anza-xyz/agave
+  role: other
+claims:
+- claim_id: solana-blake3-system-call
+  algo_id: blake3
+  usage_context: system_call
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/core/programs/syscall-reference.mdx
+  verbatim_quote: Computes a Blake3 hash over one or more byte slices.
+- claim_id: solana-poseidon-system-call
+  algo_id: poseidon
+  usage_context: system_call
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/core/programs/syscall-reference.mdx
+  verbatim_quote: Computes a Poseidon hash over inputs.
+- claim_id: solana-keccak-256-system-call
+  algo_id: keccak-256
+  usage_context: system_call
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/core/programs/syscall-reference.mdx
+  verbatim_quote: Computes a Keccak-256 hash over one or more byte slices.
+github_org: anza-xyz

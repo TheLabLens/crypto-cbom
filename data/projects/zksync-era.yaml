@@ -1,0 +1,19 @@
+project_id: zksync-era
+name: ZKsync Era
+category: L2
+repositories:
+- repo_id: zksync-era/matter-labs/zksync-era
+  repo_url: https://github.com/matter-labs/zksync-era
+  role: other
+claims:
+- claim_id: zksync-era-keccak-256-precompile
+  algo_id: keccak-256
+  usage_context: precompile
+  source_type: official_docs
+  confidence: high
+  evidence_url: https://docs.zksync.io/zksync-protocol/era-vm/differences/pre-compiles
+  verbatim_quote: However other cryptographic primitives like ecrecover, keccak256,
+    sha256, ecadd and ecmul are supported as precompiles.
+website_url: https://zksync.io/
+docs_url: https://docs.zksync.io/
+github_org: matter-labs

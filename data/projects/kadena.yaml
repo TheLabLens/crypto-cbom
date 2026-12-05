@@ -1,0 +1,9 @@
+project_id: kadena
+name: Kadena
+category: L1
+repositories:
+- repo_id: kadena/kadena-io/chainweb-node
+  repo_url: https://github.com/kadena-io/chainweb-node
+  role: other
+claims: []
+github_org: kadena-io

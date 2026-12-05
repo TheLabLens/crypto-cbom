@@ -1,0 +1,10 @@
+project_id: the-graph
+name: The Graph
+category: Infra
+repositories:
+- repo_id: the-graph/graphprotocol/graph-node
+  repo_url: https://github.com/graphprotocol/graph-node
+  role: other
+claims: []
+website_url: https://thegraph.com/
+github_org: graphprotocol

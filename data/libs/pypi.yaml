@@ -1,0 +1,92 @@
+- lib_id: pkg:pypi/argon2-cffi
+  name: argon2-cffi
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: argon2
+    confidence: high
+    evidence_url: https://pypi.org/project/argon2-cffi
+- lib_id: pkg:pypi/bcrypt
+  name: bcrypt
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: bcrypt
+    confidence: high
+    evidence_url: https://pypi.org/project/bcrypt
+- lib_id: pkg:pypi/coincurve
+  name: coincurve
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://pypi.org/project/coincurve
+- lib_id: pkg:pypi/cryptography
+  name: cryptography
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://pypi.org/project/cryptography
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://pypi.org/project/cryptography
+  is_multi_algo: 1
+- lib_id: pkg:pypi/ecdsa
+  name: ecdsa
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: ecdsa
+    confidence: high
+    evidence_url: https://pypi.org/project/ecdsa
+- lib_id: pkg:pypi/ed25519
+  name: ed25519
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://pypi.org/project/ed25519
+- lib_id: pkg:pypi/fastecdsa
+  name: fastecdsa
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: ecdsa
+    confidence: high
+    evidence_url: https://pypi.org/project/fastecdsa
+- lib_id: pkg:pypi/pycryptodome
+  name: pycryptodome
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://pypi.org/project/pycryptodome
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://pypi.org/project/pycryptodome
+  is_multi_algo: 1
+- lib_id: pkg:pypi/pycryptodomex
+  name: pycryptodomex
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://pypi.org/project/pycryptodomex
+- lib_id: pkg:pypi/pynacl
+  name: pynacl
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://pypi.org/project/pynacl
+- lib_id: pkg:pypi/scrypt
+  name: scrypt
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: scrypt
+    confidence: high
+    evidence_url: https://pypi.org/project/scrypt
+- lib_id: pkg:pypi/x25519
+  name: x25519
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: x25519
+    confidence: high
+    evidence_url: https://pypi.org/project/x25519

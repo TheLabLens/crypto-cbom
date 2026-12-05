@@ -1,0 +1,9 @@
+project_id: flare
+name: Flare
+category: L1
+repositories:
+- repo_id: flare/flare-foundation/go-flare
+  repo_url: https://github.com/flare-foundation/go-flare
+  role: other
+claims: []
+github_org: flare-foundation

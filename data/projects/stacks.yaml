@@ -1,0 +1,9 @@
+project_id: stacks
+name: Stacks
+category: L1
+repositories:
+- repo_id: stacks/stacks-network/stacks-core
+  repo_url: https://github.com/stacks-network/stacks-core
+  role: other
+claims: []
+github_org: stacks-network

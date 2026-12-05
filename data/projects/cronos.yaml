@@ -1,0 +1,10 @@
+project_id: cronos
+name: Cronos
+category: L1
+repositories:
+- repo_id: cronos/crypto-org-chain/cronos
+  repo_url: https://github.com/crypto-org-chain/cronos
+  role: other
+claims: []
+website_url: https://cronos.com/
+github_org: crypto-org-chain

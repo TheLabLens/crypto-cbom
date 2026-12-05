@@ -1,0 +1,10 @@
+project_id: axelar
+name: Axelar
+category: Bridge
+repositories:
+- repo_id: axelar/axelarnetwork/axelar-core
+  repo_url: https://github.com/axelarnetwork/axelar-core
+  role: other
+claims: []
+website_url: https://axelar.network
+github_org: axelarnetwork

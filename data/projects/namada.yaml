@@ -1,0 +1,9 @@
+project_id: namada
+name: Namada
+category: L1
+repositories:
+- repo_id: namada/namada-net/namada
+  repo_url: https://github.com/namada-net/namada
+  role: other
+claims: []
+github_org: namada-net

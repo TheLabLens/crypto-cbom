@@ -1,0 +1,9 @@
+project_id: aptos
+name: Aptos
+category: L1
+repositories:
+- repo_id: aptos/aptos-labs/aptos-core
+  repo_url: https://github.com/aptos-labs/aptos-core
+  role: other
+claims: []
+github_org: aptos-labs

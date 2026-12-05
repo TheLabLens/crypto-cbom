@@ -1,0 +1,11 @@
+project_id: taiko
+name: Taiko
+category: L2
+repositories:
+- repo_id: taiko/taikoxyz/taiko-mono
+  repo_url: https://github.com/taikoxyz/taiko-mono
+  role: other
+claims: []
+website_url: https://taiko.xyz
+docs_url: https://docs.taiko.xyz/
+github_org: taikoxyz

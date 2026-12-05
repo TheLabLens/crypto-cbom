@@ -1,0 +1,9 @@
+project_id: bitcoin
+name: Bitcoin
+category: L1
+repositories:
+- repo_id: bitcoin/bitcoin/bitcoin
+  repo_url: https://github.com/bitcoin/bitcoin
+  role: other
+claims: []
+github_org: bitcoin

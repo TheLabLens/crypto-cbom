@@ -1,0 +1,10 @@
+project_id: ccip
+name: CCIP
+category: Bridge
+repositories:
+- repo_id: ccip/smartcontractkit/chainlink-ccip
+  repo_url: https://github.com/smartcontractkit/chainlink-ccip
+  role: other
+claims: []
+website_url: https://chain.link/cross-chain
+github_org: smartcontractkit

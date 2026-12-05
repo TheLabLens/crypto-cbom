@@ -1,0 +1,10 @@
+project_id: lido
+name: Lido
+category: DeFi
+repositories:
+- repo_id: lido/lidofinance/core
+  repo_url: https://github.com/lidofinance/core
+  role: other
+claims: []
+website_url: https://lido.fi/
+github_org: lidofinance

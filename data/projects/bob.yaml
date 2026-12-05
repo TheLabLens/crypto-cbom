@@ -1,0 +1,11 @@
+project_id: bob
+name: BOB
+category: L2
+repositories:
+- repo_id: bob/bob-collective/bob
+  repo_url: https://github.com/bob-collective/bob
+  role: other
+claims: []
+website_url: https://gobob.xyz
+docs_url: https://docs.gobob.xyz
+github_org: bob-collective

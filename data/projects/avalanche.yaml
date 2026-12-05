@@ -1,0 +1,10 @@
+project_id: avalanche
+name: Avalanche
+category: L1
+repositories:
+- repo_id: avalanche/ava-labs/avalanchego
+  repo_url: https://github.com/ava-labs/avalanchego
+  role: other
+claims: []
+website_url: https://www.avax.network/
+github_org: ava-labs

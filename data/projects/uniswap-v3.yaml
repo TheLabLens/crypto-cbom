@@ -1,0 +1,10 @@
+project_id: uniswap-v3
+name: Uniswap V3
+category: DeFi
+repositories:
+- repo_id: uniswap-v3/uniswap/v3-core
+  repo_url: https://github.com/uniswap/v3-core
+  role: other
+claims: []
+website_url: https://app.uniswap.org/
+github_org: Uniswap
