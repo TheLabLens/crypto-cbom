@@ -7,3 +7,8 @@ build-db:
 export-graph: build-db
 	$(PYTHON) pipelines/cbom.py export-graph
 	$(PYTHON) pipelines/export_graph.py
+
+.PHONY: update-preview
+update-preview:
+	$(PYTHON) pipelines/export_graph.py
+	$(PYTHON) pipelines/render_readme_svg.py --update-readme

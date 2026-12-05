@@ -6,20 +6,34 @@ Crypto-cbom 是面向区块链与 Web3 生态的开放密码学物料清单（Cr
 
 项目采用 Git-first 工作流。贡献者通过 Git 审核 YAML 目录、扫描记录和 SQL 定义。构建脚本据此生成 DuckDB、SQLite 和供三列交互图读取的静态 JSON。
 
-## 当前数据规模
+<!-- AUTO_PREVIEW_START -->
+## 依赖流向预览
 
-以下数字来自正式目录构建的 DuckDB，并与站点的图谱和透镜快照核对。仓库在数据库中是独立实体，在前端归入所属项目。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview-flow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/preview-flow-light.svg">
+  <img alt="Crypto-cbom Dependency Flow Preview" src="assets/preview-flow-light.svg" width="100%">
+</picture>
+
+按不同相邻节点数选取核心节点。同一对节点的同类证据在图中合并为一条线，表中按原始证据记录计数。
+
+### 当前数据规模
 
 | 指标 | 数量 | 计数口径 |
 | --- | ---: | --- |
 | 项目 | 100 | 正式收录的项目 |
-| 仓库 | 101 | 归属于上述项目的仓库 |
-| 加密库 | 404 | 按无版本包标识 PURL 区分 |
-| 算法原语 | 93 | 算法字典中的独立条目 |
-| 前端图谱节点 | 597 | 项目、加密库、算法三列 |
+| 仓库 | 101 | 各项目登记的仓库 |
+| 加密库 | 404 | 独立 PURL |
+| 密码学原语 | 93 | 算法字典条目 |
+| 前端图谱节点 | 597 | 项目、加密库和原语 |
 | 前端图谱总边数 | 4,555 | 4,084 条依赖观测、452 条实现映射、19 条官方声明 |
-| 四层图谱总边数 | 4,656 | 在上述证据边之外，另含 101 条项目到仓库的归属边 |
-| SQL 透镜 | 4 | 每个 SQL 文件对应一个前端筛选入口 |
+| 四层图谱总边数 | 4,656 | 含项目到仓库的归属边 |
+| SQL 透镜 | 4 | 下列计数按节点 ID 去重，依次为项目数 / 原语数 |
+| AI 数学难题前沿关注 | 0 / 1 | SQL 直接命中，沿图展开后为 38 / 1 |
+| 声明与代码差异 | 88 / 91 | SQL 直接命中，沿图展开后为 88 / 91 |
+| Shor 量子风险 | 0 / 35 | SQL 直接命中，沿图展开后为 88 / 35 |
+| 单点依赖库 | 0 / 0 | SQL 直接命中，沿图展开后为 88 / 58 |
+<!-- AUTO_PREVIEW_END -->
 
 边按证据记录计数，同一对节点可以有多条边。[前端图谱](web/public/data/graph.json) · [透镜快照](web/public/data/lenses.json) · [四层图谱](dist/graph.json)
 
