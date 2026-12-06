@@ -7,7 +7,7 @@ import requests
 
 ALIASES = {'sha-256': ['SHA2-256', 'SHA-2-256'], 'bls12-381-signature': ['BLS12-381 signatures'], 'groth16': ['Groth-16'],
            'secp256k1-group': ['secp256k1'], 'bip32': ['BIP-32'], 'bip39': ['BIP-39'],
-           'bip340': ['BIP-340'], 'stark': ['zk-STARKs', 'zk-STARK'], 'p256-group':['secp256r1','NIST P-256'], 'bip39':['BIP-39'], 'blake2b-256':['Blake2b256']}
+           'bip340': ['BIP-340'], 'stark': ['zk-STARKs', 'zk-STARK'], 'p256-group': ['secp256r1', 'NIST P-256'], 'blake2b-256': ['Blake2b256']}
 TERMS = re.compile(r'(?<![\w-])(?:ed25519|x25519|curve25519|secp\d+[kr]\d|ecdsa|eddsa|'
                    r'keccak(?:[- ]?\d+)?|sha(?:2|3)?[- ]?(?:1|224|256|384|512)|'
                    r'blake[23](?:[bs])?(?:[- ]?\d+)?|poseidon2?|pedersen|plonk|groth16|'
@@ -78,6 +78,8 @@ class Catalog:
                                   ('chacha20-poly1305','chacha20')]:
             if specific in result:
                 result.discard(generic)
+        if 'baby-jubjub' in result:
+            result.discard('jubjub')
         return result
 
 
@@ -87,11 +89,15 @@ def passages(text):
     text = re.sub(r'\A---\s*\n.*?\n---(?:\n|$)', '', text, flags=re.S)
     # A table's descriptive cell can itself be a complete quoted sentence.
     text = re.sub(r'(?m)^\|[^\n]+\|$', lambda m: '\n\n'.join(m[0][1:-1].split('|')), text)
-    for block in re.split(r'\n\s*\n|(?m:^#{1,6} .*?$)', text):
+    for block in re.split(r'\n\s*\n|\n(?=\s*:(?:param|return|rtype)\b)|(?m:^#{1,6} .*?$)', text):
         for part in re.split(r'(?<!i\.e\.)(?<!e\.g\.)(?<=[.!?。！？])(?:\s+|(?=[^\x00-\x7f]))|\n(?=[-*#|])', block):
             sentence = part.strip()
+            # Field and API descriptions often omit the final period.
+            field = re.match(r'@(?:param\s+\S+|return)\s+(.+)', sentence, re.S)
+            if field:
+                sentence = field[1].strip()
             if (20 <= len(sentence) <= 900 and (sentence.endswith(('.', '!', '。', '！')) or
-                    re.match(r'(?:Implements|Returns|Computes|Calculates|Verifies|PubKey defines)\b',sentence,re.I))
+                    re.match(r'(?:Implements|Returns|Computes|Calculates|Verifies|Maintains|Convert|GetSignature returns|The double-sha256|Keccak-256 hash digest|PubKey defines)\b',sentence,re.I))
                     and not sentence.startswith(('#', '|', '![', '<', '//'))
                     and not re.search(r'(?m)^\s*(?:let |pub |fn |def |import |//)|[{}]', sentence)):
                 yield sentence
@@ -102,7 +108,8 @@ def context(quote):
                          ('address_derivation', 'program id|off.curve|public key is hashed'),
                          ('artifact_integrity', 'verified-build|ELF.*hash|release assets|signs all binaries|verify your download'),
                          ('message_id', 'message-id'), ('block_header', 'requestshash'),
-                         ('account_checksum', 'address.*checksum|checksum.*address'),
+                         ('account_checksum', 'address.*checksum|checksum.*address|hash-based case checksum'),
+                         ('quota_consistency', 'quota_consistency_hash'),
                          ('system_call', 'syscall|next sha-256 state|byte slices'),
                          ('precompile', 'precompile'), ('keystore_checksum', 'decryption key|checksum.message'),
                          ('certificate_identifier', 'representation of the certificate'), ('request_signing', 'pre-hash|requestpath'),
@@ -123,7 +130,12 @@ class RuleExtractor:
         if statement != quote:
             ids = ids - {'sha3-256'}
         statement = re.sub(r'\bshould be (derived|hashed|signed)\b', r'\1', statement, flags=re.I)
-        return ids if ACTION.search(statement) and not NEGATIVE.search(statement) else set()
+        statement = re.sub(r'used instead of `[^`]+` to', 'used to', statement)
+        description = re.search(
+            r'^(?:convert .+ signature to bytes|the double-sha256 of|keccak-256 hash digest of|'
+            r'signature \[65\]byte: the ECDSA signature|pubkey is an ed25519 public key|'
+            r'pairing-based BLS signature|maintains Keccak-256)', statement, re.I)
+        return ids if (description or ACTION.search(statement) or re.search(r'event is emitted containing', statement, re.I)) and not NEGATIVE.search(statement) else set()
 
 
 class ChatExtractor:

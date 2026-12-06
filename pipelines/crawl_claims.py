@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 from threading import BoundedSemaphore
-from urllib.parse import quote as url_quote
+from urllib.parse import quote as url_quote, urlsplit
 import re
 
 import yaml
@@ -88,13 +88,25 @@ def crawl(row, args, catalog, extractor):
             docs = linked_docs(fetch.get(website, 'landing_index'))
     for base in dict.fromkeys(filter(None, (docs, website))):
         urls += site_urls(base, fetch, args.pages, lambda s: catalog.hits(s, locating=True))
+    # Shared publishing domains host unrelated products under the same hostname.
+    # Apply the project boundary to discovered links as well as seed redirects.
+    def in_scope(url):
+        parts = urlsplit(url)
+        host, path = parts.hostname or '', parts.path.lower()
+        if pid == 'ccip' and host in ('chain.link', 'docs.chain.link'):
+            return path.startswith('/ccip/')
+        if pid == 'x-layer' and (host == 'okx.com' or host.endswith('.okx.com')):
+            return 'xlayer' in path or 'x-layer' in path
+        return True
     claims, terms, snapshots, seen = [], {}, {}, set()
     uses = {}
     with ThreadPoolExecutor(args.workers) as pool:
-        for doc in pool.map(lambda u: fetch.get(u, 'document'), dict.fromkeys(urls)):
+        for doc in pool.map(lambda u: fetch.get(u, 'document'), dict.fromkeys(u for u in urls if in_scope(u))):
             if not doc:
                 continue
             url = doc['url']
+            if not in_scope(url):
+                continue
             text = document_text(doc)
             if not text.strip():
                 continue
@@ -123,7 +135,8 @@ def crawl(row, args, catalog, extractor):
                         uses[algo, usage].setdefault('supporting_evidence', []).append(evidence)
                         continue
                     claim = dict(claim_id=f'{pid}-{digest(algo + "/" + usage)[:16]}', project_id=pid,
-                                 algo_id=algo, usage_context=usage, source_type='official_docs',
+                                 algo_id=algo, usage_context=usage, source_type=('audit_report' if 'audit' in url.lower() and url.endswith('.pdf')
+                                             else 'whitepaper' if '/whitepapers/' in url else 'official_docs'),
                                  confidence='medium', **evidence)
                     uses[algo, usage] = claim
                     claims.append(claim)
@@ -163,8 +176,8 @@ def main():
     p.add_argument('--seeds', type=Path, default=OUT / 'source_pages.json',
                    help='optional project-to-official-document URL mapping')
     p.add_argument('--candidates', type=Path, help='additional ecosystem project JSONL')
-    p.add_argument('--limit', type=positive, default=50, help='canonical projects in filename order')
-    p.add_argument('--pages', type=positive, default=8, help='document budget per site or repository')
+    p.add_argument('--limit', type=positive, default=50, help='projects in input YAML filename order')
+    p.add_argument('--pages', type=positive, default=20, help='document budget per site or repository')
     p.add_argument('--repos', type=positive, default=3)
     p.add_argument('--workers', type=positive, default=4)
     p.add_argument('--jobs', type=positive, default=4, help='parallel projects sharing the HTTP worker limit')
