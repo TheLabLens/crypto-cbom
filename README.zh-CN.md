@@ -47,7 +47,7 @@
 
 下载 `crypto_cbom.duckdb` 或 `crypto_cbom.sqlite` 可查询正式项目、仓库血缘和依赖边。下载 `universe.duckdb` 可查询六源项目池。各源原始快照保存在本地，同步清单记录拉取时间和校验值。[数据库下载](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-mappings-2026-12-07) · [同步清单](data/staging/universe/snapshot_manifest.json) · [上轮 Top 150 的逐项审核](data/reviewed/unmapped_top150_2026-12-06.tsv) · [本轮剩余候选库](data/staging/unmapped_crypto_libs.yaml)
 
-映射记录了具体版本或模块提供的算法能力。判断某个项目实际使用了哪个算法，还需核对依赖版本、启用的功能和调用路径。
+上轮 150 个候选中，105 个已映射到原语，45 个已记录排除理由。本轮识别到 524 个被至少 3 个核心项目依赖的加密库，全部有映射。映射记录了具体版本或模块提供的算法能力。判断某个项目实际使用了哪个算法，还需核对依赖版本、启用的功能和调用路径。
 
 ## 谁适合使用？
 
@@ -114,12 +114,12 @@ ORDER BY algo_id;
 
 每个透镜用 SQL 选出起始节点，并给出命中原因。导出器沿上下游关系展开，把需要高亮的节点和连线写入[透镜快照](web/public/data/lenses.json)。
 
-| 内置透镜 | 筛选条件 |
-| --- | --- |
-| [AI 数学难题前沿关注](queries/lenses/ai_math_watch.sql) | 数学假设或标签涉及格、配对、代数友好哈希等方向 |
-| [声明与代码差异](queries/lenses/claim_vs_code_gap.sql) | 只有一条证据轨支持的项目与原语组合 |
-| [Shor 量子风险](queries/lenses/quantum_shor.sql) | 标记为 `vulnerable_shor` 的原语 |
-| [单点依赖库](queries/lenses/single_point_libs.sql) | 至少五个不同项目共同依赖的库 |
+| 内置透镜 | 筛选条件 | 命中节点（去重） |
+| --- | --- | ---: |
+| [AI 数学难题前沿关注](queries/lenses/ai_math_watch.sql) | 数学假设或标签涉及格、配对、代数友好哈希等方向 | 20 |
+| [声明与代码差异](queries/lenses/claim_vs_code_gap.sql) | 只有一条证据轨支持的项目与原语组合 | 339 |
+| [Shor 量子风险](queries/lenses/quantum_shor.sql) | 标记为 `vulnerable_shor` 的原语 | 46 |
+| [单点依赖库](queries/lenses/single_point_libs.sql) | 至少五个不同项目共同依赖的库 | 407 |
 
 在 `queries/lenses/` 下新增文件，例如 `hash_family.sql`，并指定唯一的透镜 ID。运行 `make export-graph` 后刷新页面，新透镜即会自动出现。静态部署还需重新构建前端。
 
@@ -161,6 +161,10 @@ sqlite3 dist/crypto_cbom.sqlite 'SELECT status, COUNT(*) FROM v_claim_vs_detecte
 | `repo_lib_deps` | 将指定提交上的仓库依赖关联到 `package_purl`。 |
 | `lib_algorithm_map` | 将库映射到算法，可细化到模块或功能。 |
 | `project_algo_claims` | 将项目关联到算法，并保留支持该声明的文档证据。 |
+| `project_catalog` | 有官网和明确仓库的项目底账，`in_formal_cbom` 标记正式收录状态。 |
+| `scan_snapshots` | 按仓库记录扫描状态，包括部分解析、无支持清单和获取失败。 |
+| `repo_relations` | 通过来源证据追溯仓库的 fork 血缘。 |
+| `dep_chain_edges` | 以仓库、提交和清单路径定位父包 → 子包的依赖证据。 |
 
 ## 仓库布局
 

@@ -47,7 +47,7 @@ The six public sources cover **16,506 distinct entities** after deduplication. O
 
 Download `crypto_cbom.duckdb` or `crypto_cbom.sqlite` to query core projects, repository lineage and dependency edges. Use `universe.duckdb` for the six-source project pool. The sync manifest records fetch times and checksums for the locally retained raw snapshots. [Database downloads](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-mappings-2026-12-07) · [Sync manifest](data/staging/universe/snapshot_manifest.json) · [Review of the previous top 150](data/reviewed/unmapped_top150_2026-12-06.tsv) · [Remaining candidates](data/staging/unmapped_crypto_libs.yaml)
 
-Mappings describe capabilities documented for a package version or module. Confirming use in a project requires checking the installed version, enabled features and call path.
+Of the previous 150 candidates, 105 received primitive mappings and 45 have documented exclusions. All 524 identified crypto packages observed in at least three core projects have a primitive mapping. Mappings describe capabilities documented for a package version or module. Confirming use in a project requires checking the installed version, enabled features and call path.
 
 ## Who is it for?
 
@@ -114,12 +114,12 @@ ORDER BY algo_id;
 
 A lens selects seed nodes and explains each match. The exporter follows their upstream and downstream connections and writes the highlights to the [lens snapshot](web/public/data/lenses.json).
 
-| Built-in lens | What it selects |
-| --- | --- |
-| [AI math watch](queries/lenses/ai_math_watch.sql) | Mathematical assumptions or tags for lattices, pairings and algebraic hashes |
-| [Claim vs. code gap](queries/lenses/claim_vs_code_gap.sql) | Project–primitive pairs supported by only one evidence track |
-| [Shor exposure](queries/lenses/quantum_shor.sql) | Primitives tagged `vulnerable_shor` |
-| [Shared library dependencies](queries/lenses/single_point_libs.sql) | Libraries observed in at least five distinct projects |
+| Built-in lens | What it selects | Distinct seed nodes |
+| --- | --- | ---: |
+| [AI math watch](queries/lenses/ai_math_watch.sql) | Mathematical assumptions or tags for lattices, pairings and algebraic hashes | 20 |
+| [Claim vs. code gap](queries/lenses/claim_vs_code_gap.sql) | Project–primitive pairs supported by only one evidence track | 339 |
+| [Shor exposure](queries/lenses/quantum_shor.sql) | Primitives tagged `vulnerable_shor` | 46 |
+| [Shared library dependencies](queries/lenses/single_point_libs.sql) | Libraries observed in at least five distinct projects | 407 |
 
 Add a file such as `queries/lenses/hash_family.sql` with a unique lens ID. Run `make export-graph` and refresh the explorer to see the new lens automatically. Rebuild the frontend for static deployment.
 
@@ -161,6 +161,10 @@ sqlite3 dist/crypto_cbom.sqlite 'SELECT status, COUNT(*) FROM v_claim_vs_detecte
 | `repo_lib_deps` | Joins a repository to a `package_purl` at a scanned commit. |
 | `lib_algorithm_map` | Maps a library to an algorithm, optionally by module or feature. |
 | `project_algo_claims` | Links a project to an algorithm and the document supporting the claim. |
+| `project_catalog` | Projects with a website and repository, with formal membership in `in_formal_cbom`. |
+| `scan_snapshots` | Per-repository scan outcomes, including partial scans, missing manifests and fetch failures. |
+| `repo_relations` | Repository fork lineage with links to source evidence. |
+| `dep_chain_edges` | Parent and child package PURLs traced to a repository, commit and manifest path. |
 
 ## Repository layout
 
