@@ -4,7 +4,22 @@ category: Bridge
 repositories:
 - repo_id: portal/wormhole-foundation/wormhole
   repo_url: https://github.com/wormhole-foundation/wormhole
-  role: other
+  role: bridge
+  default_branch: main
+  stars: 1902
+  primary_lang: TypeScript
+- repo_id: portal/wormhole-foundation/wormhole-solidity-sdk
+  repo_url: https://github.com/wormhole-foundation/wormhole-solidity-sdk
+  role: sdk
+  primary_lang: Solidity
+  default_branch: main
+  stars: 25
+- repo_id: portal/wormhole-foundation/queries-staking
+  repo_url: https://github.com/wormhole-foundation/queries-staking
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 0
 claims: []
 website_url: https://portalbridge.com
 docs_url: https://portalbridge.com/docs/

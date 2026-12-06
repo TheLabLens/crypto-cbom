@@ -4,7 +4,16 @@ category: DeFi
 repositories:
 - repo_id: aave-v3/aave/aave-v3-core
   repo_url: https://github.com/aave/aave-v3-core
-  role: other
+  role: contracts
+  default_branch: master
+  stars: 1121
+  primary_lang: TypeScript
+- repo_id: aave-v3/aave/aave-sdk
+  repo_url: https://github.com/aave/aave-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 32
 claims: []
 website_url: https://aave.com
 github_org: aave

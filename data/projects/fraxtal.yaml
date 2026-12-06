@@ -4,7 +4,16 @@ category: L2
 repositories:
 - repo_id: fraxtal/fraxfinance/fraxtal-contracts
   repo_url: https://github.com/fraxfinance/fraxtal-contracts
-  role: other
+  role: contracts
+  default_branch: master
+  stars: 3
+  primary_lang: Solidity
+- repo_id: fraxtal/fraxfinance/fraxtal-op-reth
+  repo_url: https://github.com/FraxFinance/fraxtal-op-reth
+  role: execution_client
+  primary_lang: Rust
+  default_branch: master
+  stars: 2
 claims: []
 website_url: https://mainnet.frax.com
 docs_url: https://docs.frax.com/

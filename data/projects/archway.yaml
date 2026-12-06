@@ -1,0 +1,13 @@
+# universe core cohort: L1
+project_id: archway
+name: Archway
+category: L1
+website_url: https://archway.io/
+repositories:
+- repo_id: archway/archway-network/archway
+  repo_url: https://github.com/archway-network/archway
+  role: node
+  default_branch: main
+  stars: 72
+  primary_lang: Go
+claims: []

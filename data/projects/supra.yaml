@@ -1,0 +1,30 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: supra
+name: Supra
+category: Bridge
+repositories:
+- repo_id: supra/entropy-foundation/supra-client
+  repo_url: https://github.com/entropy-foundation/supra-client
+  role: other
+  default_branch: master
+  stars: 4
+  primary_lang: Rust
+- repo_id: supra/entropy-foundation/aptos-core
+  repo_url: https://github.com/Entropy-Foundation/aptos-core
+  role: node
+  primary_lang: Rust
+  default_branch: dev
+  stars: 6
+- repo_id: supra/entropy-foundation/supra-l1-sdk
+  repo_url: https://github.com/Entropy-Foundation/supra-l1-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 17
+- repo_id: supra/entropy-foundation/bls-miracl-mcl
+  repo_url: https://github.com/Entropy-Foundation/bls-miracl-mcl
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: master
+  stars: 1
+claims: []

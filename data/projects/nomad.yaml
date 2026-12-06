@@ -4,7 +4,10 @@ category: Bridge
 repositories:
 - repo_id: nomad/nomad-xyz/monorepo
   repo_url: https://github.com/nomad-xyz/monorepo
-  role: other
+  role: bridge
+  default_branch: main
+  stars: 125
+  primary_lang: Solidity
 claims: []
 website_url: https://nomad.xyz
 docs_url: https://docs.nomad.xyz/

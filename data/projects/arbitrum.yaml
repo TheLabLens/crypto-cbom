@@ -4,7 +4,34 @@ category: L2
 repositories:
 - repo_id: arbitrum/offchainlabs/nitro
   repo_url: https://github.com/offchainlabs/nitro
-  role: other
+  role: node
+  default_branch: master
+  stars: 970
+  primary_lang: Go
+- repo_id: arbitrum/offchainlabs/stylus-sdk-rs
+  repo_url: https://github.com/OffchainLabs/stylus-sdk-rs
+  role: sdk
+  primary_lang: Rust
+  default_branch: main
+  stars: 328
+- repo_id: arbitrum/offchainlabs/token-bridge-contracts
+  repo_url: https://github.com/OffchainLabs/token-bridge-contracts
+  role: bridge
+  primary_lang: Solidity
+  default_branch: develop
+  stars: 194
+- repo_id: arbitrum/offchainlabs/nitro-contracts
+  repo_url: https://github.com/OffchainLabs/nitro-contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: develop
+  stars: 152
+- repo_id: arbitrum/offchainlabs/arbitrum-sdk
+  repo_url: https://github.com/OffchainLabs/arbitrum-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 275
 claims: []
 website_url: https://arbitrum.io
 docs_url: https://docs.arbitrum.io

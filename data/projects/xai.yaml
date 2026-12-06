@@ -1,0 +1,13 @@
+# universe core cohort: L2
+project_id: xai
+name: Xai
+category: L2
+website_url: https://xai.games/
+repositories:
+- repo_id: xai/offchainlabs/nitro
+  repo_url: https://github.com/offchainlabs/nitro
+  role: node
+  default_branch: master
+  stars: 970
+  primary_lang: Go
+claims: []

@@ -1,0 +1,31 @@
+# universe core cohort: ZK_Privacy
+project_id: hopr
+name: HOPR
+category: ZK
+website_url: https://hoprnet.org
+repositories:
+- repo_id: hopr/hoprnet/hoprnet
+  repo_url: https://github.com/hoprnet/hoprnet
+  role: node
+  default_branch: master
+  stars: 260
+  primary_lang: Rust
+- repo_id: hopr/hoprnet/blokli
+  repo_url: https://github.com/hoprnet/blokli
+  role: node
+  primary_lang: Rust
+  default_branch: main
+  stars: 3
+- repo_id: hopr/hoprnet/hopr-sdk
+  repo_url: https://github.com/hoprnet/hopr-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 1
+- repo_id: hopr/hoprnet/contracts
+  repo_url: https://github.com/hoprnet/contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 0
+claims: []

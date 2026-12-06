@@ -4,7 +4,28 @@ category: Other
 repositories:
 - repo_id: polkadot/paritytech/polkadot-sdk
   repo_url: https://github.com/paritytech/polkadot-sdk
-  role: other
+  role: sdk
+  default_branch: master
+  stars: 2810
+  primary_lang: Rust
+- repo_id: polkadot/paritytech/smoldot
+  repo_url: https://github.com/paritytech/smoldot
+  role: node
+  primary_lang: Rust
+  default_branch: main
+  stars: 327
+- repo_id: polkadot/paritytech/finality-grandpa
+  repo_url: https://github.com/paritytech/finality-grandpa
+  role: consensus_client
+  primary_lang: Rust
+  default_branch: master
+  stars: 139
+- repo_id: polkadot/paritytech/parity-bridges-common
+  repo_url: https://github.com/paritytech/parity-bridges-common
+  role: bridge
+  primary_lang: Rust
+  default_branch: master
+  stars: 280
 claims: []
 website_url: https://polkadot.com
 github_org: paritytech

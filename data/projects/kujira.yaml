@@ -1,0 +1,13 @@
+# universe core cohort: L1
+project_id: kujira
+name: Kujira
+category: L1
+website_url: https://kujira.app/
+repositories:
+- repo_id: kujira/team-kujira/core
+  repo_url: https://github.com/team-kujira/core
+  role: node
+  default_branch: master
+  stars: 54
+  primary_lang: Go
+claims: []

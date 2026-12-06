@@ -4,7 +4,22 @@ category: L2
 repositories:
 - repo_id: fluent/fluentlabs-xyz/fluentbase
   repo_url: https://github.com/fluentlabs-xyz/fluentbase
-  role: other
+  role: contracts
+  default_branch: devel
+  stars: 85
+  primary_lang: Rust
+- repo_id: fluent/fluentlabs-xyz/fluent-connect-sdk
+  repo_url: https://github.com/fluentlabs-xyz/fluent-connect-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 1
+- repo_id: fluent/fluentlabs-xyz/fluent-stf
+  repo_url: https://github.com/fluentlabs-xyz/fluent-stf
+  role: prover
+  primary_lang: Rust
+  default_branch: devel
+  stars: 0
 claims: []
 website_url: https://www.fluent.xyz/
 docs_url: https://docs.fluent.xyz/

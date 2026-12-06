@@ -4,6 +4,33 @@ category: L1
 repositories:
 - repo_id: aptos/aptos-labs/aptos-core
   repo_url: https://github.com/aptos-labs/aptos-core
-  role: other
+  role: node
+  default_branch: main
+  stars: 6437
+  primary_lang: Rust
+- repo_id: aptos/aptos-labs/aptos-ts-sdk
+  repo_url: https://github.com/aptos-labs/aptos-ts-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 117
+- repo_id: aptos/aptos-labs/aptos-names-contracts
+  repo_url: https://github.com/aptos-labs/aptos-names-contracts
+  role: contracts
+  primary_lang: Move
+  default_branch: main
+  stars: 67
+- repo_id: aptos/aptos-labs/keyless-zk-proofs
+  repo_url: https://github.com/aptos-labs/keyless-zk-proofs
+  role: prover
+  primary_lang: C++
+  default_branch: main
+  stars: 23
+- repo_id: aptos/aptos-labs/aptos-python-sdk
+  repo_url: https://github.com/aptos-labs/aptos-python-sdk
+  role: sdk
+  primary_lang: Python
+  default_branch: main
+  stars: 33
 claims: []
 github_org: aptos-labs

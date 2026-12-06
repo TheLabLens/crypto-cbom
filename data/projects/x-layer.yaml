@@ -1,0 +1,16 @@
+# universe core cohort: L2
+project_id: x-layer
+name: X Layer
+category: L2
+website_url: https://okx.com/xlayer
+repositories:
+- repo_id: x-layer/okx/xlayer-erigon
+  repo_url: https://github.com/okx/xlayer-erigon
+  role: other
+- repo_id: x-layer/okx/xlayer-toolkit
+  repo_url: https://github.com/okx/xlayer-toolkit
+  role: sdk
+  primary_lang: Solidity
+  default_branch: main
+  stars: 7
+claims: []

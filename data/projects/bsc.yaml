@@ -4,7 +4,22 @@ category: L1
 repositories:
 - repo_id: bsc/bnb-chain/bsc
   repo_url: https://github.com/bnb-chain/bsc
-  role: other
+  role: execution_client
+  default_branch: master
+  stars: 3323
+  primary_lang: Go
+- repo_id: bsc/bnb-chain/reth-bsc
+  repo_url: https://github.com/bnb-chain/reth-bsc
+  role: execution_client
+  primary_lang: Rust
+  default_branch: main
+  stars: 91
+- repo_id: bsc/bnb-chain/bsc-genesis-contract
+  repo_url: https://github.com/bnb-chain/bsc-genesis-contract
+  role: contracts
+  primary_lang: Solidity
+  default_branch: master
+  stars: 781
 claims: []
 website_url: https://www.bnbchain.org/en
 github_org: bnb-chain

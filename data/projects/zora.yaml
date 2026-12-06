@@ -1,0 +1,18 @@
+# universe core cohort: L2
+project_id: zora
+name: Zora
+category: L2
+website_url: https://zora.energy/
+repositories:
+- repo_id: zora/ourzora/optimism
+  repo_url: https://github.com/ourzora/optimism
+  role: node
+  default_branch: develop
+  stars: 3
+- repo_id: zora/ourzora/zora-protocol
+  repo_url: https://github.com/ourzora/zora-protocol
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 214
+claims: []

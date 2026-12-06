@@ -1,0 +1,25 @@
+# universe core cohort: L1
+project_id: nibiru
+name: Nibiru
+category: L1
+website_url: https://nibiru.fi/
+repositories:
+- repo_id: nibiru/nibiruchain/nibiru
+  repo_url: https://github.com/nibiruchain/nibiru
+  role: node
+  default_branch: main
+  stars: 206
+  primary_lang: Go
+- repo_id: nibiru/saidotfun/ts-sdk
+  repo_url: https://github.com/SaiDotFun/ts-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 36
+- repo_id: nibiru/saidotfun/nibiru-wasm
+  repo_url: https://github.com/SaiDotFun/nibiru-wasm
+  role: contracts
+  primary_lang: Rust
+  default_branch: main
+  stars: 30
+claims: []

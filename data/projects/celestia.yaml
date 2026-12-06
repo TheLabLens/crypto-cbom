@@ -4,7 +4,28 @@ category: Infra
 repositories:
 - repo_id: celestia/celestiaorg/celestia-node
   repo_url: https://github.com/celestiaorg/celestia-node
-  role: other
+  role: node
+  default_branch: main
+  stars: 1006
+  primary_lang: Go
+- repo_id: celestia/celestiaorg/celestia-core
+  repo_url: https://github.com/celestiaorg/celestia-core
+  role: consensus_client
+  primary_lang: Go
+  default_branch: main
+  stars: 550
+- repo_id: celestia/celestiaorg/celestia-zkevm
+  repo_url: https://github.com/celestiaorg/celestia-zkevm
+  role: prover
+  primary_lang: Rust
+  default_branch: main
+  stars: 13
+- repo_id: celestia/celestiaorg/forwarding-relayer
+  repo_url: https://github.com/celestiaorg/forwarding-relayer
+  role: bridge
+  primary_lang: Rust
+  default_branch: main
+  stars: 0
 claims: []
 website_url: https://celestia.org
 docs_url: https://docs.celestia.org/

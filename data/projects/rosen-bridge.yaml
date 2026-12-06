@@ -1,0 +1,25 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: rosen-bridge
+name: Rosen Bridge
+category: Bridge
+website_url: https://rosen.tech
+repositories:
+- repo_id: rosen-bridge/rosen-bridge/contract
+  repo_url: https://github.com/rosen-bridge/contract
+  role: contracts
+  default_branch: dev
+  stars: 2
+  primary_lang: Scala
+- repo_id: rosen-bridge/rosen-bridge/rosen-sdk
+  repo_url: https://github.com/rosen-bridge/rosen-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: dev
+  stars: 3
+- repo_id: rosen-bridge/rosen-bridge/guard-service
+  repo_url: https://github.com/rosen-bridge/guard-service
+  role: bridge
+  primary_lang: TypeScript
+  default_branch: dev
+  stars: 3
+claims: []

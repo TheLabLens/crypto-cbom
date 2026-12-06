@@ -1,0 +1,16 @@
+# universe core cohort: L1
+project_id: zig-chain
+name: ZIG Chain
+category: L1
+website_url: https://zigchain.com/
+repositories:
+- repo_id: zig-chain/zigchain/zigchain
+  repo_url: https://github.com/zigchain/zigchain
+  role: other
+- repo_id: zig-chain/zigchain/zigchain-registry
+  repo_url: https://github.com/ZIGChain/zigchain-registry
+  role: wallet
+  primary_lang: Python
+  default_branch: main
+  stars: 0
+claims: []

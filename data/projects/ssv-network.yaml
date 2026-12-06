@@ -4,7 +4,34 @@ category: DeFi
 repositories:
 - repo_id: ssv-network/ssvlabs/ssv
   repo_url: https://github.com/ssvlabs/ssv
-  role: other
+  role: node
+  default_branch: main
+  stars: 218
+  primary_lang: Go
+- repo_id: ssv-network/ssvlabs/eth2-key-manager
+  repo_url: https://github.com/ssvlabs/eth2-key-manager
+  role: crypto_core
+  primary_lang: Go
+  default_branch: main
+  stars: 19
+- repo_id: ssv-network/ssvlabs/ssv-network
+  repo_url: https://github.com/ssvlabs/ssv-network
+  role: contracts
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 76
+- repo_id: ssv-network/ssvlabs/ssv-sdk
+  repo_url: https://github.com/ssvlabs/ssv-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 1
+- repo_id: ssv-network/ssvlabs/ssv-dkg
+  repo_url: https://github.com/ssvlabs/ssv-dkg
+  role: crypto_core
+  primary_lang: Go
+  default_branch: main
+  stars: 18
 claims: []
 website_url: https://ssv.network/
 github_org: ssvlabs

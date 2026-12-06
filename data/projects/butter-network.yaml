@@ -1,0 +1,19 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: butter-network
+name: Butter Network
+category: Bridge
+website_url: https://www.butterswap.io/swap
+repositories:
+- repo_id: butter-network/butternetwork/butter-core-contracts
+  repo_url: https://github.com/butternetwork/butter-core-contracts
+  role: contracts
+  default_branch: main
+  stars: 1
+  primary_lang: TypeScript
+- repo_id: butter-network/butternetwork/butter-router-contracts
+  repo_url: https://github.com/butternetwork/butter-router-contracts
+  role: contracts
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 9
+claims: []

@@ -4,7 +4,16 @@ category: Bridge
 repositories:
 - repo_id: hop-protocol/hop-protocol/hop
   repo_url: https://github.com/hop-protocol/hop
-  role: other
+  role: bridge
+  default_branch: develop
+  stars: 2805
+  primary_lang: TypeScript
+- repo_id: hop-protocol/hop-protocol/messenger
+  repo_url: https://github.com/hop-protocol/messenger
+  role: contracts
+  primary_lang: Solidity
+  default_branch: master
+  stars: 1
 claims: []
 website_url: https://hop.exchange/
 docs_url: https://docs.hop.exchange/

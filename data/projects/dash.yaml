@@ -4,6 +4,27 @@ category: L1
 repositories:
 - repo_id: dash/dashpay/dash
   repo_url: https://github.com/dashpay/dash
-  role: other
+  role: node
+  default_branch: develop
+  stars: 1538
+  primary_lang: C++
+- repo_id: dash/dashpay/platform
+  repo_url: https://github.com/dashpay/platform
+  role: node
+  primary_lang: Rust
+  default_branch: v5.2-dev
+  stars: 90
+- repo_id: dash/dashpay/dash-wallet
+  repo_url: https://github.com/dashpay/dash-wallet
+  role: wallet
+  primary_lang: Kotlin
+  default_branch: master
+  stars: 225
+- repo_id: dash/dashpay/dashd-rpc
+  repo_url: https://github.com/dashpay/dashd-rpc
+  role: sdk
+  primary_lang: JavaScript
+  default_branch: master
+  stars: 23
 claims: []
 github_org: dashpay

@@ -4,7 +4,28 @@ category: DeFi
 repositories:
 - repo_id: eigencloud/layr-labs/eigenlayer-contracts
   repo_url: https://github.com/layr-labs/eigenlayer-contracts
-  role: other
+  role: contracts
+  default_branch: main
+  stars: 721
+  primary_lang: Solidity
+- repo_id: eigencloud/layr-labs/eigensdk-rs
+  repo_url: https://github.com/Layr-Labs/eigensdk-rs
+  role: sdk
+  primary_lang: Rust
+  default_branch: dev
+  stars: 96
+- repo_id: eigencloud/layr-labs/curvesma.sh
+  repo_url: https://github.com/Layr-Labs/curvesma.sh
+  role: crypto_core
+  primary_lang: Python
+  default_branch: master
+  stars: 2
+- repo_id: eigencloud/layr-labs/eigenda
+  repo_url: https://github.com/Layr-Labs/eigenda
+  role: node
+  primary_lang: Go
+  default_branch: master
+  stars: 262
 claims: []
 website_url: https://www.eigencloud.xyz
 github_org: Layr-Labs

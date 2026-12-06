@@ -4,7 +4,16 @@ category: DeFi
 repositories:
 - repo_id: dogecoin/dogecoin/dogecoin
   repo_url: https://github.com/dogecoin/dogecoin
-  role: other
+  role: node
+  default_branch: master
+  stars: 15199
+  primary_lang: C++
+- repo_id: dogecoin/dogecoinfoundation/libdogecoin
+  repo_url: https://github.com/dogecoinfoundation/libdogecoin
+  role: sdk
+  primary_lang: C
+  default_branch: 0.1.5-dev
+  stars: 126
 claims: []
 website_url: https://dogecoin.com
 github_org: dogecoin

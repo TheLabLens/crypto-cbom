@@ -4,6 +4,15 @@ category: L1
 repositories:
 - repo_id: agoric/agoric/agoric-sdk
   repo_url: https://github.com/agoric/agoric-sdk
-  role: other
+  role: sdk
+  default_branch: master
+  stars: 359
+  primary_lang: TypeScript
+- repo_id: agoric/agoric/dapp-offer-up
+  repo_url: https://github.com/Agoric/dapp-offer-up
+  role: contracts
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 8
 claims: []
 github_org: Agoric

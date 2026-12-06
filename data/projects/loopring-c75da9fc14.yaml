@@ -1,0 +1,10 @@
+# universe core cohort: L2
+project_id: loopring-c75da9fc14
+name: Loopring
+category: L2
+website_url: https://loopring.org
+repositories:
+- repo_id: loopring-c75da9fc14/loopring/protocols
+  repo_url: https://github.com/loopring/protocols
+  role: other
+claims: []

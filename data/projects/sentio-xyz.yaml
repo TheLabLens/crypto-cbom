@@ -1,0 +1,18 @@
+# universe core cohort: Infra_Tooling
+project_id: sentio-xyz
+name: sentio.xyz
+category: Infra
+repositories:
+- repo_id: sentio-xyz/sentioxyz/sentio-sdk
+  repo_url: https://github.com/sentioxyz/sentio-sdk
+  role: sdk
+  default_branch: main
+  stars: 79
+  primary_lang: TypeScript
+- repo_id: sentio-xyz/sentioxyz/typemove
+  repo_url: https://github.com/sentioxyz/typemove
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 51
+claims: []

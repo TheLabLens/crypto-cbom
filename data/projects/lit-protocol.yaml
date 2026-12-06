@@ -1,0 +1,9 @@
+# universe core cohort: Infra_Tooling
+project_id: lit-protocol
+name: Lit Protocol
+category: Infra
+repositories:
+- repo_id: lit-protocol/lit-protocol/js-sdk
+  repo_url: https://github.com/lit-protocol/js-sdk
+  role: other
+claims: []

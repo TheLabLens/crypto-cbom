@@ -1,0 +1,24 @@
+# universe core cohort: ZK_Privacy
+project_id: light-protocol
+name: Light Protocol
+category: ZK
+repositories:
+- repo_id: light-protocol/lightprotocol/light-protocol
+  repo_url: https://github.com/lightprotocol/light-protocol
+  role: prover
+  default_branch: main
+  stars: 340
+  primary_lang: Rust
+- repo_id: light-protocol/lightprotocol/groth16-solana
+  repo_url: https://github.com/Lightprotocol/groth16-solana
+  role: prover
+  primary_lang: Rust
+  default_branch: master
+  stars: 61
+- repo_id: light-protocol/lightprotocol/light-sdks
+  repo_url: https://github.com/Lightprotocol/light-sdks
+  role: sdk
+  primary_lang: Rust
+  default_branch: main
+  stars: 1
+claims: []

@@ -4,7 +4,28 @@ category: L2
 repositories:
 - repo_id: base/base/base
   repo_url: https://github.com/base/base
-  role: other
+  role: node
+  default_branch: main
+  stars: 948
+  primary_lang: Rust
+- repo_id: base/base/withdrawer
+  repo_url: https://github.com/base/withdrawer
+  role: bridge
+  primary_lang: Go
+  default_branch: main
+  stars: 536
+- repo_id: base/base/contract-deployments
+  repo_url: https://github.com/base/contract-deployments
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 537
+- repo_id: base/base/account-sdk
+  repo_url: https://github.com/base/account-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 171
 claims: []
 website_url: https://base.org
 docs_url: https://docs.base.org/

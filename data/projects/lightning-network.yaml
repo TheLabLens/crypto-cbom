@@ -4,7 +4,16 @@ category: L2
 repositories:
 - repo_id: lightning-network/lightningnetwork/lnd
   repo_url: https://github.com/lightningnetwork/lnd
-  role: other
+  role: node
+  default_branch: master
+  stars: 8223
+  primary_lang: Go
+- repo_id: lightning-network/lightningnetwork/lightning-onion
+  repo_url: https://github.com/lightningnetwork/lightning-onion
+  role: crypto_core
+  primary_lang: Go
+  default_branch: master
+  stars: 418
 claims: []
 website_url: https://lightning.network/
 github_org: lightningnetwork

@@ -1,0 +1,13 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: boringdao
+name: BoringDAO
+category: Bridge
+website_url: https://www.boringdao.com/
+repositories:
+- repo_id: boringdao/boringdao/boringdao-bridge
+  repo_url: https://github.com/boringdao/boringdao-bridge
+  role: bridge
+  default_branch: main
+  stars: 12
+  primary_lang: Go
+claims: []

@@ -4,7 +4,28 @@ category: L1
 repositories:
 - repo_id: sui/mystenlabs/sui
   repo_url: https://github.com/mystenlabs/sui
-  role: other
+  role: node
+  default_branch: main
+  stars: 7783
+  primary_lang: Rust
+- repo_id: sui/mystenlabs/fastcrypto
+  repo_url: https://github.com/MystenLabs/fastcrypto
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: main
+  stars: 313
+- repo_id: sui/mystenlabs/ts-sdks
+  repo_url: https://github.com/MystenLabs/ts-sdks
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 98
+- repo_id: sui/mystenlabs/groth16-ceremony
+  repo_url: https://github.com/MystenLabs/groth16-ceremony
+  role: prover
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 2
 claims:
 - claim_id: sui-ed25519-tx-signature
   algo_id: ed25519

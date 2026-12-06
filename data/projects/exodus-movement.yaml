@@ -1,0 +1,17 @@
+# universe core cohort: Wallet_MPC
+project_id: exodus-movement
+name: Exodus Movement
+category: Wallet
+repositories:
+- repo_id: exodus-movement/exodusmovement/wallet-aggregator-sdk
+  repo_url: https://github.com/exodusmovement/wallet-aggregator-sdk
+  role: sdk
+  default_branch: master
+  stars: 0
+- repo_id: exodus-movement/exodusmovement/xpub-converter
+  repo_url: https://github.com/ExodusMovement/xpub-converter
+  role: crypto_core
+  primary_lang: JavaScript
+  default_branch: master
+  stars: 18
+claims: []

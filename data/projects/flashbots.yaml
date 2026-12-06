@@ -1,0 +1,31 @@
+# universe core cohort: Infra_Tooling
+project_id: flashbots
+name: Flashbots
+category: Infra
+website_url: https://www.flashbots.net/
+repositories:
+- repo_id: flashbots/flashbots/mev-boost
+  repo_url: https://github.com/flashbots/mev-boost
+  role: other
+  default_branch: develop
+  stars: 1453
+  primary_lang: Go
+- repo_id: flashbots/flashbots/rbuilder
+  repo_url: https://github.com/flashbots/rbuilder
+  role: node
+  primary_lang: Rust
+  default_branch: develop
+  stars: 574
+- repo_id: flashbots/flashbots/rblib
+  repo_url: https://github.com/flashbots/rblib
+  role: sdk
+  primary_lang: Rust
+  default_branch: main
+  stars: 78
+- repo_id: flashbots/flashbots/sync-proxy
+  repo_url: https://github.com/flashbots/sync-proxy
+  role: consensus_client
+  primary_lang: Go
+  default_branch: main
+  stars: 36
+claims: []

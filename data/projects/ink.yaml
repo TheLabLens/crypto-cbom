@@ -5,6 +5,9 @@ repositories:
 - repo_id: ink/inkonchain/ink-kit
   repo_url: https://github.com/inkonchain/ink-kit
   role: other
+  default_branch: main
+  stars: 36236
+  primary_lang: TypeScript
 claims: []
 website_url: https://inkonchain.com
 docs_url: https://docs.inkonchain.com

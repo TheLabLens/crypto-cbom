@@ -1,0 +1,36 @@
+# universe core cohort: Wallet_MPC
+project_id: cloaked
+name: Cloaked
+category: Wallet
+website_url: https://app.clkd.xyz
+repositories:
+- repo_id: cloaked/cloakedxyz/account
+  repo_url: https://github.com/cloakedxyz/account
+  role: contracts
+  default_branch: main
+  stars: 0
+- repo_id: cloaked/cloakedxyz/clkd-privacy-pools
+  repo_url: https://github.com/cloakedxyz/clkd-privacy-pools
+  role: contracts
+  default_branch: main
+  stars: 1
+  primary_lang: TypeScript
+- repo_id: cloaked/cloakedxyz/clkd-recovery
+  repo_url: https://github.com/cloakedxyz/clkd-recovery
+  role: contracts
+  default_branch: main
+  stars: 2
+  primary_lang: TypeScript
+- repo_id: cloaked/cloakedxyz/clkd-stealth
+  repo_url: https://github.com/cloakedxyz/clkd-stealth
+  role: contracts
+  default_branch: main
+  stars: 4
+  primary_lang: TypeScript
+- repo_id: cloaked/cloakedxyz/clkd-puddle
+  repo_url: https://github.com/cloakedxyz/clkd-puddle
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 1
+claims: []

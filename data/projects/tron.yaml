@@ -4,6 +4,27 @@ category: L1
 repositories:
 - repo_id: tron/tronprotocol/java-tron
   repo_url: https://github.com/tronprotocol/java-tron
-  role: other
+  role: node
+  default_branch: develop
+  stars: 4183
+  primary_lang: Java
+- repo_id: tron/tronprotocol/tronbox
+  repo_url: https://github.com/tronprotocol/tronbox
+  role: sdk
+  primary_lang: JavaScript
+  default_branch: master
+  stars: 226
+- repo_id: tron/tronprotocol/wallet-cli
+  repo_url: https://github.com/tronprotocol/wallet-cli
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: develop
+  stars: 851
+- repo_id: tron/tronprotocol/tronweb
+  repo_url: https://github.com/tronprotocol/tronweb
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 575
 claims: []
 github_org: tronprotocol

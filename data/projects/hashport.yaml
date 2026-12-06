@@ -1,0 +1,18 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: hashport
+name: Hashport
+category: Bridge
+repositories:
+- repo_id: hashport/limechain/hashport-contracts
+  repo_url: https://github.com/limechain/hashport-contracts
+  role: contracts
+  default_branch: main
+  stars: 6
+  primary_lang: JavaScript
+- repo_id: hashport/limechain/hashport-validator
+  repo_url: https://github.com/LimeChain/hashport-validator
+  role: bridge
+  primary_lang: Go
+  default_branch: main
+  stars: 23
+claims: []

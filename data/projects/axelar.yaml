@@ -4,7 +4,28 @@ category: Bridge
 repositories:
 - repo_id: axelar/axelarnetwork/axelar-core
   repo_url: https://github.com/axelarnetwork/axelar-core
-  role: other
+  role: node
+  default_branch: main
+  stars: 189
+  primary_lang: Go
+- repo_id: axelar/axelarnetwork/tofn
+  repo_url: https://github.com/axelarnetwork/tofn
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: main
+  stars: 118
+- repo_id: axelar/axelarnetwork/axelar-cgp-solidity
+  repo_url: https://github.com/axelarnetwork/axelar-cgp-solidity
+  role: contracts
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 54
+- repo_id: axelar/axelarnetwork/axelar-gmp-sdk-solidity
+  repo_url: https://github.com/axelarnetwork/axelar-gmp-sdk-solidity
+  role: sdk
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 33
 claims: []
 website_url: https://axelar.network
 github_org: axelarnetwork

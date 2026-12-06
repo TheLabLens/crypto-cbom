@@ -1,0 +1,30 @@
+# universe core cohort: Wallet_MPC
+project_id: unstoppable-wallet
+name: Unstoppable Wallet
+category: Wallet
+repositories:
+- repo_id: unstoppable-wallet/horizontalsystems/unstoppable-wallet-android
+  repo_url: https://github.com/horizontalsystems/unstoppable-wallet-android
+  role: wallet
+  default_branch: develop
+  stars: 1278
+  primary_lang: Kotlin
+- repo_id: unstoppable-wallet/horizontalsystems/unstoppable-wallet-ios
+  repo_url: https://github.com/horizontalsystems/unstoppable-wallet-ios
+  role: wallet
+  primary_lang: Swift
+  default_branch: master
+  stars: 916
+- repo_id: unstoppable-wallet/horizontalsystems/ethereum-kit-android
+  repo_url: https://github.com/horizontalsystems/ethereum-kit-android
+  role: sdk
+  primary_lang: Kotlin
+  default_branch: master
+  stars: 119
+- repo_id: unstoppable-wallet/horizontalsystems/hscryptokit.swift
+  repo_url: https://github.com/horizontalsystems/HsCryptoKit.Swift
+  role: crypto_core
+  primary_lang: Swift
+  default_branch: main
+  stars: 1
+claims: []

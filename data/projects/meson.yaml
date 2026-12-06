@@ -1,0 +1,10 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: meson
+name: Meson
+category: Bridge
+website_url: https://meson.fi/home
+repositories:
+- repo_id: meson/mesonfi/meson-contracts-solidity
+  repo_url: https://github.com/mesonfi/meson-contracts-solidity
+  role: other
+claims: []

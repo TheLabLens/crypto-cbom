@@ -5,6 +5,15 @@ repositories:
 - repo_id: mantle/mantlenetworkio/mantle
   repo_url: https://github.com/mantlenetworkio/mantle
   role: other
+  default_branch: main
+  stars: 254
+  primary_lang: Go
+- repo_id: mantle/mantlenetworkio/mantle-token-contracts
+  repo_url: https://github.com/mantlenetworkio/mantle-token-contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 10
 claims: []
 website_url: https://mantle.xyz
 docs_url: https://docs-v2.mantle.xyz/

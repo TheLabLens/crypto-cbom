@@ -1,0 +1,19 @@
+# universe core cohort: L1
+project_id: tac
+name: TAC
+category: L1
+website_url: https://tac.build/
+repositories:
+- repo_id: tac/tacbuild/tacchain
+  repo_url: https://github.com/tacbuild/tacchain
+  role: node
+  default_branch: main
+  stars: 11
+  primary_lang: Go
+- repo_id: tac/tacbuild/tac-sdk
+  repo_url: https://github.com/TacBuild/tac-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 8
+claims: []

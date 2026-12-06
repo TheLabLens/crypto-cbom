@@ -4,6 +4,33 @@ category: L1
 repositories:
 - repo_id: stellar/stellar/stellar-core
   repo_url: https://github.com/stellar/stellar-core
-  role: other
+  role: node
+  default_branch: master
+  stars: 3320
+  primary_lang: C++
+- repo_id: stellar/stellar/rs-soroban-env
+  repo_url: https://github.com/stellar/rs-soroban-env
+  role: node
+  primary_lang: Rust
+  default_branch: main
+  stars: 85
+- repo_id: stellar/stellar/passkey-kit
+  repo_url: https://github.com/stellar/passkey-kit
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 3
+- repo_id: stellar/stellar/stellar-rpc
+  repo_url: https://github.com/stellar/stellar-rpc
+  role: contracts
+  primary_lang: Go
+  default_branch: main
+  stars: 67
+- repo_id: stellar/stellar/freighter
+  repo_url: https://github.com/stellar/freighter
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 123
 claims: []
 github_org: stellar

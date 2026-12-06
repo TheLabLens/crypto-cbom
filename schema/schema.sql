@@ -119,9 +119,12 @@ GROUP BY e.project_id, a.family;
 -- Scope and denominator of the latest full manifest scan, including zero-hit repos.
 CREATE TABLE scan_snapshots (
     repo_id TEXT PRIMARY KEY REFERENCES repositories(repo_id),
-    commit_sha TEXT NOT NULL,
+    commit_sha TEXT,
     manifest_count INTEGER NOT NULL CHECK (manifest_count >= 0),
-    tree_truncated INTEGER NOT NULL CHECK (tree_truncated IN (0, 1))
+    tree_truncated INTEGER NOT NULL CHECK (tree_truncated IN (0, 1)),
+    scan_status TEXT NOT NULL DEFAULT 'complete' CHECK (scan_status IN ('complete','partial','no_manifest','failed')),
+    reason TEXT,
+    parsed_manifest_count INTEGER NOT NULL DEFAULT 0 CHECK (parsed_manifest_count >= 0 AND parsed_manifest_count <= manifest_count)
 );
 
 CREATE TABLE scan_candidates (
@@ -138,3 +141,38 @@ JOIN scan_snapshots s ON s.repo_id = c.repo_id
 LEFT JOIN repo_lib_deps d ON d.repo_id = c.repo_id AND d.package_purl = c.package_purl
                          AND d.scanned_commit_sha = s.commit_sha
 GROUP BY r.project_id, c.package_purl;
+
+-- Full project inventory. List-valued fields store JSON arrays in both engines.
+CREATE TABLE project_catalog (
+    canonical_id TEXT PRIMARY KEY NOT NULL,
+    name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    website_url TEXT NOT NULL,
+    github_orgs TEXT NOT NULL,
+    known_repos TEXT NOT NULL,
+    tvl_usd DOUBLE PRECISION,
+    sources TEXT NOT NULL,
+    source_count INTEGER NOT NULL CHECK (source_count > 0),
+    tier TEXT NOT NULL,
+    in_formal_cbom INTEGER NOT NULL CHECK (in_formal_cbom IN (0, 1)),
+    synced_at TEXT NOT NULL
+);
+
+CREATE TABLE repo_relations (
+    source_repo_id TEXT NOT NULL REFERENCES repositories(repo_id),
+    -- Local repository ID, or the canonical GitHub URL for an external parent.
+    target_repo_id TEXT NOT NULL,
+    relation_type TEXT NOT NULL CHECK (relation_type IN ('fork_of', 'depends_on', 'submodule_of')),
+    evidence_url TEXT NOT NULL,
+    PRIMARY KEY (source_repo_id, target_repo_id, relation_type, evidence_url)
+);
+
+-- Intermediate packages can be outside the curated crypto_libs inventory.
+CREATE TABLE dep_chain_edges (
+    repo_id TEXT NOT NULL REFERENCES repositories(repo_id),
+    parent_purl TEXT NOT NULL,
+    child_purl TEXT NOT NULL,
+    manifest_path TEXT NOT NULL,
+    scanned_commit_sha TEXT NOT NULL,
+    PRIMARY KEY (repo_id, parent_purl, child_purl, manifest_path, scanned_commit_sha)
+);

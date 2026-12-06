@@ -4,7 +4,22 @@ category: Infra
 repositories:
 - repo_id: the-graph/graphprotocol/graph-node
   repo_url: https://github.com/graphprotocol/graph-node
-  role: other
+  role: node
+  default_branch: master
+  stars: 3166
+  primary_lang: Rust
+- repo_id: the-graph/graphprotocol/contracts
+  repo_url: https://github.com/graphprotocol/contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 375
+- repo_id: the-graph/graphprotocol/indexer
+  repo_url: https://github.com/graphprotocol/indexer
+  role: node
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 261
 claims: []
 website_url: https://thegraph.com/
 github_org: graphprotocol

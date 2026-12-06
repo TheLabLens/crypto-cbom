@@ -1,0 +1,19 @@
+# universe core cohort: L2
+project_id: boba-network
+name: Boba Network
+category: L2
+website_url: https://boba.network
+repositories:
+- repo_id: boba-network/bobanetwork/boba
+  repo_url: https://github.com/bobanetwork/boba
+  role: other
+  default_branch: develop
+  stars: 13
+  primary_lang: TypeScript
+- repo_id: boba-network/bobanetwork/aa-hc-sdk
+  repo_url: https://github.com/bobanetwork/aa-hc-sdk
+  role: sdk
+  primary_lang: Solidity
+  default_branch: main
+  stars: 0
+claims: []

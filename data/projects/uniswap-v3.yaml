@@ -4,7 +4,16 @@ category: DeFi
 repositories:
 - repo_id: uniswap-v3/uniswap/v3-core
   repo_url: https://github.com/uniswap/v3-core
-  role: other
+  role: contracts
+  default_branch: main
+  stars: 5073
+  primary_lang: TypeScript
+- repo_id: uniswap-v3/uniswap/v3-periphery
+  repo_url: https://github.com/Uniswap/v3-periphery
+  role: contracts
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 1335
 claims: []
 website_url: https://app.uniswap.org/
 github_org: Uniswap

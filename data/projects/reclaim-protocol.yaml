@@ -1,0 +1,24 @@
+# universe core cohort: Infra_Tooling
+project_id: reclaim-protocol
+name: Reclaim Protocol
+category: Infra
+repositories:
+- repo_id: reclaim-protocol/reclaimprotocol/attestor-core
+  repo_url: https://github.com/reclaimprotocol/attestor-core
+  role: prover
+  default_branch: main
+  stars: 86
+  primary_lang: TypeScript
+- repo_id: reclaim-protocol/reclaimprotocol/reclaim-js-sdk
+  repo_url: https://github.com/reclaimprotocol/reclaim-js-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 38
+- repo_id: reclaim-protocol/reclaimprotocol/attestor-contracts
+  repo_url: https://github.com/reclaimprotocol/attestor-contracts
+  role: contracts
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 1
+claims: []

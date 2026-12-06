@@ -1,0 +1,19 @@
+# universe core cohort: L2
+project_id: katana
+name: Katana
+category: L2
+website_url: https://katana.network/
+repositories:
+- repo_id: katana/katana-network/specialk
+  repo_url: https://github.com/katana-network/specialk
+  role: contracts
+  default_branch: main
+  stars: 12
+  primary_lang: JavaScript
+- repo_id: katana/katana-network/kat-token
+  repo_url: https://github.com/katana-network/kat-token
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 4
+claims: []

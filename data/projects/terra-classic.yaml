@@ -1,0 +1,13 @@
+# universe core cohort: L1
+project_id: terra-classic
+name: Terra Classic
+category: L1
+website_url: https://www.terra-classic.io/
+repositories:
+- repo_id: terra-classic/classic-terra/core
+  repo_url: https://github.com/classic-terra/core
+  role: node
+  default_branch: main
+  stars: 80
+  primary_lang: JavaScript
+claims: []

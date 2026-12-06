@@ -1,0 +1,18 @@
+# universe core cohort: Infra_Tooling
+project_id: ceramic-network
+name: Ceramic Network
+category: Infra
+repositories:
+- repo_id: ceramic-network/ceramicnetwork/js-ceramic
+  repo_url: https://github.com/ceramicnetwork/js-ceramic
+  role: node
+  default_branch: develop
+  stars: 423
+  primary_lang: TypeScript
+- repo_id: ceramic-network/ceramicnetwork/rust-ceramic
+  repo_url: https://github.com/ceramicnetwork/rust-ceramic
+  role: node
+  primary_lang: Rust
+  default_branch: main
+  stars: 52
+claims: []

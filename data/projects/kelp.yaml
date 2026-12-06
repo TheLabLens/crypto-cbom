@@ -1,0 +1,13 @@
+# universe core cohort: DeFi_App
+project_id: kelp
+name: Kelp
+category: DeFi
+website_url: https://kerneldao.com/kelp/restake/
+repositories:
+- repo_id: kelp/kelp-dao/lrt-rseth
+  repo_url: https://github.com/kelp-dao/lrt-rseth
+  role: contracts
+  default_branch: main
+  stars: 11
+  primary_lang: Solidity
+claims: []

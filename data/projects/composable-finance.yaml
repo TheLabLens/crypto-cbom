@@ -1,0 +1,24 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: composable-finance
+name: Composable Finance
+category: Bridge
+repositories:
+- repo_id: composable-finance/composablefi/composable-ibc
+  repo_url: https://github.com/composablefi/composable-ibc
+  role: bridge
+  default_branch: main
+  stars: 93
+  primary_lang: Rust
+- repo_id: composable-finance/composablefi/sp1-tendermint
+  repo_url: https://github.com/ComposableFi/sp1-tendermint
+  role: prover
+  primary_lang: Solidity
+  default_branch: main
+  stars: 0
+- repo_id: composable-finance/composablefi/mantis-sdk
+  repo_url: https://github.com/ComposableFi/mantis-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 0
+claims: []

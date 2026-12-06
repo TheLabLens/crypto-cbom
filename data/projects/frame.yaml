@@ -1,0 +1,13 @@
+# universe core cohort: Wallet_MPC
+project_id: frame
+name: Frame
+category: Wallet
+website_url: https://frame.sh
+repositories:
+- repo_id: frame/floating/frame
+  repo_url: https://github.com/floating/frame
+  role: wallet
+  default_branch: develop
+  stars: 1207
+  primary_lang: JavaScript
+claims: []

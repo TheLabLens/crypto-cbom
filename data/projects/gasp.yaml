@@ -1,0 +1,13 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: gasp
+name: Gasp
+category: Bridge
+website_url: https://www.gasp.xyz
+repositories:
+- repo_id: gasp/gasp-xyz/gasp-monorepo
+  repo_url: https://github.com/gasp-xyz/gasp-monorepo
+  role: contracts
+  default_branch: develop
+  stars: 19
+  primary_lang: Rust
+claims: []

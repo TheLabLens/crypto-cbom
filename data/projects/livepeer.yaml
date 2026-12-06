@@ -1,0 +1,31 @@
+# universe core cohort: Infra_Tooling
+project_id: livepeer
+name: Livepeer
+category: Infra
+website_url: https://www.livepeer.org/
+repositories:
+- repo_id: livepeer/livepeer/go-livepeer
+  repo_url: https://github.com/livepeer/go-livepeer
+  role: node
+  default_branch: master
+  stars: 589
+  primary_lang: Go
+- repo_id: livepeer/livepeer/protocol
+  repo_url: https://github.com/livepeer/protocol
+  role: contracts
+  primary_lang: JavaScript
+  default_branch: delta
+  stars: 157
+- repo_id: livepeer/livepeer/arbitrum-lpt-bridge
+  repo_url: https://github.com/livepeer/arbitrum-lpt-bridge
+  role: bridge
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 19
+- repo_id: livepeer/livepeer/go-api-client
+  repo_url: https://github.com/livepeer/go-api-client
+  role: sdk
+  primary_lang: Go
+  default_branch: main
+  stars: 1
+claims: []

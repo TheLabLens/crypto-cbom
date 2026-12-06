@@ -1,0 +1,31 @@
+# universe core cohort: Wallet_MPC
+project_id: rabby-wallet
+name: Rabby Wallet
+category: Wallet
+website_url: https://rabby.io/
+repositories:
+- repo_id: rabby-wallet/rabbyhub/rabby
+  repo_url: https://github.com/rabbyhub/rabby
+  role: wallet
+  default_branch: develop
+  stars: 1947
+  primary_lang: TypeScript
+- repo_id: rabby-wallet/rabbyhub/rabby-mobile
+  repo_url: https://github.com/rabbyhub/rabby-mobile
+  role: wallet
+  default_branch: develop
+  stars: 82
+  primary_lang: TypeScript
+- repo_id: rabby-wallet/rabbyhub/gnosis-sdk
+  repo_url: https://github.com/RabbyHub/gnosis-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 4
+- repo_id: rabby-wallet/rabbyhub/rabby-bridge
+  repo_url: https://github.com/RabbyHub/rabby-bridge
+  role: bridge
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 0
+claims: []

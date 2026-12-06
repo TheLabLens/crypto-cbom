@@ -4,6 +4,27 @@ category: L1
 repositories:
 - repo_id: ton/ton-blockchain/ton
   repo_url: https://github.com/ton-blockchain/ton
-  role: other
+  role: node
+  default_branch: master
+  stars: 4256
+  primary_lang: C++
+- repo_id: ton/ton-blockchain/acton
+  repo_url: https://github.com/ton-blockchain/acton
+  role: sdk
+  primary_lang: Rust
+  default_branch: master
+  stars: 534
+- repo_id: ton/ton-blockchain/tolk-bench
+  repo_url: https://github.com/ton-blockchain/tolk-bench
+  role: contracts
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 45
+- repo_id: ton/ton-blockchain/token-bridge
+  repo_url: https://github.com/ton-blockchain/token-bridge
+  role: bridge
+  primary_lang: Vue
+  default_branch: main
+  stars: 27
 claims: []
 github_org: ton-blockchain

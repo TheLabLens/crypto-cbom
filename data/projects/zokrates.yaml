@@ -1,0 +1,12 @@
+# universe core cohort: ZK_Privacy
+project_id: zokrates
+name: ZoKrates
+category: ZK
+repositories:
+- repo_id: zokrates/zokrates/zokrates
+  repo_url: https://github.com/zokrates/zokrates
+  role: prover
+  default_branch: develop
+  stars: 1872
+  primary_lang: Rust
+claims: []

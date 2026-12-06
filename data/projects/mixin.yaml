@@ -4,6 +4,21 @@ category: L1
 repositories:
 - repo_id: mixin/mixinnetwork/mixin
   repo_url: https://github.com/mixinnetwork/mixin
-  role: other
+  role: node
+  default_branch: master
+  stars: 521
+  primary_lang: Go
+- repo_id: mixin/mixinnetwork/ios-app
+  repo_url: https://github.com/MixinNetwork/ios-app
+  role: wallet
+  primary_lang: Swift
+  default_branch: master
+  stars: 526
+- repo_id: mixin/mixinnetwork/mixin_bot_sdk_dart
+  repo_url: https://github.com/MixinNetwork/mixin_bot_sdk_dart
+  role: sdk
+  primary_lang: Dart
+  default_branch: master
+  stars: 6
 claims: []
 github_org: MixinNetwork

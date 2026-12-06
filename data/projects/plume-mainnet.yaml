@@ -1,0 +1,19 @@
+# universe core cohort: L2
+project_id: plume-mainnet
+name: Plume Mainnet
+category: L2
+website_url: https://plume.org/
+repositories:
+- repo_id: plume-mainnet/plumenetwork/contracts
+  repo_url: https://github.com/plumenetwork/contracts
+  role: contracts
+  default_branch: main
+  stars: 28
+  primary_lang: Solidity
+- repo_id: plume-mainnet/plumenetwork/nest-protocol
+  repo_url: https://github.com/plumenetwork/nest-protocol
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 5
+claims: []

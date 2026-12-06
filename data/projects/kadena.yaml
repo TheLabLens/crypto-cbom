@@ -4,6 +4,9 @@ category: L1
 repositories:
 - repo_id: kadena/kadena-io/chainweb-node
   repo_url: https://github.com/kadena-io/chainweb-node
-  role: other
+  role: node
+  default_branch: master
+  stars: 255
+  primary_lang: Haskell
 claims: []
 github_org: kadena-io

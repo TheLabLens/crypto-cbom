@@ -1,0 +1,19 @@
+# universe core cohort: L1
+project_id: luxa
+name: Luxa
+category: L1
+website_url: https://luxaecosystem.xyz
+repositories:
+- repo_id: luxa/luxaecosystem/luxa-chain
+  repo_url: https://github.com/luxaecosystem/luxa-chain
+  role: node
+  default_branch: main
+  stars: 47
+  primary_lang: Go
+- repo_id: luxa/luxaecosystem/luxa-lang
+  repo_url: https://github.com/luxaecosystem/luxa-lang
+  role: contracts
+  primary_lang: Rust
+  default_branch: main
+  stars: 2
+claims: []

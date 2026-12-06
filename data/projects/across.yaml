@@ -4,7 +4,16 @@ category: Bridge
 repositories:
 - repo_id: across/across-protocol/contracts
   repo_url: https://github.com/across-protocol/contracts
-  role: other
+  role: contracts
+  default_branch: master
+  stars: 159
+  primary_lang: Solidity
+- repo_id: across/across-protocol/toolkit
+  repo_url: https://github.com/across-protocol/toolkit
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 11
 claims: []
 website_url: https://across.to
 docs_url: https://docs.across.to/

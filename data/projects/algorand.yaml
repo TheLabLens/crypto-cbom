@@ -4,7 +4,34 @@ category: L1
 repositories:
 - repo_id: algorand/algorand/go-algorand
   repo_url: https://github.com/algorand/go-algorand
-  role: other
+  role: node
+  default_branch: master
+  stars: 1435
+  primary_lang: Go
+- repo_id: algorand/algorand/falcon
+  repo_url: https://github.com/algorand/falcon
+  role: crypto_core
+  primary_lang: C
+  default_branch: main
+  stars: 51
+- repo_id: algorand/algorand/js-algorand-sdk
+  repo_url: https://github.com/algorand/js-algorand-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 296
+- repo_id: algorand/algorand/pyteal
+  repo_url: https://github.com/algorand/pyteal
+  role: contracts
+  primary_lang: Python
+  default_branch: master
+  stars: 286
+- repo_id: algorand/algorand/go-algorand-sdk
+  repo_url: https://github.com/algorand/go-algorand-sdk
+  role: sdk
+  primary_lang: Go
+  default_branch: main
+  stars: 189
 claims: []
 website_url: https://algorand.co
 github_org: algorand

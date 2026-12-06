@@ -4,7 +4,22 @@ category: L2
 repositories:
 - repo_id: polygon-zkevm/0xpolygon/zkevm-node
   repo_url: https://github.com/0xpolygon/zkevm-node
-  role: other
+  role: node
+  default_branch: develop
+  stars: 551
+  primary_lang: Go
+- repo_id: polygon-zkevm/0xpolygon/zkevm-bridge-service
+  repo_url: https://github.com/0xPolygon/zkevm-bridge-service
+  role: bridge
+  primary_lang: Go
+  default_branch: develop
+  stars: 100
+- repo_id: polygon-zkevm/0xpolygon/cdk-contracts-tooling
+  repo_url: https://github.com/0xPolygon/cdk-contracts-tooling
+  role: contracts
+  primary_lang: Go
+  default_branch: main
+  stars: 9
 claims: []
 website_url: https://polygon.technology/polygon-zkevm
 docs_url: https://docs.polygon.technology/zkEVM/

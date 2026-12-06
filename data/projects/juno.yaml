@@ -1,0 +1,13 @@
+# universe core cohort: L1
+project_id: juno
+name: Juno
+category: L1
+website_url: https://www.junonetwork.io/
+repositories:
+- repo_id: juno/cosmoscontracts/juno
+  repo_url: https://github.com/cosmoscontracts/juno
+  role: node
+  default_branch: main
+  stars: 329
+  primary_lang: Go
+claims: []

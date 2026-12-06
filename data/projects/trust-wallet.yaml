@@ -1,0 +1,19 @@
+# universe core cohort: Wallet_MPC
+project_id: trust-wallet
+name: Trust Wallet
+category: Wallet
+website_url: https://trustwallet.com
+repositories:
+- repo_id: trust-wallet/trustwallet/wallet-core
+  repo_url: https://github.com/trustwallet/wallet-core
+  role: wallet
+  default_branch: master
+  stars: 3604
+  primary_lang: C++
+- repo_id: trust-wallet/trustwallet/trust-connect-sdk
+  repo_url: https://github.com/trustwallet/trust-connect-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 14
+claims: []

@@ -1,0 +1,19 @@
+# universe core cohort: L1
+project_id: neutron
+name: Neutron
+category: L1
+website_url: https://neutron.org/
+repositories:
+- repo_id: neutron/solva-solutions/neutron
+  repo_url: https://github.com/solva-solutions/neutron
+  role: node
+  default_branch: main
+  stars: 0
+  primary_lang: Go
+- repo_id: neutron/solva-solutions/relayer-feegrant-wg
+  repo_url: https://github.com/solva-solutions/relayer-feegrant-wg
+  role: bridge
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 12
+claims: []

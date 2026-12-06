@@ -1,0 +1,30 @@
+# universe core cohort: L1
+project_id: fetch-ai
+name: Fetch.ai
+category: L1
+repositories:
+- repo_id: fetch-ai/fetchai/fetchd
+  repo_url: https://github.com/fetchai/fetchd
+  role: node
+  default_branch: master
+  stars: 126
+  primary_lang: Go
+- repo_id: fetch-ai/fetchai/cosmpy
+  repo_url: https://github.com/fetchai/cosmpy
+  role: sdk
+  primary_lang: Python
+  default_branch: main
+  stars: 147
+- repo_id: fetch-ai/fetchai/fetch-ethereum-bridge-v1
+  repo_url: https://github.com/fetchai/fetch-ethereum-bridge-v1
+  role: bridge
+  primary_lang: Rust
+  default_branch: master
+  stars: 4
+- repo_id: fetch-ai/fetchai/cw-fetch-std
+  repo_url: https://github.com/fetchai/cw-fetch-std
+  role: contracts
+  primary_lang: Rust
+  default_branch: main
+  stars: 1
+claims: []

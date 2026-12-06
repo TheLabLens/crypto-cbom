@@ -1,0 +1,22 @@
+# universe core cohort: DeFi_App
+project_id: curvance
+name: Curvance
+category: DeFi
+website_url: https://app.curvance.com
+repositories:
+- repo_id: curvance/curvance/curvance-cantinacompetition
+  repo_url: https://github.com/curvance/curvance-cantinacompetition
+  role: other
+- repo_id: curvance/curvance/curvance-contracts
+  repo_url: https://github.com/curvance/curvance-contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: develop
+  stars: 9
+- repo_id: curvance/curvance/curvance-sdk
+  repo_url: https://github.com/curvance/curvance-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 0
+claims: []

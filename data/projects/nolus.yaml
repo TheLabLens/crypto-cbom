@@ -1,0 +1,13 @@
+# universe core cohort: L1
+project_id: nolus
+name: Nolus
+category: L1
+website_url: https://nolus.io/
+repositories:
+- repo_id: nolus/nolus-protocol/nolus-core
+  repo_url: https://github.com/nolus-protocol/nolus-core
+  role: node
+  default_branch: main
+  stars: 62
+  primary_lang: Go
+claims: []

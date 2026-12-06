@@ -4,6 +4,27 @@ category: L1
 repositories:
 - repo_id: cardano/intersectmbo/cardano-node
   repo_url: https://github.com/intersectmbo/cardano-node
-  role: other
+  role: node
+  default_branch: master
+  stars: 3173
+  primary_lang: Haskell
+- repo_id: cardano/intersectmbo/mithril
+  repo_url: https://github.com/IntersectMBO/mithril
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: main
+  stars: 155
+- repo_id: cardano/intersectmbo/plutus
+  repo_url: https://github.com/IntersectMBO/plutus
+  role: contracts
+  primary_lang: Haskell
+  default_branch: master
+  stars: 1637
+- repo_id: cardano/intersectmbo/cardano-addresses
+  repo_url: https://github.com/IntersectMBO/cardano-addresses
+  role: wallet
+  primary_lang: Haskell
+  default_branch: master
+  stars: 163
 claims: []
 github_org: IntersectMBO

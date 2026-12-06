@@ -1,0 +1,18 @@
+# universe core cohort: Infra_Tooling
+project_id: streaming-fast
+name: Streaming Fast
+category: Infra
+repositories:
+- repo_id: streaming-fast/streamingfast/substreams
+  repo_url: https://github.com/streamingfast/substreams
+  role: sdk
+  default_branch: develop
+  stars: 248
+  primary_lang: Go
+- repo_id: streaming-fast/streamingfast/firehose-ethereum
+  repo_url: https://github.com/streamingfast/firehose-ethereum
+  role: node
+  primary_lang: Go
+  default_branch: develop
+  stars: 94
+claims: []

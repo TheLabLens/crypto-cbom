@@ -4,7 +4,10 @@ category: DeFi
 repositories:
 - repo_id: compound-v3/compound-finance/comet
   repo_url: https://github.com/compound-finance/comet
-  role: other
+  role: contracts
+  default_branch: main
+  stars: 317
+  primary_lang: TypeScript
 claims: []
 website_url: https://www.compound.xyz/
 github_org: compound-finance

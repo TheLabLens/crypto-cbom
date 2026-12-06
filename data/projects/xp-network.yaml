@@ -1,0 +1,12 @@
+# universe core cohort: Infra_Tooling
+project_id: xp-network
+name: XP Network
+category: Infra
+repositories:
+- repo_id: xp-network/xp-network/bridge-interface
+  repo_url: https://github.com/xp-network/bridge-interface
+  role: bridge
+  default_branch: production
+  stars: 3
+  primary_lang: JavaScript
+claims: []

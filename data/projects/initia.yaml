@@ -1,0 +1,31 @@
+# universe core cohort: L1
+project_id: initia
+name: Initia
+category: L1
+website_url: https://initia.xyz/
+repositories:
+- repo_id: initia/initia-labs/initia
+  repo_url: https://github.com/initia-labs/initia
+  role: node
+  default_branch: main
+  stars: 193
+  primary_lang: Go
+- repo_id: initia/initia-labs/cometkms
+  repo_url: https://github.com/initia-labs/CometKMS
+  role: crypto_core
+  primary_lang: Go
+  default_branch: main
+  stars: 0
+- repo_id: initia/initia-labs/initia.js
+  repo_url: https://github.com/initia-labs/initia.js
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 41
+- repo_id: initia/initia-labs/rapid-relayer
+  repo_url: https://github.com/initia-labs/rapid-relayer
+  role: bridge
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 15
+claims: []

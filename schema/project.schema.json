@@ -90,6 +90,8 @@
               "sdk",
               "contracts",
               "wallet",
+              "bridge",
+              "crypto_core",
               "other"
             ]
           },

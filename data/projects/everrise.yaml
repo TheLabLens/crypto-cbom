@@ -1,0 +1,13 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: everrise
+name: EverRise
+category: Bridge
+website_url: https://www.everrise.com
+repositories:
+- repo_id: everrise/everrise-ecosystem/contracts-public
+  repo_url: https://github.com/everrise-ecosystem/contracts-public
+  role: contracts
+  default_branch: main
+  stars: 2
+  primary_lang: Solidity
+claims: []

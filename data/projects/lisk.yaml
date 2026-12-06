@@ -1,0 +1,25 @@
+# universe core cohort: L2
+project_id: lisk
+name: Lisk
+category: L2
+website_url: https://lisk.com/
+repositories:
+- repo_id: lisk/liskhq/lisk-node
+  repo_url: https://github.com/liskhq/lisk-node
+  role: other
+  default_branch: main
+  stars: 15
+  primary_lang: Shell
+- repo_id: lisk/liskhq/lisk-contracts
+  repo_url: https://github.com/LiskHQ/lisk-contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: development
+  stars: 17
+- repo_id: lisk/liskhq/panna-sdk
+  repo_url: https://github.com/LiskHQ/panna-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: development
+  stars: 7
+claims: []

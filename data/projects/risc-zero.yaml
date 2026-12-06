@@ -1,0 +1,25 @@
+# universe core cohort: ZK_Privacy
+project_id: risc-zero
+name: RISC Zero
+category: ZK
+website_url: https://risczero.com
+repositories:
+- repo_id: risc-zero/risc0/risc0
+  repo_url: https://github.com/risc0/risc0
+  role: prover
+  default_branch: main
+  stars: 2220
+  primary_lang: C++
+- repo_id: risc-zero/risc0/risc0-ethereum
+  repo_url: https://github.com/risc0/risc0-ethereum
+  role: contracts
+  primary_lang: Rust
+  default_branch: main
+  stars: 230
+- repo_id: risc-zero/risc0/zirgen
+  repo_url: https://github.com/risc0/zirgen
+  role: prover
+  primary_lang: C++
+  default_branch: main
+  stars: 131
+claims: []

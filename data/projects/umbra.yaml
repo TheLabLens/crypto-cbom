@@ -1,0 +1,19 @@
+# universe core cohort: ZK_Privacy
+project_id: umbra
+name: Umbra
+category: ZK
+website_url: https://app.umbra.cash
+repositories:
+- repo_id: umbra/scopelift/umbra-protocol
+  repo_url: https://github.com/scopelift/umbra-protocol
+  role: contracts
+  default_branch: master
+  stars: 405
+  primary_lang: TypeScript
+- repo_id: umbra/scopelift/stealth-address-sdk
+  repo_url: https://github.com/ScopeLift/stealth-address-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 54
+claims: []

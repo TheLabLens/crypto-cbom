@@ -4,6 +4,15 @@ category: L1
 repositories:
 - repo_id: aleo/aleo-labs-protocol/snarkvm
   repo_url: https://github.com/aleo-labs-protocol/snarkvm
-  role: other
+  role: prover
+  default_branch: staging
+  stars: 1167
+  primary_lang: Rust
+- repo_id: aleo/aleo-labs-protocol/snarkos
+  repo_url: https://github.com/aleo-labs-protocol/snarkOS
+  role: node
+  primary_lang: Rust
+  default_branch: staging
+  stars: 4524
 claims: []
 github_org: aleo-labs-protocol

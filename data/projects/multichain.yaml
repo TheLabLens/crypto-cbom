@@ -4,6 +4,9 @@ category: Bridge
 repositories:
 - repo_id: multichain/anyswap/crosschain-router
   repo_url: https://github.com/anyswap/crosschain-router
-  role: other
+  role: bridge
+  default_branch: main
+  stars: 68
+  primary_lang: Go
 claims: []
 github_org: anyswap

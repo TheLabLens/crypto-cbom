@@ -1,0 +1,19 @@
+# universe core cohort: DeFi_App
+project_id: liquid-collective
+name: Liquid Collective
+category: DeFi
+website_url: https://liquidcollective.io
+repositories:
+- repo_id: liquid-collective/liquid-collective/liquid-collective-protocol
+  repo_url: https://github.com/liquid-collective/liquid-collective-protocol
+  role: contracts
+  default_branch: main
+  stars: 24
+  primary_lang: Solidity
+- repo_id: liquid-collective/liquid-collective/tvs
+  repo_url: https://github.com/liquid-collective/tvs
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 0
+claims: []

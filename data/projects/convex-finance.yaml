@@ -1,0 +1,19 @@
+# universe core cohort: DeFi_App
+project_id: convex-finance
+name: Convex Finance
+category: DeFi
+website_url: https://www.convexfinance.com/
+repositories:
+- repo_id: convex-finance/convex-eth/platform
+  repo_url: https://github.com/convex-eth/platform
+  role: contracts
+  default_branch: main
+  stars: 190
+  primary_lang: JavaScript
+- repo_id: convex-finance/convex-eth/voting
+  repo_url: https://github.com/convex-eth/voting
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 1
+claims: []

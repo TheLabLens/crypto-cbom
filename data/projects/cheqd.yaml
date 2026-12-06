@@ -1,0 +1,19 @@
+# universe core cohort: L1
+project_id: cheqd
+name: Cheqd
+category: L1
+website_url: https://www.cheqd.io/
+repositories:
+- repo_id: cheqd/cheqd/cheqd-node
+  repo_url: https://github.com/cheqd/cheqd-node
+  role: node
+  default_branch: main
+  stars: 76
+  primary_lang: Go
+- repo_id: cheqd/cheqd/did-provider-cheqd
+  repo_url: https://github.com/cheqd/did-provider-cheqd
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 8
+claims: []

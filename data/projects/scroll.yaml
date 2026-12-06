@@ -4,7 +4,28 @@ category: L2
 repositories:
 - repo_id: scroll/scroll-tech/go-ethereum
   repo_url: https://github.com/scroll-tech/go-ethereum
-  role: other
+  role: execution_client
+  default_branch: develop
+  stars: 499
+  primary_lang: Go
+- repo_id: scroll/scroll-tech/rollup-node
+  repo_url: https://github.com/scroll-tech/rollup-node
+  role: node
+  primary_lang: Rust
+  default_branch: main
+  stars: 11
+- repo_id: scroll/scroll-tech/ceno
+  repo_url: https://github.com/scroll-tech/ceno
+  role: prover
+  primary_lang: Rust
+  default_branch: master
+  stars: 157
+- repo_id: scroll/scroll-tech/scroll-contracts
+  repo_url: https://github.com/scroll-tech/scroll-contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 53
 claims: []
 website_url: https://scroll.io
 docs_url: https://docs.scroll.io/en/home/

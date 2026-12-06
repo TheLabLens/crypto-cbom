@@ -1,0 +1,10 @@
+# universe core cohort: ZK_Privacy
+project_id: zkmove
+name: zkMove
+category: ZK
+website_url: https://www.zkmove.net/
+repositories:
+- repo_id: zkmove/young-rocks/zkmove
+  repo_url: https://github.com/young-rocks/zkmove
+  role: other
+claims: []

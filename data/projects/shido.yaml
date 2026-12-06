@@ -1,0 +1,16 @@
+# universe core cohort: L1
+project_id: shido
+name: Shido
+category: L1
+website_url: https://shido.io/
+repositories:
+- repo_id: shido/shidoglobal/shidochain
+  repo_url: https://github.com/shidoglobal/shidochain
+  role: other
+- repo_id: shido/shidoglobal/cosmos-sdk
+  repo_url: https://github.com/ShidoGlobal/cosmos-sdk
+  role: sdk
+  primary_lang: Go
+  default_branch: main
+  stars: 0
+claims: []

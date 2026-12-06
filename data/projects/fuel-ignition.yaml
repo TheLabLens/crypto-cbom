@@ -4,7 +4,28 @@ category: L2
 repositories:
 - repo_id: fuel-ignition/fuellabs/fuel-core
   repo_url: https://github.com/fuellabs/fuel-core
-  role: other
+  role: node
+  default_branch: master
+  stars: 56719
+  primary_lang: Rust
+- repo_id: fuel-ignition/fuellabs/fuels-rs
+  repo_url: https://github.com/FuelLabs/fuels-rs
+  role: sdk
+  primary_lang: Rust
+  default_branch: master
+  stars: 42897
+- repo_id: fuel-ignition/fuellabs/fuels-wallet
+  repo_url: https://github.com/FuelLabs/fuels-wallet
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 940
+- repo_id: fuel-ignition/fuellabs/fuel-bridge
+  repo_url: https://github.com/FuelLabs/fuel-bridge
+  role: bridge
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 172
 claims: []
 website_url: https://fuel.network/
 docs_url: https://docs.fuel.network/

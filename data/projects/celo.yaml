@@ -4,7 +4,28 @@ category: L2
 repositories:
 - repo_id: celo/celo-org/celo-blockchain
   repo_url: https://github.com/celo-org/celo-blockchain
-  role: other
+  role: node
+  default_branch: master
+  stars: 630
+  primary_lang: Go
+- repo_id: celo/celo-org/celo-monorepo
+  repo_url: https://github.com/celo-org/celo-monorepo
+  role: contracts
+  primary_lang: Solidity
+  default_branch: master
+  stars: 823
+- repo_id: celo/celo-org/celo-threshold-bls-rs
+  repo_url: https://github.com/celo-org/celo-threshold-bls-rs
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: main
+  stars: 82
+- repo_id: celo/celo-org/developer-tooling
+  repo_url: https://github.com/celo-org/developer-tooling
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 43
 claims: []
 website_url: https://docs.celo.org/
 docs_url: https://docs.celo.org/

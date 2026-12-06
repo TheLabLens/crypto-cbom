@@ -4,7 +4,22 @@ category: DeFi
 repositories:
 - repo_id: babylon-protocol/babylonlabs-io/babylon
   repo_url: https://github.com/babylonlabs-io/babylon
-  role: other
+  role: node
+  default_branch: main
+  stars: 104
+  primary_lang: Go
+- repo_id: babylon-protocol/babylonlabs-io/babylon-toolkit
+  repo_url: https://github.com/babylonlabs-io/babylon-toolkit
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 15
+- repo_id: babylon-protocol/babylonlabs-io/storage-contract
+  repo_url: https://github.com/babylonlabs-io/storage-contract
+  role: contracts
+  primary_lang: Rust
+  default_branch: main
+  stars: 0
 claims: []
 website_url: https://babylonlabs.io
 github_org: babylonlabs-io

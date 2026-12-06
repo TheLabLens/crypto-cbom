@@ -1,0 +1,24 @@
+# universe core cohort: ZK_Privacy
+project_id: noir
+name: Noir
+category: ZK
+repositories:
+- repo_id: noir/noir-lang/noir
+  repo_url: https://github.com/noir-lang/noir
+  role: prover
+  default_branch: master
+  stars: 1459
+  primary_lang: Rust
+- repo_id: noir/noir-lang/poseidon
+  repo_url: https://github.com/noir-lang/poseidon
+  role: crypto_core
+  primary_lang: Noir
+  default_branch: master
+  stars: 21
+- repo_id: noir/noir-lang/sha256
+  repo_url: https://github.com/noir-lang/sha256
+  role: crypto_core
+  primary_lang: Noir
+  default_branch: main
+  stars: 4
+claims: []

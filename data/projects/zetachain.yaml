@@ -1,0 +1,25 @@
+# universe core cohort: L1
+project_id: zetachain
+name: ZetaChain
+category: L1
+website_url: https://www.zetachain.com/
+repositories:
+- repo_id: zetachain/zeta-chain/node
+  repo_url: https://github.com/zeta-chain/node
+  role: node
+  default_branch: main
+  stars: 204
+  primary_lang: Go
+- repo_id: zetachain/zeta-chain/protocol-contracts-evm
+  repo_url: https://github.com/zeta-chain/protocol-contracts-evm
+  role: contracts
+  primary_lang: TypeScript
+  default_branch: develop
+  stars: 80
+- repo_id: zetachain/zeta-chain/toolkit
+  repo_url: https://github.com/zeta-chain/toolkit
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 61
+claims: []

@@ -1,0 +1,13 @@
+# universe core cohort: ZK_Privacy
+project_id: tacit
+name: Tacit
+category: ZK
+website_url: https://tacit.finance
+repositories:
+- repo_id: tacit/erc8244/dapps
+  repo_url: https://github.com/erc8244/dapps
+  role: other
+  default_branch: main
+  stars: 7
+  primary_lang: HTML
+claims: []

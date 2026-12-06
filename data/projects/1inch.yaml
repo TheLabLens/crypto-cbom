@@ -1,0 +1,12 @@
+# universe core cohort: Wallet_MPC
+project_id: 1inch
+name: 1inch
+category: Wallet
+repositories:
+- repo_id: 1inch/1inch/wallet-core
+  repo_url: https://github.com/1inch/wallet-core
+  role: wallet
+  default_branch: oneinch-2
+  stars: 3
+  primary_lang: C++
+claims: []

@@ -4,7 +4,34 @@ category: L1
 repositories:
 - repo_id: flow/onflow/flow-go
   repo_url: https://github.com/onflow/flow-go
-  role: other
+  role: node
+  default_branch: master
+  stars: 575
+  primary_lang: Go
+- repo_id: flow/onflow/cadence
+  repo_url: https://github.com/onflow/cadence
+  role: contracts
+  primary_lang: Go
+  default_branch: master
+  stars: 544
+- repo_id: flow/onflow/fcl-js
+  repo_url: https://github.com/onflow/fcl-js
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 332
+- repo_id: flow/onflow/flow-evm-bridge
+  repo_url: https://github.com/onflow/flow-evm-bridge
+  role: bridge
+  primary_lang: Cadence
+  default_branch: main
+  stars: 15
+- repo_id: flow/onflow/flow-go-sdk
+  repo_url: https://github.com/onflow/flow-go-sdk
+  role: sdk
+  primary_lang: Go
+  default_branch: master
+  stars: 212
 claims: []
 website_url: https://developers.flow.com/evm/about
 github_org: onflow

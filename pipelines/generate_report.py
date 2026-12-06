@@ -9,7 +9,7 @@ from validate import ROOT
 def generate(db):
     lines = ["# 官网宣称 vs. 代码实际依赖交叉验证报告", "",
              "项目取自多源暂存目录，按优先分审核并限定为有已核实核心仓库的样本。"
-             "每个登记仓库固定到一个提交，每种支持的清单格式选路径最浅的一份，同深度按路径排序。"
+             "按可解析的提交固定仓库快照，遍历目录树中的全部支持清单，包括示例和测试目录。"
              "锁文件可能包含测试工具、可选功能或传递依赖。库到原语的映射表示依赖具备该能力，运行时调用仍需代码核对。"]
 
     def table(title, query, note="", format_row=None, labels=None):
@@ -31,11 +31,11 @@ def generate(db):
                (SELECT count(DISTINCT project_id) FROM project_algo_claims) 有宣称项目
     """)
     table("扫描范围", """
-        SELECT count(DISTINCT project_id) 扫描项目, count(*) 扫描仓库, sum(manifest_count) 读取清单,
+        SELECT count(DISTINCT project_id) 扫描项目, count(*) 登记快照, count(*) FILTER (WHERE scan_status='complete') 完整解析仓库, sum(parsed_manifest_count) 读取清单,
                sum(tree_truncated) 目录树被截断仓库,
                (SELECT count(DISTINCT project_id) FROM repositories JOIN repo_lib_deps USING(repo_id)) 检出项目
         FROM scan_snapshots JOIN repositories USING(repo_id)
-    """, "扫描支持 Cargo.lock、go.mod、npm、Yarn、pnpm 清单和 Git 子模块。"
+    """, "扫描支持 Cargo、Go、npm、Yarn、pnpm、Git 子模块及 Foundry 清单。"
          "空清单、目录树截断、其他语言及手写实现均可能造成漏检。")
     table("核心库识别覆盖率", """
         WITH units AS (

@@ -1,0 +1,31 @@
+# universe core cohort: L1
+project_id: pocket-network
+name: Pocket Network
+category: L1
+website_url: https://pocket.network/
+repositories:
+- repo_id: pocket-network/pokt-network/poktroll
+  repo_url: https://github.com/pokt-network/poktroll
+  role: node
+  default_branch: main
+  stars: 31
+  primary_lang: Go
+- repo_id: pocket-network/pokt-network/smt
+  repo_url: https://github.com/pokt-network/smt
+  role: crypto_core
+  primary_lang: Go
+  default_branch: main
+  stars: 17
+- repo_id: pocket-network/pokt-network/shannon-sdk
+  repo_url: https://github.com/pokt-network/shannon-sdk
+  role: sdk
+  primary_lang: Go
+  default_branch: main
+  stars: 2
+- repo_id: pocket-network/pokt-network/xpokt-bridge
+  repo_url: https://github.com/pokt-network/xpokt-bridge
+  role: bridge
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 0
+claims: []

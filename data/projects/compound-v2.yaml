@@ -4,7 +4,16 @@ category: DeFi
 repositories:
 - repo_id: compound-v2/compound-finance/compound-protocol
   repo_url: https://github.com/compound-finance/compound-protocol
-  role: other
+  role: contracts
+  default_branch: master
+  stars: 2031
+  primary_lang: TypeScript
+- repo_id: compound-v2/compound-finance/compound-governance
+  repo_url: https://github.com/compound-finance/compound-governance
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 12
 claims: []
 website_url: https://www.compound.xyz/
 github_org: compound-finance

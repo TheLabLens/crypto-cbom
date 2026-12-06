@@ -1,0 +1,25 @@
+# universe core cohort: DeFi_App
+project_id: yearn-finance
+name: Yearn Finance
+category: DeFi
+website_url: https://yearn.fi/
+repositories:
+- repo_id: yearn-finance/yearn/yearn-vaults-v3
+  repo_url: https://github.com/yearn/yearn-vaults-v3
+  role: contracts
+  default_branch: master
+  stars: 182
+  primary_lang: Python
+- repo_id: yearn-finance/yearn/tokenized-strategy
+  repo_url: https://github.com/yearn/tokenized-strategy
+  role: contracts
+  primary_lang: Solidity
+  default_branch: master
+  stars: 172
+- repo_id: yearn-finance/yearn/vault-periphery
+  repo_url: https://github.com/yearn/vault-periphery
+  role: contracts
+  primary_lang: Solidity
+  default_branch: master
+  stars: 26
+claims: []

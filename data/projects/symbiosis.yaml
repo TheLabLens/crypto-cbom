@@ -4,7 +4,22 @@ category: Bridge
 repositories:
 - repo_id: symbiosis/symbiosis-finance/js-sdk
   repo_url: https://github.com/symbiosis-finance/js-sdk
-  role: other
+  role: sdk
+  default_branch: main
+  stars: 33
+  primary_lang: TypeScript
+- repo_id: symbiosis/symbiosis-finance/core-contracts
+  repo_url: https://github.com/symbiosis-finance/core-contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 9
+- repo_id: symbiosis/symbiosis-finance/wdk-protocol-swidge-symbiosis
+  repo_url: https://github.com/symbiosis-finance/wdk-protocol-swidge-symbiosis
+  role: bridge
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 1
 claims: []
 website_url: https://symbiosis.finance
 docs_url: https://docs.symbiosis.finance

@@ -1,0 +1,19 @@
+# universe core cohort: L1
+project_id: xpla
+name: XPLA
+category: L1
+website_url: https://conx.xyz
+repositories:
+- repo_id: xpla/xpladev/xpla
+  repo_url: https://github.com/xpladev/xpla
+  role: node
+  default_branch: main
+  stars: 30
+  primary_lang: Go
+- repo_id: xpla/xpladev/wallet-provider
+  repo_url: https://github.com/xpladev/wallet-provider
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 3
+claims: []

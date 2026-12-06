@@ -1,0 +1,25 @@
+# universe core cohort: Wallet_MPC
+project_id: ambire-wallet
+name: Ambire Wallet
+category: Wallet
+website_url: https://www.ambire.com
+repositories:
+- repo_id: ambire-wallet/ambiretech/extension
+  repo_url: https://github.com/ambiretech/extension
+  role: wallet
+  default_branch: main
+  stars: 75
+  primary_lang: TypeScript
+- repo_id: ambire-wallet/ambiretech/wallet
+  repo_url: https://github.com/AmbireTech/wallet
+  role: wallet
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 246
+- repo_id: ambire-wallet/ambiretech/react-native-crypto
+  repo_url: https://github.com/AmbireTech/react-native-crypto
+  role: crypto_core
+  primary_lang: C++
+  default_branch: main
+  stars: 1
+claims: []

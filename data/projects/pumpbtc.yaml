@@ -1,0 +1,13 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: pumpbtc
+name: PumpBTC
+category: Bridge
+website_url: https://pumpbtc.xyz/
+repositories:
+- repo_id: pumpbtc/pumpbtc/pumpbtc-contract
+  repo_url: https://github.com/pumpbtc/pumpbtc-contract
+  role: contracts
+  default_branch: main
+  stars: 5
+  primary_lang: TypeScript
+claims: []

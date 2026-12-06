@@ -1,0 +1,12 @@
+# universe core cohort: ZK_Privacy
+project_id: encoins
+name: Encoins
+category: ZK
+repositories:
+- repo_id: encoins/encryptedcoins/encoins-core-v2
+  repo_url: https://github.com/encryptedcoins/encoins-core-v2
+  role: contracts
+  default_branch: main
+  stars: 0
+  primary_lang: Haskell
+claims: []

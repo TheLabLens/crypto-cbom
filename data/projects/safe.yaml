@@ -1,0 +1,37 @@
+# universe core cohort: Wallet_MPC
+project_id: safe
+name: Safe
+category: Wallet
+website_url: https://safe.global/
+repositories:
+- repo_id: safe/safe-global/safe-wallet-monorepo
+  repo_url: https://github.com/safe-global/safe-wallet-monorepo
+  role: wallet
+  default_branch: dev
+  stars: 603
+  primary_lang: TypeScript
+- repo_id: safe/safe-global/safe-transaction-service
+  repo_url: https://github.com/safe-global/safe-transaction-service
+  role: wallet
+  primary_lang: Python
+  default_branch: main
+  stars: 240
+- repo_id: safe/safe-global/safe-apps-sdk
+  repo_url: https://github.com/safe-global/safe-apps-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 333
+- repo_id: safe/safe-global/safe-modules-deployments
+  repo_url: https://github.com/safe-global/safe-modules-deployments
+  role: contracts
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 16
+- repo_id: safe/safe-global/safe-core-sdk
+  repo_url: https://github.com/safe-global/safe-core-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 331
+claims: []

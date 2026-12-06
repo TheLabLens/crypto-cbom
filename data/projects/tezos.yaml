@@ -4,6 +4,15 @@ category: L1
 repositories:
 - repo_id: tezos/tezos/tezos-mirror
   repo_url: https://github.com/tezos/tezos-mirror
-  role: other
+  role: node
+  default_branch: master
+  stars: 116
+  primary_lang: OCaml
+- repo_id: tezos/trilitech/tezos-rust-sdk
+  repo_url: https://github.com/trilitech/tezos-rust-sdk
+  role: sdk
+  primary_lang: Rust
+  default_branch: main
+  stars: 0
 claims: []
 github_org: tezos

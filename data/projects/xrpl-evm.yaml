@@ -1,0 +1,19 @@
+# universe core cohort: L1
+project_id: xrpl-evm
+name: XRPL EVM
+category: L1
+website_url: https://xrplevm.org/
+repositories:
+- repo_id: xrpl-evm/xrplevm/node
+  repo_url: https://github.com/xrplevm/node
+  role: node
+  default_branch: main
+  stars: 1438
+  primary_lang: Go
+- repo_id: xrpl-evm/xrplevm/xrplevm-cosmovisor
+  repo_url: https://github.com/xrplevm/xrplevm-cosmovisor
+  role: node
+  primary_lang: Go
+  default_branch: main
+  stars: 0
+claims: []

@@ -5,5 +5,13 @@ repositories:
 - repo_id: thorchain/thorchain/thornode
   repo_url: https://github.com/thorchain/thornode
   role: other
+  default_branch: master
+  stars: 49
+- repo_id: thorchain/thorchain/tcswap
+  repo_url: https://github.com/thorchain/TCSwap
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 0
 claims: []
 github_org: thorchain

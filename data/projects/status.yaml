@@ -1,0 +1,30 @@
+# universe core cohort: ZK_Privacy
+project_id: status
+name: Status
+category: ZK
+repositories:
+- repo_id: status/status-im/status-go
+  repo_url: https://github.com/status-im/status-go
+  role: other
+  default_branch: develop
+  stars: 760
+  primary_lang: Go
+- repo_id: status/status-im/nimbus-eth1
+  repo_url: https://github.com/status-im/nimbus-eth1
+  role: execution_client
+  primary_lang: Nim
+  default_branch: master
+  stars: 637
+- repo_id: status/status-im/nim-blscurve
+  repo_url: https://github.com/status-im/nim-blscurve
+  role: crypto_core
+  primary_lang: Nim
+  default_branch: master
+  stars: 27
+- repo_id: status/status-im/status-python-sdk
+  repo_url: https://github.com/status-im/status-python-sdk
+  role: sdk
+  primary_lang: Python
+  default_branch: master
+  stars: 4
+claims: []

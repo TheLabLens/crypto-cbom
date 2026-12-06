@@ -11,10 +11,26 @@ repositories:
   repo_url: https://github.com/ethereum/go-ethereum
   role: execution_client
   primary_lang: Go
+  default_branch: master
+  stars: 51504
 - repo_id: ethereum-lighthouse
   repo_url: https://github.com/sigp/lighthouse
   role: consensus_client
   primary_lang: Rust
+  default_branch: stable
+  stars: 3501
+- repo_id: ethereum/sigp/enr
+  repo_url: https://github.com/sigp/enr
+  role: sdk
+  primary_lang: Rust
+  default_branch: master
+  stars: 66
+- repo_id: ethereum/ethereum/js-ethereum-cryptography
+  repo_url: https://github.com/ethereum/js-ethereum-cryptography
+  role: crypto_core
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 763
 claims:
 - claim_id: ethereum-validator-bls
   algo_id: bls12-381-signature

@@ -4,6 +4,15 @@ category: L1
 repositories:
 - repo_id: bitcoin/bitcoin/bitcoin
   repo_url: https://github.com/bitcoin/bitcoin
-  role: other
+  role: node
+  default_branch: master
+  stars: 91453
+  primary_lang: C++
+- repo_id: bitcoin/bitcoin-core/secp256k1
+  repo_url: https://github.com/bitcoin-core/secp256k1
+  role: crypto_core
+  primary_lang: C
+  default_branch: master
+  stars: 2518
 claims: []
 github_org: bitcoin

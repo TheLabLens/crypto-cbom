@@ -4,7 +4,16 @@ category: L2
 repositories:
 - repo_id: bob/bob-collective/bob
   repo_url: https://github.com/bob-collective/bob
-  role: other
+  role: contracts
+  default_branch: master
+  stars: 133
+  primary_lang: TypeScript
+- repo_id: bob/bob-collective/bitcoin-spv
+  repo_url: https://github.com/bob-collective/bitcoin-spv
+  role: contracts
+  primary_lang: Solidity
+  default_branch: master
+  stars: 5
 claims: []
 website_url: https://gobob.xyz
 docs_url: https://docs.gobob.xyz

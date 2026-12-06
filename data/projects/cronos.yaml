@@ -4,7 +4,16 @@ category: L1
 repositories:
 - repo_id: cronos/crypto-org-chain/cronos
   repo_url: https://github.com/crypto-org-chain/cronos
-  role: other
+  role: node
+  default_branch: main
+  stars: 339
+  primary_lang: Go
+- repo_id: cronos/crypto-org-chain/ethermint
+  repo_url: https://github.com/crypto-org-chain/ethermint
+  role: sdk
+  primary_lang: Go
+  default_branch: develop
+  stars: 16
 claims: []
 website_url: https://cronos.com/
 github_org: crypto-org-chain

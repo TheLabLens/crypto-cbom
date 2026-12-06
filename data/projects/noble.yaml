@@ -1,0 +1,19 @@
+# universe core cohort: L1
+project_id: noble
+name: Noble
+category: L1
+website_url: https://www.noble.xyz
+repositories:
+- repo_id: noble/strangelove-ventures/noble
+  repo_url: https://github.com/strangelove-ventures/noble
+  role: node
+  default_branch: main
+  stars: 154
+  primary_lang: Go
+- repo_id: noble/noble-assets/ism-evm
+  repo_url: https://github.com/noble-assets/ism-evm
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 0
+claims: []

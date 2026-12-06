@@ -1,0 +1,31 @@
+# universe core cohort: Wallet_MPC
+project_id: metamask
+name: MetaMask
+category: Wallet
+website_url: https://metamask.io
+repositories:
+- repo_id: metamask/metamask/metamask-extension
+  repo_url: https://github.com/metamask/metamask-extension
+  role: wallet
+  default_branch: main
+  stars: 13301
+  primary_lang: TypeScript
+- repo_id: metamask/metamask/torus-utils-swift
+  repo_url: https://github.com/MetaMask/torus-utils-swift
+  role: sdk
+  primary_lang: Swift
+  default_branch: master
+  stars: 5
+- repo_id: metamask/metamask/delegation-framework
+  repo_url: https://github.com/MetaMask/delegation-framework
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 230
+- repo_id: metamask/metamask/metamask-mobile
+  repo_url: https://github.com/MetaMask/metamask-mobile
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 3108
+claims: []

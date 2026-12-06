@@ -1,0 +1,12 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: relaychain
+name: RelayChain
+category: Bridge
+repositories:
+- repo_id: relaychain/relaychain/chainbridge-solidity
+  repo_url: https://github.com/relaychain/chainbridge-solidity
+  role: contracts
+  default_branch: main
+  stars: 5
+  primary_lang: JavaScript
+claims: []

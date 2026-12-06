@@ -5,6 +5,21 @@ repositories:
 - repo_id: taiko/taikoxyz/taiko-mono
   repo_url: https://github.com/taikoxyz/taiko-mono
   role: other
+  default_branch: main
+  stars: 4547
+  primary_lang: Rust
+- repo_id: taiko/taikoxyz/alethia-reth
+  repo_url: https://github.com/taikoxyz/alethia-reth
+  role: execution_client
+  primary_lang: Rust
+  default_branch: main
+  stars: 10
+- repo_id: taiko/taikoxyz/raiko2
+  repo_url: https://github.com/taikoxyz/raiko2
+  role: prover
+  primary_lang: Rust
+  default_branch: main
+  stars: 0
 claims: []
 website_url: https://taiko.xyz
 docs_url: https://docs.taiko.xyz/

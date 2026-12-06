@@ -1,0 +1,13 @@
+# universe core cohort: ZK_Privacy
+project_id: zkapi
+name: zkAPI
+category: ZK
+website_url: https://zkapi.openanonymity.ai/
+repositories:
+- repo_id: zkapi/ethereum/zkapi
+  repo_url: https://github.com/ethereum/zkapi
+  role: other
+  default_branch: main
+  stars: 76
+  primary_lang: Rust
+claims: []

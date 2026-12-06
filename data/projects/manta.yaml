@@ -4,7 +4,10 @@ category: L2
 repositories:
 - repo_id: manta/manta-network/manta
   repo_url: https://github.com/manta-network/manta
-  role: other
+  role: node
+  default_branch: manta
+  stars: 233
+  primary_lang: Rust
 claims: []
 website_url: https://pacific-info.manta.network
 docs_url: https://docs.manta.network/

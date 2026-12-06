@@ -1,0 +1,31 @@
+# universe core cohort: ZK_Privacy
+project_id: linea-prover
+name: Linea Prover
+category: ZK
+website_url: https://linea.build/blog/the-linea-prover-explained
+repositories:
+- repo_id: linea-prover/consensys/gnark
+  repo_url: https://github.com/consensys/gnark
+  role: prover
+  default_branch: master
+  stars: 1750
+  primary_lang: Go
+- repo_id: linea-prover/consensys/linea-monorepo
+  repo_url: https://github.com/consensys/linea-monorepo
+  role: node
+  default_branch: main
+  stars: 127
+  primary_lang: Go
+- repo_id: linea-prover/consensys-incorporated/gnark-crypto
+  repo_url: https://github.com/Consensys-Incorporated/gnark-crypto
+  role: crypto_core
+  primary_lang: Go
+  default_branch: master
+  stars: 606
+- repo_id: linea-prover/consensys-incorporated/besu-shomei-plugin
+  repo_url: https://github.com/Consensys-Incorporated/besu-shomei-plugin
+  role: execution_client
+  primary_lang: Java
+  default_branch: main
+  stars: 8
+claims: []

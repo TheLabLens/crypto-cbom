@@ -1,0 +1,13 @@
+# universe core cohort: L1
+project_id: axiome
+name: Axiome
+category: L1
+website_url: https://axiome.pro/
+repositories:
+- repo_id: axiome/axiome-pro/axm-node
+  repo_url: https://github.com/axiome-pro/axm-node
+  role: node
+  default_branch: master
+  stars: 10
+  primary_lang: Go
+claims: []

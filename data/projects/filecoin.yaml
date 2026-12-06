@@ -4,7 +4,34 @@ category: L1
 repositories:
 - repo_id: filecoin/filecoin-project/lotus
   repo_url: https://github.com/filecoin-project/lotus
-  role: other
+  role: node
+  default_branch: master
+  stars: 2996
+  primary_lang: Go
+- repo_id: filecoin/filecoin-project/venus
+  repo_url: https://github.com/filecoin-project/venus
+  role: node
+  primary_lang: Go
+  default_branch: master
+  stars: 2056
+- repo_id: filecoin/filecoin-project/lassie
+  repo_url: https://github.com/filecoin-project/lassie
+  role: sdk
+  primary_lang: Go
+  default_branch: main
+  stars: 118
+- repo_id: filecoin/filecoin-project/bls-signatures
+  repo_url: https://github.com/filecoin-project/bls-signatures
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: master
+  stars: 82
+- repo_id: filecoin/filecoin-project/rust-fil-proofs
+  repo_url: https://github.com/filecoin-project/rust-fil-proofs
+  role: prover
+  primary_lang: Rust
+  default_branch: master
+  stars: 505
 claims: []
 website_url: https://filecoin.io
 github_org: filecoin-project

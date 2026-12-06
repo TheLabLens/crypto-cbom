@@ -4,6 +4,9 @@ category: L1
 repositories:
 - repo_id: stacks/stacks-network/stacks-core
   repo_url: https://github.com/stacks-network/stacks-core
-  role: other
+  role: node
+  default_branch: main
+  stars: 3061
+  primary_lang: Rust
 claims: []
 github_org: stacks-network

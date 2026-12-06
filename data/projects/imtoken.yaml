@@ -1,0 +1,25 @@
+# universe core cohort: Wallet_MPC
+project_id: imtoken
+name: imToken
+category: Wallet
+website_url: https://token.im
+repositories:
+- repo_id: imtoken/consenlabs/token-core-monorepo
+  repo_url: https://github.com/consenlabs/token-core-monorepo
+  role: wallet
+  default_branch: main
+  stars: 34
+  primary_lang: C
+- repo_id: imtoken/consenlabs/imkey-core
+  repo_url: https://github.com/consenlabs/imkey-core
+  role: wallet
+  primary_lang: C
+  default_branch: develop
+  stars: 15
+- repo_id: imtoken/consenlabs/imkey-manager
+  repo_url: https://github.com/consenlabs/imkey-manager
+  role: wallet
+  primary_lang: JavaScript
+  default_branch: dev
+  stars: 15
+claims: []

@@ -1,0 +1,31 @@
+# universe core cohort: ZK_Privacy
+project_id: fluidkey
+name: Fluidkey
+category: ZK
+website_url: https://app.fluidkey.com
+repositories:
+- repo_id: fluidkey/fluidkey/fluidkey-earn-module
+  repo_url: https://github.com/fluidkey/fluidkey-earn-module
+  role: contracts
+  default_branch: main
+  stars: 7
+  primary_lang: Solidity
+- repo_id: fluidkey/fluidkey/fluidkey-hydrator
+  repo_url: https://github.com/fluidkey/fluidkey-hydrator
+  role: contracts
+  default_branch: main
+  stars: 1
+  primary_lang: Solidity
+- repo_id: fluidkey/fluidkey/fluidkey-stealth-account-kit
+  repo_url: https://github.com/fluidkey/fluidkey-stealth-account-kit
+  role: sdk
+  default_branch: main
+  stars: 59
+  primary_lang: TypeScript
+- repo_id: fluidkey/fluidkey/sara
+  repo_url: https://github.com/fluidkey/sara
+  role: other
+  default_branch: main
+  stars: 3
+  primary_lang: TypeScript
+claims: []

@@ -1,0 +1,25 @@
+# universe core cohort: ZK_Privacy
+project_id: privacy-boost
+name: Privacy Boost
+category: ZK
+website_url: https://www.privacyboost.io/
+repositories:
+- repo_id: privacy-boost/sunnyside-io/privacy-boost-ceremony
+  repo_url: https://github.com/sunnyside-io/privacy-boost-ceremony
+  role: prover
+  default_branch: main
+  stars: 2
+  primary_lang: Go
+- repo_id: privacy-boost/sunnyside-io/privacy-boost-protocol
+  repo_url: https://github.com/sunnyside-io/privacy-boost-protocol
+  role: contracts
+  default_branch: main
+  stars: 15
+  primary_lang: Solidity
+- repo_id: privacy-boost/sunnyside-io/privacy-boost-sdk
+  repo_url: https://github.com/sunnyside-io/privacy-boost-sdk
+  role: sdk
+  primary_lang: Swift
+  default_branch: main
+  stars: 1
+claims: []

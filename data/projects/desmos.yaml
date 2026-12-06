@@ -1,0 +1,13 @@
+# universe core cohort: L1
+project_id: desmos
+name: Desmos
+category: L1
+website_url: https://desmos.network/
+repositories:
+- repo_id: desmos/desmos-labs/desmos
+  repo_url: https://github.com/desmos-labs/desmos
+  role: node
+  default_branch: master
+  stars: 107
+  primary_lang: Go
+claims: []

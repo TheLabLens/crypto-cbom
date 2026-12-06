@@ -1,0 +1,25 @@
+# universe core cohort: L1
+project_id: xion
+name: XION
+category: L1
+website_url: https://xion.burnt.com
+repositories:
+- repo_id: xion/burnt-labs/xion
+  repo_url: https://github.com/burnt-labs/xion
+  role: node
+  default_branch: main
+  stars: 87
+  primary_lang: Go
+- repo_id: xion/burnt-labs/xion.js
+  repo_url: https://github.com/burnt-labs/xion.js
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 53
+- repo_id: xion/burnt-labs/contracts
+  repo_url: https://github.com/burnt-labs/contracts
+  role: contracts
+  primary_lang: Rust
+  default_branch: main
+  stars: 19
+claims: []

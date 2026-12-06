@@ -1,0 +1,13 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: pepeteam-bridge
+name: PepeTeam Bridge
+category: Bridge
+website_url: https://bridge.pepe.team
+repositories:
+- repo_id: pepeteam-bridge/crypto-pepe/bridge-evm-contracts
+  repo_url: https://github.com/crypto-pepe/bridge-evm-contracts
+  role: bridge
+  default_branch: develop
+  stars: 0
+  primary_lang: TypeScript
+claims: []

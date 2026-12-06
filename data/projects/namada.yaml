@@ -4,6 +4,21 @@ category: L1
 repositories:
 - repo_id: namada/namada-net/namada
   repo_url: https://github.com/namada-net/namada
-  role: other
+  role: node
+  default_branch: main
+  stars: 2512
+  primary_lang: Rust
+- repo_id: namada/namada-net/masp
+  repo_url: https://github.com/namada-net/masp
+  role: prover
+  primary_lang: Rust
+  default_branch: main
+  stars: 92
+- repo_id: namada/namada-net/namada-sdkjs
+  repo_url: https://github.com/namada-net/namada-sdkjs
+  role: sdk
+  primary_lang: Rust
+  default_branch: main
+  stars: 2
 claims: []
 github_org: namada-net

@@ -1,0 +1,72 @@
+{
+  "chains": {
+    "source": "DefiLlama",
+    "input": "https://api.llama.fi/v2/chains",
+    "url": "https://api.llama.fi/v2/chains",
+    "commit": null,
+    "file": "chains/ca6e384f0268e926277e51776b23c1c451b6a83379f677d0351e9cc9fe0893fa.json",
+    "sha256": "ca6e384f0268e926277e51776b23c1c451b6a83379f677d0351e9cc9fe0893fa",
+    "fetched_at": "2026-12-06T12:41:34.161114+00:00",
+    "seconds": 0.41
+  },
+  "protocols": {
+    "source": "DefiLlama",
+    "input": "https://api.llama.fi/protocols",
+    "url": "https://api.llama.fi/protocols",
+    "commit": null,
+    "file": "protocols/890012eb59d0e26d02833007e864e589340c6bfd1861c1eafd3e0f431bf6420c.json",
+    "sha256": "890012eb59d0e26d02833007e864e589340c6bfd1861c1eafd3e0f431bf6420c",
+    "fetched_at": "2026-12-06T12:41:34.557064+00:00",
+    "seconds": 0.81
+  },
+  "l2": {
+    "source": "L2BEAT",
+    "input": "l2beat/l2beat",
+    "url": "https://codeload.github.com/l2beat/l2beat/tar.gz/5c38388b973ba169b77259f97408929cc0da3afc",
+    "commit": "5c38388b973ba169b77259f97408929cc0da3afc",
+    "file": "l2/c9f7d94418dcb800e54f64a67115fb663d48f970ae215e94839e7cbfd48005d3.tgz",
+    "sha256": "c9f7d94418dcb800e54f64a67115fb663d48f970ae215e94839e7cbfd48005d3",
+    "fetched_at": "2026-12-06T12:41:45.080195+00:00",
+    "seconds": 11.33
+  },
+  "electric": {
+    "source": "Electric Capital",
+    "input": "electric-capital/open-dev-data",
+    "url": "https://codeload.github.com/electric-capital/open-dev-data/tar.gz/d664cfa5e6804685df9061cf099bff5f32d3066c",
+    "commit": "d664cfa5e6804685df9061cf099bff5f32d3066c",
+    "file": "electric/b276624e7971698e82a7f610229e79f825ed310d8e4633234cfcbeae6640cca4.tgz",
+    "sha256": "b276624e7971698e82a7f610229e79f825ed310d8e4633234cfcbeae6640cca4",
+    "fetched_at": "2026-12-06T12:41:37.155563+00:00",
+    "seconds": 3.41
+  },
+  "cosmos": {
+    "source": "Cosmos Chain Registry",
+    "input": "cosmos/chain-registry",
+    "url": "https://codeload.github.com/cosmos/chain-registry/tar.gz/fc2cd5189e48b6d7ae67a49fada38ed558931239",
+    "commit": "fc2cd5189e48b6d7ae67a49fada38ed558931239",
+    "file": "cosmos/521ababb5fa6bf094db49dfbc51e43bf34299b3b4d8655da7957c31ae622d5cc.tgz",
+    "sha256": "521ababb5fa6bf094db49dfbc51e43bf34299b3b4d8655da7957c31ae622d5cc",
+    "fetched_at": "2026-12-06T12:41:40.156414+00:00",
+    "seconds": 6.41
+  },
+  "wallet": {
+    "source": "Walletbeat",
+    "input": "walletbeat/walletbeat",
+    "url": "https://codeload.github.com/walletbeat/walletbeat/tar.gz/d0774b5410356b993d6647cab7b981093e8c64aa",
+    "commit": "d0774b5410356b993d6647cab7b981093e8c64aa",
+    "file": "wallet/bef53d3b53c5a97f535ee9f77090dedd07660fe69cd3cb2ae066136cee17daab.tgz",
+    "sha256": "bef53d3b53c5a97f535ee9f77090dedd07660fe69cd3cb2ae066136cee17daab",
+    "fetched_at": "2026-12-06T12:41:47.114886+00:00",
+    "seconds": 13.37
+  },
+  "zk": {
+    "source": "Awesome ZK",
+    "input": "ventali/awesome-zk",
+    "url": "https://codeload.github.com/ventali/awesome-zk/tar.gz/be37e49f4088e24a0ec237c9f05eaa337475619e",
+    "commit": "be37e49f4088e24a0ec237c9f05eaa337475619e",
+    "file": "zk/d72c674adb06d22cb1a59fd1695e0d346a7cb125e5016235e7259598e963f75d.tgz",
+    "sha256": "d72c674adb06d22cb1a59fd1695e0d346a7cb125e5016235e7259598e963f75d",
+    "fetched_at": "2026-12-06T12:41:34.850607+00:00",
+    "seconds": 1.1
+  }
+}

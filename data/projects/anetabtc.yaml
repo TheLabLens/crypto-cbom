@@ -1,0 +1,9 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: anetabtc
+name: anetaBTC
+category: Bridge
+repositories:
+- repo_id: anetabtc/anetabtc/aneta_wrapping
+  repo_url: https://github.com/anetabtc/aneta_wrapping
+  role: other
+claims: []

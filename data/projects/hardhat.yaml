@@ -1,0 +1,24 @@
+# universe core cohort: Infra_Tooling
+project_id: hardhat
+name: Hardhat
+category: Infra
+repositories:
+- repo_id: hardhat/nomicfoundation/hardhat
+  repo_url: https://github.com/nomicfoundation/hardhat
+  role: sdk
+  default_branch: main
+  stars: 8531
+  primary_lang: TypeScript
+- repo_id: hardhat/nomicfoundation/hardhat-vscode
+  repo_url: https://github.com/NomicFoundation/hardhat-vscode
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 213
+- repo_id: hardhat/nomicfoundation/edr
+  repo_url: https://github.com/NomicFoundation/edr
+  role: execution_client
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 112
+claims: []

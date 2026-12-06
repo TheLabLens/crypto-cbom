@@ -1,0 +1,13 @@
+# universe core cohort: L2
+project_id: deri-chain
+name: Deri Chain
+category: L2
+website_url: https://deri.io/
+repositories:
+- repo_id: deri-chain/offchainlabs/nitro
+  repo_url: https://github.com/offchainlabs/nitro
+  role: node
+  default_branch: master
+  stars: 970
+  primary_lang: Go
+claims: []

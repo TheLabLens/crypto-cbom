@@ -4,6 +4,9 @@ category: L1
 repositories:
 - repo_id: litecoin/litecoin-project/litecoin
   repo_url: https://github.com/litecoin-project/litecoin
-  role: other
+  role: node
+  default_branch: master
+  stars: 4621
+  primary_lang: C++
 claims: []
 github_org: litecoin-project

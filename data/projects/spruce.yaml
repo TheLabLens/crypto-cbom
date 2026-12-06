@@ -1,0 +1,24 @@
+# universe core cohort: Infra_Tooling
+project_id: spruce
+name: Spruce
+category: Infra
+repositories:
+- repo_id: spruce/spruceid/ssi
+  repo_url: https://github.com/spruceid/ssi
+  role: other
+  default_branch: main
+  stars: 266
+  primary_lang: Rust
+- repo_id: spruce/spruceid/sprucekit-mobile
+  repo_url: https://github.com/spruceid/sprucekit-mobile
+  role: wallet
+  primary_lang: Swift
+  default_branch: main
+  stars: 20
+- repo_id: spruce/spruceid/opencred-dc-api
+  repo_url: https://github.com/spruceid/opencred-dc-api
+  role: sdk
+  primary_lang: Rust
+  default_branch: main
+  stars: 1
+claims: []

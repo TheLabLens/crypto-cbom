@@ -1,0 +1,9 @@
+# universe core cohort: ZK_Privacy
+project_id: sherpa-cash
+name: Sherpa Cash
+category: ZK
+repositories:
+- repo_id: sherpa-cash/sherpa-cash/sherpa-relayer
+  repo_url: https://github.com/sherpa-cash/sherpa-relayer
+  role: other
+claims: []

@@ -1,0 +1,19 @@
+# universe core cohort: L2
+project_id: hemi
+name: Hemi
+category: L2
+website_url: https://hemi.xyz
+repositories:
+- repo_id: hemi/hemilabs/heminetwork
+  repo_url: https://github.com/hemilabs/heminetwork
+  role: node
+  default_branch: main
+  stars: 149
+  primary_lang: Go
+- repo_id: hemi/hemilabs/viem-oz-access-control
+  repo_url: https://github.com/hemilabs/viem-oz-access-control
+  role: contracts
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 0
+claims: []

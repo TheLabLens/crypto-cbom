@@ -1,4 +1,5 @@
 """Build SQLite and DuckDB from one validated snapshot."""
+import json
 import sqlite3
 import sys
 from contextlib import closing
@@ -7,10 +8,25 @@ from pathlib import Path
 
 import duckdb
 
+from export_catalog import CATALOG, FIELDS, LISTS, read_rows
 from validate import ROOT, SCHEMA, compile_catalogue
 
 TABLES = ("projects", "repositories", "algorithms", "crypto_libs", "lib_algorithm_map",
-          "repo_lib_deps", "project_algo_claims", "scan_snapshots", "scan_candidates")
+          "repo_lib_deps", "project_algo_claims", "scan_snapshots", "scan_candidates",
+          "project_catalog", "repo_relations", "dep_chain_edges")
+
+
+def load_project_catalog(source):
+    formal = {row[0] for row in source.execute("SELECT project_id FROM projects")}
+    params = ", ".join("?" for _ in FIELDS)
+    sql = f"INSERT INTO project_catalog ({', '.join(FIELDS)}) VALUES ({params})"
+    with source:
+        for row in read_rows(CATALOG):
+            ids = {row["canonical_id"], *row.get("formal_alias_ids", [])}
+            row["in_formal_cbom"] = int(bool(formal & ids))
+            for field in LISTS:
+                row[field] = json.dumps(row[field], ensure_ascii=False, separators=(",", ":"))
+            source.execute(sql, [row[key] for key in FIELDS])
 
 
 def main():
@@ -21,11 +37,26 @@ def main():
         duck_path = Path(directory) / "crypto_cbom.duckdb"
         with closing(sqlite3.connect(sqlite_path)) as source, duckdb.connect(str(duck_path)) as target:
             compile_catalogue(source)
+            load_project_catalog(source)
             target.execute((SCHEMA / "schema.sql").read_text())
             target.execute("BEGIN")
             for table in TABLES:
                 cursor = source.execute(f"SELECT * FROM {table}")
-                columns = ", ".join(field[0] for field in cursor.description)
+                fields = [field[0] for field in cursor.description]
+                columns = ", ".join(fields)
+                if table in {"repo_lib_deps","scan_candidates","dep_chain_edges"}:
+                    # Bulk-load the already-validated SQLite rows with explicit types.
+                    bulk = Path(directory) / f"{table}.jsonl"
+                    with bulk.open("w", encoding="utf-8") as out:
+                        for row in cursor:
+                            out.write(json.dumps(dict(zip(fields,row)),separators=(",",":")) + "\n")
+                    if bulk.stat().st_size:
+                        types = {r[1]: "INTEGER" if r[2] == "INTEGER" else "VARCHAR"
+                                 for r in source.execute(f"PRAGMA table_info({table})")}
+                        target.execute(f"INSERT INTO {table} ({columns}) SELECT {columns} "
+                                       f"FROM read_json(?,format='newline_delimited',columns={types!r})",
+                                       [str(bulk)])
+                    continue
                 params = ", ".join("?" for _ in cursor.description)
                 while batch := cursor.fetchmany(2048):
                     target.executemany(f"INSERT INTO {table} ({columns}) VALUES ({params})", batch)

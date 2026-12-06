@@ -4,6 +4,9 @@ category: L1
 repositories:
 - repo_id: dydx/dydxprotocol/v4-chain
   repo_url: https://github.com/dydxprotocol/v4-chain
-  role: other
+  role: node
+  default_branch: main
+  stars: 358
+  primary_lang: Go
 claims: []
 github_org: dydxprotocol

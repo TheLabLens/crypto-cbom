@@ -1,0 +1,18 @@
+# universe core cohort: ZK_Privacy
+project_id: pirate-chain
+name: Pirate Chain
+category: ZK
+repositories:
+- repo_id: pirate-chain/piratenetwork/pirate
+  repo_url: https://github.com/piratenetwork/pirate
+  role: node
+  default_branch: master
+  stars: 141
+  primary_lang: C++
+- repo_id: pirate-chain/piratenetwork/stashi-wallet
+  repo_url: https://github.com/PirateNetwork/Stashi-Wallet
+  role: wallet
+  primary_lang: Dart
+  default_branch: main
+  stars: 6
+claims: []

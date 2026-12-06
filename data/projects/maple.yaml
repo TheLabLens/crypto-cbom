@@ -1,0 +1,25 @@
+# universe core cohort: DeFi_App
+project_id: maple
+name: Maple
+category: DeFi
+website_url: https://www.maple.finance
+repositories:
+- repo_id: maple/maple-labs/pool-v2
+  repo_url: https://github.com/maple-labs/pool-v2
+  role: contracts
+  default_branch: main
+  stars: 16
+  primary_lang: Solidity
+- repo_id: maple/maple-labs/maple-core-v2
+  repo_url: https://github.com/maple-labs/maple-core-v2
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 165
+- repo_id: maple/maple-labs/maple-js
+  repo_url: https://github.com/maple-labs/maple-js
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 2
+claims: []

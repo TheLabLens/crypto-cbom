@@ -4,6 +4,21 @@ category: L1
 repositories:
 - repo_id: kaspa/kaspanet/rusty-kaspa
   repo_url: https://github.com/kaspanet/rusty-kaspa
-  role: other
+  role: node
+  default_branch: master
+  stars: 882
+  primary_lang: Rust
+- repo_id: kaspa/kaspanet/kaspad
+  repo_url: https://github.com/kaspanet/kaspad
+  role: node
+  primary_lang: Go
+  default_branch: master
+  stars: 533
+- repo_id: kaspa/kaspanet/kaspa-python-sdk
+  repo_url: https://github.com/kaspanet/kaspa-python-sdk
+  role: sdk
+  primary_lang: Python
+  default_branch: main
+  stars: 8
 claims: []
 github_org: kaspanet

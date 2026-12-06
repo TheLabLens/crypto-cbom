@@ -1,0 +1,12 @@
+# universe core cohort: ZK_Privacy
+project_id: eigen-network
+name: Eigen Network
+category: ZK
+repositories:
+- repo_id: eigen-network/0xeigenlabs/eigen-zkvm
+  repo_url: https://github.com/0xeigenlabs/eigen-zkvm
+  role: prover
+  default_branch: main
+  stars: 145
+  primary_lang: Rust
+claims: []

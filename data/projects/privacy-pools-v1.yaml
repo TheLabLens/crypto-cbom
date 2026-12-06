@@ -4,7 +4,10 @@ category: ZK
 repositories:
 - repo_id: privacy-pools-v1/0xbow-io/privacy-pools-core
   repo_url: https://github.com/0xbow-io/privacy-pools-core
-  role: other
+  role: contracts
+  default_branch: main
+  stars: 142
+  primary_lang: TypeScript
 claims: []
 website_url: https://privacypools.com/
 docs_url: https://docs.privacypools.com

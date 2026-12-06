@@ -1,0 +1,24 @@
+# universe core cohort: ZK_Privacy
+project_id: zk-email
+name: ZK Email
+category: ZK
+repositories:
+- repo_id: zk-email/zkemail/zk-email-verify
+  repo_url: https://github.com/zkemail/zk-email-verify
+  role: prover
+  default_branch: main
+  stars: 438
+  primary_lang: TypeScript
+- repo_id: zk-email/zkemail/email-tx-builder
+  repo_url: https://github.com/zkemail/email-tx-builder
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 86
+- repo_id: zk-email/zkemail/zk-email-sdk-js
+  repo_url: https://github.com/zkemail/zk-email-sdk-js
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 6
+claims: []

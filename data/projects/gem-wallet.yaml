@@ -1,0 +1,19 @@
+# universe core cohort: Wallet_MPC
+project_id: gem-wallet
+name: Gem Wallet
+category: Wallet
+website_url: https://gemwallet.com
+repositories:
+- repo_id: gem-wallet/gemwalletcom/wallet
+  repo_url: https://github.com/gemwalletcom/wallet
+  role: wallet
+  default_branch: main
+  stars: 425
+  primary_lang: Rust
+- repo_id: gem-wallet/gemwalletcom/contracts
+  repo_url: https://github.com/gemwalletcom/contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 2
+claims: []

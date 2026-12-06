@@ -4,6 +4,27 @@ category: L1
 repositories:
 - repo_id: multiversx/multiversx/mx-chain-go
   repo_url: https://github.com/multiversx/mx-chain-go
-  role: other
+  role: node
+  default_branch: master
+  stars: 953
+  primary_lang: Go
+- repo_id: multiversx/multiversx/mx-sdk-rs
+  repo_url: https://github.com/multiversx/mx-sdk-rs
+  role: sdk
+  primary_lang: Rust
+  default_branch: master
+  stars: 193
+- repo_id: multiversx/multiversx/mx-exchange-sc
+  repo_url: https://github.com/multiversx/mx-exchange-sc
+  role: contracts
+  primary_lang: Rust
+  default_branch: main
+  stars: 106
+- repo_id: multiversx/multiversx/mx-bridge-eth-go
+  repo_url: https://github.com/multiversx/mx-bridge-eth-go
+  role: bridge
+  primary_lang: Go
+  default_branch: main
+  stars: 15
 claims: []
 github_org: multiversx

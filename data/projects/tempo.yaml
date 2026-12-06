@@ -4,7 +4,28 @@ category: L1
 repositories:
 - repo_id: tempo/tempoxyz/tempo
   repo_url: https://github.com/tempoxyz/tempo
-  role: other
+  role: node
+  default_branch: main
+  stars: 1055
+  primary_lang: Rust
+- repo_id: tempo/tempoxyz/mpp-rs
+  repo_url: https://github.com/tempoxyz/mpp-rs
+  role: sdk
+  primary_lang: Rust
+  default_branch: main
+  stars: 96
+- repo_id: tempo/tempoxyz/tempo-std
+  repo_url: https://github.com/tempoxyz/tempo-std
+  role: contracts
+  primary_lang: Solidity
+  default_branch: master
+  stars: 63
+- repo_id: tempo/tempoxyz/bridgerton
+  repo_url: https://github.com/tempoxyz/bridgerton
+  role: bridge
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 8
 claims: []
 website_url: https://tempo.xyz
 github_org: tempoxyz

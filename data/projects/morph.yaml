@@ -4,7 +4,16 @@ category: L2
 repositories:
 - repo_id: morph/morph-l2/morph
   repo_url: https://github.com/morph-l2/morph
-  role: other
+  role: contracts
+  default_branch: main
+  stars: 90
+  primary_lang: Solidity
+- repo_id: morph/morph-l2/go-ethereum
+  repo_url: https://github.com/morph-l2/go-ethereum
+  role: execution_client
+  primary_lang: Go
+  default_branch: main
+  stars: 9
 claims: []
 website_url: https://morph.network
 docs_url: https://docs.morphl2.io

@@ -4,6 +4,21 @@ category: L1
 repositories:
 - repo_id: flare/flare-foundation/go-flare
   repo_url: https://github.com/flare-foundation/go-flare
-  role: other
+  role: node
+  default_branch: main
+  stars: 81
+  primary_lang: Go
+- repo_id: flare/flare-foundation/flare-ai-kit
+  repo_url: https://github.com/flare-foundation/flare-ai-kit
+  role: sdk
+  primary_lang: Python
+  default_branch: main
+  stars: 27
+- repo_id: flare/flare-foundation/flare-smart-contracts-v2
+  repo_url: https://github.com/flare-foundation/flare-smart-contracts-v2
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 18
 claims: []
 github_org: flare-foundation

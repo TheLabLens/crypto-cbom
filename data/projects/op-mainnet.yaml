@@ -4,7 +4,22 @@ category: L2
 repositories:
 - repo_id: op-mainnet/ethereum-optimism/optimism
   repo_url: https://github.com/ethereum-optimism/optimism
-  role: other
+  role: node
+  default_branch: develop
+  stars: 6496
+  primary_lang: Go
+- repo_id: op-mainnet/ethereum-optimism/op-geth
+  repo_url: https://github.com/ethereum-optimism/op-geth
+  role: execution_client
+  primary_lang: Go
+  default_branch: optimism
+  stars: 399
+- repo_id: op-mainnet/ethereum-optimism/superchain-relayer
+  repo_url: https://github.com/ethereum-optimism/superchain-relayer
+  role: bridge
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 34
 claims: []
 website_url: https://optimism.io
 docs_url: https://docs.optimism.io/

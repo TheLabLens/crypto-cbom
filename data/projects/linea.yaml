@@ -4,7 +4,16 @@ category: L2
 repositories:
 - repo_id: linea/lfdt-lineth/lineth-monorepo
   repo_url: https://github.com/lfdt-lineth/lineth-monorepo
-  role: other
+  role: node
+  default_branch: main
+  stars: 127
+  primary_lang: Go
+- repo_id: linea/lfdt-lineth/zkc
+  repo_url: https://github.com/LFDT-Lineth/zkc
+  role: prover
+  primary_lang: Go
+  default_branch: main
+  stars: 13
 claims: []
 website_url: https://linea.build
 docs_url: https://docs.linea.build/

@@ -4,6 +4,21 @@ category: L1
 repositories:
 - repo_id: sei/sei-protocol/sei-chain
   repo_url: https://github.com/sei-protocol/sei-chain
-  role: other
+  role: node
+  default_branch: main
+  stars: 2840
+  primary_lang: Go
+- repo_id: sei/sei-protocol/sei-config
+  repo_url: https://github.com/sei-protocol/sei-config
+  role: node
+  primary_lang: Go
+  default_branch: main
+  stars: 1
+- repo_id: sei/sei-protocol/bridging-tools
+  repo_url: https://github.com/sei-protocol/bridging-tools
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 0
 claims: []
 github_org: sei-protocol

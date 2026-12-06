@@ -1,0 +1,13 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: keep-network
+name: KEEP Network
+category: Bridge
+website_url: https://app.threshold.network/
+repositories:
+- repo_id: keep-network/threshold-network/keep-core
+  repo_url: https://github.com/threshold-network/keep-core
+  role: contracts
+  default_branch: main
+  stars: 145
+  primary_lang: Go
+claims: []

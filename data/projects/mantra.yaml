@@ -1,0 +1,18 @@
+# universe core cohort: L1
+project_id: mantra
+name: MANTRA
+category: L1
+repositories:
+- repo_id: mantra/mantra-chain/mantrachain
+  repo_url: https://github.com/mantra-chain/mantrachain
+  role: node
+  default_branch: main
+  stars: 44
+  primary_lang: Go
+- repo_id: mantra/mantra-chain/mantra-dex
+  repo_url: https://github.com/MANTRA-Chain/mantra-dex
+  role: contracts
+  primary_lang: Rust
+  default_branch: main
+  stars: 15
+claims: []

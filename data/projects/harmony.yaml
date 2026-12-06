@@ -4,7 +4,28 @@ category: L1
 repositories:
 - repo_id: harmony/harmony-one/harmony
   repo_url: https://github.com/harmony-one/harmony
-  role: other
+  role: node
+  default_branch: main
+  stars: 1445
+  primary_lang: Go
+- repo_id: harmony/harmony-one/pyhmy
+  repo_url: https://github.com/harmony-one/pyhmy
+  role: sdk
+  primary_lang: Python
+  default_branch: master
+  stars: 47
+- repo_id: harmony/harmony-one/layerzero-bridge.appengine
+  repo_url: https://github.com/harmony-one/layerzero-bridge.appengine
+  role: bridge
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 1
+- repo_id: harmony/harmony-one/erc20
+  repo_url: https://github.com/harmony-one/erc20
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 0
 claims: []
 website_url: https://www.harmony.one/
 github_org: harmony-one

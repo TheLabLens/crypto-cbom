@@ -1,0 +1,31 @@
+# universe core cohort: L1
+project_id: band-protocol
+name: Band Protocol
+category: L1
+website_url: https://bandprotocol.com/
+repositories:
+- repo_id: band-protocol/bandprotocol/chain
+  repo_url: https://github.com/bandprotocol/chain
+  role: node
+  default_branch: master
+  stars: 168
+  primary_lang: Go
+- repo_id: band-protocol/bandprotocol/bandchain.js
+  repo_url: https://github.com/bandprotocol/bandchain.js
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 25
+- repo_id: band-protocol/bandprotocol/falcon
+  repo_url: https://github.com/bandprotocol/falcon
+  role: crypto_core
+  primary_lang: Go
+  default_branch: main
+  stars: 2
+- repo_id: band-protocol/bandprotocol/tunnel-tss-router-contracts
+  repo_url: https://github.com/bandprotocol/tunnel-tss-router-contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 0
+claims: []

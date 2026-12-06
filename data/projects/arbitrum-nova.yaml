@@ -1,0 +1,25 @@
+# universe core cohort: L2
+project_id: arbitrum-nova
+name: Arbitrum Nova
+category: L2
+website_url: https://nova.arbitrum.io/
+repositories:
+- repo_id: arbitrum-nova/arbitrumfoundation/docs
+  repo_url: https://github.com/arbitrumfoundation/docs
+  role: other
+  default_branch: main
+  stars: 102
+  primary_lang: MDX
+- repo_id: arbitrum-nova/arbitrumfoundation/governance
+  repo_url: https://github.com/arbitrumfoundation/governance
+  role: contracts
+  default_branch: main
+  stars: 91
+  primary_lang: Solidity
+- repo_id: arbitrum-nova/offchainlabs/nitro
+  repo_url: https://github.com/offchainlabs/nitro
+  role: node
+  default_branch: master
+  stars: 970
+  primary_lang: Go
+claims: []

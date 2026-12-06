@@ -1,0 +1,13 @@
+# universe core cohort: L1
+project_id: canto
+name: Canto
+category: L1
+website_url: https://canto.io/
+repositories:
+- repo_id: canto/canto-network/canto
+  repo_url: https://github.com/canto-network/canto
+  role: node
+  default_branch: main
+  stars: 80
+  primary_lang: JavaScript
+claims: []

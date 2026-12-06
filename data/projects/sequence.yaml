@@ -1,0 +1,24 @@
+# universe core cohort: Wallet_MPC
+project_id: sequence
+name: Sequence
+category: Wallet
+repositories:
+- repo_id: sequence/0xsequence/wallet-contracts
+  repo_url: https://github.com/0xsequence/wallet-contracts
+  role: contracts
+  default_branch: master
+  stars: 216
+  primary_lang: Solidity
+- repo_id: sequence/0xsequence/ethkit
+  repo_url: https://github.com/0xsequence/ethkit
+  role: sdk
+  primary_lang: Go
+  default_branch: master
+  stars: 143
+- repo_id: sequence/0xsequence/identity-instrument
+  repo_url: https://github.com/0xsequence/identity-instrument
+  role: wallet
+  primary_lang: Go
+  default_branch: master
+  stars: 2
+claims: []

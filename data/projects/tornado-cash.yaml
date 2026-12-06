@@ -4,7 +4,10 @@ category: ZK
 repositories:
 - repo_id: tornado-cash/tornadocash/tornado-core
   repo_url: https://github.com/tornadocash/tornado-core
-  role: other
+  role: contracts
+  default_branch: master
+  stars: 1675
+  primary_lang: JavaScript
 claims: []
 website_url: https://tornadocash.eth.limo/
 github_org: tornadocash

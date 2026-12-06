@@ -1,0 +1,18 @@
+# universe core cohort: Wallet_MPC
+project_id: tokenpocket-94ac05886e
+name: TokenPocket
+category: Wallet
+repositories:
+- repo_id: tokenpocket-94ac05886e/tp-lab/tokenpocket
+  repo_url: https://github.com/tp-lab/tokenpocket
+  role: other
+  default_branch: master
+  stars: 8
+  primary_lang: Objective-C
+- repo_id: tokenpocket-94ac05886e/tp-lab/tp-js-sdk
+  repo_url: https://github.com/TP-Lab/tp-js-sdk
+  role: sdk
+  primary_lang: JavaScript
+  default_branch: master
+  stars: 217
+claims: []

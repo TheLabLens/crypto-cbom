@@ -4,7 +4,28 @@ category: L1
 repositories:
 - repo_id: avalanche/ava-labs/avalanchego
   repo_url: https://github.com/ava-labs/avalanchego
-  role: other
+  role: node
+  default_branch: master
+  stars: 2359
+  primary_lang: Go
+- repo_id: avalanche/ava-labs/avalanchejs
+  repo_url: https://github.com/ava-labs/avalanchejs
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 355
+- repo_id: avalanche/ava-labs/subnet-vrf
+  repo_url: https://github.com/ava-labs/subnet-vrf
+  role: contracts
+  primary_lang: Solidity
+  default_branch: master
+  stars: 2
+- repo_id: avalanche/ava-labs/avalanche-wallet-sdk
+  repo_url: https://github.com/ava-labs/avalanche-wallet-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: dev
+  stars: 42
 claims: []
 website_url: https://www.avax.network/
 github_org: ava-labs

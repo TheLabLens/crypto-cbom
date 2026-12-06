@@ -1,0 +1,25 @@
+# universe core cohort: L1
+project_id: likecoin
+name: LikeCoin
+category: L1
+website_url: https://like.co/
+repositories:
+- repo_id: likecoin/likecoin/likecoin-chain
+  repo_url: https://github.com/likecoin/likecoin-chain
+  role: node
+  default_branch: master
+  stars: 108
+  primary_lang: Go
+- repo_id: likecoin/likecoin/likecoin-op
+  repo_url: https://github.com/likecoin/likecoin-op
+  role: contracts
+  primary_lang: Go
+  default_branch: main
+  stars: 1
+- repo_id: likecoin/likecoin/likecoin-wallet-connector
+  repo_url: https://github.com/likecoin/likecoin-wallet-connector
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 0
+claims: []

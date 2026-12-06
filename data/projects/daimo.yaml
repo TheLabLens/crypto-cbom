@@ -1,0 +1,19 @@
+# universe core cohort: Wallet_MPC
+project_id: daimo
+name: Daimo
+category: Wallet
+website_url: https://daimo.com
+repositories:
+- repo_id: daimo/daimo-eth/daimo
+  repo_url: https://github.com/daimo-eth/daimo
+  role: wallet
+  default_branch: master
+  stars: 405
+  primary_lang: TypeScript
+- repo_id: daimo/daimo-eth/sdk
+  repo_url: https://github.com/daimo-eth/sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 1
+claims: []

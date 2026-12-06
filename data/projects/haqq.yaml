@@ -1,0 +1,25 @@
+# universe core cohort: L1
+project_id: haqq
+name: HAQQ
+category: L1
+website_url: https://haqq.network/
+repositories:
+- repo_id: haqq/haqq-network/haqq
+  repo_url: https://github.com/haqq-network/haqq
+  role: node
+  default_branch: master
+  stars: 230
+  primary_lang: Go
+- repo_id: haqq/haqq-network/haqq-wallet
+  repo_url: https://github.com/haqq-network/haqq-wallet
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 128
+- repo_id: haqq/haqq-network/haqq-ibc-eureka
+  repo_url: https://github.com/haqq-network/haqq-ibc-eureka
+  role: contracts
+  primary_lang: Solidity
+  default_branch: master
+  stars: 0
+claims: []

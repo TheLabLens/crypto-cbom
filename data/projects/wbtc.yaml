@@ -1,0 +1,13 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: wbtc
+name: WBTC
+category: Bridge
+website_url: https://wbtc.network/
+repositories:
+- repo_id: wbtc/wrappedbtc/bitcoin-token-smart-contracts
+  repo_url: https://github.com/wrappedbtc/bitcoin-token-smart-contracts
+  role: contracts
+  default_branch: master
+  stars: 150
+  primary_lang: JavaScript
+claims: []

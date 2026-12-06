@@ -1,0 +1,12 @@
+# universe core cohort: Infra_Tooling
+project_id: mywish
+name: MyWish
+category: Infra
+repositories:
+- repo_id: mywish/mywishplatform/contracts
+  repo_url: https://github.com/mywishplatform/contracts
+  role: contracts
+  default_branch: master
+  stars: 1
+  primary_lang: JavaScript
+claims: []

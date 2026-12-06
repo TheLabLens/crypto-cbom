@@ -1,0 +1,12 @@
+# universe core cohort: ZK_Privacy
+project_id: valida
+name: Valida
+category: ZK
+repositories:
+- repo_id: valida/delendum-xyz/valida
+  repo_url: https://github.com/delendum-xyz/valida
+  role: other
+  default_branch: main
+  stars: 347
+  primary_lang: Rust
+claims: []

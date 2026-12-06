@@ -4,7 +4,22 @@ category: L2
 repositories:
 - repo_id: gnosis/gnosischain/nethermind
   repo_url: https://github.com/gnosischain/nethermind
-  role: other
+  role: execution_client
+  default_branch: master
+  stars: 0
+  primary_lang: C#
+- repo_id: gnosis/gnosischain/go-ethereum
+  repo_url: https://github.com/gnosischain/go-ethereum
+  role: execution_client
+  primary_lang: Go
+  default_branch: master
+  stars: 8
+- repo_id: gnosis/gnosischain/bridge-validator-e2e-test
+  repo_url: https://github.com/gnosischain/bridge-validator-e2e-test
+  role: bridge
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 0
 claims: []
 website_url: https://docs.gnosischain.com
 docs_url: https://docs.gnosischain.com/

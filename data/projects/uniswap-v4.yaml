@@ -4,7 +4,16 @@ category: DeFi
 repositories:
 - repo_id: uniswap-v4/uniswap/v4-core
   repo_url: https://github.com/uniswap/v4-core
-  role: other
+  role: contracts
+  default_branch: main
+  stars: 2559
+  primary_lang: Solidity
+- repo_id: uniswap-v4/uniswap/v4-periphery
+  repo_url: https://github.com/Uniswap/v4-periphery
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 912
 claims: []
 website_url: https://app.uniswap.org/
 github_org: Uniswap

@@ -1,0 +1,30 @@
+# universe core cohort: Infra_Tooling
+project_id: alchemy
+name: Alchemy
+category: Infra
+repositories:
+- repo_id: alchemy/alchemyplatform/alchemy-sdk-js
+  repo_url: https://github.com/alchemyplatform/alchemy-sdk-js
+  role: sdk
+  default_branch: master
+  stars: 459
+  primary_lang: TypeScript
+- repo_id: alchemy/alchemyplatform/aa-sdk
+  repo_url: https://github.com/alchemyplatform/aa-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 324
+- repo_id: alchemy/alchemyplatform/modular-account
+  repo_url: https://github.com/alchemyplatform/modular-account
+  role: contracts
+  primary_lang: Solidity
+  default_branch: develop
+  stars: 145
+- repo_id: alchemy/alchemyplatform/smart-wallets-aave
+  repo_url: https://github.com/alchemyplatform/smart-wallets-aave
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 1
+claims: []

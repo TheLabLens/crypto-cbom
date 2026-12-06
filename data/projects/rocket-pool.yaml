@@ -4,7 +4,10 @@ category: DeFi
 repositories:
 - repo_id: rocket-pool/rocket-pool/rocketpool
   repo_url: https://github.com/rocket-pool/rocketpool
-  role: other
+  role: contracts
+  default_branch: master
+  stars: 985
+  primary_lang: JavaScript
 claims: []
 website_url: https://rocketpool.net
 github_org: rocket-pool

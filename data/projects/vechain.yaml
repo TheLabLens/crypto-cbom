@@ -4,7 +4,34 @@ category: L1
 repositories:
 - repo_id: vechain/vechain/thor
   repo_url: https://github.com/vechain/thor
-  role: other
+  role: node
+  default_branch: master
+  stars: 814
+  primary_lang: Go
+- repo_id: vechain/vechain/b32
+  repo_url: https://github.com/vechain/b32
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 24
+- repo_id: vechain/vechain/sync2
+  repo_url: https://github.com/vechain/sync2
+  role: wallet
+  primary_lang: Vue
+  default_branch: master
+  stars: 39
+- repo_id: vechain/vechain/inspector-app
+  repo_url: https://github.com/vechain/inspector-app
+  role: contracts
+  primary_lang: Vue
+  default_branch: master
+  stars: 22
+- repo_id: vechain/vechain/veworld-mobile
+  repo_url: https://github.com/vechain/veworld-mobile
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 17
 claims: []
 website_url: https://vechain.org
 github_org: vechain

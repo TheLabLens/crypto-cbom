@@ -1,0 +1,21 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: wanchain
+name: Wanchain
+category: Bridge
+repositories:
+- repo_id: wanchain/wanchain/bridge-contract
+  repo_url: https://github.com/wanchain/bridge-contract
+  role: other
+- repo_id: wanchain/wanchain/wanchain-js-sdk
+  repo_url: https://github.com/wanchain/wanchain-js-sdk
+  role: sdk
+  primary_lang: JavaScript
+  default_branch: master
+  stars: 13
+- repo_id: wanchain/wanchain/smoot_bridge
+  repo_url: https://github.com/wanchain/smoot_bridge
+  role: bridge
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 0
+claims: []

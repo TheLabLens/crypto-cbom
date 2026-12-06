@@ -1,0 +1,13 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: xy-finance
+name: XY Finance
+category: Bridge
+website_url: https://xy.finance
+repositories:
+- repo_id: xy-finance/xy-finance/xy-protocol
+  repo_url: https://github.com/xy-finance/xy-protocol
+  role: contracts
+  default_branch: master
+  stars: 9
+  primary_lang: Solidity
+claims: []

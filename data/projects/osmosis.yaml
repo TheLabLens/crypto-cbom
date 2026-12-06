@@ -4,6 +4,9 @@ category: L1
 repositories:
 - repo_id: osmosis/osmosis-labs/osmosis
   repo_url: https://github.com/osmosis-labs/osmosis
-  role: other
+  role: node
+  default_branch: main
+  stars: 958
+  primary_lang: Go
 claims: []
 github_org: osmosis-labs

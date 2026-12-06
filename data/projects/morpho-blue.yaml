@@ -4,7 +4,22 @@ category: DeFi
 repositories:
 - repo_id: morpho-blue/morpho-org/morpho-blue
   repo_url: https://github.com/morpho-org/morpho-blue
-  role: other
+  role: contracts
+  default_branch: main
+  stars: 369
+  primary_lang: Solidity
+- repo_id: morpho-blue/morpho-org/metamorpho
+  repo_url: https://github.com/morpho-org/metamorpho
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 198
+- repo_id: morpho-blue/morpho-org/sdks
+  repo_url: https://github.com/morpho-org/sdks
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 43
 claims: []
 website_url: https://app.morpho.org
 github_org: morpho-org

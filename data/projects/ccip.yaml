@@ -4,7 +4,16 @@ category: Bridge
 repositories:
 - repo_id: ccip/smartcontractkit/chainlink-ccip
   repo_url: https://github.com/smartcontractkit/chainlink-ccip
-  role: other
+  role: bridge
+  default_branch: main
+  stars: 54
+  primary_lang: Go
+- repo_id: ccip/smartcontractkit/chainlink-local
+  repo_url: https://github.com/smartcontractkit/chainlink-local
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 112
 claims: []
 website_url: https://chain.link/cross-chain
 github_org: smartcontractkit

@@ -4,6 +4,27 @@ category: L1
 repositories:
 - repo_id: iota/iotaledger/iota
   repo_url: https://github.com/iotaledger/iota
-  role: other
+  role: node
+  default_branch: develop
+  stars: 112
+  primary_lang: Rust
+- repo_id: iota/iotaledger/wasp
+  repo_url: https://github.com/iotaledger/wasp
+  role: node
+  primary_lang: Go
+  default_branch: develop
+  stars: 7
+- repo_id: iota/iotaledger/firefly
+  repo_url: https://github.com/iotaledger/firefly
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: develop
+  stars: 474
+- repo_id: iota/iotaledger/iota-rust-sdk
+  repo_url: https://github.com/iotaledger/iota-rust-sdk
+  role: sdk
+  primary_lang: Rust
+  default_branch: develop
+  stars: 10
 claims: []
 github_org: iotaledger

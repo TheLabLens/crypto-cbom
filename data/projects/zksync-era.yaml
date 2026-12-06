@@ -4,7 +4,34 @@ category: L2
 repositories:
 - repo_id: zksync-era/matter-labs/zksync-era
   repo_url: https://github.com/matter-labs/zksync-era
-  role: other
+  role: contracts
+  default_branch: main
+  stars: 3230
+  primary_lang: Rust
+- repo_id: zksync-era/matter-labs/era-contracts
+  repo_url: https://github.com/matter-labs/era-contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 537
+- repo_id: zksync-era/matter-labs/zksync-wallet-vue
+  repo_url: https://github.com/matter-labs/zksync-wallet-vue
+  role: wallet
+  primary_lang: Vue
+  default_branch: master
+  stars: 500
+- repo_id: zksync-era/matter-labs/anvil-zksync
+  repo_url: https://github.com/matter-labs/anvil-zksync
+  role: node
+  primary_lang: Rust
+  default_branch: main
+  stars: 309
+- repo_id: zksync-era/matter-labs/zksync-airbender
+  repo_url: https://github.com/matter-labs/zksync-airbender
+  role: prover
+  primary_lang: Rust
+  default_branch: main
+  stars: 131
 claims:
 - claim_id: zksync-era-keccak-256-precompile
   algo_id: keccak-256

@@ -1,0 +1,25 @@
+# universe core cohort: Wallet_MPC
+project_id: rainbow-wallet
+name: Rainbow Wallet
+category: Wallet
+website_url: https://rainbow.me
+repositories:
+- repo_id: rainbow-wallet/rainbow-me/browser-extension
+  repo_url: https://github.com/rainbow-me/browser-extension
+  role: wallet
+  default_branch: master
+  stars: 194
+  primary_lang: TypeScript
+- repo_id: rainbow-wallet/rainbow-me/rainbow
+  repo_url: https://github.com/rainbow-me/rainbow
+  role: wallet
+  default_branch: develop
+  stars: 4402
+  primary_lang: TypeScript
+- repo_id: rainbow-wallet/rainbow-me/staking-contract
+  repo_url: https://github.com/rainbow-me/staking-contract
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 0
+claims: []

@@ -1,0 +1,13 @@
+# universe core cohort: L1
+project_id: terra2
+name: Terra2
+category: L1
+website_url: https://www.phoenix.money/
+repositories:
+- repo_id: terra2/phoenix-directive/core
+  repo_url: https://github.com/phoenix-directive/core
+  role: node
+  default_branch: release/v2.20
+  stars: 6
+  primary_lang: JavaScript
+claims: []

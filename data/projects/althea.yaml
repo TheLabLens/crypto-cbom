@@ -1,0 +1,19 @@
+# universe core cohort: L1
+project_id: althea
+name: Althea
+category: L1
+website_url: https://althea.net/
+repositories:
+- repo_id: althea/altheafoundation/althea-l1
+  repo_url: https://github.com/altheafoundation/althea-l1
+  role: node
+  default_branch: main
+  stars: 43
+  primary_lang: Go
+- repo_id: althea/altheafoundation/cometbft
+  repo_url: https://github.com/AltheaFoundation/cometbft
+  role: consensus_client
+  primary_lang: Go
+  default_branch: jkilpatr/canto-cometbft
+  stars: 0
+claims: []

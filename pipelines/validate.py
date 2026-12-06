@@ -70,6 +70,42 @@ def insert(db, table, row, path, marks, parts):
         raise ValueError(f"{path}:{marks.get(parts + (field,), marks[parts])}: {table}: {exc}") from exc
 
 
+def load_repo_relations(db, scans):
+    evidence = {}
+    path = scans / "repository_evidence.jsonl"
+    if path.is_file():
+        for line_no, line in enumerate(path.read_text().splitlines(), 1):
+            row = json.loads(line)
+            rid = row["repo_id"]
+            repo = db.execute("SELECT project_id,repo_url FROM repositories WHERE repo_id=?", (rid,)).fetchone()
+            names = {row["requested_repo"].lower(), row.get("full_name", "").lower()}
+            if (not repo or repo[0] != row["project_id"] or rid in evidence
+                    or repo[1].lower().removeprefix("https://github.com/").rstrip("/") not in names
+                    or row["evidence_url"] != "https://api.github.com/repos/" + row["requested_repo"]):
+                raise ValueError(f"{path}:{line_no}: inconsistent evidence for {rid}")
+            evidence[rid] = row
+
+    path = scans / "repo_relations.jsonl"
+    if not path.is_file():
+        return
+    for line_no, line in enumerate(path.read_text().splitlines(), 1):
+        row = json.loads(line)
+        src, dst = row["source_repo_id"], row["target_repo_id"]
+        target = db.execute("SELECT repo_url FROM repositories WHERE repo_id=?", (dst,)).fetchone()
+        external = dst.startswith("https://github.com/")
+        if not target and not external:
+            raise ValueError(f"{path}:{line_no}: unknown target {dst}")
+        if row["relation_type"] == "fork_of":
+            obs = evidence.get(src, {})
+            parent = (obs.get("parent") or "").lower()
+            target_name = (evidence.get(dst, {}).get("full_name") or
+                           (target[0] if target else dst).removeprefix("https://github.com/")).lower()
+            if (obs.get("status") != 200 or not obs.get("fork") or not parent
+                    or parent != target_name or obs["evidence_url"] != row["evidence_url"]):
+                raise ValueError(f"{path}:{line_no}: missing GitHub parent evidence for {src}")
+        insert(db, "repo_relations", row, path, {(): line_no}, ())
+
+
 def compile_catalogue(db, data_dir=DATA):
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript((SCHEMA / "schema.sql").read_text())
@@ -128,7 +164,10 @@ def compile_catalogue(db, data_dir=DATA):
             reference("algorithms", "algo_id", "algo_id", row)
             insert(db, "project_algo_claims", dict(row, project_id=pid), path, marks, parts)
 
+    load_repo_relations(db, data_dir / "scans")
     for path in sorted((data_dir / "scans").glob("*.jsonl")):
+        if path.name in {"repo_relations.jsonl", "repository_evidence.jsonl", "dep_chain_edges.jsonl"}:
+            continue
         with path.open(encoding="utf-8") as lines:
             for number, line in enumerate(lines, 1):
                 parts, marks = (), {(): number}
@@ -141,11 +180,18 @@ def compile_catalogue(db, data_dir=DATA):
                 reference("crypto_libs", "lib_id", "package_purl", row)
                 insert(db, "repo_lib_deps", row, path, marks, parts)
     scope = data_dir / "scans/scope.json"
+    scanned_paths = {}
     if scope.exists():
         for rid, info in json.loads(scope.read_text()).items():
+            scanned_paths[rid] = set(info["manifests"]) - set(info.get("errors",{}))
+            if info.get("status") == "complete" and (not scanned_paths[rid] or info.get("errors") or not info["sha"]):
+                raise ValueError(f"{scope}: inconsistent complete status for {rid}")
             try:
-                db.execute("INSERT INTO scan_snapshots VALUES (?, ?, ?, ?)",
-                           (rid, info["sha"], len(info["manifests"]), int(info["truncated"])))
+                db.execute("""INSERT INTO scan_snapshots
+                    (repo_id,commit_sha,manifest_count,tree_truncated,scan_status,reason,parsed_manifest_count)
+                    VALUES (?,?,?,?,?,?,?)""",
+                    (rid,info["sha"],len(info["manifests"]),int(info["truncated"]),info.get("status","complete"),
+                     info.get("reason"),info.get("parsed_manifest_count",len(info["manifests"]))))
                 db.executemany("INSERT INTO scan_candidates VALUES (?, ?)",
                                ((rid, pkg) for pkg in info["candidates"]))
             except sqlite3.IntegrityError as exc:
@@ -157,6 +203,22 @@ def compile_catalogue(db, data_dir=DATA):
         """).fetchone()
         if inconsistent:
             raise ValueError(f"{scope}: missing candidate for dependency {inconsistent[0]}")
+    edges = data_dir / "scans/dep_chain_edges.jsonl"
+    if edges.exists():
+        with edges.open() as stream:
+            for number, line in enumerate(stream,1):
+                edge = json.loads(line)
+                if edge["manifest_path"] not in scanned_paths.get(edge["repo_id"], set()):
+                    raise ValueError(f"{edges}:{number}: unknown or unread manifest")
+                insert(db, "dep_chain_edges", edge, edges, {():number}, ())
+        invalid = db.execute("""
+            SELECT e.repo_id,e.child_purl FROM dep_chain_edges e
+            LEFT JOIN scan_snapshots s ON s.repo_id=e.repo_id AND s.commit_sha=e.scanned_commit_sha
+            LEFT JOIN scan_candidates c ON c.repo_id=e.repo_id AND c.package_purl=e.child_purl
+            WHERE s.repo_id IS NULL OR c.repo_id IS NULL LIMIT 1
+        """).fetchone()
+        if invalid:
+            raise ValueError(f"{edges}: edge lacks matching pinned evidence: {invalid}")
     db.commit()
 
 

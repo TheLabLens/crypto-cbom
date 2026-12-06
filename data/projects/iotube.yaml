@@ -1,0 +1,19 @@
+# universe core cohort: Bridge_DA_Oracle
+project_id: iotube
+name: ioTube
+category: Bridge
+website_url: https://iotube.org
+repositories:
+- repo_id: iotube/iotubeproject/iotube-contracts
+  repo_url: https://github.com/iotubeproject/iotube-contracts
+  role: contracts
+  default_branch: master
+  stars: 10
+  primary_lang: Solidity
+- repo_id: iotube/iotubeproject/iotube
+  repo_url: https://github.com/iotubeproject/ioTube
+  role: bridge
+  primary_lang: Go
+  default_branch: master
+  stars: 111
+claims: []

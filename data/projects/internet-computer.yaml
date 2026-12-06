@@ -4,7 +4,28 @@ category: DeFi
 repositories:
 - repo_id: internet-computer/dfinity/ic
   repo_url: https://github.com/dfinity/ic
-  role: other
+  role: node
+  default_branch: master
+  stars: 1811
+  primary_lang: Rust
+- repo_id: internet-computer/dfinity/cdk-rs
+  repo_url: https://github.com/dfinity/cdk-rs
+  role: sdk
+  primary_lang: Rust
+  default_branch: main
+  stars: 232
+- repo_id: internet-computer/dfinity/oisy-wallet
+  repo_url: https://github.com/dfinity/oisy-wallet
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 182
+- repo_id: internet-computer/dfinity/vetkeys
+  repo_url: https://github.com/dfinity/vetkeys
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: main
+  stars: 21
 claims: []
 website_url: https://internetcomputer.org/
 github_org: dfinity

@@ -1,0 +1,25 @@
+# universe core cohort: L1
+project_id: oraichain
+name: Oraichain
+category: L1
+website_url: https://orai.io/
+repositories:
+- repo_id: oraichain/oraichain/orai
+  repo_url: https://github.com/oraichain/orai
+  role: other
+  default_branch: master
+  stars: 28
+  primary_lang: Go
+- repo_id: oraichain/oraichain/oraichain-sdk
+  repo_url: https://github.com/oraichain/oraichain-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 13
+- repo_id: oraichain/oraichain/node_balancer
+  repo_url: https://github.com/oraichain/node_balancer
+  role: node
+  primary_lang: Lua
+  default_branch: main
+  stars: 2
+claims: []

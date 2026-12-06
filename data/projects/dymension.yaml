@@ -1,0 +1,25 @@
+# universe core cohort: L1
+project_id: dymension
+name: Dymension
+category: L1
+website_url: https://portal.dymension.xyz/
+repositories:
+- repo_id: dymension/dymensionxyz/dymension
+  repo_url: https://github.com/dymensionxyz/dymension
+  role: node
+  default_branch: main
+  stars: 393
+  primary_lang: Go
+- repo_id: dymension/dymensionxyz/dymint
+  repo_url: https://github.com/dymensionxyz/dymint
+  role: consensus_client
+  primary_lang: Go
+  default_branch: main
+  stars: 103
+- repo_id: dymension/dymensionxyz/bridge-sdk
+  repo_url: https://github.com/dymensionxyz/bridge-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 0
+claims: []

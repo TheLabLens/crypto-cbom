@@ -1,0 +1,30 @@
+# universe core cohort: ZK_Privacy
+project_id: arkworks
+name: Arkworks
+category: ZK
+repositories:
+- repo_id: arkworks/arkworks-rs/groth16
+  repo_url: https://github.com/arkworks-rs/groth16
+  role: prover
+  default_branch: master
+  stars: 359
+  primary_lang: Rust
+- repo_id: arkworks/arkworks-rs/algebra
+  repo_url: https://github.com/arkworks-rs/algebra
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: master
+  stars: 897
+- repo_id: arkworks/arkworks-rs/circom-compat
+  repo_url: https://github.com/arkworks-rs/circom-compat
+  role: sdk
+  primary_lang: Rust
+  default_branch: master
+  stars: 286
+- repo_id: arkworks/arkworks-rs/poly-commit
+  repo_url: https://github.com/arkworks-rs/poly-commit
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: master
+  stars: 444
+claims: []

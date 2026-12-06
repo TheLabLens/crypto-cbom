@@ -4,7 +4,28 @@ category: L1
 repositories:
 - repo_id: berachain/berachain/beacon-kit
   repo_url: https://github.com/berachain/beacon-kit
-  role: other
+  role: consensus_client
+  default_branch: main
+  stars: 325
+  primary_lang: Go
+- repo_id: berachain/berachain/offchain-sdk
+  repo_url: https://github.com/berachain/offchain-sdk
+  role: sdk
+  primary_lang: Solidity
+  default_branch: main
+  stars: 150
+- repo_id: berachain/berachain/bera-reth
+  repo_url: https://github.com/berachain/bera-reth
+  role: execution_client
+  primary_lang: Rust
+  default_branch: main
+  stars: 37
+- repo_id: berachain/berachain/contracts
+  repo_url: https://github.com/berachain/contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 26
 claims: []
 website_url: https://www.berachain.com
 github_org: berachain

@@ -4,7 +4,22 @@ category: L1
 repositories:
 - repo_id: monad/category-labs/monad-bft
   repo_url: https://github.com/category-labs/monad-bft
-  role: other
+  role: consensus_client
+  default_branch: master
+  stars: 683
+  primary_lang: Rust
+- repo_id: monad/category-labs/monad
+  repo_url: https://github.com/category-labs/monad
+  role: execution_client
+  primary_lang: C++
+  default_branch: main
+  stars: 1234
+- repo_id: monad/category-labs/monad-std
+  repo_url: https://github.com/category-labs/monad-std
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 5
 claims: []
 website_url: https://monad.xyz
 github_org: category-labs

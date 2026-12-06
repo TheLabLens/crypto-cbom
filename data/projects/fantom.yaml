@@ -4,7 +4,16 @@ category: L1
 repositories:
 - repo_id: fantom/fantom-foundation/go-opera
   repo_url: https://github.com/fantom-foundation/go-opera
-  role: other
+  role: node
+  default_branch: master
+  stars: 293
+  primary_lang: Go
+- repo_id: fantom/fantom-foundation/opera-sfc
+  repo_url: https://github.com/Fantom-foundation/opera-sfc
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 15
 claims: []
 website_url: https://fantom.foundation
 github_org: Fantom-foundation

@@ -4,7 +4,34 @@ category: DeFi
 repositories:
 - repo_id: lido/lidofinance/core
   repo_url: https://github.com/lidofinance/core
-  role: other
+  role: contracts
+  default_branch: master
+  stars: 501
+  primary_lang: TypeScript
+- repo_id: lido/lidofinance/diffyscan
+  repo_url: https://github.com/lidofinance/diffyscan
+  role: contracts
+  primary_lang: Python
+  default_branch: main
+  stars: 145
+- repo_id: lido/lidofinance/lido-ethereum-sdk
+  repo_url: https://github.com/lidofinance/lido-ethereum-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: develop
+  stars: 60
+- repo_id: lido/lidofinance/reef-knot
+  repo_url: https://github.com/lidofinance/reef-knot
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: develop
+  stars: 20
+- repo_id: lido/lidofinance/dual-governance
+  repo_url: https://github.com/lidofinance/dual-governance
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 49
 claims: []
 website_url: https://lido.fi/
 github_org: lidofinance

@@ -1,0 +1,13 @@
+# universe core cohort: L2
+project_id: superseed
+name: Superseed
+category: L2
+website_url: https://superseed.xyz/
+repositories:
+- repo_id: superseed/ethereum-optimism/optimism
+  repo_url: https://github.com/ethereum-optimism/optimism
+  role: node
+  default_branch: develop
+  stars: 6496
+  primary_lang: Go
+claims: []

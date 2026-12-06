@@ -5,6 +5,15 @@ repositories:
 - repo_id: metis/metisprotocol/mvm
   repo_url: https://github.com/metisprotocol/mvm
   role: other
+  default_branch: develop
+  stars: 40
+  primary_lang: Go
+- repo_id: metis/metisprotocol/metis-sdk
+  repo_url: https://github.com/MetisProtocol/metis-sdk
+  role: sdk
+  primary_lang: Rust
+  default_branch: main
+  stars: 11
 claims: []
 website_url: https://www.metis.io
 docs_url: https://docs.metis.io

@@ -1,0 +1,25 @@
+# universe core cohort: Wallet_MPC
+project_id: zerion-wallet
+name: Zerion Wallet
+category: Wallet
+website_url: https://zerion.io
+repositories:
+- repo_id: zerion-wallet/zeriontech/zerion-wallet-extension
+  repo_url: https://github.com/zeriontech/zerion-wallet-extension
+  role: wallet
+  default_branch: main
+  stars: 87
+  primary_lang: TypeScript
+- repo_id: zerion-wallet/zeriontech/defi-sdk
+  repo_url: https://github.com/zeriontech/defi-sdk
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: router
+  stars: 842
+- repo_id: zerion-wallet/zeriontech/wdk-protocol-swidge-zerion
+  repo_url: https://github.com/zeriontech/wdk-protocol-swidge-zerion
+  role: bridge
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 0
+claims: []

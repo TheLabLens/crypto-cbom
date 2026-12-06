@@ -1,0 +1,18 @@
+# universe core cohort: Infra_Tooling
+project_id: figment
+name: Figment
+category: Infra
+repositories:
+- repo_id: figment/figment-networks/cosmos-omnibus
+  repo_url: https://github.com/figment-networks/cosmos-omnibus
+  role: other
+  default_branch: master
+  stars: 0
+  primary_lang: Shell
+- repo_id: figment/figment-networks/figment-eth2-depositor
+  repo_url: https://github.com/figment-networks/figment-eth2-depositor
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 3
+claims: []

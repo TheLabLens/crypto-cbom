@@ -1,0 +1,37 @@
+# universe core cohort: L1
+project_id: cosmoshub
+name: CosmosHub
+category: L1
+website_url: https://cosmos.network/
+repositories:
+- repo_id: cosmoshub/cosmos/gaia
+  repo_url: https://github.com/cosmos/gaia
+  role: node
+  default_branch: main
+  stars: 572
+  primary_lang: Go
+- repo_id: cosmoshub/cosmos/cosmos-sdk
+  repo_url: https://github.com/cosmos/cosmos-sdk
+  role: sdk
+  primary_lang: Go
+  default_branch: main
+  stars: 7093
+- repo_id: cosmoshub/cosmos/platform-relayer
+  repo_url: https://github.com/cosmos/platform-relayer
+  role: bridge
+  primary_lang: Go
+  default_branch: main
+  stars: 1
+- repo_id: cosmoshub/cosmos/iavl
+  repo_url: https://github.com/cosmos/iavl
+  role: crypto_core
+  primary_lang: Go
+  default_branch: master
+  stars: 446
+- repo_id: cosmoshub/cosmos/ics23
+  repo_url: https://github.com/cosmos/ics23
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: master
+  stars: 129
+claims: []

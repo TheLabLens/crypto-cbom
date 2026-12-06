@@ -4,7 +4,16 @@ category: Bridge
 repositories:
 - repo_id: stargate/stargate-protocol/stargate
   repo_url: https://github.com/stargate-protocol/stargate
-  role: other
+  role: contracts
+  default_branch: main
+  stars: 322
+  primary_lang: JavaScript
+- repo_id: stargate/stargate-protocol/stargate-v2
+  repo_url: https://github.com/stargate-protocol/stargate-v2
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 64
 claims: []
 website_url: https://stargate.vechain.org/
 docs_url: https://docs.stargate.finance/

@@ -1,0 +1,13 @@
+# universe core cohort: L2
+project_id: cronos-zkevm
+name: Cronos zkEVM
+category: L2
+website_url: https://cronos.org/zkevm
+repositories:
+- repo_id: cronos-zkevm/cronos-labs/cronos-zkevm
+  repo_url: https://github.com/cronos-labs/cronos-zkevm
+  role: crypto_core
+  default_branch: cronos-v31.3.0
+  stars: 9
+  primary_lang: Rust
+claims: []

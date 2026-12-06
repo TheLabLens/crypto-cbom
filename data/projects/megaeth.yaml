@@ -1,0 +1,24 @@
+# universe core cohort: L2
+project_id: megaeth
+name: MegaETH
+category: L2
+repositories:
+- repo_id: megaeth/megaeth-labs/mega-evm
+  repo_url: https://github.com/megaeth-labs/mega-evm
+  role: execution_client
+  default_branch: main
+  stars: 14
+  primary_lang: Rust
+- repo_id: megaeth/megaeth-labs/stateless-validator
+  repo_url: https://github.com/megaeth-labs/stateless-validator
+  role: node
+  primary_lang: Rust
+  default_branch: main
+  stars: 24
+- repo_id: megaeth/megaeth-labs/wallet-cli
+  repo_url: https://github.com/megaeth-labs/wallet-cli
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 3
+claims: []

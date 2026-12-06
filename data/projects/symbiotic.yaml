@@ -1,0 +1,25 @@
+# universe core cohort: DeFi_App
+project_id: symbiotic
+name: Symbiotic
+category: DeFi
+website_url: https://symbiotic.fi
+repositories:
+- repo_id: symbiotic/symbioticfi/core
+  repo_url: https://github.com/symbioticfi/core
+  role: contracts
+  default_branch: main
+  stars: 57
+  primary_lang: Solidity
+- repo_id: symbiotic/symbioticfi/relay-contracts
+  repo_url: https://github.com/symbioticfi/relay-contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 10
+- repo_id: symbiotic/symbioticfi/cosmos-relay-sdk
+  repo_url: https://github.com/symbioticfi/cosmos-relay-sdk
+  role: sdk
+  primary_lang: Go
+  default_branch: main
+  stars: 0
+claims: []

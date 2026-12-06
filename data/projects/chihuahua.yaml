@@ -1,0 +1,19 @@
+# universe core cohort: L1
+project_id: chihuahua
+name: Chihuahua
+category: L1
+website_url: https://chihuahua.wtf/
+repositories:
+- repo_id: chihuahua/chihuahuachain/chihuahua
+  repo_url: https://github.com/chihuahuachain/chihuahua
+  role: node
+  default_branch: main
+  stars: 34
+  primary_lang: Go
+- repo_id: chihuahua/chihuahuachain/huallet
+  repo_url: https://github.com/ChihuahuaChain/huallet
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 0
+claims: []

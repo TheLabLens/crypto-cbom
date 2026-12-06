@@ -5,6 +5,15 @@ repositories:
 - repo_id: pyth-network/pyth-network/pyth-crosschain
   repo_url: https://github.com/pyth-network/pyth-crosschain
   role: other
+  default_branch: main
+  stars: 253
+  primary_lang: TypeScript
+- repo_id: pyth-network/pyth-network/pyth-lazer-public
+  repo_url: https://github.com/pyth-network/pyth-lazer-public
+  role: sdk
+  primary_lang: Rust
+  default_branch: main
+  stars: 3
 claims: []
 website_url: https://pyth.network/
 github_org: pyth-network

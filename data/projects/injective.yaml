@@ -1,0 +1,18 @@
+# universe core cohort: L1
+project_id: injective
+name: Injective
+category: L1
+website_url: https://injective.com/
+repositories:
+- repo_id: injective/injectivefoundation/injective-core
+  repo_url: https://github.com/injectivefoundation/injective-core
+  role: other
+  default_branch: master
+  stars: 66
+- repo_id: injective/injectivelabs/injective-ts
+  repo_url: https://github.com/InjectiveLabs/injective-ts
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 156
+claims: []

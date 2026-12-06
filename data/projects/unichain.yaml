@@ -5,6 +5,15 @@ repositories:
 - repo_id: unichain/uniswap/unichain-node
   repo_url: https://github.com/uniswap/unichain-node
   role: other
+  default_branch: main
+  stars: 203
+  primary_lang: Shell
+- repo_id: unichain/uniswap/unichain-contracts
+  repo_url: https://github.com/Uniswap/unichain-contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 6
 claims: []
 website_url: https://unichain.org
 docs_url: https://docs.unichain.org/docs

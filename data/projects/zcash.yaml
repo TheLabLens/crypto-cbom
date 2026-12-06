@@ -4,6 +4,33 @@ category: L1
 repositories:
 - repo_id: zcash/zcash/zcash
   repo_url: https://github.com/zcash/zcash
-  role: other
+  role: node
+  default_branch: master
+  stars: 5504
+  primary_lang: C++
+- repo_id: zcash/zcash/halo2
+  repo_url: https://github.com/zcash/halo2
+  role: prover
+  primary_lang: Rust
+  default_branch: main
+  stars: 945
+- repo_id: zcash/zcash/librustzcash
+  repo_url: https://github.com/zcash/librustzcash
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: main
+  stars: 416
+- repo_id: zcash/zcash/zcash-android-wallet-sdk
+  repo_url: https://github.com/zcash/zcash-android-wallet-sdk
+  role: sdk
+  primary_lang: Kotlin
+  default_branch: main
+  stars: 26
+- repo_id: zcash/zcash/orchard
+  repo_url: https://github.com/zcash/orchard
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: main
+  stars: 81
 claims: []
 github_org: zcash

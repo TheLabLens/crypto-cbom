@@ -4,7 +4,16 @@ category: L2
 repositories:
 - repo_id: starknet/software-mansion/pathfinder
   repo_url: https://github.com/software-mansion/pathfinder
-  role: other
+  role: node
+  default_branch: main
+  stars: 660
+  primary_lang: Rust
+- repo_id: starknet/software-mansion/starknet.py
+  repo_url: https://github.com/software-mansion/starknet.py
+  role: sdk
+  primary_lang: Python
+  default_branch: development
+  stars: 276
 claims:
 - claim_id: starknet-sha-384-system-call
   algo_id: sha-384

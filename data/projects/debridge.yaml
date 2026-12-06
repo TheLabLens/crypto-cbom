@@ -4,7 +4,16 @@ category: Bridge
 repositories:
 - repo_id: debridge/debridge-finance/debridge-contracts-v1
   repo_url: https://github.com/debridge-finance/debridge-contracts-v1
-  role: other
+  role: contracts
+  default_branch: main
+  stars: 60
+  primary_lang: JavaScript
+- repo_id: debridge/debridge-finance/hardhat-debridge
+  repo_url: https://github.com/debridge-finance/hardhat-debridge
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 23
 claims: []
 website_url: https://app.debridge.com
 docs_url: https://docs.debridge.com

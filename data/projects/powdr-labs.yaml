@@ -1,0 +1,12 @@
+# universe core cohort: ZK_Privacy
+project_id: powdr-labs
+name: powdr labs
+category: ZK
+repositories:
+- repo_id: powdr-labs/powdr-labs/powdr
+  repo_url: https://github.com/powdr-labs/powdr
+  role: prover
+  default_branch: main
+  stars: 503
+  primary_lang: Rust
+claims: []

@@ -1,0 +1,37 @@
+# universe core cohort: ZK_Privacy
+project_id: zcash-via-near-intents
+name: Zcash via NEAR Intents
+category: ZK
+website_url: https://near-intents.org
+repositories:
+- repo_id: zcash-via-near-intents/chainapsis/vizor-wallet
+  repo_url: https://github.com/chainapsis/vizor-wallet
+  role: wallet
+  default_branch: main
+  stars: 49
+  primary_lang: Dart
+- repo_id: zcash-via-near-intents/defuse-protocol/defuse-frontend
+  repo_url: https://github.com/defuse-protocol/defuse-frontend
+  role: other
+  default_branch: main
+  stars: 26
+  primary_lang: TypeScript
+- repo_id: zcash-via-near-intents/near-one/btc-bridge
+  repo_url: https://github.com/near-one/btc-bridge
+  role: bridge
+  default_branch: omni-main
+  stars: 0
+  primary_lang: Rust
+- repo_id: zcash-via-near-intents/near-one/btc-light-client-contract
+  repo_url: https://github.com/near-one/btc-light-client-contract
+  role: contracts
+  default_branch: main
+  stars: 16
+  primary_lang: Rust
+- repo_id: zcash-via-near-intents/near/intents
+  repo_url: https://github.com/near/intents
+  role: contracts
+  default_branch: main
+  stars: 65
+  primary_lang: Rust
+claims: []

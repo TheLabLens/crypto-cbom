@@ -1,0 +1,18 @@
+# universe core cohort: L1
+project_id: qie
+name: QIE
+category: L1
+website_url: https://qie.digital
+repositories:
+- repo_id: qie/qieadmin/qie
+  repo_url: https://github.com/qieadmin/qie
+  role: other
+  default_branch: main
+  stars: 0
+- repo_id: qie/qieadmin/qie-lend-sdk
+  repo_url: https://github.com/qieadmin/qie-lend-sdk
+  role: sdk
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 0
+claims: []

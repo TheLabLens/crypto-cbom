@@ -4,7 +4,34 @@ category: L1
 repositories:
 - repo_id: near/near/nearcore
   repo_url: https://github.com/near/nearcore
-  role: other
+  role: node
+  default_branch: master
+  stars: 2624
+  primary_lang: Rust
+- repo_id: near/near/near-sdk-rs
+  repo_url: https://github.com/near/near-sdk-rs
+  role: sdk
+  primary_lang: Rust
+  default_branch: master
+  stars: 517
+- repo_id: near/near/core-contracts
+  repo_url: https://github.com/near/core-contracts
+  role: contracts
+  primary_lang: Rust
+  default_branch: master
+  stars: 347
+- repo_id: near/near/mpc
+  repo_url: https://github.com/near/mpc
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: main
+  stars: 50
+- repo_id: near/near/near-api-js
+  repo_url: https://github.com/near/near-api-js
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 428
 claims: []
 website_url: https://near.org/
 docs_url: https://docs.near.org/build/chain-abstraction/data-availability

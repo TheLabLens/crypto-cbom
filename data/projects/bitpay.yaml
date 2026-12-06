@@ -1,0 +1,30 @@
+# universe core cohort: Wallet_MPC
+project_id: bitpay
+name: BitPay
+category: Wallet
+repositories:
+- repo_id: bitpay/bitpay/wallet
+  repo_url: https://github.com/bitpay/wallet
+  role: wallet
+  default_branch: master
+  stars: 3946
+  primary_lang: TypeScript
+- repo_id: bitpay/bitpay/nodejs-bitpay-client
+  repo_url: https://github.com/bitpay/nodejs-bitpay-client
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: 8.1.x
+  stars: 54
+- repo_id: bitpay/bitpay/bitcore-node
+  repo_url: https://github.com/bitpay/bitcore-node
+  role: node
+  primary_lang: JavaScript
+  default_branch: master
+  stars: 350
+- repo_id: bitpay/bitpay/csharp-bitpay-client
+  repo_url: https://github.com/bitpay/csharp-bitpay-client
+  role: crypto_core
+  primary_lang: C#
+  default_branch: 6.0.x
+  stars: 30
+claims: []

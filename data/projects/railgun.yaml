@@ -4,7 +4,16 @@ category: ZK
 repositories:
 - repo_id: railgun/railgun-community/engine
   repo_url: https://github.com/railgun-community/engine
-  role: other
+  role: sdk
+  default_branch: main
+  stars: 19
+  primary_lang: TypeScript
+- repo_id: railgun/railgun-community/wallet
+  repo_url: https://github.com/Railgun-Community/wallet
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 123
 claims: []
 website_url: https://railgun.org
 github_org: Railgun-Community

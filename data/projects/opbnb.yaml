@@ -1,0 +1,18 @@
+# universe core cohort: L2
+project_id: opbnb
+name: opBNB
+category: L2
+repositories:
+- repo_id: opbnb/bnb-chain/opbnb
+  repo_url: https://github.com/bnb-chain/opbnb
+  role: node
+  default_branch: main
+  stars: 432
+  primary_lang: Go
+- repo_id: opbnb/bnb-chain/opbnb-bridge-bot
+  repo_url: https://github.com/bnb-chain/opbnb-bridge-bot
+  role: bridge
+  primary_lang: Go
+  default_branch: main
+  stars: 4
+claims: []

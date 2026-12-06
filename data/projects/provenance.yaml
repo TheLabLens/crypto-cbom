@@ -4,6 +4,21 @@ category: L1
 repositories:
 - repo_id: provenance/provenance-io/provenance
   repo_url: https://github.com/provenance-io/provenance
-  role: other
+  role: node
+  default_branch: main
+  stars: 123
+  primary_lang: Go
+- repo_id: provenance/provenance-io/provwasm
+  repo_url: https://github.com/provenance-io/provwasm
+  role: sdk
+  primary_lang: Rust
+  default_branch: main
+  stars: 30
+- repo_id: provenance/provenance-io/walletconnect-js
+  repo_url: https://github.com/provenance-io/walletconnect-js
+  role: wallet
+  primary_lang: TypeScript
+  default_branch: main
+  stars: 8
 claims: []
 github_org: provenance-io

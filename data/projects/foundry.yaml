@@ -1,0 +1,24 @@
+# universe core cohort: Infra_Tooling
+project_id: foundry
+name: Foundry
+category: Infra
+repositories:
+- repo_id: foundry/foundry-rs/foundry
+  repo_url: https://github.com/foundry-rs/foundry
+  role: sdk
+  default_branch: master
+  stars: 10799
+  primary_lang: Rust
+- repo_id: foundry/foundry-rs/forge-std
+  repo_url: https://github.com/foundry-rs/forge-std
+  role: sdk
+  primary_lang: Solidity
+  default_branch: master
+  stars: 1065
+- repo_id: foundry/foundry-rs/foundry-core
+  repo_url: https://github.com/foundry-rs/foundry-core
+  role: contracts
+  primary_lang: Rust
+  default_branch: main
+  stars: 22
+claims: []

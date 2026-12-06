@@ -4,7 +4,28 @@ category: L1
 repositories:
 - repo_id: hedera/hiero-ledger/hiero-consensus-node
   repo_url: https://github.com/hiero-ledger/hiero-consensus-node
-  role: other
+  role: consensus_client
+  default_branch: main
+  stars: 409
+  primary_lang: Java
+- repo_id: hedera/hiero-ledger/hiero-sdk-js
+  repo_url: https://github.com/hiero-ledger/hiero-sdk-js
+  role: sdk
+  primary_lang: JavaScript
+  default_branch: main
+  stars: 336
+- repo_id: hedera/hiero-ledger/hiero-cryptography
+  repo_url: https://github.com/hiero-ledger/hiero-cryptography
+  role: crypto_core
+  primary_lang: Java
+  default_branch: main
+  stars: 11
+- repo_id: hedera/hiero-ledger/hiero-contracts
+  repo_url: https://github.com/hiero-ledger/hiero-contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  stars: 4
 claims: []
 website_url: https://hedera.com
 github_org: hiero-ledger

@@ -4,7 +4,16 @@ category: L1
 repositories:
 - repo_id: evmos/evmos/evmos
   repo_url: https://github.com/evmos/evmos
-  role: other
+  role: node
+  default_branch: main
+  stars: 1677
+  primary_lang: Go
+- repo_id: evmos/evmos/os
+  repo_url: https://github.com/evmos/os
+  role: sdk
+  primary_lang: Go
+  default_branch: main
+  stars: 18
 claims: []
 website_url: https://evmos.org
 github_org: evmos

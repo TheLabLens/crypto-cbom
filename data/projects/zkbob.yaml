@@ -1,0 +1,13 @@
+# universe core cohort: ZK_Privacy
+project_id: zkbob
+name: zkBob
+category: ZK
+website_url: https://app.zkbob.com
+repositories:
+- repo_id: zkbob/zkbob/zkbob-contracts
+  repo_url: https://github.com/zkbob/zkbob-contracts
+  role: contracts
+  default_branch: master
+  stars: 74
+  primary_lang: Solidity
+claims: []

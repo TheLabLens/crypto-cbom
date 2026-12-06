@@ -4,7 +4,28 @@ category: L1
 repositories:
 - repo_id: solana/anza-xyz/agave
   repo_url: https://github.com/anza-xyz/agave
-  role: other
+  role: node
+  default_branch: master
+  stars: 2011
+  primary_lang: Rust
+- repo_id: solana/anza-xyz/wallet-standard
+  repo_url: https://github.com/anza-xyz/wallet-standard
+  role: sdk
+  primary_lang: TypeScript
+  default_branch: master
+  stars: 138
+- repo_id: solana/anza-xyz/cryptography
+  repo_url: https://github.com/anza-xyz/cryptography
+  role: crypto_core
+  primary_lang: Rust
+  default_branch: master
+  stars: 7
+- repo_id: solana/anza-xyz/solana-sdk
+  repo_url: https://github.com/anza-xyz/solana-sdk
+  role: sdk
+  primary_lang: Rust
+  default_branch: master
+  stars: 269
 claims:
 - claim_id: solana-blake3-system-call
   algo_id: blake3

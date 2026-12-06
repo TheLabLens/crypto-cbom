@@ -4,7 +4,22 @@ category: L2
 repositories:
 - repo_id: polygon/0xpolygon/bor
   repo_url: https://github.com/0xpolygon/bor
-  role: other
+  role: execution_client
+  default_branch: develop
+  stars: 1106
+  primary_lang: Go
+- repo_id: polygon/0xpolygon/heimdall-v2
+  repo_url: https://github.com/0xPolygon/heimdall-v2
+  role: consensus_client
+  primary_lang: Go
+  default_branch: develop
+  stars: 42
+- repo_id: polygon/0xpolygon/genesis-contracts
+  repo_url: https://github.com/0xPolygon/genesis-contracts
+  role: contracts
+  primary_lang: Solidity
+  default_branch: master
+  stars: 50
 claims: []
 website_url: https://polygon.technology/
 docs_url: https://docs.polygon.technology/pos/

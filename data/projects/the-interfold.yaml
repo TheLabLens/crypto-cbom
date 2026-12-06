@@ -1,0 +1,25 @@
+# universe core cohort: ZK_Privacy
+project_id: the-interfold
+name: The Interfold
+category: ZK
+website_url: https://www.theinterfold.com/
+repositories:
+- repo_id: the-interfold/theinterfold/crisp
+  repo_url: https://github.com/theinterfold/crisp
+  role: prover
+  default_branch: main
+  stars: 3
+  primary_lang: Rust
+- repo_id: the-interfold/theinterfold/interfold
+  repo_url: https://github.com/theinterfold/interfold
+  role: prover
+  default_branch: main
+  stars: 88
+  primary_lang: Rust
+- repo_id: the-interfold/theinterfold/the-interfold-governance
+  repo_url: https://github.com/theinterfold/the-interfold-governance
+  role: contracts
+  default_branch: main
+  stars: 1
+  primary_lang: TypeScript
+claims: []
