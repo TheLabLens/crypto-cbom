@@ -11,6 +11,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -28,7 +30,8 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci && npm run build
         working-directory: web
-      - uses: actions/upload-pages-artifact@v5
+      - id: upload
+        uses: actions/upload-pages-artifact@v5
         with:
           path: web/dist
   deploy:
@@ -43,4 +46,34 @@ jobs:
     steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v5
+        # deploy-pages v5.0.1 still loads Node's deprecated punycode module.
+        # Use the Pages deployment API with the artifact from this build.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        shell: bash
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/pages/deployments"
+          oidc=$(curl --fail --silent --show-error --retry 3 \
+            -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -er .value)
+          echo "::add-mask::$oidc"
+          deployment=$(gh api "$endpoint" -F artifact_id="$ARTIFACT_ID" \
+            -f pages_build_version="$GITHUB_SHA" -f oidc_token="$oidc")
+          status_url=$(jq -er .status_url <<< "$deployment")
+          echo "page_url=$(jq -er .page_url <<< "$deployment")" >> "$GITHUB_OUTPUT"
+
+          trap 'gh api -X POST "$status_url/cancel" --silent || true' EXIT
+          for attempt in {1..120}; do
+            if status=$(gh api "$status_url" --jq .status); then
+              echo "Pages deployment: $status"
+              case "$status" in
+                succeed) trap - EXIT; exit 0 ;;
+                deployment_failed|deployment_content_failed|deployment_cancelled|deployment_lost)
+                  trap - EXIT; exit 1 ;;
+              esac
+            fi
+            sleep 5
+          done
+          echo "::error::Timed out waiting for Pages deployment"
+          exit 1
