@@ -141,6 +141,8 @@ def compile_catalogue(db, data_dir=DATA):
             parts = (i,)
             require(lib["pkg_ecosystem"] == path.stem, "pkg_ecosystem", "must match filename")
             mappings = lib.pop("mappings")
+            if len({row["algo_id"] for row in mappings}) > 1:
+                require(lib.get("is_multi_algo") == 1, "is_multi_algo", "required for libraries mapped to multiple algorithms")
             insert(db, "crypto_libs", lib, path, marks, parts)
             for j, row in enumerate(mappings):
                 parts = (i, "mappings", j)

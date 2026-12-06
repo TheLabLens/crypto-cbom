@@ -1,1392 +1,17 @@
 ranking: distinct projects descending, then repository count descending, then PURL
-total_unmapped_candidates: 377
-count: 150
+total_unmapped_candidates: 149
+count: 149
 candidates:
-- package_purl: pkg:npm/uncrypto
-  project_count: 48
-  repo_count: 53
-  manifest_occurrences: 61
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/aave/aave-sdk
-  - https://github.com/across-protocol/toolkit
-  - https://github.com/alchemyplatform/aa-sdk
-- package_purl: pkg:npm/crypto-random-string
-  project_count: 47
-  repo_count: 60
-  manifest_occurrences: 72
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/0xbow-io/privacy-pools-core
-  - https://github.com/algorand/js-algorand-sdk
-  - https://github.com/ambiretech/extension
-- package_purl: pkg:npm/iron-webcrypto
-  project_count: 47
-  repo_count: 52
-  manifest_occurrences: 60
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/aave/aave-sdk
-  - https://github.com/across-protocol/toolkit
-  - https://github.com/alchemyplatform/aa-sdk
-- package_purl: pkg:npm/ethereumjs-wallet
-  project_count: 46
-  repo_count: 51
-  manifest_occurrences: 83
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/altheafoundation/althea-l1
-  - https://github.com/ambiretech/wallet
-  - https://github.com/aptos-labs/aptos-core
-- package_purl: pkg:cargo/sct
-  project_count: 33
-  repo_count: 45
-  manifest_occurrences: 69
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/aptos-labs/aptos-core
-  - https://github.com/base/base
-  - https://github.com/bnb-chain/reth-bsc
-- package_purl: pkg:golang/github.com/davidlazar/go-crypto
-  project_count: 28
-  repo_count: 32
-  manifest_occurrences: 113
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/algorand/go-algorand
-  - https://github.com/berachain/beacon-kit
-  - https://github.com/bnb-chain/bsc
-- package_purl: pkg:golang/github.com/gliderlabs/ssh
-  project_count: 22
-  repo_count: 23
-  manifest_occurrences: 31
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/0xpolygon/zkevm-bridge-service
-  - https://github.com/0xpolygon/zkevm-node
-  - https://github.com/0xsequence/identity-instrument
-- package_purl: pkg:cargo/p3-merkle-tree
-  project_count: 15
-  repo_count: 12
-  manifest_occurrences: 20
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/anza-xyz/cryptography
-  - https://github.com/base/base
-  - https://github.com/celestiaorg/celestia-zkevm
-- package_purl: pkg:npm/wasmcurves
-  project_count: 12
-  repo_count: 18
-  manifest_occurrences: 22
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/0xbow-io/privacy-pools-core
-  - https://github.com/ambiretech/extension
-  - https://github.com/aptos-labs/keyless-zk-proofs
-- package_purl: pkg:cargo/sp1-curves
-  project_count: 12
-  repo_count: 9
-  manifest_occurrences: 15
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/base/base
-  - https://github.com/celestiaorg/celestia-zkevm
-  - https://github.com/composablefi/sp1-tendermint
-- package_purl: pkg:cargo/sp1-recursion-gnark-ffi
-  project_count: 12
-  repo_count: 8
-  manifest_occurrences: 9
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/base/base
-  - https://github.com/celestiaorg/celestia-zkevm
-  - https://github.com/composablefi/sp1-tendermint
-- package_purl: pkg:npm/hashery
-  project_count: 11
-  repo_count: 12
-  manifest_occurrences: 13
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/across-protocol/contracts
-  - https://github.com/bitpay/nodejs-bitpay-client
-  - https://github.com/bob-collective/bob
-- package_purl: pkg:npm/points-on-curve
-  project_count: 11
-  repo_count: 12
-  manifest_occurrences: 13
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/0xbow-io/privacy-pools-core
-  - https://github.com/arbitrumfoundation/docs
-  - https://github.com/bob-collective/bob
-- package_purl: pkg:npm/%40walletconnect/crypto
-  project_count: 10
-  repo_count: 10
-  manifest_occurrences: 17
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/ambiretech/wallet
-  - https://github.com/bitpay/wallet
-  - https://github.com/exodusmovement/wallet-aggregator-sdk
-- package_purl: pkg:cargo/slop-keccak-air
-  project_count: 10
-  repo_count: 6
-  manifest_occurrences: 6
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/base/base
-  - https://github.com/celestiaorg/celestia-zkevm
-  - https://github.com/ethereum-optimism/optimism
-- package_purl: pkg:npm/dag-jose
-  project_count: 9
-  repo_count: 10
-  manifest_occurrences: 16
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/butternetwork/butter-router-contracts
-  - https://github.com/ceramicnetwork/js-ceramic
-  - https://github.com/ceramicnetwork/rust-ceramic
-- package_purl: pkg:golang/github.com/coinbase/kryptology
-  project_count: 9
-  repo_count: 9
-  manifest_occurrences: 9
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/altheafoundation/althea-l1
-  - https://github.com/axelarnetwork/axelar-core
-  - https://github.com/cosmos/gaia
-- package_purl: pkg:cargo/solana-curve25519
-  project_count: 8
-  repo_count: 12
-  manifest_occurrences: 18
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/across-protocol/contracts
-  - https://github.com/anza-xyz/agave
-  - https://github.com/anza-xyz/cryptography
-- package_purl: pkg:npm/ed2curve
-  project_count: 8
-  repo_count: 9
-  manifest_occurrences: 9
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/ambiretech/wallet
-  - https://github.com/ceramicnetwork/rust-ceramic
-  - https://github.com/composablefi/composable-ibc
-- package_purl: pkg:npm/%40walletconnect/iso-crypto
-  project_count: 8
-  repo_count: 8
-  manifest_occurrences: 17
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/ambiretech/wallet
-  - https://github.com/bitpay/wallet
-  - https://github.com/exodusmovement/wallet-aggregator-sdk
-- package_purl: pkg:npm/%40trezor/crypto-utils
-  project_count: 7
-  repo_count: 9
-  manifest_occurrences: 10
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/ambiretech/extension
-  - https://github.com/injectivelabs/injective-ts
-  - https://github.com/metamask/metamask-extension
-- package_purl: pkg:golang/github.com/decred/dcrd/dcrec/secp256k1/v2
-  project_count: 7
-  repo_count: 7
-  manifest_occurrences: 14
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/archway-network/archway
-  - https://github.com/kava-labs/kava
-  - https://github.com/mantra-chain/mantrachain
-- package_purl: pkg:npm/bip32-path
-  project_count: 7
-  repo_count: 7
-  manifest_occurrences: 8
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/ava-labs/avalanche-wallet-sdk
-  - https://github.com/babylonlabs-io/babylon-toolkit
-  - https://github.com/bandprotocol/bandchain.js
-- package_purl: pkg:golang/gopkg.in/square/go-jose.v2
-  project_count: 7
-  repo_count: 4
-  manifest_occurrences: 5
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/anyswap/crosschain-router
-  - https://github.com/offchainlabs/nitro
-  - https://github.com/status-im/status-go
-- package_purl: pkg:cargo/substrate-bip39
-  project_count: 6
-  repo_count: 9
-  manifest_occurrences: 11
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/composablefi/composable-ibc
-  - https://github.com/consenlabs/imkey-core
-  - https://github.com/consenlabs/token-core-monorepo
-- package_purl: pkg:cargo/solana-ed25519-program
-  project_count: 6
-  repo_count: 8
-  manifest_occurrences: 15
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/anza-xyz/agave
-  - https://github.com/composablefi/mantis-sdk
-  - https://github.com/hyperlane-xyz/hyperlane-monorepo
-- package_purl: pkg:cargo/solana-secp256k1-program
-  project_count: 6
-  repo_count: 8
-  manifest_occurrences: 15
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/anza-xyz/agave
-  - https://github.com/composablefi/mantis-sdk
-  - https://github.com/hyperlane-xyz/hyperlane-monorepo
-- package_purl: pkg:cargo/solana-secp256r1-program
-  project_count: 6
-  repo_count: 8
-  manifest_occurrences: 15
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/anza-xyz/agave
-  - https://github.com/composablefi/mantis-sdk
-  - https://github.com/hyperlane-xyz/hyperlane-monorepo
-- package_purl: pkg:npm/ecurve
-  project_count: 6
-  repo_count: 8
-  manifest_occurrences: 8
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/ambiretech/extension
-  - https://github.com/ambiretech/wallet
-  - https://github.com/bitpay/wallet
-- package_purl: pkg:npm/sodium-native
-  project_count: 6
-  repo_count: 8
-  manifest_occurrences: 9
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/metamask/metamask-extension
-  - https://github.com/metamask/metamask-mobile
-  - https://github.com/rabbyhub/rabby
-- package_purl: pkg:cargo/const-crypto
-  project_count: 6
-  repo_count: 7
-  manifest_occurrences: 11
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/across-protocol/contracts
-  - https://github.com/lightprotocol/light-sdks
-  - https://github.com/paritytech/polkadot-sdk
-- package_purl: pkg:golang/github.com/tyler-smith/go-bip32
-  project_count: 6
-  repo_count: 6
-  manifest_occurrences: 12
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/archway-network/archway
-  - https://github.com/kava-labs/kava
-  - https://github.com/mantra-chain/mantrachain
-- package_purl: pkg:npm/react-native-quick-crypto
-  project_count: 6
-  repo_count: 6
-  manifest_occurrences: 14
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/ambiretech/extension
-  - https://github.com/burnt-labs/xion.js
-  - https://github.com/metamask/metamask-mobile
-- package_purl: pkg:cargo/near-crypto
-  project_count: 5
-  repo_count: 10
-  manifest_occurrences: 26
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/composablefi/composable-ibc
-  - https://github.com/near-one/btc-bridge
-  - https://github.com/near-one/btc-light-client-contract
-- package_purl: pkg:cargo/sp-application-crypto
-  project_count: 5
-  repo_count: 8
-  manifest_occurrences: 10
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/composablefi/composable-ibc
-  - https://github.com/consenlabs/imkey-core
-  - https://github.com/consenlabs/token-core-monorepo
-- package_purl: pkg:npm/%40ledgerhq/cryptoassets-evm-signatures
-  project_count: 5
-  repo_count: 7
-  manifest_occurrences: 8
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/celo-org/developer-tooling
-  - https://github.com/floating/frame
-  - https://github.com/injectivelabs/injective-ts
-- package_purl: pkg:npm/%40types/ed2curve
-  project_count: 5
-  repo_count: 6
-  manifest_occurrences: 6
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/ambiretech/wallet
-  - https://github.com/crypto-org-chain/ethermint
-  - https://github.com/debridge-finance/debridge-contracts-v1
-- package_purl: pkg:golang/github.com/agl/ed25519
-  project_count: 5
-  repo_count: 5
-  manifest_occurrences: 16
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/base/withdrawer
-  - https://github.com/dymensionxyz/dymension
-  - https://github.com/hemilabs/heminetwork
-- package_purl: pkg:golang/github.com/libp2p/go-openssl
-  project_count: 5
-  repo_count: 5
-  manifest_occurrences: 9
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/bnb-chain/opbnb
-  - https://github.com/filecoin-project/venus
-  - https://github.com/livepeer/go-livepeer
-- package_purl: pkg:npm/%40turnkey/crypto
-  project_count: 5
-  repo_count: 5
-  manifest_occurrences: 5
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/burnt-labs/xion.js
-  - https://github.com/dydxprotocol/v4-chain
-  - https://github.com/hyperlane-xyz/hyperlane-monorepo
-- package_purl: pkg:golang/github.com/hashicorp/vault/api
-  project_count: 5
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/anyswap/crosschain-router
-  - https://github.com/offchainlabs/nitro
-- package_purl: pkg:cargo/orchard
-  project_count: 4
-  repo_count: 6
-  manifest_occurrences: 20
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/near-one/btc-bridge
-  - https://github.com/piratenetwork/pirate
-  - https://github.com/tezos/tezos-mirror
-- package_purl: pkg:golang/github.com/gxed/hashland/keccakpg
-  project_count: 4
-  repo_count: 6
-  manifest_occurrences: 8
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/bnb-chain/opbnb
-  - https://github.com/filecoin-project/lassie
-  - https://github.com/filecoin-project/lotus
-- package_purl: pkg:cargo/zcash_primitives
-  project_count: 4
-  repo_count: 5
-  manifest_occurrences: 12
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/near-one/btc-bridge
-  - https://github.com/piratenetwork/pirate
-  - https://github.com/tezos/tezos-mirror
-- package_purl: pkg:golang/golang.org/x/crypto/openpgp
-  project_count: 4
-  repo_count: 5
-  manifest_occurrences: 40
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/cosmos/cosmos-sdk
-  - https://github.com/cosmos/gaia
-  - https://github.com/crypto-org-chain/ethermint
-- package_purl: pkg:cargo/starknet-curve
-  project_count: 4
-  repo_count: 4
-  manifest_occurrences: 6
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/1inch/wallet-core
-  - https://github.com/hyperlane-xyz/hyperlane-monorepo
-  - https://github.com/software-mansion/pathfinder
-- package_purl: pkg:golang/github.com/tjfoc/gmsm
-  project_count: 4
-  repo_count: 4
-  manifest_occurrences: 4
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/bnb-chain/bsc
-  - https://github.com/bnb-chain/opbnb
-  - https://github.com/boringdao/boringdao-bridge
-- package_purl: pkg:npm/%40visx/curve
-  project_count: 4
-  repo_count: 4
-  manifest_occurrences: 4
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/babylonlabs-io/babylon-toolkit
-  - https://github.com/consensys/linea-monorepo
-  - https://github.com/hyperlane-xyz/hyperlane-monorepo
-- package_purl: pkg:npm/asmcrypto.js
-  project_count: 4
-  repo_count: 4
-  manifest_occurrences: 5
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/butternetwork/butter-router-contracts
-  - https://github.com/ton-blockchain/token-bridge
-  - https://github.com/vechain/sync2
-- package_purl: pkg:npm/ed25519-hd-key
-  project_count: 4
-  repo_count: 4
-  manifest_occurrences: 5
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/plumenetwork/nest-protocol
-  - https://github.com/stargate-protocol/stargate-v2
-  - https://github.com/xp-network/bridge-interface
-- package_purl: pkg:npm/expo-crypto
-  project_count: 4
-  repo_count: 4
-  manifest_occurrences: 6
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/daimo-eth/daimo
-  - https://github.com/limechain/hashport-contracts
-  - https://github.com/metamask/metamask-mobile
-- package_purl: pkg:npm/md5-file
-  project_count: 4
-  repo_count: 4
-  manifest_occurrences: 4
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/bitpay/wallet
-  - https://github.com/daimo-eth/daimo
-  - https://github.com/ton-blockchain/token-bridge
-- package_purl: pkg:npm/react-native-aes-crypto
-  project_count: 4
-  repo_count: 4
-  manifest_occurrences: 7
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/haqq-network/haqq-wallet
-  - https://github.com/metamask/metamask-mobile
-  - https://github.com/rabbyhub/rabby-mobile
-- package_purl: pkg:npm/react-native-crypto
-  project_count: 4
-  repo_count: 4
-  manifest_occurrences: 6
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/haqq-network/haqq-wallet
-  - https://github.com/metamask/metamask-mobile
-  - https://github.com/rabbyhub/rabby-mobile
-- package_purl: pkg:cargo/chacha
-  project_count: 3
-  repo_count: 4
-  manifest_occurrences: 4
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/gasp-xyz/gasp-monorepo
-  - https://github.com/manta-network/manta
-  - https://github.com/paritytech/parity-bridges-common
-- package_purl: pkg:cargo/parity-secp256k1
-  project_count: 3
-  repo_count: 4
-  manifest_occurrences: 16
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/near/core-contracts
-  - https://github.com/near/nearcore
-  - https://github.com/pyth-network/pyth-crosschain
-- package_purl: pkg:golang/github.com/ingonyama-zk/icicle-gnark/v3
-  project_count: 3
-  repo_count: 4
-  manifest_occurrences: 10
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/burnt-labs/xion
-  - https://github.com/consensys/gnark
-  - https://github.com/lightprotocol/groth16-solana
-- package_purl: pkg:golang/github.com/spacemonkeygo/openssl
-  project_count: 3
-  repo_count: 4
-  manifest_occurrences: 7
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/bnb-chain/opbnb
-  - https://github.com/filecoin-project/lotus
-  - https://github.com/filecoin-project/venus
-- package_purl: pkg:npm/%40nomicfoundation/ethereumjs-verkle
-  project_count: 3
-  repo_count: 4
-  manifest_occurrences: 5
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/bnb-chain/opbnb
-  - https://github.com/evmos/evmos
-  - https://github.com/evmos/os
-- package_purl: pkg:npm/%40particle-network/crypto
-  project_count: 3
-  repo_count: 4
-  manifest_occurrences: 4
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/metamask/metamask-extension
-  - https://github.com/metamask/metamask-mobile
-  - https://github.com/pokt-network/xpokt-bridge
-- package_purl: pkg:npm/%40zk-kit/poseidon-cipher
-  project_count: 3
-  repo_count: 4
-  manifest_occurrences: 5
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/0xbow-io/privacy-pools-core
-  - https://github.com/ambiretech/extension
-  - https://github.com/cloakedxyz/clkd-privacy-pools
-- package_purl: pkg:cargo/ark-ed-on-bls12-377
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 5
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/gasp-xyz/gasp-monorepo
-  - https://github.com/manta-network/manta
-  - https://github.com/paritytech/polkadot-sdk
-- package_purl: pkg:cargo/ark-ed-on-bls12-377-ext
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 5
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/gasp-xyz/gasp-monorepo
-  - https://github.com/manta-network/manta
-  - https://github.com/paritytech/polkadot-sdk
-- package_purl: pkg:cargo/celestia-proto
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/celestiaorg/celestia-zkevm
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/zksync-era
-- package_purl: pkg:cargo/celestia-types
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 8
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/celestiaorg/celestia-zkevm
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/zksync-era
-- package_purl: pkg:cargo/cpuid-bool
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/consenlabs/imkey-core
-  - https://github.com/entropy-foundation/supra-client
-  - https://github.com/near/core-contracts
-- package_purl: pkg:cargo/p3-monty-31
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 4
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/anza-xyz/cryptography
-  - https://github.com/scroll-tech/ceno
-  - https://github.com/theinterfold/interfold
-- package_purl: pkg:cargo/rust-bls-bn254
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 5
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/layr-labs/eigensdk-rs
-  - https://github.com/matter-labs/zksync-era
-- package_purl: pkg:cargo/ssz_types
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 18
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/flashbots/rbuilder
-  - https://github.com/noble-assets/ism-evm
-  - https://github.com/sigp/lighthouse
-- package_purl: pkg:cargo/zcash_history
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 8
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/piratenetwork/pirate
-  - https://github.com/tezos/tezos-mirror
-  - https://github.com/zcash/zcash
-- package_purl: pkg:github/arnaucube/poseidon-ark
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: github
-  language: 未从清单判定
-  example_repos:
-  - https://github.com/aptos-labs/aptos-core
-  - https://github.com/entropy-foundation/aptos-core
-  - https://github.com/mystenlabs/fastcrypto
-- package_purl: pkg:golang/github.com/tendermint/crypto
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 10
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/anyswap/crosschain-router
-  - https://github.com/sei-protocol/sei-chain
-  - https://github.com/wormhole-foundation/wormhole
-- package_purl: pkg:npm/%40cspell/dict-cryptocurrencies
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/matter-labs/zksync-wallet-vue
-  - https://github.com/noir-lang/noir
-  - https://github.com/nomicfoundation/hardhat
-- package_purl: pkg:npm/%40hashgraph/cryptography
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/hiero-ledger/hiero-contracts
-  - https://github.com/limechain/hashport-contracts
-  - https://github.com/xp-network/bridge-interface
-- package_purl: pkg:npm/apache-md5
-  project_count: 3
-  repo_count: 3
-  manifest_occurrences: 4
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/fraxfinance/fraxtal-contracts
-  - https://github.com/injectivelabs/injective-ts
-  - https://github.com/nomicfoundation/hardhat
-- package_purl: pkg:cargo/fuel-core
-  project_count: 2
-  repo_count: 4
-  manifest_occurrences: 4
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/fuellabs/fuel-bridge
-  - https://github.com/fuellabs/fuel-core
-  - https://github.com/fuellabs/fuels-rs
-- package_purl: pkg:cargo/fuel-core-chain-config
-  project_count: 2
-  repo_count: 4
-  manifest_occurrences: 5
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/fuellabs/fuel-bridge
-  - https://github.com/fuellabs/fuel-core
-  - https://github.com/fuellabs/fuels-rs
-- package_purl: pkg:cargo/fuel-core-client
-  project_count: 2
-  repo_count: 4
-  manifest_occurrences: 8
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/fuellabs/fuel-bridge
-  - https://github.com/fuellabs/fuel-core
-  - https://github.com/fuellabs/fuels-rs
-- package_purl: pkg:cargo/ic-certification
-  project_count: 2
-  repo_count: 4
-  manifest_occurrences: 14
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/dfinity/ic
-  - https://github.com/dfinity/oisy-wallet
-  - https://github.com/dfinity/vetkeys
-- package_purl: pkg:cargo/near-crypto-hash
-  project_count: 2
-  repo_count: 4
-  manifest_occurrences: 7
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/near-one/btc-bridge
-  - https://github.com/near-one/btc-light-client-contract
-  - https://github.com/near/intents
-- package_purl: pkg:cargo/blake2_ce
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 6
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/anvil-zksync
-  - https://github.com/matter-labs/zksync-era
-- package_purl: pkg:cargo/fuel-core-database
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/fuellabs/fuel-bridge
-  - https://github.com/fuellabs/fuel-core
-  - https://github.com/pyth-network/pyth-crosschain
-- package_purl: pkg:cargo/fuel-core-metrics
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/fuellabs/fuel-bridge
-  - https://github.com/fuellabs/fuel-core
-  - https://github.com/pyth-network/pyth-crosschain
-- package_purl: pkg:cargo/fuel-core-p2p
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/fuellabs/fuel-bridge
-  - https://github.com/fuellabs/fuel-core
-  - https://github.com/pyth-network/pyth-crosschain
-- package_purl: pkg:cargo/fuel-core-storage
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/fuellabs/fuel-bridge
-  - https://github.com/fuellabs/fuel-core
-  - https://github.com/pyth-network/pyth-crosschain
-- package_purl: pkg:cargo/fuel-core-txpool
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/fuellabs/fuel-bridge
-  - https://github.com/fuellabs/fuel-core
-  - https://github.com/pyth-network/pyth-crosschain
-- package_purl: pkg:cargo/sha2_ce
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 6
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/anvil-zksync
-  - https://github.com/matter-labs/zksync-era
-- package_purl: pkg:cargo/solana-bls12-381-syscall
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 7
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/anza-xyz/agave
-  - https://github.com/anza-xyz/solana-sdk
-  - https://github.com/pyth-network/pyth-lazer-public
-- package_purl: pkg:cargo/solar-compiler
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 14
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/foundry-rs/foundry
-  - https://github.com/foundry-rs/foundry-core
-  - https://github.com/scroll-tech/rollup-node
-- package_purl: pkg:cargo/ssi-crypto
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/ceramicnetwork/rust-ceramic
-  - https://github.com/spruceid/opencred-dc-api
-  - https://github.com/spruceid/sprucekit-mobile
-- package_purl: pkg:cargo/tor-hscrypto
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/piratenetwork/stashi-wallet
-  - https://github.com/zcash/librustzcash
-  - https://github.com/zcash/zcash-android-wallet-sdk
-- package_purl: pkg:cargo/tor-llcrypto
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 4
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/piratenetwork/stashi-wallet
-  - https://github.com/zcash/librustzcash
-  - https://github.com/zcash/zcash-android-wallet-sdk
-- package_purl: pkg:cargo/zksync_pairing
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 6
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/anvil-zksync
-  - https://github.com/matter-labs/era-contracts
-- package_purl: pkg:github/mystenlabs/fastcrypto
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 57
-  ecosystem: github
-  language: 未从清单判定
-  example_repos:
-  - https://github.com/iotaledger/iota-rust-sdk
-  - https://github.com/mystenlabs/sui
-  - https://github.com/mystenlabs/ts-sdks
-- package_purl: pkg:golang/github.com/drand/kyber
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 8
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/filecoin-project/lotus
-  - https://github.com/filecoin-project/venus
-  - https://github.com/ssvlabs/ssv-dkg
-- package_purl: pkg:golang/github.com/libp2p/go-libp2p-crypto
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 6
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/filecoin-project/lotus
-  - https://github.com/filecoin-project/venus
-  - https://github.com/threshold-network/keep-core
-- package_purl: pkg:npm/%40fuel-ts/crypto
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 3
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/fuellabs/fuel-bridge
-  - https://github.com/fuellabs/fuels-wallet
-  - https://github.com/pyth-network/pyth-crosschain
-- package_purl: pkg:npm/%40railgun-community/curve25519-scalarmult-wasm
-  project_count: 2
-  repo_count: 3
-  manifest_occurrences: 4
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/cloakedxyz/clkd-puddle
-  - https://github.com/railgun-community/engine
-  - https://github.com/railgun-community/wallet
-- package_purl: pkg:cargo/blake2b-ref
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 6
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/1inch/wallet-core
-  - https://github.com/trustwallet/wallet-core
-- package_purl: pkg:cargo/celestia-tendermint
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/zksync-era
-- package_purl: pkg:cargo/celestia-tendermint-proto
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/zksync-era
-- package_purl: pkg:cargo/curve25519-dalek-fiat
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 4
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/iotaledger/iota
-  - https://github.com/mystenlabs/sui
-- package_purl: pkg:cargo/did-method-key
+- package_purl: pkg:npm/scrypt.js
   project_count: 2
   repo_count: 2
   manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/ceramicnetwork/rust-ceramic
-  - https://github.com/spruceid/opencred-dc-api
-- package_purl: pkg:cargo/ed25519-dalek-fiat
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 4
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/iotaledger/iota
-  - https://github.com/mystenlabs/sui
-- package_purl: pkg:cargo/eigen-crypto-bls
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/zksync-era
-- package_purl: pkg:cargo/eigen-crypto-bn254
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/zksync-era
-- package_purl: pkg:cargo/elliptic-curve-tools
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/dashpay/platform
-  - https://github.com/hoprnet/hoprnet
-- package_purl: pkg:cargo/franklin-crypto
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/era-contracts
-- package_purl: pkg:cargo/halo2curves-axiom
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/scroll-tech/ceno
-  - https://github.com/theinterfold/interfold
-- package_purl: pkg:cargo/p3-bn254
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/scroll-tech/ceno
-  - https://github.com/theinterfold/interfold
-- package_purl: pkg:cargo/p3-keccak
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/anza-xyz/cryptography
-  - https://github.com/composablefi/sp1-tendermint
-- package_purl: pkg:cargo/p3-poseidon2-air
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/scroll-tech/ceno
-  - https://github.com/theinterfold/interfold
-- package_purl: pkg:cargo/pairing_ce
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 6
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/0xeigenlabs/eigen-zkvm
-  - https://github.com/zokrates/zokrates
-- package_purl: pkg:cargo/phc
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/gemwalletcom/wallet
-  - https://github.com/hoprnet/hoprnet
-- package_purl: pkg:cargo/rescue_poseidon
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 3
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/era-contracts
-- package_purl: pkg:cargo/rust-argon2
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/near/core-contracts
-  - https://github.com/pyth-network/pyth-crosschain
-- package_purl: pkg:cargo/rust-kzg-bn254-primitives
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/zksync-era
-- package_purl: pkg:cargo/rust-kzg-bn254-prover
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/zksync-era
-- package_purl: pkg:cargo/solar-ast
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/nomicfoundation/edr
-  - https://github.com/scroll-tech/rollup-node
-- package_purl: pkg:cargo/solar-config
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/nomicfoundation/edr
-  - https://github.com/scroll-tech/rollup-node
-- package_purl: pkg:cargo/solar-data-structures
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/nomicfoundation/edr
-  - https://github.com/scroll-tech/rollup-node
-- package_purl: pkg:cargo/solar-interface
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/nomicfoundation/edr
-  - https://github.com/scroll-tech/rollup-node
-- package_purl: pkg:cargo/solar-macros
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/nomicfoundation/edr
-  - https://github.com/scroll-tech/rollup-node
-- package_purl: pkg:cargo/solar-parse
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/nomicfoundation/edr
-  - https://github.com/scroll-tech/rollup-node
-- package_purl: pkg:cargo/solar-sema
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/nomicfoundation/edr
-  - https://github.com/scroll-tech/rollup-node
-- package_purl: pkg:cargo/ssh-key
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 4
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/ceramicnetwork/rust-ceramic
-  - https://github.com/zcash/zcash-android-wallet-sdk
-- package_purl: pkg:cargo/starknet-crypto-codegen
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 4
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/1inch/wallet-core
-  - https://github.com/trustwallet/wallet-core
-- package_purl: pkg:cargo/tempo-contracts
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/foundry-rs/foundry
-  - https://github.com/tempoxyz/mpp-rs
-- package_purl: pkg:cargo/tempo-primitives
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/foundry-rs/foundry
-  - https://github.com/tempoxyz/mpp-rs
-- package_purl: pkg:cargo/zksync_consensus_crypto
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 18
-  ecosystem: cargo
-  language: Rust
-  example_repos:
-  - https://github.com/cronos-labs/cronos-zkevm
-  - https://github.com/matter-labs/zksync-era
-- package_purl: pkg:github/risc0/rustcrypto-hashes
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: github
-  language: 未从清单判定
-  example_repos:
-  - https://github.com/risc0/risc0
-  - https://github.com/taikoxyz/raiko2
-- package_purl: pkg:github/succinctlabs/kzg-rs
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: github
-  language: 未从清单判定
-  example_repos:
-  - https://github.com/category-labs/monad
-  - https://github.com/morph-l2/morph
-- package_purl: pkg:golang/github.com/miekg/pkcs11
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 3
-  ecosystem: golang
-  language: Go
-  example_repos:
-  - https://github.com/status-im/status-go
-  - https://github.com/wormhole-foundation/wormhole
-- package_purl: pkg:npm/%40bitcoin-js/tiny-secp256k1-asmjs
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 7
   ecosystem: npm
   language: JavaScript/TypeScript
   example_repos:
-  - https://github.com/babylonlabs-io/babylon-toolkit
-  - https://github.com/bob-collective/bob
-- package_purl: pkg:npm/%40dfinity/identity-secp256k1
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/dfinity/oisy-wallet
-  - https://github.com/xp-network/bridge-interface
-- package_purl: pkg:npm/%40hapi/cryptiles
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/bobanetwork/boba
-  - https://github.com/daimo-eth/daimo
-- package_purl: pkg:npm/%40harmony-js/crypto
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/harmony-one/layerzero-bridge.appengine
-  - https://github.com/xp-network/bridge-interface
-- package_purl: pkg:npm/%40stablelib/blake2b
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/ceramicnetwork/rust-ceramic
-  - https://github.com/xp-network/bridge-interface
-- package_purl: pkg:npm/%40stablelib/blake2s
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 12
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/celo-org/developer-tooling
-  - https://github.com/threshold-network/tbtc-v2
-- package_purl: pkg:npm/%40stablelib/blake2xs
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 12
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/celo-org/developer-tooling
-  - https://github.com/threshold-network/tbtc-v2
-- package_purl: pkg:npm/%40types/aes-js
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 4
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/ambiretech/extension
-  - https://github.com/vechain/veworld-mobile
-- package_purl: pkg:npm/%40types/keccak
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 3
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/nomicfoundation/edr
-  - https://github.com/wormhole-foundation/wormhole
-- package_purl: pkg:npm/%40zerodev/ecdsa-validator
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 8
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/dydxprotocol/v4-chain
-  - https://github.com/fluentlabs-xyz/fluent-connect-sdk
-- package_purl: pkg:npm/bare-crypto
+  - https://github.com/compound-finance/compound-protocol
+  - https://github.com/wrappedbtc/bitcoin-token-smart-contracts
+- package_purl: pkg:npm/sodium-universal
   project_count: 2
   repo_count: 2
   manifest_occurrences: 2
@@ -1395,52 +20,7 @@ candidates:
   example_repos:
   - https://github.com/symbiosis-finance/wdk-protocol-swidge-symbiosis
   - https://github.com/zeriontech/wdk-protocol-swidge-zerion
-- package_purl: pkg:npm/bip39-light
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 3
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/near/near-api-js
-  - https://github.com/wormhole-foundation/wormhole
-- package_purl: pkg:npm/browserify-sha3
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 5
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/compound-finance/compound-protocol
-  - https://github.com/wrappedbtc/bitcoin-token-smart-contracts
-- package_purl: pkg:npm/crypto
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 3
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/babylonlabs-io/babylon-toolkit
-  - https://github.com/gasp-xyz/gasp-monorepo
-- package_purl: pkg:npm/curve25519-js
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/likecoin/likecoin-wallet-connector
-  - https://github.com/xp-network/bridge-interface
-- package_purl: pkg:npm/eosjs-ecc
-  project_count: 2
-  repo_count: 2
-  manifest_occurrences: 2
-  ecosystem: npm
-  language: JavaScript/TypeScript
-  example_repos:
-  - https://github.com/ceramicnetwork/rust-ceramic
-  - https://github.com/wanchain/wanchain-js-sdk
-- package_purl: pkg:npm/isomorphic-webcrypto
+- package_purl: pkg:npm/webcrypto-shim
   project_count: 2
   repo_count: 2
   manifest_occurrences: 2
@@ -1449,3 +29,1179 @@ candidates:
   example_repos:
   - https://github.com/ton-blockchain/token-bridge
   - https://github.com/xp-network/bridge-interface
+- package_purl: pkg:cargo/forest_crypto
+  project_count: 1
+  repo_count: 2
+  manifest_occurrences: 5
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/consenlabs/imkey-core
+  - https://github.com/consenlabs/token-core-monorepo
+- package_purl: pkg:cargo/miracl_core_bls12381
+  project_count: 1
+  repo_count: 2
+  manifest_occurrences: 3
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/entropy-foundation/aptos-core
+  - https://github.com/entropy-foundation/bls-miracl-mcl
+- package_purl: pkg:cargo/solana-nostd-keccak
+  project_count: 1
+  repo_count: 2
+  manifest_occurrences: 4
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/lightprotocol/groth16-solana
+  - https://github.com/lightprotocol/light-protocol
+- package_purl: pkg:golang/github.com/crypto-org-chain/cometbft
+  project_count: 1
+  repo_count: 2
+  manifest_occurrences: 4
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/crypto-org-chain/cronos
+  - https://github.com/crypto-org-chain/ethermint
+- package_purl: pkg:golang/github.com/crypto-org-chain/cosmos-sdk
+  project_count: 1
+  repo_count: 2
+  manifest_occurrences: 4
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/crypto-org-chain/cronos
+  - https://github.com/crypto-org-chain/ethermint
+- package_purl: pkg:golang/github.com/crypto-org-chain/go-ethereum
+  project_count: 1
+  repo_count: 2
+  manifest_occurrences: 4
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/crypto-org-chain/cronos
+  - https://github.com/crypto-org-chain/ethermint
+- package_purl: pkg:npm/%40reclaimprotocol/zk-symmetric-crypto
+  project_count: 1
+  repo_count: 2
+  manifest_occurrences: 4
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/reclaimprotocol/attestor-contracts
+  - https://github.com/reclaimprotocol/attestor-core
+- package_purl: pkg:npm/forge-light
+  project_count: 1
+  repo_count: 2
+  manifest_occurrences: 4
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/hiero-ledger/hiero-contracts
+  - https://github.com/hiero-ledger/hiero-sdk-js
+- package_purl: pkg:cargo/agave-bls12-381
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/anza-xyz/cryptography
+- package_purl: pkg:cargo/bip322
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/babylonlabs-io/babylon-toolkit
+- package_purl: pkg:cargo/bip324
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/dashpay/platform
+- package_purl: pkg:cargo/did-ethr
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/spruceid/opencred-dc-api
+- package_purl: pkg:cargo/did-jwk
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/spruceid/opencred-dc-api
+- package_purl: pkg:cargo/fastcrypto-vdf
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/iotaledger/iota
+- package_purl: pkg:cargo/ic-certificate-verification
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 3
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/dfinity/ic
+- package_purl: pkg:cargo/ic-ledger-types
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/dfinity/oisy-wallet
+- package_purl: pkg:cargo/ic-secp256k1
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/dfinity/oisy-wallet
+- package_purl: pkg:cargo/kes-summed-ed25519
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 3
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/intersectmbo/mithril
+- package_purl: pkg:cargo/libcryptsetup-rs
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/dfinity/ic
+- package_purl: pkg:cargo/libcryptsetup-rs-sys
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/dfinity/ic
+- package_purl: pkg:cargo/midnight-curves
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/intersectmbo/mithril
+- package_purl: pkg:cargo/milhouse
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 5
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/sigp/lighthouse
+- package_purl: pkg:cargo/mongocrypt
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/category-labs/monad-bft
+- package_purl: pkg:cargo/mongocrypt-sys
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/category-labs/monad-bft
+- package_purl: pkg:cargo/multiversx-sc
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 103
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/multiversx/mx-exchange-sc
+- package_purl: pkg:cargo/multiversx-sc-codec
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 38
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/multiversx/mx-exchange-sc
+- package_purl: pkg:cargo/multiversx-sc-codec-derive
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 38
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/multiversx/mx-exchange-sc
+- package_purl: pkg:cargo/multiversx-sc-derive
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 38
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/multiversx/mx-exchange-sc
+- package_purl: pkg:cargo/multiversx-sc-scenario
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 39
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/multiversx/mx-exchange-sc
+- package_purl: pkg:cargo/nacl
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/consenlabs/token-core-monorepo
+- package_purl: pkg:cargo/plonky2_maybe_rayon
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/hiero-ledger/hiero-cryptography
+- package_purl: pkg:cargo/risc0-circuit-keccak-sys
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/taikoxyz/raiko2
+- package_purl: pkg:cargo/risc0-crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/taikoxyz/raiko2
+- package_purl: pkg:cargo/risc0-crypto-evm
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/taikoxyz/raiko2
+- package_purl: pkg:cargo/risc0-groth16-sys
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/taikoxyz/raiko2
+- package_purl: pkg:cargo/sapling-crypto_ce
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 3
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/zokrates/zokrates
+- package_purl: pkg:cargo/sha2ni
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/consenlabs/imkey-core
+- package_purl: pkg:cargo/sha3-circuit
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/intersectmbo/mithril
+- package_purl: pkg:cargo/sodiumbox
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/hyperlane-xyz/hyperlane-monorepo
+- package_purl: pkg:cargo/sp-consensus-vrf
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/entropy-foundation/supra-client
+- package_purl: pkg:cargo/tycho-crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 7
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/ton-blockchain/acton
+- package_purl: pkg:cargo/voting-crypto-deps
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 4
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/chainapsis/vizor-wallet
+- package_purl: pkg:cargo/zakura-pairing
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/chainapsis/vizor-wallet
+- package_purl: pkg:cargo/zakura-sapling-crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 4
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/chainapsis/vizor-wallet
+- package_purl: pkg:cargo/zakura-tor-hscrypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/chainapsis/vizor-wallet
+- package_purl: pkg:cargo/zakura-tor-llcrypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/chainapsis/vizor-wallet
+- package_purl: pkg:cargo/zcash_client_backend
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/zcash/zcash-android-wallet-sdk
+- package_purl: pkg:cargo/zcash_keys
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/zcash/zcash-android-wallet-sdk
+- package_purl: pkg:cargo/zip321
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/zcash/zcash-android-wallet-sdk
+- package_purl: pkg:cargo/zksync_kzg
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 5
+  ecosystem: cargo
+  language: Rust
+  example_repos:
+  - https://github.com/cronos-labs/cronos-zkevm
+- package_purl: pkg:github/arkworks-rs/crypto-primitives
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/arkworks-rs/circom-compat
+- package_purl: pkg:github/arkworks-rs/groth16
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/arkworks-rs/circom-compat
+- package_purl: pkg:github/blake3-team/blake3
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/category-labs/monad
+- package_purl: pkg:github/cheatfate/nimcrypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/status-im/nimbus-eth1
+- package_purl: pkg:github/entropy-foundation/crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 4
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/entropy-foundation/aptos-core
+- package_purl: pkg:github/get-smooth/crypto-lib
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/metamask/delegation-framework
+- package_purl: pkg:github/hyperlane-xyz/radixdlt-scrypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 3
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/hyperlane-xyz/hyperlane-monorepo
+- package_purl: pkg:github/layr-labs/rust-kzg-bn254
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/layr-labs/eigenda
+- package_purl: pkg:github/matter-labs/franklin-crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 3
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/0xeigenlabs/eigen-zkvm
+- package_purl: pkg:github/piratenetwork/sapling-crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 4
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/piratenetwork/stashi-wallet
+- package_purl: pkg:github/powdr-labs/elliptic-curves-k256
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/powdr-labs/powdr
+- package_purl: pkg:github/risc0/c-kzg-4844
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/risc0/risc0
+- package_purl: pkg:github/risc0/rustcrypto-elliptic-curves
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/taikoxyz/raiko2
+- package_purl: pkg:github/scroll-tech/elliptic-curves
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 3
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/scroll-tech/ceno
+- package_purl: pkg:github/solana-program/groth16-verifier-program
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/anza-xyz/cryptography
+- package_purl: pkg:github/sp1-patches/bls12_381
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/morph-l2/morph
+- package_purl: pkg:github/sp1-patches/elliptic-curves
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/taikoxyz/raiko2
+- package_purl: pkg:github/sp1-patches/rustcrypto-hashes
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/taikoxyz/raiko2
+- package_purl: pkg:github/status-im/nim-blscurve
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/status-im/nimbus-eth1
+- package_purl: pkg:github/status-im/nim-bncurve
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/status-im/nimbus-eth1
+- package_purl: pkg:github/status-im/nim-kzg4844
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/status-im/nimbus-eth1
+- package_purl: pkg:github/status-im/nim-secp256k1
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/status-im/nimbus-eth1
+- package_purl: pkg:github/taikoxyz/kzg-rs
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/taikoxyz/raiko2
+- package_purl: pkg:github/valida-xyz/plonky3
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 13
+  ecosystem: github
+  language: 未从清单判定
+  example_repos:
+  - https://github.com/delendum-xyz/valida
+- package_purl: pkg:golang/github.com/Lightprotocol/gnark-lean-extractor/v3
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/lightprotocol/light-protocol
+- package_purl: pkg:golang/github.com/btcsuite/golangcrypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/lightningnetwork/lnd
+- package_purl: pkg:golang/github.com/crypto-org-chain/cronos-store/memiavl
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/crypto-org-chain/cronos
+- package_purl: pkg:golang/github.com/crypto-org-chain/cronos-store/store
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/crypto-org-chain/cronos
+- package_purl: pkg:golang/github.com/crypto-org-chain/cronos-store/versiondb
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/crypto-org-chain/cronos
+- package_purl: pkg:golang/github.com/crypto-org-chain/ethermint
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/crypto-org-chain/cronos
+- package_purl: pkg:golang/github.com/decred/dcrd/crypto/rand
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/hemilabs/heminetwork
+- package_purl: pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/dymensionxyz/dymint
+- package_purl: pkg:golang/github.com/ethereum/c-kzg-4844/bindings/go
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/scroll-tech/go-ethereum
+- package_purl: pkg:golang/github.com/ingonyama-zk/iciclegnark
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/0xeigenlabs/eigen-zkvm
+- package_purl: pkg:golang/github.com/iotaledger/hive.go/crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 10
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/iotaledger/wasp
+- package_purl: pkg:golang/github.com/kape1395/kyber/v3
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 10
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/iotaledger/wasp
+- package_purl: pkg:golang/github.com/lestrrat-go/dsig-secp256k1
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/streamingfast/firehose-ethereum
+- package_purl: pkg:golang/github.com/onflow/flow-go/crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/anyswap/crosschain-router
+- package_purl: pkg:golang/github.com/risc0/gnark
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/risc0/risc0
+- package_purl: pkg:golang/github.com/vocdoni/circom2gnark
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 4
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/burnt-labs/xion
+- package_purl: pkg:golang/github.com/vocdoni/gnark-crypto-primitives
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/anza-xyz/cryptography
+- package_purl: pkg:golang/github.com/wollac/iota-crypto-demo
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 10
+  ecosystem: golang
+  language: Go
+  example_repos:
+  - https://github.com/iotaledger/wasp
+- package_purl: pkg:npm/%40ambire/react-native-crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/ambiretech/extension
+- package_purl: pkg:npm/%40borislav.itskov/schnorrkel.js
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/ambiretech/extension
+- package_purl: pkg:npm/%40celo/bls12377js
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/celo-org/developer-tooling
+- package_purl: pkg:npm/%40celo/cryptographic-utils
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/celo-org/developer-tooling
+- package_purl: pkg:npm/%40ceramicnetwork/ipfs-daemon
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 4
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/ceramicnetwork/js-ceramic
+- package_purl: pkg:npm/%40crate-crypto/node-eth-kzg
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/theinterfold/crisp
+- package_purl: pkg:npm/%40crate-crypto/node-eth-kzg-darwin-arm64
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/theinterfold/crisp
+- package_purl: pkg:npm/%40crate-crypto/node-eth-kzg-darwin-x64
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/theinterfold/crisp
+- package_purl: pkg:npm/%40crate-crypto/node-eth-kzg-linux-arm64-gnu
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/theinterfold/crisp
+- package_purl: pkg:npm/%40crate-crypto/node-eth-kzg-linux-x64-gnu
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/theinterfold/crisp
+- package_purl: pkg:npm/%40crate-crypto/node-eth-kzg-win32-arm64-msvc
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/theinterfold/crisp
+- package_purl: pkg:npm/%40crate-crypto/node-eth-kzg-win32-x64-msvc
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/theinterfold/crisp
+- package_purl: pkg:npm/%40didtools/key-webcrypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 3
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/ceramicnetwork/rust-ceramic
+- package_purl: pkg:npm/%40keep-network/ecdsa
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 14
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/threshold-network/tbtc-v2
+- package_purl: pkg:npm/%40kohaku-eth/poseidon
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/ambiretech/extension
+- package_purl: pkg:npm/%40kohaku-eth/poseidon-lean-imt
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/ambiretech/extension
+- package_purl: pkg:npm/%40ledgerhq/types-cryptoassets
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/rabbyhub/rabby-mobile
+- package_purl: pkg:npm/%40lit-protocol/crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/cheqd/did-provider-cheqd
+- package_purl: pkg:npm/%40lit-protocol/ecdsa-sdk
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/cheqd/did-provider-cheqd
+- package_purl: pkg:npm/%40lit-protocol/nacl
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/cheqd/did-provider-cheqd
+- package_purl: pkg:npm/%40mapped/elliptic
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/injectivelabs/injective-ts
+- package_purl: pkg:npm/%40otplib/plugin-crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/ambiretech/wallet
+- package_purl: pkg:npm/%40sentio/fuel-ts-crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/sentioxyz/sentio-sdk
+- package_purl: pkg:npm/%40serenity-kit/noble-sodium
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/hyperlane-xyz/hyperlane-monorepo
+- package_purl: pkg:npm/%40toruslabs/openlogin-ed25519
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/wormhole-foundation/wormhole
+- package_purl: pkg:npm/%40types/bcryptjs
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/ourzora/optimism
+- package_purl: pkg:npm/%40types/bip39
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/pyth-network/pyth-crosschain
+- package_purl: pkg:npm/%40types/create-hmac
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/stellar/freighter
+- package_purl: pkg:npm/%40types/libsodium-wrappers
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/theinterfold/the-interfold-governance
+- package_purl: pkg:npm/%40types/ripemd160
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/initia-labs/initia.js
+- package_purl: pkg:npm/%40types/tiny-secp256k1
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/ava-labs/avalanche-wallet-sdk
+- package_purl: pkg:npm/bitauth
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/bitpay/wallet
+- package_purl: pkg:npm/credential-status
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/cheqd/did-provider-cheqd
+- package_purl: pkg:npm/crypto-balances
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/wrappedbtc/bitcoin-token-smart-contracts
+- package_purl: pkg:npm/crypto-randomuuid
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/dydxprotocol/v4-chain
+- package_purl: pkg:npm/crypto-wallet-core
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/bitpay/wallet
+- package_purl: pkg:npm/dag-jose-utils
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/ceramicnetwork/rust-ceramic
+- package_purl: pkg:npm/did-jwt-vc
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/cheqd/did-provider-cheqd
+- package_purl: pkg:npm/ed25519-signature-2018-context
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/cheqd/did-provider-cheqd
+- package_purl: pkg:npm/js-crypto-env
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/likecoin/likecoin-wallet-connector
+- package_purl: pkg:npm/js-crypto-random
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/likecoin/likecoin-wallet-connector
+- package_purl: pkg:npm/js-scrypt
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/nomicfoundation/hardhat-vscode
+- package_purl: pkg:npm/just-curves
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/bitpay/wallet
+- package_purl: pkg:npm/libp2p-crypto-secp256k1
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/butternetwork/butter-router-contracts
+- package_purl: pkg:npm/polyfill-crypto.getrandomvalues
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/haqq-network/haqq-wallet
+- package_purl: pkg:npm/react-native-device-crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/safe-global/safe-wallet-monorepo
+- package_purl: pkg:npm/react-native-scrypt
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 2
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/vechain/veworld-mobile
+- package_purl: pkg:npm/rsa-key
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/zkemail/zk-email-sdk-js
+- package_purl: pkg:npm/rsa-pem-to-jwk
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/butternetwork/butter-router-contracts
+- package_purl: pkg:npm/rsa-unpack
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/butternetwork/butter-router-contracts
+- package_purl: pkg:npm/scrypt
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/wrappedbtc/bitcoin-token-smart-contracts
+- package_purl: pkg:npm/scrypt-shim
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/relaychain/chainbridge-solidity
+- package_purl: pkg:npm/simple-crypto-js
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/xp-network/bridge-interface
+- package_purl: pkg:npm/zksync-crypto
+  project_count: 1
+  repo_count: 1
+  manifest_occurrences: 1
+  ecosystem: npm
+  language: JavaScript/TypeScript
+  example_repos:
+  - https://github.com/matter-labs/zksync-wallet-vue

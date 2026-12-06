@@ -65,6 +65,7 @@
     evidence_url: https://docs.rs/rfc6979
   repo_url: https://github.com/RustCrypto/signatures
 - lib_id: pkg:cargo/curve25519-dalek
+  is_multi_algo: 1
   name: curve25519-dalek
   pkg_ecosystem: cargo
   mappings:
@@ -73,6 +74,7 @@
     evidence_url: https://docs.rs/curve25519-dalek
   repo_url: https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek
 - lib_id: pkg:cargo/k256
+  is_multi_algo: 1
   name: k256
   pkg_ecosystem: cargo
   mappings:
@@ -96,6 +98,7 @@
   repo_url: https://github.com/briansmith/ring
   is_multi_algo: 1
 - lib_id: pkg:cargo/rustls-webpki
+  is_multi_algo: 1
   name: rustls-webpki
   pkg_ecosystem: cargo
   mappings:
@@ -104,6 +107,7 @@
     evidence_url: https://docs.rs/rustls-webpki
   repo_url: https://github.com/rustls/webpki
 - lib_id: pkg:cargo/security-framework
+  is_multi_algo: 1
   name: security-framework
   pkg_ecosystem: cargo
   mappings:
@@ -120,6 +124,7 @@
     evidence_url: https://docs.rs/sha1
   repo_url: https://github.com/RustCrypto/hashes
 - lib_id: pkg:cargo/secp256k1
+  is_multi_algo: 1
   name: secp256k1
   pkg_ecosystem: cargo
   mappings:
@@ -127,6 +132,7 @@
     confidence: high
     evidence_url: https://docs.rs/secp256k1
 - lib_id: pkg:cargo/secp256k1-sys
+  is_multi_algo: 1
   name: secp256k1-sys
   pkg_ecosystem: cargo
   mappings:
@@ -261,6 +267,7 @@
   repo_url: https://github.com/rust-openssl/rust-openssl
   is_multi_algo: 1
 - lib_id: pkg:cargo/openssl-sys
+  is_multi_algo: 1
   name: openssl-sys
   pkg_ecosystem: cargo
   mappings:
@@ -387,6 +394,7 @@
     evidence_url: https://docs.rs/salsa20
   repo_url: https://github.com/RustCrypto/stream-ciphers
 - lib_id: pkg:cargo/libp2p-identity
+  is_multi_algo: 1
   name: libp2p-identity
   pkg_ecosystem: cargo
   mappings:
@@ -414,6 +422,7 @@
     evidence_url: https://docs.rs/blake2b_simd
   is_multi_algo: 1
 - lib_id: pkg:cargo/curve25519-dalek-ng
+  is_multi_algo: 1
   name: curve25519-dalek-ng
   pkg_ecosystem: cargo
   mappings:
@@ -519,6 +528,7 @@
     evidence_url: https://docs.rs/aes-gcm-siv
   repo_url: https://github.com/RustCrypto/AEADs
 - lib_id: pkg:cargo/openssl-src
+  is_multi_algo: 1
   name: openssl-src
   pkg_ecosystem: cargo
   mappings:
@@ -533,6 +543,7 @@
     confidence: high
     evidence_url: https://docs.rs/pasta_curves
 - lib_id: pkg:cargo/snow
+  is_multi_algo: 1
   name: snow
   pkg_ecosystem: cargo
   mappings:
@@ -579,6 +590,7 @@
     evidence_url: https://docs.rs/argon2
   repo_url: https://github.com/RustCrypto/password-hashes
 - lib_id: pkg:cargo/ark-crypto-primitives
+  is_multi_algo: 1
   name: ark-crypto-primitives
   pkg_ecosystem: cargo
   mappings:
@@ -638,6 +650,7 @@
     confidence: high
     evidence_url: https://docs.rs/solana-sha256-hasher
 - lib_id: pkg:cargo/webpki
+  is_multi_algo: 1
   name: webpki
   pkg_ecosystem: cargo
   mappings:
@@ -725,6 +738,7 @@
     confidence: high
     evidence_url: https://docs.rs/ark-secp256r1
 - lib_id: pkg:cargo/blake2-rfc
+  is_multi_algo: 1
   name: blake2-rfc
   pkg_ecosystem: cargo
   mappings:
@@ -895,6 +909,7 @@
     evidence_url: https://docs.rs/crypto_secretbox
   repo_url: https://github.com/RustCrypto/nacl-compat
 - lib_id: pkg:cargo/cryptoxide
+  is_multi_algo: 1
   name: cryptoxide
   pkg_ecosystem: cargo
   mappings:
@@ -924,6 +939,7 @@
     confidence: high
     evidence_url: https://docs.rs/kzg-rs
 - lib_id: pkg:cargo/lambdaworks-crypto
+  is_multi_algo: 1
   name: lambdaworks-crypto
   pkg_ecosystem: cargo
   mappings:
@@ -962,6 +978,7 @@
     evidence_url: https://docs.rs/schnorrkel
   repo_url: https://github.com/w3f/schnorrkel
 - lib_id: pkg:cargo/sha2-asm
+  is_multi_algo: 1
   name: sha2-asm
   pkg_ecosystem: cargo
   mappings:
@@ -978,6 +995,7 @@
     evidence_url: https://docs.rs/sha256
   repo_url: https://github.com/baoyachi/sha256-rs
 - lib_id: pkg:cargo/shake
+  is_multi_algo: 1
   name: shake
   pkg_ecosystem: cargo
   mappings:
@@ -993,6 +1011,7 @@
     confidence: high
     evidence_url: https://docs.rs/solana-bn254
 - lib_id: pkg:cargo/sp-crypto-hashing
+  is_multi_algo: 1
   name: sp-crypto-hashing
   pkg_ecosystem: cargo
   mappings:
@@ -1048,6 +1067,7 @@
     confidence: high
     evidence_url: https://docs.rs/bellman
 - lib_id: pkg:cargo/blake2-rfc_bellman_edition
+  is_multi_algo: 1
   name: blake2-rfc_bellman_edition
   pkg_ecosystem: cargo
   mappings:
@@ -1078,6 +1098,7 @@
     evidence_url: https://docs.rs/cmac
   repo_url: https://github.com/RustCrypto/MACs
 - lib_id: pkg:cargo/commonware-cryptography
+  is_multi_algo: 1
   name: commonware-cryptography
   pkg_ecosystem: cargo
   mappings:
@@ -1136,6 +1157,7 @@
     confidence: high
     evidence_url: https://docs.rs/ekzg-single-open
 - lib_id: pkg:cargo/fastcrypto
+  is_multi_algo: 1
   name: fastcrypto
   pkg_ecosystem: cargo
   mappings:
@@ -1143,6 +1165,7 @@
     confidence: high
     evidence_url: https://docs.rs/fastcrypto
 - lib_id: pkg:cargo/fastcrypto-zkp
+  is_multi_algo: 1
   name: fastcrypto-zkp
   pkg_ecosystem: cargo
   mappings:
@@ -1240,6 +1263,7 @@
     confidence: high
     evidence_url: https://docs.rs/informalsystems-malachitebft-signing-ed25519
 - lib_id: pkg:cargo/iota-sdk-crypto
+  is_multi_algo: 1
   name: iota-sdk-crypto
   pkg_ecosystem: cargo
   mappings:
@@ -1283,6 +1307,7 @@
     confidence: high
     evidence_url: https://docs.rs/nam-redjubjub
 - lib_id: pkg:cargo/orion
+  is_multi_algo: 1
   name: orion
   pkg_ecosystem: cargo
   mappings:
@@ -1291,6 +1316,7 @@
     evidence_url: https://docs.rs/orion
   repo_url: https://github.com/orion-rs/orion
 - lib_id: pkg:cargo/pallas-crypto
+  is_multi_algo: 1
   name: pallas-crypto
   pkg_ecosystem: cargo
   mappings:
@@ -1348,6 +1374,7 @@
     confidence: high
     evidence_url: https://docs.rs/rust_eth_kzg
 - lib_id: pkg:cargo/sapling-crypto
+  is_multi_algo: 1
   name: sapling-crypto
   pkg_ecosystem: cargo
   mappings:
@@ -1398,6 +1425,7 @@
     confidence: high
     evidence_url: https://docs.rs/solana-sha512-hasher
 - lib_id: pkg:cargo/ssh-cipher
+  is_multi_algo: 1
   name: ssh-cipher
   pkg_ecosystem: cargo
   mappings:
@@ -1520,3 +1548,1867 @@
     confidence: high
     evidence_url: https://docs.rs/secp256kfun
   repo_url: https://github.com/LLFourn/secp256kfun
+- lib_id: pkg:cargo/alloy-signer-local
+  name: alloy-signer-local
+  pkg_ecosystem: cargo
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: PrivateKeySigner
+    confidence: high
+    evidence_url: https://docs.rs/alloy-signer-local/latest/alloy_signer_local/
+  - algo_id: bip39
+    module_or_feature: mnemonic
+    confidence: high
+    evidence_url: https://docs.rs/alloy-signer-local/latest/alloy_signer_local/
+- lib_id: pkg:cargo/arecibo
+  name: arecibo
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/lurk-lab/arecibo
+  mappings:
+  - algo_id: nova-folding
+    module_or_feature: RecursiveSNARK
+    confidence: high
+    evidence_url: https://docs.rs/arecibo/latest/arecibo/
+- lib_id: pkg:cargo/ark-ed-on-bls12-377
+  name: ark-ed-on-bls12-377
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/arkworks-rs/algebra
+  mappings:
+  - algo_id: ed-on-bls12-377
+    module_or_feature: EdwardsConfig
+    confidence: high
+    evidence_url: https://docs.rs/ark-ed-on-bls12-377/latest/ark_ed_on_bls12_377/
+- lib_id: pkg:cargo/ark-ed-on-bls12-377-ext
+  name: ark-ed-on-bls12-377-ext
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/paritytech/arkworks-extensions
+  mappings:
+  - algo_id: ed-on-bls12-377
+    module_or_feature: EdwardsConfig
+    confidence: high
+    evidence_url: https://docs.rs/ark-ed-on-bls12-377-ext/latest/ark_ed_on_bls12_377_ext/
+- lib_id: pkg:cargo/babyjubjub-ec
+  name: babyjubjub-ec
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/hoprnet/babyjubjub-ec
+  mappings:
+  - algo_id: baby-jubjub
+    module_or_feature: BabyJubJub
+    confidence: high
+    evidence_url: https://docs.rs/babyjubjub-ec/latest/babyjubjub_ec/
+- lib_id: pkg:cargo/bip0039
+  name: bip0039
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/koushiro/rust-bips
+  mappings:
+  - algo_id: bip39
+    module_or_feature: Mnemonic
+    confidence: high
+    evidence_url: https://docs.rs/bip0039/latest/bip0039/
+- lib_id: pkg:cargo/bitcoin-crypto
+  name: bitcoin-crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/rust-bitcoin/rust-bitcoin
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: ecdsa
+    confidence: high
+    evidence_url: https://docs.rs/bitcoin-crypto/latest/bitcoin_crypto/
+- lib_id: pkg:cargo/blake2_ce
+  name: blake2_ce
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/RustCrypto/hashes
+  is_multi_algo: 1
+  mappings:
+  - algo_id: blake2b
+    module_or_feature: Blake2b512
+    confidence: high
+    evidence_url: https://docs.rs/blake2_ce/latest/blake2_ce/
+  - algo_id: blake2s
+    module_or_feature: Blake2s256
+    confidence: high
+    evidence_url: https://docs.rs/blake2_ce/latest/blake2_ce/
+- lib_id: pkg:cargo/blake2b-ref
+  name: blake2b-ref
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/jjyr/blake2b-ref.rs
+  mappings:
+  - algo_id: blake2b
+    module_or_feature: Blake2bBuilder
+    confidence: high
+    evidence_url: https://docs.rs/blake2b-ref/latest/blake2b_ref/
+- lib_id: pkg:cargo/blake2b_halo2
+  name: blake2b_halo2
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: blake2b
+    module_or_feature: Blake2bCircuit
+    confidence: high
+    evidence_url: https://docs.rs/blake2b_halo2/latest/blake2b_halo2/
+- lib_id: pkg:cargo/ccm
+  name: ccm
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/RustCrypto/AEADs
+  mappings:
+  - algo_id: ccm
+    module_or_feature: Ccm
+    confidence: high
+    evidence_url: https://docs.rs/ccm/latest/ccm/
+- lib_id: pkg:cargo/celestia-tendermint
+  name: celestia-tendermint
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/eigerco/celestia-tendermint-rs
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: src/crypto/default/signature.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/celestia-tendermint/0.33.0/source/src/crypto/default/signature.rs
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/crypto/default/signature.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/celestia-tendermint/0.33.0/source/src/crypto/default/signature.rs
+- lib_id: pkg:cargo/celestia-types
+  name: celestia-types
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/celestiaorg/lumina
+  mappings:
+  - algo_id: merkle-tree
+    module_or_feature: src/merkle_proof.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/celestia-types/1.3.1/source/src/merkle_proof.rs
+- lib_id: pkg:cargo/chacha
+  name: chacha
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/PeterReid/chacha
+  is_multi_algo: 1
+  mappings:
+  - algo_id: chacha20
+    module_or_feature: ChaCha20
+    confidence: high
+    evidence_url: https://docs.rs/chacha/latest/chacha/
+- lib_id: pkg:cargo/chacha20-poly1305
+  name: chacha20-poly1305
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/rust-bitcoin/rust-bitcoin/
+  is_multi_algo: 1
+  mappings:
+  - algo_id: chacha20-poly1305
+    module_or_feature: ChaCha20Poly1305
+    confidence: high
+    evidence_url: https://docs.rs/chacha20-poly1305/latest/chacha20_poly1305/
+  - algo_id: chacha20
+    module_or_feature: chacha20
+    confidence: high
+    evidence_url: https://docs.rs/chacha20-poly1305/latest/chacha20_poly1305/
+  - algo_id: poly1305
+    module_or_feature: poly1305
+    confidence: high
+    evidence_url: https://docs.rs/chacha20-poly1305/latest/chacha20_poly1305/
+- lib_id: pkg:cargo/const-crypto
+  name: const-crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/cavemanloverboy/const-crypto
+  is_multi_algo: 1
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: sha2_const_stable
+    confidence: high
+    evidence_url: https://docs.rs/const-crypto/latest/const_crypto/
+  - algo_id: keccak-256
+    module_or_feature: keccak_const
+    confidence: high
+    evidence_url: https://docs.rs/const-crypto/latest/const_crypto/
+  - algo_id: edwards25519
+    module_or_feature: src/ed25519/mod.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/const-crypto/0.3.0/source/src/ed25519/mod.rs
+- lib_id: pkg:cargo/const-siphasher
+  name: const-siphasher
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Daniel-Aaron-Bloom/const-siphash-rs
+  mappings:
+  - algo_id: siphash
+    module_or_feature: SipHash
+    confidence: high
+    evidence_url: https://docs.rs/const-siphasher/latest/const_siphasher/
+- lib_id: pkg:cargo/crypto-hashes
+  name: crypto-hashes
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/RustCrypto/meta
+  is_multi_algo: 1
+  mappings:
+  - algo_id: md5
+    module_or_feature: MD5
+    confidence: high
+    evidence_url: https://docs.rs/crypto-hashes/latest/crypto_hashes/
+  - algo_id: whirlpool
+    module_or_feature: Whirlpool
+    confidence: high
+    evidence_url: https://docs.rs/crypto-hashes/latest/crypto_hashes/
+  - algo_id: sha-1
+    module_or_feature: SHA-1
+    confidence: high
+    evidence_url: https://docs.rs/crypto-hashes/latest/crypto_hashes/
+- lib_id: pkg:cargo/curve25519-dalek-fiat
+  name: curve25519-dalek-fiat
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/novifinancial/curve25519-dalek
+  is_multi_algo: 1
+  mappings:
+  - algo_id: edwards25519
+    module_or_feature: src/edwards.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/curve25519-dalek-fiat/0.1.0/source/src/edwards.rs
+  - algo_id: ristretto255
+    module_or_feature: src/ristretto.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/curve25519-dalek-fiat/0.1.0/source/src/ristretto.rs
+- lib_id: pkg:cargo/ecb
+  name: ecb
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/RustCrypto/block-modes
+  mappings:
+  - algo_id: ecb
+    module_or_feature: Encryptor / Decryptor
+    confidence: high
+    evidence_url: https://docs.rs/ecb/latest/ecb/
+- lib_id: pkg:cargo/ed25519-dalek-fiat
+  name: ed25519-dalek-fiat
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/novifinancial/ed25519-dalek-fiat
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: Keypair
+    confidence: high
+    evidence_url: https://docs.rs/crate/ed25519-dalek-fiat/latest
+- lib_id: pkg:cargo/eigen-crypto-bls
+  name: eigen-crypto-bls
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Layr-Labs/eigensdk-rs
+  mappings:
+  - algo_id: bls-bn254-signature
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/eigen-crypto-bls/2.0.0/source/src/lib.rs
+- lib_id: pkg:cargo/eigen-crypto-bn254
+  name: eigen-crypto-bn254
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Layr-Labs/eigensdk-rs
+  mappings:
+  - algo_id: bn254-pairing
+    module_or_feature: src/utils.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/eigen-crypto-bn254/2.0.0/source/src/utils.rs
+- lib_id: pkg:cargo/eth-keystore
+  name: eth-keystore
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/roynalnaruto/eth-keystore-rs
+  is_multi_algo: 1
+  mappings:
+  - algo_id: aes
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/eth-keystore/0.5.0/source/src/lib.rs
+  - algo_id: ctr
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/eth-keystore/0.5.0/source/src/lib.rs
+  - algo_id: pbkdf2
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/eth-keystore/0.5.0/source/src/lib.rs
+  - algo_id: scrypt
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/eth-keystore/0.5.0/source/src/lib.rs
+  - algo_id: keccak-256
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/eth-keystore/0.5.0/source/src/lib.rs
+- lib_id: pkg:cargo/everscale-crypto
+  name: everscale-crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/broxus/everscale-crypto
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: ed25519
+    confidence: high
+    evidence_url: https://docs.rs/everscale-crypto/latest/everscale_crypto/
+- lib_id: pkg:cargo/fastcrypto-threshold
+  name: fastcrypto-threshold
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/MystenLabs/fastcrypto
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bip340
+    module_or_feature: BIP-0340
+    confidence: high
+    evidence_url: https://docs.rs/fastcrypto-threshold/latest/fastcrypto_threshold/
+  - algo_id: ecies
+    module_or_feature: ecies_v1
+    confidence: high
+    evidence_url: https://docs.rs/fastcrypto-threshold/latest/fastcrypto_threshold/
+- lib_id: pkg:cargo/fhe
+  name: fhe
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/tlepoint/fhe.rs
+  mappings:
+  - algo_id: bfv
+    module_or_feature: bfv
+    confidence: high
+    evidence_url: https://docs.rs/fhe/latest/fhe/
+- lib_id: pkg:cargo/fips203
+  name: fips203
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/integritychain/fips203
+  mappings:
+  - algo_id: ml-kem
+    module_or_feature: ml_kem_512 / ml_kem_768 / ml_kem_1024
+    confidence: high
+    evidence_url: https://docs.rs/fips203/latest/fips203/
+- lib_id: pkg:cargo/fips204
+  name: fips204
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/integritychain/fips204
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ml-dsa-44
+    module_or_feature: ml_dsa_44
+    confidence: high
+    evidence_url: https://docs.rs/fips204/latest/fips204/
+  - algo_id: ml-dsa-65
+    module_or_feature: ml_dsa_65
+    confidence: high
+    evidence_url: https://docs.rs/fips204/latest/fips204/
+  - algo_id: ml-dsa-87
+    module_or_feature: ml_dsa_87
+    confidence: high
+    evidence_url: https://docs.rs/fips204/latest/fips204/
+- lib_id: pkg:cargo/fips205
+  name: fips205
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/integritychain/fips205
+  mappings:
+  - algo_id: slh-dsa
+    module_or_feature: SLH-DSA parameter-set modules
+    confidence: high
+    evidence_url: https://docs.rs/fips205/latest/fips205/
+- lib_id: pkg:cargo/franklin-crypto
+  name: franklin-crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/matter-labs/zksync-crypto/
+  is_multi_algo: 1
+  mappings:
+  - algo_id: redjubjub
+    module_or_feature: src/redjubjub.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/franklin-crypto/0.32.11/source/src/redjubjub.rs
+  - algo_id: jubjub
+    module_or_feature: src/jubjub/mod.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/franklin-crypto/0.32.11/source/src/jubjub/mod.rs
+- lib_id: pkg:cargo/frost-core
+  name: frost-core
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/ZcashFoundation/frost
+  mappings:
+  - algo_id: frost
+    module_or_feature: frost-core
+    confidence: high
+    evidence_url: https://docs.rs/frost-core/latest/frost_core/
+- lib_id: pkg:cargo/frost-ed25519
+  name: frost-ed25519
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/ZcashFoundation/frost
+  mappings:
+  - algo_id: frost
+    module_or_feature: frost-ed25519
+    confidence: high
+    evidence_url: https://docs.rs/frost-ed25519/latest/frost_ed25519/
+- lib_id: pkg:cargo/frost-ed448
+  name: frost-ed448
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/ZcashFoundation/frost
+  mappings:
+  - algo_id: frost
+    module_or_feature: frost-ed448
+    confidence: high
+    evidence_url: https://docs.rs/frost-ed448/latest/frost_ed448/
+- lib_id: pkg:cargo/frost-p256
+  name: frost-p256
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/ZcashFoundation/frost
+  mappings:
+  - algo_id: frost
+    module_or_feature: frost-p256
+    confidence: high
+    evidence_url: https://docs.rs/frost-p256/latest/frost_p256/
+- lib_id: pkg:cargo/frost-ristretto255
+  name: frost-ristretto255
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/ZcashFoundation/frost
+  mappings:
+  - algo_id: frost
+    module_or_feature: frost-ristretto255
+    confidence: high
+    evidence_url: https://docs.rs/frost-ristretto255/latest/frost_ristretto255/
+- lib_id: pkg:cargo/frost-secp256k1
+  name: frost-secp256k1
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/ZcashFoundation/frost
+  mappings:
+  - algo_id: frost
+    module_or_feature: frost-secp256k1
+    confidence: high
+    evidence_url: https://docs.rs/frost-secp256k1/latest/frost_secp256k1/
+- lib_id: pkg:cargo/frost-secp256k1-tr
+  name: frost-secp256k1-tr
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/ZcashFoundation/frost
+  is_multi_algo: 1
+  mappings:
+  - algo_id: frost
+    module_or_feature: frost-secp256k1-tr
+    confidence: high
+    evidence_url: https://docs.rs/frost-secp256k1-tr/latest/frost_secp256k1_tr/
+  - algo_id: bip340
+    module_or_feature: Taproot-compatible signing
+    confidence: high
+    evidence_url: https://docs.rs/frost-secp256k1-tr/latest/frost_secp256k1_tr/
+- lib_id: pkg:cargo/groth16
+  name: groth16
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zkcrypto/bellman
+  mappings:
+  - algo_id: groth16
+    module_or_feature: create_proof / verify_proof
+    confidence: high
+    evidence_url: https://docs.rs/groth16/latest/groth16/
+- lib_id: pkg:cargo/groth16-solana
+  name: groth16-solana
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Lightprotocol/groth16-solana
+  mappings:
+  - algo_id: groth16
+    module_or_feature: Groth16
+    confidence: high
+    evidence_url: https://docs.rs/groth16-solana/latest/groth16_solana/
+- lib_id: pkg:cargo/halo2curves-axiom
+  name: halo2curves-axiom
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/axiom-crypto/halo2curves
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bn254-pairing
+    module_or_feature: src/bn256/engine.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/halo2curves-axiom/0.7.3/source/src/bn256/engine.rs
+  - algo_id: bls12-381-pairing
+    module_or_feature: src/bls12_381/pairings.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/halo2curves-axiom/0.7.3/source/src/bls12_381/pairings.rs
+  - algo_id: pasta
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/halo2curves-axiom/0.7.3/source/src/lib.rs
+- lib_id: pkg:cargo/ic-certification
+  name: ic-certification
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/dfinity/response-verification
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: src/hash_tree/mod.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/ic-certification/4.0.1/source/src/hash_tree/mod.rs
+- lib_id: pkg:cargo/libcrux-chacha20poly1305
+  name: libcrux-chacha20poly1305
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/cryspen/libcrux
+  is_multi_algo: 1
+  mappings:
+  - algo_id: chacha20-poly1305
+    module_or_feature: ChaCha20
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-chacha20poly1305/latest/libcrux_chacha20poly1305/
+- lib_id: pkg:cargo/libcrux-ecdh
+  name: libcrux-ecdh
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/cryspen/libcrux
+  is_multi_algo: 1
+  mappings:
+  - algo_id: x25519
+    module_or_feature: x25519
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-ecdh/latest/libcrux_ecdh/
+- lib_id: pkg:cargo/libcrux-ed25519
+  name: libcrux-ed25519
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/cryspen/libcrux
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: ed25519
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-ed25519/latest/libcrux_ed25519/
+- lib_id: pkg:cargo/libcrux-hkdf
+  name: libcrux-hkdf
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/cryspen/libcrux
+  mappings:
+  - algo_id: hkdf
+    module_or_feature: RFC 5869
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-hkdf/latest/libcrux_hkdf/
+- lib_id: pkg:cargo/libcrux-hmac
+  name: libcrux-hmac
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/cryspen/libcrux
+  mappings:
+  - algo_id: hmac
+    module_or_feature: HmacStream
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-hmac/latest/libcrux_hmac/
+- lib_id: pkg:cargo/libcrux-ml-dsa
+  name: libcrux-ml-dsa
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/cryspen/libcrux
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ml-dsa-44
+    module_or_feature: ml_dsa_44
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-ml-dsa/latest/libcrux_ml_dsa/
+  - algo_id: ml-dsa-65
+    module_or_feature: ml_dsa_65
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-ml-dsa/latest/libcrux_ml_dsa/
+  - algo_id: ml-dsa-87
+    module_or_feature: ml_dsa_87
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-ml-dsa/latest/libcrux_ml_dsa/
+- lib_id: pkg:cargo/libcrux-ml-kem
+  name: libcrux-ml-kem
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/cryspen/libcrux
+  mappings:
+  - algo_id: ml-kem
+    module_or_feature: ML-KEM
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-ml-kem/latest/libcrux_ml_kem/
+- lib_id: pkg:cargo/libcrux-sha2
+  name: libcrux-sha2
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/cryspen/libcrux
+  is_multi_algo: 1
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: Sha256
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-sha2/latest/libcrux_sha2/
+  - algo_id: sha-384
+    module_or_feature: Sha384
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-sha2/latest/libcrux_sha2/
+  - algo_id: sha-512
+    module_or_feature: Sha512
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-sha2/latest/libcrux_sha2/
+- lib_id: pkg:cargo/libcrux-sha3
+  name: libcrux-sha3
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/cryspen/libcrux
+  is_multi_algo: 1
+  mappings:
+  - algo_id: sha3-256
+    module_or_feature: Sha3_256
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-sha3/latest/libcrux_sha3/
+  - algo_id: shake128
+    module_or_feature: shake128
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-sha3/latest/libcrux_sha3/
+  - algo_id: shake256
+    module_or_feature: shake256
+    confidence: high
+    evidence_url: https://docs.rs/libcrux-sha3/latest/libcrux_sha3/
+- lib_id: pkg:cargo/multihash-codetable
+  name: multihash-codetable
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/multiformats/rust-multihash
+  is_multi_algo: 1
+  mappings:
+  - algo_id: blake2b-256
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/multihash-codetable/0.2.2/source/src/lib.rs
+  - algo_id: blake2s
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/multihash-codetable/0.2.2/source/src/lib.rs
+  - algo_id: blake3
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/multihash-codetable/0.2.2/source/src/lib.rs
+  - algo_id: sha-1
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/multihash-codetable/0.2.2/source/src/lib.rs
+  - algo_id: sha-256
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/multihash-codetable/0.2.2/source/src/lib.rs
+  - algo_id: sha-512
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/multihash-codetable/0.2.2/source/src/lib.rs
+  - algo_id: keccak-256
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/multihash-codetable/0.2.2/source/src/lib.rs
+  - algo_id: sha3-256
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/multihash-codetable/0.2.2/source/src/lib.rs
+- lib_id: pkg:cargo/near-crypto
+  name: near-crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/near/nearcore
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: ED25519
+    confidence: high
+    evidence_url: https://docs.rs/near-crypto/latest/near_crypto/
+  - algo_id: ml-dsa-65
+    module_or_feature: MlDsa65
+    confidence: high
+    evidence_url: https://docs.rs/near-crypto/latest/near_crypto/
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/signature.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/near-crypto/0.39.0-rc.1/source/src/signature.rs
+- lib_id: pkg:cargo/nova-snark
+  name: nova-snark
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Microsoft/Nova
+  mappings:
+  - algo_id: nova-folding
+    module_or_feature: nova
+    confidence: high
+    evidence_url: https://docs.rs/nova-snark/latest/nova_snark/
+- lib_id: pkg:cargo/orchard
+  name: orchard
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zcash/orchard
+  is_multi_algo: 1
+  mappings:
+  - algo_id: blake2b
+    module_or_feature: src/zip32.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/orchard/0.16.0/source/src/zip32.rs
+  - algo_id: poseidon
+    module_or_feature: src/spec.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/orchard/0.16.0/source/src/spec.rs
+- lib_id: pkg:cargo/p3-keccak
+  name: p3-keccak
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Plonky3/Plonky3
+  is_multi_algo: 1
+  mappings:
+  - algo_id: keccak-256
+    module_or_feature: Keccak256Hash
+    confidence: high
+    evidence_url: https://docs.rs/p3-keccak/latest/p3_keccak/
+  - algo_id: keccak-f1600
+    module_or_feature: KeccakF
+    confidence: high
+    evidence_url: https://docs.rs/p3-keccak/latest/p3_keccak/
+- lib_id: pkg:cargo/p3-merkle-tree
+  name: p3-merkle-tree
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Plonky3/Plonky3
+  mappings:
+  - algo_id: merkle-tree
+    module_or_feature: MerkleTreeMmcs
+    confidence: high
+    evidence_url: https://docs.rs/p3-merkle-tree/latest/p3_merkle_tree/
+- lib_id: pkg:cargo/p3-monty-31
+  name: p3-monty-31
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Plonky3/Plonky3
+  is_multi_algo: 1
+  mappings:
+  - algo_id: poseidon
+    module_or_feature: Poseidon1LinearLayers
+    confidence: high
+    evidence_url: https://docs.rs/p3-monty-31/latest/p3_monty_31/
+  - algo_id: poseidon2
+    module_or_feature: GenericPoseidon2LinearLayersMonty31
+    confidence: high
+    evidence_url: https://docs.rs/p3-monty-31/latest/p3_monty_31/
+- lib_id: pkg:cargo/p3-poseidon
+  name: p3-poseidon
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Plonky3/Plonky3
+  mappings:
+  - algo_id: poseidon
+    module_or_feature: Poseidon permutation
+    confidence: high
+    evidence_url: https://docs.rs/p3-poseidon/latest/p3_poseidon/
+- lib_id: pkg:cargo/p3-poseidon2-air
+  name: p3-poseidon2-air
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Plonky3/Plonky3
+  mappings:
+  - algo_id: poseidon2
+    module_or_feature: Poseidon2Air
+    confidence: high
+    evidence_url: https://docs.rs/p3-poseidon2-air/latest/p3_poseidon2_air/
+- lib_id: pkg:cargo/pairing-plus
+  name: pairing-plus
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/algorand/pairing-plus
+  mappings:
+  - algo_id: bls12-381-pairing
+    module_or_feature: bls12_381
+    confidence: high
+    evidence_url: https://docs.rs/pairing-plus/latest/pairing_plus/
+- lib_id: pkg:cargo/pairing_ce
+  name: pairing_ce
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/matter-labs/pairing
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bn254-pairing
+    module_or_feature: bn256
+    confidence: high
+    evidence_url: https://docs.rs/pairing_ce/latest/pairing_ce/
+  - algo_id: bls12-381-pairing
+    module_or_feature: bls12_381
+    confidence: high
+    evidence_url: https://docs.rs/pairing_ce/latest/pairing_ce/
+- lib_id: pkg:cargo/parity-secp256k1
+  name: parity-secp256k1
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/paritytech/rust-secp256k1/
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/parity-secp256k1/0.7.0/source/src/lib.rs
+- lib_id: pkg:cargo/poseidon-primitives
+  name: poseidon-primitives
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/axiom-crypto/poseidon-circuit
+  mappings:
+  - algo_id: poseidon
+    module_or_feature: poseidon
+    confidence: high
+    evidence_url: https://docs.rs/poseidon-primitives/latest/poseidon_primitives/
+- lib_id: pkg:cargo/pqc_kyber
+  name: pqc_kyber
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Argyle-Software/kyber
+  mappings:
+  - algo_id: kyber
+    module_or_feature: Kyber
+    confidence: high
+    evidence_url: https://docs.rs/pqc_kyber/latest/pqc_kyber/
+- lib_id: pkg:cargo/pqcrypto-dilithium
+  name: pqcrypto-dilithium
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/rustpq/pqcrypto/
+  mappings:
+  - algo_id: dilithium
+    module_or_feature: dilithium3
+    confidence: high
+    evidence_url: https://docs.rs/pqcrypto-dilithium/latest/pqcrypto_dilithium/
+- lib_id: pkg:cargo/pqcrypto-falcon
+  name: pqcrypto-falcon
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: falcon
+    module_or_feature: falcon512
+    confidence: high
+    evidence_url: https://docs.rs/pqcrypto-falcon/latest/pqcrypto_falcon/
+- lib_id: pkg:cargo/pqcrypto-kyber
+  name: pqcrypto-kyber
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: kyber
+    module_or_feature: kyber768
+    confidence: high
+    evidence_url: https://docs.rs/pqcrypto-kyber/latest/pqcrypto_kyber/
+- lib_id: pkg:cargo/pqcrypto-sphincsplus
+  name: pqcrypto-sphincsplus
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: sphincs-plus
+    module_or_feature: sphincs
+    confidence: high
+    evidence_url: https://docs.rs/pqcrypto-sphincsplus/latest/pqcrypto_sphincsplus/
+- lib_id: pkg:cargo/rescue_poseidon
+  name: rescue_poseidon
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/matter-labs/zksync-crypto/
+  is_multi_algo: 1
+  mappings:
+  - algo_id: poseidon
+    module_or_feature: src/poseidon/poseidon.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/rescue_poseidon/0.32.11/source/src/poseidon/poseidon.rs
+  - algo_id: poseidon2
+    module_or_feature: src/poseidon2/poseidon2.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/rescue_poseidon/0.32.11/source/src/poseidon2/poseidon2.rs
+- lib_id: pkg:cargo/risc0-zkvm
+  name: risc0-zkvm
+  pkg_ecosystem: cargo
+  is_multi_algo: 1
+  mappings:
+  - algo_id: stark
+    module_or_feature: STARK
+    confidence: high
+    evidence_url: https://docs.rs/risc0-zkvm/latest/risc0_zkvm/
+  - algo_id: groth16
+    module_or_feature: Groth16Receipt
+    confidence: high
+    evidence_url: https://docs.rs/risc0-zkvm/latest/risc0_zkvm/
+- lib_id: pkg:cargo/rs_merkle
+  name: rs_merkle
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/antouhou/rs-merkle
+  is_multi_algo: 1
+  mappings:
+  - algo_id: merkle-tree
+    module_or_feature: MerkleTree
+    confidence: high
+    evidence_url: https://docs.rs/rs_merkle/latest/rs_merkle/
+  - algo_id: sha-256
+    module_or_feature: src/algorithms/sha256.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/rs_merkle/1.5.0/source/src/algorithms/sha256.rs
+  - algo_id: sha-384
+    module_or_feature: src/algorithms/sha384.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/rs_merkle/1.5.0/source/src/algorithms/sha384.rs
+- lib_id: pkg:cargo/rust-argon2
+  name: rust-argon2
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/sru-systems/rust-argon2
+  mappings:
+  - algo_id: argon2
+    module_or_feature: Argon2
+    confidence: high
+    evidence_url: https://docs.rs/rust-argon2/latest/argon2/
+- lib_id: pkg:cargo/rust-bls-bn254
+  name: rust-bls-bn254
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: bls-bn254-signature
+    module_or_feature: aggregate_public_keys
+    confidence: high
+    evidence_url: https://docs.rs/rust-bls-bn254/latest/rust_bls_bn254/
+- lib_id: pkg:cargo/rust-kzg-bn254-prover
+  name: rust-kzg-bn254-prover
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Layr-Labs/rust-kzg-bn254
+  mappings:
+  - algo_id: kzg
+    module_or_feature: commitment
+    confidence: high
+    evidence_url: https://docs.rs/rust-kzg-bn254-prover/latest/rust_kzg_bn254_prover/
+- lib_id: pkg:cargo/sct
+  name: sct
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/rustls/sct.rs
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-p256
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/sct/0.7.1/source/src/lib.rs
+  - algo_id: ecdsa-p384
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/sct/0.7.1/source/src/lib.rs
+  - algo_id: rsa
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/sct/0.7.1/source/src/lib.rs
+- lib_id: pkg:cargo/seal_fhe
+  name: seal_fhe
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: bfv
+    module_or_feature: BFVEncoder
+    confidence: high
+    evidence_url: https://docs.rs/seal_fhe/latest/seal_fhe/
+- lib_id: pkg:cargo/sha2_ce
+  name: sha2_ce
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/RustCrypto/hashes
+  is_multi_algo: 1
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: Sha256
+    confidence: high
+    evidence_url: https://docs.rs/sha2_ce/latest/sha2_ce/
+  - algo_id: sha-512
+    module_or_feature: Sha512
+    confidence: high
+    evidence_url: https://docs.rs/sha2_ce/latest/sha2_ce/
+  - algo_id: sha-384
+    module_or_feature: Sha384
+    confidence: high
+    evidence_url: https://docs.rs/sha2_ce/latest/sha2_ce/
+- lib_id: pkg:cargo/slop-fri
+  name: slop-fri
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/succinctlabs/sp1
+  mappings:
+  - algo_id: fri
+    module_or_feature: TwoAdicFriPcs
+    confidence: high
+    evidence_url: https://docs.rs/slop-fri/latest/slop_fri/
+- lib_id: pkg:cargo/slop-keccak-air
+  name: slop-keccak-air
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/succinctlabs/sp1
+  mappings:
+  - algo_id: keccak-f1600
+    module_or_feature: KeccakAir
+    confidence: high
+    evidence_url: https://docs.rs/slop-keccak-air/latest/slop_keccak_air/
+- lib_id: pkg:cargo/slop-merkle-tree
+  name: slop-merkle-tree
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/succinctlabs/sp1
+  mappings:
+  - algo_id: merkle-tree
+    module_or_feature: FieldMerkleTree
+    confidence: high
+    evidence_url: https://docs.rs/slop-merkle-tree/latest/slop_merkle_tree/
+- lib_id: pkg:cargo/slop-uni-stark
+  name: slop-uni-stark
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/succinctlabs/sp1
+  mappings:
+  - algo_id: stark
+    module_or_feature: StarkConfig
+    confidence: high
+    evidence_url: https://docs.rs/slop-uni-stark/latest/slop_uni_stark/
+- lib_id: pkg:cargo/snarkvm-curves
+  name: snarkvm-curves
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/ProvableHQ/snarkVM
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bls12-377-pairing
+    module_or_feature: BLS12-377
+    confidence: high
+    evidence_url: https://docs.rs/snarkvm-curves/latest/snarkvm_curves/
+- lib_id: pkg:cargo/solana-bls12-381-syscall
+  name: solana-bls12-381-syscall
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/anza-xyz/cryptography
+  mappings:
+  - algo_id: bls12-381-pairing
+    module_or_feature: pairing
+    confidence: high
+    evidence_url: https://docs.rs/solana-bls12-381-syscall/latest/solana_bls12_381_syscall/
+- lib_id: pkg:cargo/solana-curve25519
+  name: solana-curve25519
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/anza-xyz/solana-sdk
+  is_multi_algo: 1
+  mappings:
+  - algo_id: edwards25519
+    module_or_feature: edwards
+    confidence: high
+    evidence_url: https://docs.rs/solana-curve25519/latest/solana_curve25519/
+  - algo_id: ristretto255
+    module_or_feature: src/ristretto.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-curve25519/4.0.1/source/src/ristretto.rs
+- lib_id: pkg:cargo/solana-epoch-rewards-hasher
+  name: solana-epoch-rewards-hasher
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/anza-xyz/solana-sdk
+  mappings:
+  - algo_id: siphash
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-epoch-rewards-hasher/3.1.0/source/src/lib.rs
+- lib_id: pkg:cargo/solana-lattice-hash
+  name: solana-lattice-hash
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/anza-xyz/agave
+  mappings:
+  - algo_id: blake3
+    module_or_feature: BLAKE3 XOF
+    confidence: high
+    evidence_url: https://docs.rs/solana-lattice-hash/latest/solana_lattice_hash/
+- lib_id: pkg:cargo/solana-secp256k1-program
+  name: solana-secp256k1-program
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/anza-xyz/solana-sdk
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: secp256k1 native program
+    confidence: high
+    evidence_url: https://docs.rs/solana-secp256k1-program/latest/solana_secp256k1_program/
+  - algo_id: keccak-256
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-secp256k1-program/3.1.1/source/src/lib.rs
+- lib_id: pkg:cargo/solana-secp256r1-program
+  name: solana-secp256r1-program
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/anza-xyz/solana-sdk
+  mappings:
+  - algo_id: ecdsa-p256
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-secp256r1-program/3.0.0/source/src/lib.rs
+- lib_id: pkg:cargo/sp-application-crypto
+  name: sp-application-crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/paritytech/polkadot-sdk.git
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: ed25519
+    confidence: high
+    evidence_url: https://docs.rs/sp-application-crypto/latest/sp_application_crypto/
+  - algo_id: sr25519
+    module_or_feature: sr25519
+    confidence: high
+    evidence_url: https://docs.rs/sp-application-crypto/latest/sp_application_crypto/
+  - algo_id: ecdsa
+    module_or_feature: ecdsa
+    confidence: high
+    evidence_url: https://docs.rs/sp-application-crypto/latest/sp_application_crypto/
+- lib_id: pkg:cargo/sp1-curves
+  name: sp1-curves
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/succinctlabs/sp1
+  is_multi_algo: 1
+  mappings:
+  - algo_id: secp256k1-group
+    module_or_feature: k256
+    confidence: high
+    evidence_url: https://docs.rs/sp1-curves/latest/sp1_curves/
+  - algo_id: p256-group
+    module_or_feature: p256
+    confidence: high
+    evidence_url: https://docs.rs/sp1-curves/latest/sp1_curves/
+- lib_id: pkg:cargo/sp1-recursion-gnark-ffi
+  name: sp1-recursion-gnark-ffi
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/succinctlabs/sp1
+  is_multi_algo: 1
+  mappings:
+  - algo_id: groth16
+    module_or_feature: groth16_bn254
+    confidence: high
+    evidence_url: https://docs.rs/sp1-recursion-gnark-ffi/latest/sp1_recursion_gnark_ffi/
+  - algo_id: plonk
+    module_or_feature: plonk_bn254
+    confidence: high
+    evidence_url: https://docs.rs/sp1-recursion-gnark-ffi/latest/sp1_recursion_gnark_ffi/
+- lib_id: pkg:cargo/sp1-stark
+  name: sp1-stark
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/succinctlabs/sp1
+  is_multi_algo: 1
+  mappings:
+  - algo_id: stark
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/sp1-stark/5.2.4/source/src/lib.rs
+  - algo_id: poseidon2
+    module_or_feature: src/bb31_poseidon2.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/sp1-stark/5.2.4/source/src/bb31_poseidon2.rs
+- lib_id: pkg:cargo/sp1-verifier
+  name: sp1-verifier
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/succinctlabs/sp1
+  is_multi_algo: 1
+  mappings:
+  - algo_id: groth16
+    module_or_feature: Groth16Verifier
+    confidence: high
+    evidence_url: https://docs.rs/sp1-verifier/latest/sp1_verifier/
+  - algo_id: plonk
+    module_or_feature: PlonkVerifier
+    confidence: high
+    evidence_url: https://docs.rs/sp1-verifier/latest/sp1_verifier/
+  - algo_id: blake3
+    module_or_feature: blake3_hash
+    confidence: high
+    evidence_url: https://docs.rs/sp1-verifier/latest/sp1_verifier/
+  - algo_id: kzg
+    module_or_feature: src/plonk/kzg.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/sp1-verifier/6.10.0/source/src/plonk/kzg.rs
+- lib_id: pkg:cargo/ssh-key
+  name: ssh-key
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/RustCrypto/SSH
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: src/signature.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/ssh-key/0.7.0/source/src/signature.rs
+  - algo_id: ecdsa
+    module_or_feature: src/signature.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/ssh-key/0.7.0/source/src/signature.rs
+  - algo_id: rsa
+    module_or_feature: src/signature.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/ssh-key/0.7.0/source/src/signature.rs
+  - algo_id: dsa
+    module_or_feature: src/signature.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/ssh-key/0.7.0/source/src/signature.rs
+- lib_id: pkg:cargo/ssi-crypto
+  name: ssi-crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/spruceid/ssi/
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: ed25519_dalek
+    confidence: high
+    evidence_url: https://docs.rs/ssi-crypto/latest/ssi_crypto/
+- lib_id: pkg:cargo/starknet-types-core
+  name: starknet-types-core
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/starknet-io/types-rs
+  is_multi_algo: 1
+  mappings:
+  - algo_id: poseidon
+    module_or_feature: src/hash/poseidon.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/starknet-types-core/1.0.0/source/src/hash/poseidon.rs
+  - algo_id: stark-pedersen
+    module_or_feature: src/hash/pedersen.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/starknet-types-core/1.0.0/source/src/hash/pedersen.rs
+- lib_id: pkg:cargo/substrate-bip39
+  name: substrate-bip39
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/paritytech/polkadot-sdk.git
+  mappings:
+  - algo_id: pbkdf2
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/substrate-bip39/0.6.1/source/src/lib.rs
+- lib_id: pkg:cargo/subxt-signer
+  name: subxt-signer
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/paritytech/subxt
+  is_multi_algo: 1
+  mappings:
+  - algo_id: sr25519
+    module_or_feature: sr25519::Keypair
+    confidence: high
+    evidence_url: https://docs.rs/subxt-signer/latest/subxt_signer/
+  - algo_id: ecdsa
+    module_or_feature: ecdsa
+    confidence: high
+    evidence_url: https://docs.rs/subxt-signer/latest/subxt_signer/
+  - algo_id: bip39
+    module_or_feature: bip39
+    confidence: high
+    evidence_url: https://docs.rs/subxt-signer/latest/subxt_signer/
+- lib_id: pkg:cargo/taceo-ark-babyjubjub
+  name: taceo-ark-babyjubjub
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/TaceoLabs/eddsa-babyjubjub
+  mappings:
+  - algo_id: baby-jubjub
+    module_or_feature: Baby-Jubjub
+    confidence: high
+    evidence_url: https://docs.rs/taceo-ark-babyjubjub/latest/taceo_ark_babyjubjub/
+- lib_id: pkg:cargo/taceo-poseidon2
+  name: taceo-poseidon2
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/TaceoLabs/eddsa-babyjubjub
+  mappings:
+  - algo_id: poseidon2
+    module_or_feature: Poseidon2
+    confidence: high
+    evidence_url: https://docs.rs/taceo-poseidon2/latest/taceo_poseidon2/
+- lib_id: pkg:cargo/tempo-primitives
+  name: tempo-primitives
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/tempoxyz/tempo
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-p256
+    module_or_feature: src/transaction/tt_signature.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/tempo-primitives/1.11.0/source/src/transaction/tt_signature.rs
+  - algo_id: sha-256
+    module_or_feature: src/transaction/tt_signature.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/tempo-primitives/1.11.0/source/src/transaction/tt_signature.rs
+- lib_id: pkg:cargo/tfhe
+  name: tfhe
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zama-ai/tfhe-rs
+  mappings:
+  - algo_id: tfhe
+    module_or_feature: shortint / integer / boolean
+    confidence: high
+    evidence_url: https://docs.rs/tfhe/latest/tfhe/
+- lib_id: pkg:cargo/tor-hscrypto
+  name: tor-hscrypto
+  pkg_ecosystem: cargo
+  repo_url: https://gitlab.torproject.org/tpo/core/arti.git/
+  is_multi_algo: 1
+  mappings:
+  - algo_id: sha3-256
+    module_or_feature: src/ops.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/tor-hscrypto/0.49.0/source/src/ops.rs
+  - algo_id: aes
+    module_or_feature: src/ope.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/tor-hscrypto/0.49.0/source/src/ope.rs
+  - algo_id: ctr
+    module_or_feature: src/ope.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/tor-hscrypto/0.49.0/source/src/ope.rs
+- lib_id: pkg:cargo/tor-llcrypto
+  name: tor-llcrypto
+  pkg_ecosystem: cargo
+  repo_url: https://gitlab.torproject.org/tpo/core/arti.git/
+  is_multi_algo: 1
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: src/d.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/tor-llcrypto/0.49.0/source/src/d.rs
+  - algo_id: sha-512
+    module_or_feature: src/d.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/tor-llcrypto/0.49.0/source/src/d.rs
+  - algo_id: sha-1
+    module_or_feature: src/d.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/tor-llcrypto/0.49.0/source/src/d.rs
+  - algo_id: sha3-256
+    module_or_feature: src/d.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/tor-llcrypto/0.49.0/source/src/d.rs
+  - algo_id: shake128
+    module_or_feature: src/d.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/tor-llcrypto/0.49.0/source/src/d.rs
+  - algo_id: shake256
+    module_or_feature: src/d.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/tor-llcrypto/0.49.0/source/src/d.rs
+- lib_id: pkg:cargo/w3f-bls
+  name: w3f-bls
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/w3f/bls
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bls12-381-signature
+    module_or_feature: src/engine.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/w3f-bls/0.3.4/source/src/engine.rs
+- lib_id: pkg:cargo/w3f-plonk-common
+  name: w3f-plonk-common
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/paritytech/ring-proof
+  mappings:
+  - algo_id: plonk
+    module_or_feature: prover / verifier
+    confidence: high
+    evidence_url: https://docs.rs/w3f-plonk-common/latest/w3f_plonk_common/
+- lib_id: pkg:cargo/winter-crypto
+  name: winter-crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/novifinancial/winterfell
+  is_multi_algo: 1
+  mappings:
+  - algo_id: merkle-tree
+    module_or_feature: MerkleTree
+    confidence: high
+    evidence_url: https://docs.rs/winter-crypto/latest/winter_crypto/
+  - algo_id: blake3
+    module_or_feature: BLAKE3
+    confidence: high
+    evidence_url: https://docs.rs/winter-crypto/latest/winter_crypto/
+- lib_id: pkg:cargo/winter-fri
+  name: winter-fri
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/novifinancial/winterfell
+  mappings:
+  - algo_id: fri
+    module_or_feature: FriProver
+    confidence: high
+    evidence_url: https://docs.rs/winter-fri/latest/winter_fri/
+- lib_id: pkg:cargo/winter-prover
+  name: winter-prover
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/novifinancial/winterfell
+  mappings:
+  - algo_id: stark
+    module_or_feature: Prover
+    confidence: high
+    evidence_url: https://docs.rs/winter-prover/latest/winter_prover/
+- lib_id: pkg:cargo/zakura-bls12-381
+  name: zakura-bls12-381
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zakura-core/common
+  mappings:
+  - algo_id: bls12-381-pairing
+    module_or_feature: pairing
+    confidence: high
+    evidence_url: https://docs.rs/zakura-bls12-381/latest/bls12_381/
+- lib_id: pkg:cargo/zakura-halo2-poseidon
+  name: zakura-halo2-poseidon
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zakura-core/common
+  mappings:
+  - algo_id: poseidon
+    module_or_feature: Poseidon
+    confidence: high
+    evidence_url: https://docs.rs/zakura-halo2-poseidon/latest/halo2_poseidon/
+- lib_id: pkg:cargo/zakura-jubjub
+  name: zakura-jubjub
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zakura-core/common
+  mappings:
+  - algo_id: jubjub
+    module_or_feature: Jubjub elliptic curve
+    confidence: high
+    evidence_url: https://docs.rs/zakura-jubjub/latest/jubjub/
+- lib_id: pkg:cargo/zakura-pasta-curves
+  name: zakura-pasta-curves
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zakura-core/common
+  mappings:
+  - algo_id: pasta
+    module_or_feature: Pallas
+    confidence: high
+    evidence_url: https://docs.rs/zakura-pasta-curves/latest/pasta_curves/
+- lib_id: pkg:cargo/zakura-redjubjub
+  name: zakura-redjubjub
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zakura-core/common
+  mappings:
+  - algo_id: redjubjub
+    module_or_feature: RedJubjub
+    confidence: high
+    evidence_url: https://docs.rs/zakura-redjubjub/latest/redjubjub/
+- lib_id: pkg:cargo/zcash_history
+  name: zcash_history
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zcash/librustzcash
+  mappings:
+  - algo_id: blake2b-256
+    module_or_feature: src/version.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/zcash_history/0.6.0/source/src/version.rs
+- lib_id: pkg:cargo/zcash_primitives
+  name: zcash_primitives
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zcash/librustzcash
+  mappings:
+  - algo_id: blake2b-256
+    module_or_feature: src/transaction/txid.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/zcash_primitives/0.31.1/source/src/transaction/txid.rs
+- lib_id: pkg:cargo/zkhash
+  name: zkhash
+  pkg_ecosystem: cargo
+  is_multi_algo: 1
+  mappings:
+  - algo_id: poseidon
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/zkhash/0.2.0/source/src/lib.rs
+  - algo_id: poseidon2
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/zkhash/0.2.0/source/src/lib.rs
+  - algo_id: merkle-tree
+    module_or_feature: src/lib.rs
+    confidence: high
+    evidence_url: https://docs.rs/crate/zkhash/0.2.0/source/src/lib.rs
+- lib_id: pkg:cargo/zksync_consensus_crypto
+  name: zksync_consensus_crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/matter-labs/era-consensus
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bls12-381-signature
+    module_or_feature: BLS signature
+    confidence: high
+    evidence_url: https://docs.rs/zksync_consensus_crypto/latest/zksync_consensus_crypto/
+  - algo_id: ed25519
+    module_or_feature: ed25519 signature
+    confidence: high
+    evidence_url: https://docs.rs/zksync_consensus_crypto/latest/zksync_consensus_crypto/
+  - algo_id: keccak-256
+    module_or_feature: keccak256
+    confidence: high
+    evidence_url: https://docs.rs/zksync_consensus_crypto/latest/zksync_consensus_crypto/
+- lib_id: pkg:cargo/zksync_pairing
+  name: zksync_pairing
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/matter-labs/zksync-crypto/
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bn254-pairing
+    module_or_feature: bn256
+    confidence: high
+    evidence_url: https://docs.rs/zksync_pairing/latest/zksync_pairing/
+  - algo_id: bls12-381-pairing
+    module_or_feature: bls12_381
+    confidence: high
+    evidence_url: https://docs.rs/zksync_pairing/latest/zksync_pairing/
+- lib_id: pkg:github/arnaucube/poseidon-ark
+  name: arnaucube/poseidon-ark
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/arnaucube/poseidon-ark
+  mappings:
+  - algo_id: poseidon
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/arnaucube/poseidon-ark/HEAD/README.md
+- lib_id: pkg:github/succinctlabs/kzg-rs
+  name: succinctlabs/kzg-rs
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/succinctlabs/kzg-rs
+  mappings:
+  - algo_id: kzg
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/succinctlabs/kzg-rs/HEAD/README.md
+- lib_id: pkg:github/mystenlabs/fastcrypto
+  name: mystenlabs/fastcrypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/mystenlabs/fastcrypto
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/MystenLabs/fastcrypto/main/fastcrypto/src/ed25519.rs
+    module_or_feature: fastcrypto/src/ed25519.rs
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/MystenLabs/fastcrypto/main/fastcrypto/src/secp256k1/mod.rs
+    module_or_feature: fastcrypto/src/secp256k1/mod.rs
+  - algo_id: bls12-381-signature
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/MystenLabs/fastcrypto/main/fastcrypto/src/bls12381/mod.rs
+    module_or_feature: fastcrypto/src/bls12381/mod.rs
+  is_multi_algo: 1
+- lib_id: pkg:github/risc0/rustcrypto-hashes
+  name: risc0/rustcrypto-hashes
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/risc0/rustcrypto-hashes
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/risc0/RustCrypto-hashes/HEAD/sha2/src/lib.rs
+    module_or_feature: sha2::Sha256
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/risc0/RustCrypto-hashes/HEAD/sha2/src/lib.rs
+    module_or_feature: sha2::Sha512
+  is_multi_algo: 1
+- lib_id: pkg:cargo/ckb-merkle-mountain-range
+  name: ckb-merkle-mountain-range
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: merkle-mountain-range
+    module_or_feature: MMR::gen_proof / MerkleProof::verify
+    confidence: high
+    evidence_url: https://docs.rs/crate/ckb-merkle-mountain-range/0.6.1/source/src/mmr.rs
+    notes: Builds and verifies mountain-range proofs with the caller’s Merge implementation.
+  repo_url: https://github.com/nervosnetwork/merkle-mountain-range
+- lib_id: pkg:cargo/incrementalmerkletree
+  name: incrementalmerkletree
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: merkle-tree
+    module_or_feature: frontier::Frontier::root
+    confidence: high
+    evidence_url: https://docs.rs/crate/incrementalmerkletree/0.9.1/source/src/frontier.rs
+    notes: Computes the root of an incremental binary Merkle tree using its generic node hash.
+  repo_url: https://github.com/zcash/incrementalmerkletree
+- lib_id: pkg:cargo/triehash
+  name: triehash
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: merkle-patricia-trie
+    module_or_feature: trie_root / ordered_trie_root
+    confidence: high
+    evidence_url: https://docs.rs/crate/triehash/0.8.4/source/src/lib.rs
+    notes: Builds an RLP-encoded Ethereum trie with a caller-selected digest.
+  repo_url: https://github.com/paritytech/parity-common
+- lib_id: pkg:cargo/solana-signature
+  name: solana-signature
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: verify feature / Signature::verify
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-signature/3.6.0/source/src/lib.rs
+    notes: The optional verify feature exposes Ed25519 verification.
+  repo_url: https://github.com/anza-xyz/solana-sdk
+- lib_id: pkg:cargo/solana-presigner
+  name: solana-presigner
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: Presigner::try_sign_message
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-presigner/4.0.0/source/src/lib.rs
+    notes: Verifies the supplied Ed25519 signature against the expected public key and message.
+  repo_url: https://github.com/anza-xyz/solana-sdk
+- lib_id: pkg:cargo/spl-token-confidential-transfer-ciphertext-arithmetic
+  name: spl-token-confidential-transfer-ciphertext-arithmetic
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: elgamal
+    module_or_feature: add / subtract / multiply
+    confidence: high
+    evidence_url: https://docs.rs/crate/spl-token-confidential-transfer-ciphertext-arithmetic/0.5.1/source/src/lib.rs
+    notes: Homomorphic arithmetic on existing twisted ElGamal ciphertexts. The API covers ciphertext operations
+      only.
+  - algo_id: ristretto255
+    module_or_feature: add_ristretto / multiply_ristretto
+    confidence: high
+    evidence_url: https://docs.rs/crate/spl-token-confidential-transfer-ciphertext-arithmetic/0.5.1/source/src/lib.rs
+    notes: Performs Ristretto point operations on the ciphertext commitment and decrypt handle.
+  repo_url: https://github.com/solana-program/token-2022
+  is_multi_algo: 1
+- lib_id: pkg:cargo/frost-rerandomized
+  name: frost-rerandomized
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: frost
+    module_or_feature: sign_with_randomizer_seed
+    confidence: high
+    evidence_url: https://docs.rs/crate/frost-rerandomized/3.0.0/source/src/lib.rs
+    notes: FROST signing with rerandomized keys.
+  repo_url: https://github.com/ZcashFoundation/frost
+- lib_id: pkg:cargo/slop-basefold
+  name: slop-basefold
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: basefold
+    module_or_feature: BasefoldVerifier
+    confidence: high
+    evidence_url: https://docs.rs/crate/slop-basefold/6.10.0/source/src/verifier.rs
+  repo_url: https://github.com/succinctlabs/sp1
+- lib_id: pkg:cargo/slop-basefold-prover
+  name: slop-basefold-prover
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: basefold
+    module_or_feature: BasefoldProver
+    confidence: high
+    evidence_url: https://docs.rs/crate/slop-basefold-prover/6.10.0/source/src/prover.rs
+  repo_url: https://github.com/succinctlabs/sp1
+- lib_id: pkg:cargo/slop-sumcheck
+  name: slop-sumcheck
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: sumcheck
+    module_or_feature: reduce_sumcheck_to_evaluation
+    confidence: high
+    evidence_url: https://docs.rs/crate/slop-sumcheck/6.10.0/source/src/prover.rs
+  repo_url: https://github.com/succinctlabs/sp1
+- lib_id: pkg:cargo/slop-whir
+  name: slop-whir
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: whir
+    module_or_feature: WhirProof
+    confidence: high
+    evidence_url: https://docs.rs/crate/slop-whir/6.10.0/source/src/verifier.rs
+  - algo_id: sumcheck
+    module_or_feature: verify_sumcheck
+    confidence: high
+    evidence_url: https://docs.rs/crate/slop-whir/6.10.0/source/src/verifier.rs
+  repo_url: https://github.com/succinctlabs/sp1
+  is_multi_algo: 1
+- lib_id: pkg:cargo/ark-bw6-761
+  name: ark-bw6-761
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: bw6-761-pairing
+    module_or_feature: BW6_761
+    confidence: high
+    evidence_url: https://docs.rs/crate/ark-bw6-761/0.6.0/source/src/curves/mod.rs
+  repo_url: https://github.com/arkworks-rs/algebra
+- lib_id: pkg:cargo/ark-bw6-761-ext
+  name: ark-bw6-761-ext
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: bw6-761-pairing
+    module_or_feature: multi_miller_loop
+    confidence: high
+    evidence_url: https://docs.rs/crate/ark-bw6-761-ext/0.6.0/source/src/curves/mod.rs
+  repo_url: https://github.com/paritytech/arkworks-extensions
+- lib_id: pkg:cargo/halo2_proofs
+  name: halo2_proofs
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: plonk
+    module_or_feature: verify_proof
+    confidence: high
+    evidence_url: https://docs.rs/crate/halo2_proofs/0.4.2/source/src/plonk/verifier.rs
+    notes: Halo 2's PLONK variant over an inner-product polynomial commitment.
+  - algo_id: ipa
+    module_or_feature: compute_inner_product
+    confidence: high
+    evidence_url: https://docs.rs/crate/halo2_proofs/0.4.2/source/src/poly/commitment/prover.rs
+  repo_url: https://github.com/zcash/halo2
+  is_multi_algo: 1
+- lib_id: pkg:cargo/halo2_gadgets
+  name: halo2_gadgets
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: poseidon
+    module_or_feature: PoseidonChip
+    confidence: high
+    evidence_url: https://docs.rs/crate/halo2_gadgets/0.6.0/source/src/poseidon.rs
+  - algo_id: sinsemilla
+    module_or_feature: Sinsemilla
+    confidence: high
+    evidence_url: https://docs.rs/crate/halo2_gadgets/0.6.0/source/src/sinsemilla.rs
+  repo_url: https://github.com/zcash/halo2
+  is_multi_algo: 1
+- lib_id: pkg:cargo/bulletproofs
+  name: bulletproofs
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: bulletproofs
+    module_or_feature: RangeProof
+    confidence: high
+    evidence_url: https://docs.rs/crate/bulletproofs/5.0.0/source/src/range_proof/mod.rs
+  - algo_id: ipa
+    module_or_feature: InnerProductProof
+    confidence: high
+    evidence_url: https://docs.rs/crate/bulletproofs/5.0.0/source/src/inner_product_proof.rs
+  repo_url: https://github.com/zkcrypto/bulletproofs
+  is_multi_algo: 1
+- lib_id: pkg:cargo/slop-stacked
+  name: slop-stacked
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: basefold
+    module_or_feature: BasefoldVerifier
+    confidence: high
+    evidence_url: https://docs.rs/crate/slop-stacked/6.10.0/source/src/verifier.rs
+  repo_url: https://github.com/succinctlabs/sp1
+- lib_id: pkg:cargo/slop-jagged
+  name: slop-jagged
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: basefold
+    module_or_feature: new_from_basefold_params
+    confidence: high
+    evidence_url: https://docs.rs/crate/slop-jagged/6.10.0/source/src/basefold.rs
+  - algo_id: sumcheck
+    module_or_feature: partially_verify_sumcheck_proof
+    confidence: high
+    evidence_url: https://docs.rs/crate/slop-jagged/6.10.0/source/src/verifier.rs
+  repo_url: https://github.com/succinctlabs/sp1
+  is_multi_algo: 1
+- lib_id: pkg:cargo/slop-bn254
+  name: slop-bn254
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: poseidon2
+    module_or_feature: Poseidon2Bn254GlobalConfig
+    confidence: high
+    evidence_url: https://docs.rs/crate/slop-bn254/6.10.0/source/src/lib.rs
+  repo_url: https://github.com/succinctlabs/sp1
+- lib_id: pkg:cargo/slop-baby-bear
+  name: slop-baby-bear
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: poseidon2
+    module_or_feature: Poseidon2BabyBearConfig
+    confidence: high
+    evidence_url: https://docs.rs/crate/slop-baby-bear/6.10.0/source/src/baby_bear_poseidon2.rs
+  repo_url: https://github.com/succinctlabs/sp1
+- lib_id: pkg:cargo/slop-koala-bear
+  name: slop-koala-bear
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: poseidon2
+    module_or_feature: Poseidon2KoalaBearConfig
+    confidence: high
+    evidence_url: https://docs.rs/crate/slop-koala-bear/6.10.0/source/src/koala_bear_poseidon2.rs
+  repo_url: https://github.com/succinctlabs/sp1
+- lib_id: pkg:cargo/p3-baby-bear
+  name: p3-baby-bear
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: poseidon
+    module_or_feature: default_babybear_poseidon1_16
+    confidence: high
+    evidence_url: https://docs.rs/crate/p3-baby-bear/0.9.0-rc.2/source/src/poseidon1.rs
+  - algo_id: poseidon2
+    module_or_feature: Poseidon2BabyBear
+    confidence: high
+    evidence_url: https://docs.rs/crate/p3-baby-bear/0.9.0-rc.2/source/src/poseidon2.rs
+  repo_url: https://github.com/Plonky3/Plonky3
+  is_multi_algo: 1
+- lib_id: pkg:cargo/p3-koala-bear
+  name: p3-koala-bear
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: poseidon
+    module_or_feature: Poseidon1KoalaBear
+    confidence: high
+    evidence_url: https://docs.rs/crate/p3-koala-bear/0.9.0-rc.2/source/src/poseidon1.rs
+  - algo_id: poseidon2
+    module_or_feature: Poseidon2KoalaBear
+    confidence: high
+    evidence_url: https://docs.rs/crate/p3-koala-bear/0.9.0-rc.2/source/src/poseidon2.rs
+  repo_url: https://github.com/Plonky3/Plonky3
+  is_multi_algo: 1
+- lib_id: pkg:cargo/p3-bn254-fr
+  name: p3-bn254-fr
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: poseidon2
+    module_or_feature: DiffusionMatrixBN254
+    confidence: high
+    evidence_url: https://docs.rs/crate/p3-bn254-fr/0.4.3-succinct/source/src/poseidon2.rs
+    notes: Implements the internal diffusion layer for the BN254 scalar-field permutation.
+  repo_url: https://github.com/Plonky3/Plonky3
+- lib_id: pkg:cargo/sp1-primitives
+  name: sp1-primitives
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: poseidon2
+    module_or_feature: poseidon2_init
+    confidence: high
+    evidence_url: https://docs.rs/crate/sp1-primitives/6.10.0/source/src/lib.rs
+  repo_url: https://github.com/succinctlabs/sp1
+  is_multi_algo: 1
+- lib_id: pkg:cargo/risc0-zkp
+  name: risc0-zkp
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: stark
+    module_or_feature: zk-STARK
+    confidence: high
+    evidence_url: https://docs.rs/crate/risc0-zkp/3.0.6/source/README.md
+  - algo_id: fri
+    module_or_feature: fri_verify
+    confidence: high
+    evidence_url: https://docs.rs/crate/risc0-zkp/3.0.6/source/src/verify/fri.rs
+  repo_url: https://github.com/risc0/risc0/
+  is_multi_algo: 1
+- lib_id: pkg:cargo/solana-zk-sdk
+  name: solana-zk-sdk
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: elgamal
+    module_or_feature: ElGamal
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-zk-sdk/8.1.0/source/src/encryption/elgamal.rs
+  - algo_id: bulletproofs
+    module_or_feature: Bulletproofs
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-zk-sdk/8.1.0/source/src/range_proof/mod.rs
+  - algo_id: ipa
+    module_or_feature: InnerProductProof
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-zk-sdk/8.1.0/source/src/range_proof/inner_product.rs
+  repo_url: https://github.com/solana-program/zk-elgamal-proof
+  is_multi_algo: 1
+- lib_id: pkg:cargo/solana-zk-token-sdk
+  name: solana-zk-token-sdk
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: elgamal
+    module_or_feature: ElGamal
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-zk-token-sdk/3.1.14/source/src/encryption/elgamal.rs
+  - algo_id: bulletproofs
+    module_or_feature: Bulletproofs
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-zk-token-sdk/3.1.14/source/src/range_proof/mod.rs
+  - algo_id: ipa
+    module_or_feature: InnerProductProof
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-zk-token-sdk/3.1.14/source/src/range_proof/inner_product.rs
+  repo_url: https://github.com/anza-xyz/agave
+  is_multi_algo: 1
+- lib_id: pkg:cargo/spl-token-confidential-transfer-proof-generation
+  name: spl-token-confidential-transfer-proof-generation
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: elgamal
+    module_or_feature: GroupedElGamal::encrypt_with
+    confidence: high
+    evidence_url: https://docs.rs/crate/spl-token-confidential-transfer-proof-generation/0.7.0/source/src/transfer.rs
+  repo_url: https://github.com/solana-program/token-2022
+- lib_id: pkg:cargo/reddsa
+  name: reddsa
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: redjubjub
+    module_or_feature: Zcash_RedJubjubH
+    confidence: high
+    evidence_url: https://docs.rs/crate/reddsa/0.6.1/source/src/lib.rs
+    notes: Sapling SpendAuth and Binding variants.
+  repo_url: https://github.com/ZcashFoundation/reddsa
+  is_multi_algo: 1
+- lib_id: pkg:cargo/sinsemilla
+  name: sinsemilla
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: sinsemilla
+    module_or_feature: hash_to_point
+    confidence: high
+    evidence_url: https://docs.rs/crate/sinsemilla/0.2.1/source/src/lib.rs
+  repo_url: https://github.com/zcash/sinsemilla
+- lib_id: pkg:cargo/solana-ed25519-program
+  name: solana-ed25519-program
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: keypair.sign
+    confidence: high
+    evidence_url: https://docs.rs/crate/solana-ed25519-program/2.2.3/source/src/lib.rs
+    notes: 2.2.1 and 2.2.3 include signing and verification. The 3.x API constructs instructions for the
+      native verifier.
+  repo_url: https://github.com/anza-xyz/solana-sdk
+- lib_id: pkg:cargo/aes-ctr
+  name: aes-ctr
+  pkg_ecosystem: cargo
+  mappings:
+  - algo_id: aes
+    module_or_feature: Aes128Ctr
+    confidence: high
+    evidence_url: https://docs.rs/crate/aes-ctr/0.3.0/source/src/lib.rs
+    notes: Observed 0.3.0 implements AES-CTR. The later deprecation-stub release has no cipher implementation.
+  - algo_id: ctr
+    module_or_feature: Aes128Ctr
+    confidence: high
+    evidence_url: https://docs.rs/crate/aes-ctr/0.3.0/source/src/lib.rs
+    notes: Applies to the implementation in 0.3.0.
+  repo_url: https://github.com/RustCrypto/block-ciphers/tree/master/aes
+  is_multi_algo: 1

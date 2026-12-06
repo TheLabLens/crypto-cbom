@@ -12,6 +12,7 @@
   - algo_id: bcrypt
     confidence: high
     evidence_url: https://pypi.org/project/bcrypt
+  is_multi_algo: 1
 - lib_id: pkg:pypi/coincurve
   name: coincurve
   pkg_ecosystem: pypi
@@ -19,6 +20,7 @@
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://pypi.org/project/coincurve
+  is_multi_algo: 1
 - lib_id: pkg:pypi/cryptography
   name: cryptography
   pkg_ecosystem: pypi
@@ -37,6 +39,7 @@
   - algo_id: ecdsa
     confidence: high
     evidence_url: https://pypi.org/project/ecdsa
+  is_multi_algo: 1
 - lib_id: pkg:pypi/ed25519
   name: ed25519
   pkg_ecosystem: pypi
@@ -69,6 +72,7 @@
   - algo_id: aes
     confidence: high
     evidence_url: https://pypi.org/project/pycryptodomex
+  is_multi_algo: 1
 - lib_id: pkg:pypi/pynacl
   name: pynacl
   pkg_ecosystem: pypi
@@ -76,6 +80,7 @@
   - algo_id: ed25519
     confidence: high
     evidence_url: https://pypi.org/project/pynacl
+  is_multi_algo: 1
 - lib_id: pkg:pypi/scrypt
   name: scrypt
   pkg_ecosystem: pypi
@@ -90,3 +95,102 @@
   - algo_id: x25519
     confidence: high
     evidence_url: https://pypi.org/project/x25519
+- lib_id: pkg:pypi/tenseal
+  name: tenseal
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: ckks
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/OpenMined/TenSEAL/HEAD/README.md
+    module_or_feature: ckks_vector
+  - algo_id: bfv
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/OpenMined/TenSEAL/HEAD/README.md
+    module_or_feature: bfv_vector
+  is_multi_algo: 1
+- lib_id: pkg:pypi/mnemonic
+  name: mnemonic
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: bip39
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/trezor/python-mnemonic/HEAD/README.rst
+- lib_id: pkg:pypi/bip32
+  name: bip32
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: bip32
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/darosior/python-bip32/HEAD/README.md
+- lib_id: pkg:pypi/ckzg
+  name: ckzg
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: kzg
+    confidence: high
+    evidence_url: https://pypi.org/project/ckzg/
+- lib_id: pkg:pypi/blake3
+  name: blake3
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: blake3
+    confidence: high
+    evidence_url: https://pypi.org/project/blake3/
+- lib_id: pkg:pypi/eth-hash
+  name: eth-hash
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://pypi.org/project/eth-hash/
+- lib_id: pkg:pypi/eth-keys
+  name: eth-keys
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ethereum/eth-keys/HEAD/eth_keys/backends/native/ecdsa.py
+    module_or_feature: NativeECCBackend
+- lib_id: pkg:pypi/eth-account
+  name: eth-account
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: bip32
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ethereum/eth-account/HEAD/eth_account/hdaccount/deterministic.py
+    module_or_feature: eth_account.hdaccount.deterministic
+  - algo_id: bip39
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ethereum/eth-account/HEAD/eth_account/hdaccount/mnemonic.py
+    module_or_feature: eth_account.hdaccount.mnemonic
+  is_multi_algo: 1
+- lib_id: pkg:pypi/eth-keyfile
+  name: eth-keyfile
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: pbkdf2
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ethereum/eth-keyfile/HEAD/README.md
+    module_or_feature: pbkdf2
+  - algo_id: scrypt
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ethereum/eth-keyfile/HEAD/README.md
+    module_or_feature: scrypt
+  is_multi_algo: 1
+- lib_id: pkg:pypi/py-ecc
+  name: py-ecc
+  pkg_ecosystem: pypi
+  mappings:
+  - algo_id: bn254-pairing
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ethereum/py_ecc/HEAD/py_ecc/optimized_bn128/optimized_pairing.py
+    module_or_feature: optimized_bn128.pairing
+  - algo_id: bls12-381-pairing
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ethereum/py_ecc/HEAD/py_ecc/optimized_bls12_381/optimized_pairing.py
+    module_or_feature: optimized_bls12_381.pairing
+  - algo_id: bls12-381-signature
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ethereum/py_ecc/HEAD/py_ecc/bls/ciphersuites.py
+    module_or_feature: bls.ciphersuites
+  is_multi_algo: 1

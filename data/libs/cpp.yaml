@@ -6,14 +6,11 @@
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://github.com/bitcoin-core/secp256k1
-- lib_id: pkg:github/ethereum-optimism/lib-keccak
-  name: ethereum-optimism/lib-keccak
-  pkg_ecosystem: cpp
-  repo_url: https://github.com/ethereum-optimism/lib-keccak
-  mappings:
-  - algo_id: keccak-f1600
+  - algo_id: bip340
     confidence: high
-    evidence_url: https://github.com/ethereum-optimism/lib-keccak
+    evidence_url: https://raw.githubusercontent.com/bitcoin-core/secp256k1/HEAD/include/secp256k1_schnorrsig.h
+    module_or_feature: schnorrsig
+  is_multi_algo: 1
 - lib_id: pkg:github/jedisct1/libsodium
   name: jedisct1/libsodium
   pkg_ecosystem: cpp
@@ -22,6 +19,15 @@
   - algo_id: ed25519
     confidence: high
     evidence_url: https://github.com/jedisct1/libsodium
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/jedisct1/libsodium/HEAD/src/libsodium/include/sodium.h
+    module_or_feature: crypto_hash_sha256
+  - algo_id: x25519
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/jedisct1/libsodium/HEAD/src/libsodium/include/sodium.h
+    module_or_feature: crypto_scalarmult_curve25519
+  is_multi_algo: 1
 - lib_id: pkg:github/openssl/openssl
   name: openssl/openssl
   pkg_ecosystem: cpp
@@ -30,6 +36,11 @@
   - algo_id: aes
     confidence: high
     evidence_url: https://github.com/openssl/openssl
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/openssl/openssl/HEAD/doc/man7/EVP_SIGNATURE-RSA.pod
+    module_or_feature: EVP_SIGNATURE-RSA
+  is_multi_algo: 1
 - lib_id: pkg:github/stellar/libsodium
   name: stellar/libsodium
   pkg_ecosystem: cpp
@@ -38,3 +49,69 @@
   - algo_id: ed25519
     confidence: high
     evidence_url: https://github.com/stellar/libsodium
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/stellar/libsodium/HEAD/src/libsodium/include/sodium.h
+    module_or_feature: crypto_hash_sha256
+  - algo_id: x25519
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/stellar/libsodium/HEAD/src/libsodium/include/sodium.h
+    module_or_feature: crypto_scalarmult_curve25519
+  is_multi_algo: 1
+- lib_id: pkg:github/microsoft/seal
+  name: microsoft/seal
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/microsoft/seal
+  mappings:
+  - algo_id: ckks
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/microsoft/SEAL/HEAD/README.md
+    module_or_feature: CKKS
+  - algo_id: bfv
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/microsoft/SEAL/HEAD/README.md
+    module_or_feature: BFV
+  is_multi_algo: 1
+- lib_id: pkg:github/openfheorg/openfhe-development
+  name: openfheorg/openfhe-development
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/openfheorg/openfhe-development
+  mappings:
+  - algo_id: ckks
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/openfheorg/openfhe-development/HEAD/README.md
+    module_or_feature: CKKS
+  - algo_id: bfv
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/openfheorg/openfhe-development/HEAD/README.md
+    module_or_feature: BFV
+  is_multi_algo: 1
+- lib_id: pkg:github/bitcoin-core/ctaes
+  name: bitcoin-core/ctaes
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/bitcoin-core/ctaes
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/bitcoin-core/ctaes/HEAD/README.md
+- lib_id: pkg:github/ethereum/c-kzg-4844
+  name: ethereum/c-kzg-4844
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/ethereum/c-kzg-4844
+  mappings:
+  - algo_id: kzg
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ethereum/c-kzg-4844/HEAD/README.md
+- lib_id: pkg:github/supranational/blst
+  name: supranational/blst
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/supranational/blst
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/supranational/blst/HEAD/README.md
+  - algo_id: bls12-381-pairing
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/supranational/blst/HEAD/README.md
+    module_or_feature: pairing
+  is_multi_algo: 1

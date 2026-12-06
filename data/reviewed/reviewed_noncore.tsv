@@ -41,7 +41,6 @@ pkg:cargo/ethnum	接口、数学基础或实现工具
 pkg:cargo/sponge-cursor	接口、数学基础或实现工具
 pkg:cargo/secrecy	接口、数学基础或实现工具
 pkg:cargo/p3-air	接口、数学基础或实现工具
-pkg:cargo/p3-baby-bear	接口、数学基础或实现工具
 pkg:cargo/p3-challenger	接口、数学基础或实现工具
 pkg:cargo/p3-commit	接口、数学基础或实现工具
 pkg:cargo/p3-dft	接口、数学基础或实现工具
@@ -52,9 +51,6 @@ pkg:cargo/p3-maybe-rayon	接口、数学基础或实现工具
 pkg:cargo/p3-mds	接口、数学基础或实现工具
 pkg:cargo/p3-symmetric	接口、数学基础或实现工具
 pkg:cargo/p3-util	接口、数学基础或实现工具
-pkg:cargo/p3-bn254-fr	接口、数学基础或实现工具
-pkg:cargo/p3-koala-bear	接口、数学基础或实现工具
-pkg:cargo/slop-bn254	接口、数学基础或实现工具
 pkg:cargo/sp-crypto-hashing-proc-macro	接口、数学基础或实现工具
 pkg:cargo/ark-crypto-primitives-macros	接口、数学基础或实现工具
 pkg:cargo/crypto-primes	接口、数学基础或实现工具
@@ -182,3 +178,60 @@ pkg:npm/%40polkadot/wasm-crypto-init	类型、编码、工具或无关词命中
 pkg:golang/github.com/crypto-org-chain/cronos/memiavl	数据库或存储模块
 pkg:golang/github.com/crypto-org-chain/cronos/store	数据库或存储模块
 pkg:golang/github.com/crypto-org-chain/cronos/versiondb	数据库或存储模块
+pkg:cargo/actix-tls	TLS transport integration; primitive selection belongs to the configured TLS implementation.	https://docs.rs/actix-tls/latest/actix_tls/
+pkg:cargo/ark-vrf	Documents transcript VRF-AD variants including a construction close to RFC 9381; RFC ECVRF equivalence is unverified.	https://docs.rs/ark-vrf/latest/ark_vrf/
+pkg:cargo/async-native-tls	TLS transport integration; primitive selection belongs to the configured TLS implementation.	https://docs.rs/async-native-tls/latest/async_native_tls/
+pkg:cargo/celestia-grpc	RPC types or transport client; no evidenced primitive implementation.	https://docs.rs/celestia-grpc/latest/celestia_grpc/
+pkg:cargo/celestia-proto	Protobuf-generated message types.	https://docs.rs/celestia-proto/latest/celestia_proto/
+pkg:cargo/celestia-rpc	RPC types or transport client; no evidenced primitive implementation.	https://docs.rs/celestia-rpc/latest/celestia_rpc/
+pkg:cargo/celestia-tendermint-proto	Types and serialization from the Tendermint protocol definitions.	https://docs.rs/celestia-tendermint-proto/latest/celestia_tendermint_proto/
+pkg:cargo/corepc-client	RPC types or transport client; no evidenced primitive implementation.	https://docs.rs/corepc-client/latest/corepc_client/
+pkg:cargo/corepc-types	RPC types or transport client; no evidenced primitive implementation.	https://docs.rs/corepc-types/latest/corepc_types/
+pkg:cargo/cpuid-bool	CPU capability selection helper.	https://docs.rs/crate/cpuid-bool/latest
+pkg:cargo/did-method-key	DID key resolution and encoding, without an identified signature operation.	https://docs.rs/did-method-key/latest/did_method_key/
+pkg:cargo/ekzg-erasure-codes	Reed–Solomon erasure coding, not KZG commitments.	https://docs.rs/ekzg-erasure-codes/latest/ekzg_erasure_codes/
+pkg:cargo/elliptic-curve-tools	Curve-generic serialization and multiexponentiation adapters. No specific group selected.	https://docs.rs/elliptic-curve-tools/latest/elliptic_curve_tools/
+pkg:cargo/fuel-core	Fuel node service aggregation component. No direct algorithm implementation established.	https://docs.rs/crate/fuel-core/latest
+pkg:cargo/fuel-core-chain-config	Fuel node chain-config component. No direct algorithm implementation established.	https://docs.rs/fuel-core-chain-config/latest/fuel_core_chain_config/
+pkg:cargo/fuel-core-client	Fuel node client component. No direct algorithm implementation established.	https://docs.rs/fuel-core-client/latest/fuel_core_client/
+pkg:cargo/fuel-core-database	Fuel node database component. No direct algorithm implementation established.	https://docs.rs/fuel-core-database/latest/fuel_core_database/
+pkg:cargo/fuel-core-metrics	Fuel node metrics component. No direct algorithm implementation established.	https://docs.rs/fuel-core-metrics/latest/fuel_core_metrics/
+pkg:cargo/fuel-core-p2p	Fuel node p2p component. No direct algorithm implementation established.	https://docs.rs/fuel-core-p2p/latest/fuel_core_p2p/
+pkg:cargo/fuel-core-storage	Fuel node storage component. No direct algorithm implementation established.	https://docs.rs/fuel-core-storage/latest/fuel_core_storage/
+pkg:cargo/fuel-core-txpool	Fuel node txpool component. No direct algorithm implementation established.	https://docs.rs/fuel-core-txpool/latest/fuel_core_txpool/
+pkg:cargo/hash2curve	RFC 9380 hash-to-curve is outside the current catalog.	https://docs.rs/hash2curve/latest/hash2curve/
+pkg:cargo/hyper-openssl	TLS transport integration; primitive selection belongs to the configured TLS implementation.	https://docs.rs/hyper-openssl/latest/hyper_openssl/
+pkg:cargo/kem	Generic KEM traits without a selected construction.	https://docs.rs/kem/latest/kem/
+pkg:cargo/near-crypto-hash	Type alias CryptoHash = [u8; 32], with no hash computation.	https://docs.rs/near-crypto-hash/latest/near_crypto_hash/
+pkg:cargo/p3-bn254	Implements BN254 scalar-field arithmetic, not the BN254 pairing.	https://docs.rs/p3-bn254/latest/p3_bn254/
+pkg:cargo/p3-goldilocks	Finite field arithmetic.	https://docs.rs/p3-goldilocks/latest/p3_goldilocks/
+pkg:cargo/phc	Formats and parses PHC strings; algorithms in example strings are not implementations.	https://docs.rs/phc/latest/phc/
+pkg:cargo/rust-kzg-bn254-primitives	Blob, polynomial and point encoding helpers. Commitment and proof implementation is in rust-kzg-bn254-prover.	https://docs.rs/rust-kzg-bn254-primitives/latest/rust_kzg_bn254_primitives/
+pkg:cargo/solar-ast	Solidity compiler component for ast, without an evidenced crypto primitive.	https://docs.rs/crate/solar-ast/latest
+pkg:cargo/solar-compiler	Solidity compiler component for compiler, without an evidenced crypto primitive.	https://docs.rs/solar-compiler/latest/solar/
+pkg:cargo/solar-config	Solidity compiler component for config, without an evidenced crypto primitive.	https://docs.rs/solar-config/latest/solar_config/
+pkg:cargo/solar-data-structures	Solidity compiler component for data-structures, without an evidenced crypto primitive.	https://docs.rs/crate/solar-data-structures/latest
+pkg:cargo/solar-interface	Solidity compiler component for interface, without an evidenced crypto primitive.	https://docs.rs/crate/solar-interface/latest
+pkg:cargo/solar-macros	Solidity compiler component for macros, without an evidenced crypto primitive.	https://docs.rs/solar-macros/latest/solar_macros/
+pkg:cargo/solar-parse	Solidity compiler component for parse, without an evidenced crypto primitive.	https://docs.rs/crate/solar-parse/latest
+pkg:cargo/solar-sema	Solidity compiler component for sema, without an evidenced crypto primitive.	https://docs.rs/solar-sema/latest/solar_sema/
+pkg:cargo/ssz_types	SSZ vectors and lists for serialization and Merklization, without a fixed hash.	https://docs.rs/ssz_types/latest/ssz_types/
+pkg:cargo/starknet-crypto-codegen	Generates lookup tables and constants at compile time for a different crate.	https://docs.rs/starknet-crypto-codegen/latest/starknet_crypto_codegen/
+pkg:cargo/starknet-curve	Publishes Stark curve parameter constants. Hash and signature operations live in starknet-crypto.	https://docs.rs/starknet-curve/latest/starknet_curve/
+pkg:cargo/tempo-contracts	Contract bindings and predeployed contract addresses.	https://docs.rs/tempo-contracts/latest/tempo_contracts/
+pkg:golang/github.com/gliderlabs/ssh	SSH server framework delegates the transport and signature algorithms to x/crypto/ssh.	https://pkg.go.dev/github.com/gliderlabs/ssh
+pkg:golang/github.com/hashicorp/vault/api	Client methods call the remote Vault API. The server or configured backend supplies cryptography.	https://pkg.go.dev/github.com/hashicorp/vault/api
+pkg:golang/github.com/miekg/pkcs11	PKCS #11 mechanism dispatch calls a provider or token. Provider selection determines algorithm availability.	https://pkg.go.dev/github.com/miekg/pkcs11
+pkg:npm/%40cspell/dict-cryptocurrencies	Spellchecker word list of cryptocurrency names and symbols.	https://cdn.jsdelivr.net/npm/@cspell/dict-cryptocurrencies@5.0.5/package.json
+pkg:npm/%40ledgerhq/cryptoassets-evm-signatures	Static asset metadata and precomputed token/EIP-712 signature tables.	https://cdn.jsdelivr.net/npm/@ledgerhq/cryptoassets-evm-signatures@13.7.1/src/data/eip712_v2-hash.json
+pkg:npm/%40trezor/crypto-utils	Exports derivation-path helpers and a BIP39 English word list; the package has no mnemonic or child-key derivation operation.	https://cdn.jsdelivr.net/npm/@trezor/crypto-utils@10.0.1/lib/index.js
+pkg:npm/%40types/aes-js	Type declarations, wire schema or generated protocol types.	https://cdn.jsdelivr.net/npm/@types/aes-js@3.1.4/package.json
+pkg:npm/%40types/ed2curve	Type declarations, wire schema or generated protocol types.	https://cdn.jsdelivr.net/npm/@types/ed2curve@0.2.4/package.json
+pkg:npm/%40types/keccak	Type declarations, wire schema or generated protocol types.	https://cdn.jsdelivr.net/npm/@types/keccak@3.0.5/package.json
+pkg:npm/%40visx/curve	Charting curve interpolation for use with the visx visualization components.	https://cdn.jsdelivr.net/npm/@visx/curve@4.0.0/package.json
+pkg:npm/%40zerodev/ecdsa-validator	Configures a kernel validator plugin and delegates signing to the supplied account/signer.	https://cdn.jsdelivr.net/npm/@zerodev/ecdsa-validator@5.4.9/toECDSAValidatorPlugin.ts
+pkg:npm/bip32-path	Parses and formats BIP32 derivation paths without deriving any child key.	https://cdn.jsdelivr.net/npm/bip32-path@0.4.2/README.md
+pkg:npm/crypto	Deprecated npm placeholder for the separate built-in Node module.	https://cdn.jsdelivr.net/npm/crypto@1.0.1/README.md
+pkg:npm/dag-jose	IPLD codec encodes or decodes supplied JWS/JWE objects; its signing module serializes signature bytes.	https://cdn.jsdelivr.net/npm/dag-jose@5.1.1/lib/signing.js
+pkg:npm/points-on-curve	Approximates points on geometric Bézier curves for rendering.	https://cdn.jsdelivr.net/npm/points-on-curve@1.0.1/README.md
+pkg:npm/uncrypto	Platform WebCrypto selector exports the ambient subtle, getRandomValues and randomUUID methods without selecting or implementing a fixed primitive.	https://cdn.jsdelivr.net/npm/uncrypto@0.1.3/dist/crypto.web.mjs

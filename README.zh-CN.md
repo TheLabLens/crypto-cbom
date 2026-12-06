@@ -16,8 +16,8 @@
 <!-- AUTO_PREVIEW_START -->
 <img alt="Projects: 234" src="https://img.shields.io/badge/Projects-234-087e78">
 <img alt="Repos: 587" src="https://img.shields.io/badge/Repos-587-087e78">
-<img alt="Crypto Libs: 404" src="https://img.shields.io/badge/Crypto%20Libs-404-087e78">
-<img alt="Primitives: 93" src="https://img.shields.io/badge/Primitives-93-087e78">
+<img alt="Crypto Libs: 777" src="https://img.shields.io/badge/Crypto%20Libs-777-087e78">
+<img alt="Primitives: 133" src="https://img.shields.io/badge/Primitives-133-087e78">
 <!-- AUTO_PREVIEW_END -->
 <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-263a5e">
 <img alt="SQLite" src="https://img.shields.io/badge/SQLite-263a5e">
@@ -34,18 +34,20 @@
 
 </div>
 
-## 2026-12-06 数据发布
+## 2026-12-07 数据发布
 
 六个公开来源合并后得到 **16,506 个实体**。其中 773 个项目有明确的仓库和官网，已进入 `project_catalog`。正式 CBOM 收录 234 个核心项目及其 587 条仓库记录。[项目池摸底报告](data/staging/universe/UNIVERSE_REPORT.md)
 
 | 扫描指标 | 结果 |
 | --- | --- |
-| 完整解析清单的仓库记录 | 532 / 587（90.63%），含 45 条零命中记录 |
+| 完整解析清单的仓库记录 | 532 / 587（90.63%），含 29 条零命中记录 |
 | 其余仓库记录 | 41 条无支持的清单，2 条部分解析，12 条返回 HTTP 404 |
-| 仓库 → 已映射加密库 | 39,111 条依赖观测 |
-| 包 → 包 | 42,818 条锁文件依赖边观测，涉及 7,617 对不同的父包与子包，另有 17 条直接子模块关系 |
+| 仓库 → 已映射加密库 | 50,141 条依赖观测 |
+| 包 → 包 | 48,176 条锁文件依赖边观测，涉及 8,395 对不同的父包与子包，另有 128 条直接子模块关系 |
 
-下载 `crypto_cbom.duckdb` 或 `crypto_cbom.sqlite` 可查询正式项目、仓库血缘和依赖边。下载 `universe.duckdb` 可查询六源项目池。各源原始快照保存在本地，同步清单记录拉取时间和校验值。[数据库下载](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-scan-2026-12-06) · [同步清单](data/staging/universe/snapshot_manifest.json) · [按出现项目数排序的 Top 150 未映射候选库](data/staging/unmapped_crypto_libs.yaml)
+下载 `crypto_cbom.duckdb` 或 `crypto_cbom.sqlite` 可查询正式项目、仓库血缘和依赖边。下载 `universe.duckdb` 可查询六源项目池。各源原始快照保存在本地，同步清单记录拉取时间和校验值。[数据库下载](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-mappings-2026-12-07) · [同步清单](data/staging/universe/snapshot_manifest.json) · [上轮 Top 150 的逐项审核](data/reviewed/unmapped_top150_2026-12-06.tsv) · [本轮剩余候选库](data/staging/unmapped_crypto_libs.yaml)
+
+映射记录了具体版本或模块提供的算法能力。判断某个项目实际使用了哪个算法，还需核对依赖版本、启用的功能和调用路径。
 
 ## 谁适合使用？
 
@@ -87,7 +89,7 @@ flowchart LR
 从本次发布的数据库重新导出图谱，可得到以下规模。
 
 <!-- SNAPSHOT_START -->
-三列图有 **731 个节点、39,582 条边**，其中有 39,111 条依赖观测、452 条实现映射、19 条官方声明。展开仓库层后，完整图有 **1,318 个节点、40,169 条边**。
+三列图有 **1,144 个节点、51,429 条边**，其中有 50,141 条依赖观测、1,269 条实现映射、19 条官方声明。展开仓库层后，完整图有 **1,731 个节点、52,016 条边**。
 <!-- SNAPSHOT_END -->
 
 ## 核心能力

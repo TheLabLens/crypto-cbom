@@ -25,6 +25,7 @@
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/decred/dcrd/dcrec/secp256k1/v4
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/consensys/gnark-crypto
   name: github.com/consensys/gnark-crypto
   pkg_ecosystem: golang
@@ -43,6 +44,11 @@
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/btcsuite/btcd/btcec/v2
+  - algo_id: bip340
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/btcsuite/btcd/btcec/v2/schnorr
+    module_or_feature: schnorr
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/supranational/blst
   name: github.com/supranational/blst
   pkg_ecosystem: golang
@@ -50,6 +56,11 @@
   - algo_id: bls12-381-signature
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/supranational/blst
+  - algo_id: bls12-381-pairing
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/supranational/blst/HEAD/README.md
+    module_or_feature: pairing
+  is_multi_algo: 1
 - lib_id: pkg:golang/filippo.io/edwards25519
   name: filippo.io/edwards25519
   pkg_ecosystem: golang
@@ -106,6 +117,7 @@
   - algo_id: hmac
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/golang-jwt/jwt/v4
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/oasisprotocol/curve25519-voi
   name: github.com/oasisprotocol/curve25519-voi
   pkg_ecosystem: golang
@@ -113,6 +125,7 @@
   - algo_id: ed25519
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/oasisprotocol/curve25519-voi
+  is_multi_algo: 1
 - lib_id: pkg:golang/lukechampine.com/blake3
   name: lukechampine.com/blake3
   pkg_ecosystem: golang
@@ -155,6 +168,7 @@
   - algo_id: ml-kem
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/cloudflare/circl
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/kilic/bls12-381
   name: github.com/kilic/bls12-381
   pkg_ecosystem: golang
@@ -176,6 +190,7 @@
   - algo_id: aes
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/ProtonMail/go-crypto
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/ethereum/go-verkle
   name: github.com/ethereum/go-verkle
   pkg_ecosystem: golang
@@ -211,6 +226,7 @@
   - algo_id: poseidon
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/iden3/go-iden3-crypto
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/wealdtech/go-eth2-wallet-encryptor-keystorev4
   name: github.com/wealdtech/go-eth2-wallet-encryptor-keystorev4
   pkg_ecosystem: golang
@@ -218,6 +234,7 @@
   - algo_id: aes
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/wealdtech/go-eth2-wallet-encryptor-keystorev4
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/ChainSafe/go-schnorrkel
   name: github.com/ChainSafe/go-schnorrkel
   pkg_ecosystem: golang
@@ -232,6 +249,7 @@
   - algo_id: hmac
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/golang-jwt/jwt/v5
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/pjbgf/sha1cd
   name: github.com/pjbgf/sha1cd
   pkg_ecosystem: golang
@@ -253,6 +271,7 @@
   - algo_id: x25519
     confidence: high
     evidence_url: https://pkg.go.dev/filippo.io/age
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/aead/chacha20
   name: github.com/aead/chacha20
   pkg_ecosystem: golang
@@ -274,6 +293,7 @@
   - algo_id: groth16
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/consensys/gnark
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/decred/dcrd/crypto/ripemd160
   name: github.com/decred/dcrd/crypto/ripemd160
   pkg_ecosystem: golang
@@ -288,6 +308,7 @@
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/decred/dcrd/dcrec/secp256k1/v3
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/drand/kyber-bls12381
   name: github.com/drand/kyber-bls12381
   pkg_ecosystem: golang
@@ -323,6 +344,7 @@
   - algo_id: sha-256
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/microsoft/go-crypto-openssl
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/minio/blake2b-simd
   name: github.com/minio/blake2b-simd
   pkg_ecosystem: golang
@@ -344,6 +366,7 @@
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/multiversx/mx-chain-crypto-go
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/onflow/crypto
   name: github.com/onflow/crypto
   pkg_ecosystem: golang
@@ -351,6 +374,7 @@
   - algo_id: ecdsa-p256
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/onflow/crypto
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/triplewz/poseidon
   name: github.com/triplewz/poseidon
   pkg_ecosystem: golang
@@ -372,6 +396,7 @@
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://pkg.go.dev/gitlab.com/yawning/secp256k1-voi
+  is_multi_algo: 1
 - lib_id: pkg:golang/github.com/alexedwards/argon2id
   name: github.com/alexedwards/argon2id
   pkg_ecosystem: golang
@@ -379,3 +404,491 @@
   - algo_id: argon2
     confidence: high
     evidence_url: https://pkg.go.dev/github.com/alexedwards/argon2id
+- lib_id: pkg:golang/github.com/davidlazar/go-crypto
+  name: github.com/davidlazar/go-crypto
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: hmac-drbg
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/davidlazar/go-crypto
+    module_or_feature: drbg
+  - algo_id: salsa20
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/davidlazar/go-crypto
+    module_or_feature: salsa20
+  - algo_id: poly1305
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/davidlazar/go-crypto
+    module_or_feature: poly1305
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/coinbase/kryptology
+  name: github.com/coinbase/kryptology
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: gg20
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/coinbase/kryptology/pkg/tecdsa/gg20
+    module_or_feature: pkg/tecdsa/gg20
+  - algo_id: bls12-381-signature
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/coinbase/kryptology/pkg/signatures/bls/bls_sig
+    module_or_feature: pkg/signatures/bls/bls_sig
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/decred/dcrd/dcrec/secp256k1/v2
+  name: github.com/decred/dcrd/dcrec/secp256k1/v2
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/decred/dcrd/dcrec/secp256k1/v2
+  is_multi_algo: 1
+- lib_id: pkg:golang/gopkg.in/square/go-jose.v2
+  name: gopkg.in/square/go-jose.v2
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://pkg.go.dev/gopkg.in/square/go-jose.v2
+    module_or_feature: HS256/384/512
+  - algo_id: aes-gcm
+    confidence: high
+    evidence_url: https://pkg.go.dev/gopkg.in/square/go-jose.v2
+    module_or_feature: A128GCM/A192GCM/A256GCM
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://pkg.go.dev/gopkg.in/square/go-jose.v2
+    module_or_feature: EdDSA
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://pkg.go.dev/gopkg.in/square/go-jose.v2
+    module_or_feature: RS256/384/512
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/tyler-smith/go-bip32
+  name: github.com/tyler-smith/go-bip32
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: bip32
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/tyler-smith/go-bip32
+- lib_id: pkg:golang/github.com/agl/ed25519
+  name: github.com/agl/ed25519
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/agl/ed25519/5312a6153412/ed25519.go
+- lib_id: pkg:golang/github.com/libp2p/go-openssl
+  name: github.com/libp2p/go-openssl
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/libp2p/go-openssl/HEAD/hmac.go
+    module_or_feature: NewHMAC
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/libp2p/go-openssl/HEAD/sha256.go
+    module_or_feature: NewSHA256Hash
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/gxed/hashland/keccakpg
+  name: github.com/gxed/hashland/keccakpg
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/gxed/hashland/HEAD/keccakpg/keccak.go
+    module_or_feature: New256
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/tjfoc/gmsm
+  name: github.com/tjfoc/gmsm
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: sm3
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/tjfoc/gmsm/sm3
+    module_or_feature: sm3
+  - algo_id: sm4
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/tjfoc/gmsm/master/sm4/sm4.go
+    module_or_feature: sm4
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/spacemonkeygo/openssl
+  name: github.com/spacemonkeygo/openssl
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: sha-1
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/spacemonkeygo/openssl
+    module_or_feature: SHA1
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/spacemonkeygo/openssl
+    module_or_feature: SHA256
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/spacemonkeygo/openssl
+    module_or_feature: NewHMAC
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/tendermint/crypto
+  name: github.com/tendermint/crypto
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: scrypt
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/tendermint/crypto
+    module_or_feature: scrypt
+  - algo_id: chacha20-poly1305
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/tendermint/crypto
+    module_or_feature: chacha20poly1305
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/drand/kyber
+  name: github.com/drand/kyber
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ecies
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/drand/kyber
+    module_or_feature: encrypt/ecies
+  is_multi_algo: 1
+- lib_id: pkg:golang/go.dedis.ch/kyber/v3
+  name: go.dedis.ch/kyber/v3
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ecies
+    confidence: high
+    evidence_url: https://pkg.go.dev/go.dedis.ch/kyber/v3
+    module_or_feature: encrypt/ecies
+  is_multi_algo: 1
+- lib_id: pkg:golang/go.dedis.ch/kyber/v4
+  name: go.dedis.ch/kyber/v4
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ecies
+    confidence: high
+    evidence_url: https://pkg.go.dev/go.dedis.ch/kyber/v4
+    module_or_feature: encrypt/ecies
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/cruxic/go-hmac-drbg
+  name: github.com/cruxic/go-hmac-drbg
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: hmac-drbg
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/cruxic/go-hmac-drbg
+- lib_id: pkg:golang/github.com/ipsn/go-secp256k1
+  name: github.com/ipsn/go-secp256k1
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/ipsn/go-secp256k1
+- lib_id: pkg:golang/github.com/kaspanet/go-secp256k1
+  name: github.com/kaspanet/go-secp256k1
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/kaspanet/go-secp256k1
+    module_or_feature: ECDSASign/ECDSAVerify
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/oasisprotocol/ed25519
+  name: github.com/oasisprotocol/ed25519
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/oasisprotocol/ed25519
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/protolambda/go-kzg
+  name: github.com/protolambda/go-kzg
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: kzg
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/protolambda/go-kzg
+- lib_id: pkg:golang/github.com/tuneinsight/lattigo/v6
+  name: github.com/tuneinsight/lattigo/v6
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ckks
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/tuneinsight/lattigo/v6/schemes/ckks
+    module_or_feature: schemes/ckks
+  - algo_id: bfv
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/TuneInsight/lattigo/HEAD/README.md
+    module_or_feature: schemes/bfv
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/btcsuite/btcd/chaincfg/chainhash
+  name: github.com/btcsuite/btcd/chaincfg/chainhash
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/btcsuite/btcd/chaincfg/chainhash
+    module_or_feature: HashB
+- lib_id: pkg:golang/github.com/btcsuite/btcd/chainhash/v2
+  name: github.com/btcsuite/btcd/chainhash/v2
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/btcsuite/btcd/chainhash/v2
+    module_or_feature: HashB
+- lib_id: pkg:golang/github.com/aead/siphash
+  name: github.com/aead/siphash
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: siphash
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/aead/siphash
+- lib_id: pkg:golang/github.com/dchest/siphash
+  name: github.com/dchest/siphash
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: siphash
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/dchest/siphash
+- lib_id: pkg:golang/github.com/dvsekhvalnov/jose2go
+  name: github.com/dvsekhvalnov/jose2go
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/dvsekhvalnov/jose2go
+    module_or_feature: HS256
+  - algo_id: aes-gcm
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/dvsekhvalnov/jose2go
+    module_or_feature: A128GCM
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/dvsekhvalnov/jose2go
+    module_or_feature: RS256
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/multiformats/go-multihash
+  name: github.com/multiformats/go-multihash
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/multiformats/go-multihash
+    module_or_feature: Sum / SHA2_256
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/prysmaticlabs/gohashtree
+  name: github.com/prysmaticlabs/gohashtree
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/prysmaticlabs/gohashtree
+- lib_id: pkg:golang/github.com/gtank/ristretto255
+  name: github.com/gtank/ristretto255
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ristretto255
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/gtank/ristretto255
+- lib_id: pkg:golang/github.com/bwesterb/go-ristretto
+  name: github.com/bwesterb/go-ristretto
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ristretto255
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/bwesterb/go-ristretto
+- lib_id: pkg:golang/github.com/ethereum-optimism/go-ethereum-hdwallet
+  name: github.com/ethereum-optimism/go-ethereum-hdwallet
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: bip39
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/ethereum-optimism/go-ethereum-hdwallet
+    module_or_feature: NewMnemonic
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/ethereum-optimism/go-ethereum-hdwallet
+    module_or_feature: SignData
+  - algo_id: bip32
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ethereum-optimism/go-ethereum-hdwallet/HEAD/hdwallet.go
+    module_or_feature: hdkeychain.NewMaster / extended keys
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/miguelmota/go-ethereum-hdwallet
+  name: github.com/miguelmota/go-ethereum-hdwallet
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: bip39
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/miguelmota/go-ethereum-hdwallet
+    module_or_feature: NewMnemonic
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/miguelmota/go-ethereum-hdwallet
+    module_or_feature: SignData
+  - algo_id: bip32
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/miguelmota/go-ethereum-hdwallet/HEAD/hdwallet.go
+    module_or_feature: hdkeychain.NewMaster / extended keys
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/decred/dcrd/chaincfg/chainhash
+  name: github.com/decred/dcrd/chaincfg/chainhash
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: blake-256
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/decred/dcrd/chaincfg/chainhash
+- lib_id: pkg:golang/github.com/decred/dcrd/dcrec/edwards/v2
+  name: github.com/decred/dcrd/dcrec/edwards/v2
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/decred/dcrd/dcrec/edwards/v2
+    module_or_feature: Sign / Verify
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/wealdtech/go-merkletree
+  name: github.com/wealdtech/go-merkletree
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: blake2b
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/wealdtech/go-merkletree
+    module_or_feature: blake2b
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/wealdtech/go-merkletree
+    module_or_feature: keccak256
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/pk910/hashtree-bindings
+  name: github.com/pk910/hashtree-bindings
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/pk910/hashtree-bindings
+- lib_id: pkg:golang/golang.org/x/crypto/openpgp
+  name: golang.org/x/crypto/openpgp
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/golang/crypto/refs/tags/v0.10.0/openpgp/packet/public_key.go
+    module_or_feature: packet.PublicKey.VerifySignature (RSA)
+  - algo_id: dsa
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/golang/crypto/refs/tags/v0.10.0/openpgp/packet/public_key.go
+    module_or_feature: packet.PublicKey.VerifySignature (DSA)
+  - algo_id: ecdsa
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/golang/crypto/refs/tags/v0.10.0/openpgp/packet/public_key.go
+    module_or_feature: packet.PublicKey.VerifySignature (ECDSA)
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/libp2p/go-libp2p-crypto
+  name: github.com/libp2p/go-libp2p-crypto
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/libp2p/go-libp2p-crypto/v0.0.1/ed25519.go
+    module_or_feature: Ed25519PrivateKey.Sign
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/dchest/blake2b
+  name: github.com/dchest/blake2b
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: blake2b
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/dchest/blake2b/master/blake2b.go
+- lib_id: pkg:golang/github.com/minio/highwayhash
+  name: github.com/minio/highwayhash
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: highwayhash
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/minio/highwayhash
+- lib_id: pkg:golang/github.com/gtank/merlin
+  name: github.com/gtank/merlin
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: strobe128
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/gtank/merlin/HEAD/merlin.go
+    module_or_feature: NewTranscript
+- lib_id: pkg:golang/github.com/wsddn/go-ecdh
+  name: github.com/wsddn/go-ecdh
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: x25519
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/wsddn/go-ecdh/HEAD/curve25519.go
+    module_or_feature: NewCurve25519ECDH
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/99designs/keyring
+  name: github.com/99designs/keyring
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: aes-gcm
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/99designs/keyring/HEAD/file.go
+    module_or_feature: file backend (A256GCM)
+- lib_id: pkg:golang/github.com/cosmos/keyring
+  name: github.com/cosmos/keyring
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: aes-gcm
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/cosmos/keyring/HEAD/file.go
+    module_or_feature: file backend (A256GCM)
+- lib_id: pkg:golang/github.com/ferranbt/fastssz
+  name: github.com/ferranbt/fastssz
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: merkle-tree
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ferranbt/fastssz/HEAD/hasher.go
+    module_or_feature: Hasher.Merkleize
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ferranbt/fastssz/HEAD/hasher.go
+    module_or_feature: NewHasher
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/prysmaticlabs/fastssz
+  name: github.com/prysmaticlabs/fastssz
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: merkle-tree
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/prysmaticlabs/fastssz/HEAD/hasher.go
+    module_or_feature: Hasher.Merkleize
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/prysmaticlabs/fastssz/HEAD/hasher.go
+    module_or_feature: NewHasher
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/hashicorp/vault/sdk
+  name: github.com/hashicorp/vault/sdk
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: aes-gcm
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/hashicorp/vault/sdk/helper/keysutil
+    module_or_feature: helper/keysutil.KeyType_AES256_GCM96
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/hashicorp/vault/sdk/helper/keysutil
+    module_or_feature: helper/keysutil.KeyType_ED25519
+  - algo_id: ecdsa-p256
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/hashicorp/vault/sdk/helper/keysutil
+    module_or_feature: helper/keysutil.KeyType_ECDSA_P256
+  is_multi_algo: 1
+- lib_id: pkg:golang/github.com/ingonyama-zk/icicle-gnark/v3
+  name: github.com/ingonyama-zk/icicle-gnark/v3
+  pkg_ecosystem: golang
+  mappings:
+  - algo_id: ecc-msm
+    confidence: high
+    evidence_url: https://pkg.go.dev/github.com/ingonyama-zk/icicle-gnark/v3/wrappers/golang/curves/bn254/msm
+    module_or_feature: wrappers/golang/curves/bn254/msm.Msm
+  is_multi_algo: 1

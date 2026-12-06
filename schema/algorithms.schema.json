@@ -8,7 +8,9 @@
       "name",
       "family",
       "primitive",
-      "quantum_status"
+      "quantum_status",
+      "math_assumption",
+      "risk_tags"
     ],
     "properties": {
       "algo_id": {
@@ -67,23 +69,21 @@
         "minLength": 1
       },
       "math_assumption": {
-        "type": [
-          "string",
-          "null"
-        ]
+        "type": "string",
+        "pattern": "\\S"
       },
       "risk_tags": {
         "oneOf": [
           {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string",
+            "pattern": "\\S"
           },
           {
             "type": "array",
+            "minItems": 1,
             "items": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S"
             }
           }
         ]

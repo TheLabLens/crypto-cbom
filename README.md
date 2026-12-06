@@ -16,8 +16,8 @@
 <!-- AUTO_PREVIEW_START -->
 <img alt="Projects: 234" src="https://img.shields.io/badge/Projects-234-087e78">
 <img alt="Repos: 587" src="https://img.shields.io/badge/Repos-587-087e78">
-<img alt="Crypto Libs: 404" src="https://img.shields.io/badge/Crypto%20Libs-404-087e78">
-<img alt="Primitives: 93" src="https://img.shields.io/badge/Primitives-93-087e78">
+<img alt="Crypto Libs: 777" src="https://img.shields.io/badge/Crypto%20Libs-777-087e78">
+<img alt="Primitives: 133" src="https://img.shields.io/badge/Primitives-133-087e78">
 <!-- AUTO_PREVIEW_END -->
 <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-263a5e">
 <img alt="SQLite" src="https://img.shields.io/badge/SQLite-263a5e">
@@ -34,18 +34,20 @@
 
 </div>
 
-## Dataset release · 2026-12-06
+## Dataset release · 2026-12-07
 
 The six public sources cover **16,506 distinct entities** after deduplication. Of these, 773 projects have an identified repository and website and appear in `project_catalog`. The formal CBOM tracks 234 core projects and 587 repository records. [Universe report](data/staging/universe/UNIVERSE_REPORT.md)
 
 | Scan metric | Result |
 | --- | --- |
-| Repository records with fully parsed manifests | 532 of 587 (90.63%), including 45 with zero mapped hits |
+| Repository records with fully parsed manifests | 532 of 587 (90.63%), including 29 with zero mapped hits |
 | Remaining records | 41 with no supported manifest, 2 partially parsed, 12 returning HTTP 404 |
-| Repository → mapped crypto library | 39,111 dependency observations |
-| Package → package | 42,818 lockfile edge observations covering 7,617 distinct parent–child pairs, plus 17 direct submodule links |
+| Repository → mapped crypto library | 50,141 dependency observations |
+| Package → package | 48,176 lockfile edge observations covering 8,395 distinct parent–child pairs, plus 128 direct submodule links |
 
-Download `crypto_cbom.duckdb` or `crypto_cbom.sqlite` to query core projects, repository lineage and dependency edges. Use `universe.duckdb` for the six-source project pool. The sync manifest records fetch times and checksums for the locally retained raw snapshots. [Database downloads](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-scan-2026-12-06) · [Sync manifest](data/staging/universe/snapshot_manifest.json) · [Top 150 unmapped candidates by project count](data/staging/unmapped_crypto_libs.yaml)
+Download `crypto_cbom.duckdb` or `crypto_cbom.sqlite` to query core projects, repository lineage and dependency edges. Use `universe.duckdb` for the six-source project pool. The sync manifest records fetch times and checksums for the locally retained raw snapshots. [Database downloads](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-mappings-2026-12-07) · [Sync manifest](data/staging/universe/snapshot_manifest.json) · [Review of the previous top 150](data/reviewed/unmapped_top150_2026-12-06.tsv) · [Remaining candidates](data/staging/unmapped_crypto_libs.yaml)
+
+Mappings describe capabilities documented for a package version or module. Confirming use in a project requires checking the installed version, enabled features and call path.
 
 ## Who is it for?
 
@@ -87,7 +89,7 @@ The explorer folds repositories into project cards. Each observation keeps its o
 Exporting the graph from this release database gives the following counts.
 
 <!-- SNAPSHOT_START -->
-The explorer has **731 nodes and 39,582 edges**, including 39,111 dependency observations, 452 implementation mappings and 19 official claims. Expanding the repository layer gives **1,318 nodes and 40,169 edges**.
+The explorer has **1,144 nodes and 51,429 edges**, including 50,141 dependency observations, 1,269 implementation mappings and 19 official claims. Expanding the repository layer gives **1,731 nodes and 52,016 edges**.
 <!-- SNAPSHOT_END -->
 
 ## What it does

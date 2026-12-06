@@ -156,9 +156,13 @@
   name: blakejs
   pkg_ecosystem: npm
   mappings:
+  - algo_id: blake2s
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/blakejs@1.2.1/README.md
   - algo_id: blake2b
     confidence: high
     evidence_url: https://www.npmjs.com/package/blakejs
+  is_multi_algo: 1
 - lib_id: pkg:npm/browserify-aes
   name: browserify-aes
   pkg_ecosystem: npm
@@ -229,9 +233,18 @@
   name: '@ethersproject/hdnode'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: pbkdf2
+    module_or_feature: src.ts/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethersproject/hdnode@5.8.0/src.ts/index.ts
+  - algo_id: hmac
+    module_or_feature: src.ts/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethersproject/hdnode@5.8.0/src.ts/index.ts
   - algo_id: bip32
     confidence: high
     evidence_url: https://www.npmjs.com/package/@ethersproject/hdnode
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40ethersproject/pbkdf2
   name: '@ethersproject/pbkdf2'
   pkg_ecosystem: npm
@@ -254,9 +267,13 @@
   name: '@noble/secp256k1'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: bip340
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@noble/secp256k1@3.2.0/README.md
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://www.npmjs.com/package/@noble/secp256k1
+  is_multi_algo: 1
 - lib_id: pkg:npm/bcrypt-pbkdf
   name: bcrypt-pbkdf
   pkg_ecosystem: npm
@@ -307,9 +324,26 @@
   name: crypto-browserify
   pkg_ecosystem: npm
   mappings:
+  - algo_id: hmac
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/crypto-browserify@3.12.1/index.js
+  - algo_id: pbkdf2
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/crypto-browserify@3.12.1/index.js
+  - algo_id: sha-256
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/crypto-browserify@3.12.1/index.js
+  - algo_id: sha-512
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/crypto-browserify@3.12.1/index.js
   - algo_id: aes
     confidence: high
     evidence_url: https://www.npmjs.com/package/crypto-browserify
+  is_multi_algo: 1
 - lib_id: pkg:npm/des.js
   name: des.js
   pkg_ecosystem: npm
@@ -346,9 +380,13 @@
   name: mcl-wasm
   pkg_ecosystem: npm
   mappings:
+  - algo_id: bls12-381-pairing
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/mcl-wasm@2.7.0/readme.md
   - algo_id: bn254-pairing
     confidence: high
     evidence_url: https://www.npmjs.com/package/mcl-wasm
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40aws-crypto/sha256-js
   name: '@aws-crypto/sha256-js'
   pkg_ecosystem: npm
@@ -395,9 +433,30 @@
   name: jose
   pkg_ecosystem: npm
   mappings:
+  - algo_id: hmac
+    module_or_feature: dist/webapi/lib/jws_algorithms.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jose@6.3.0/dist/webapi/lib/jws_algorithms.js
+  - algo_id: rsa
+    module_or_feature: dist/webapi/lib/jws_algorithms.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jose@6.3.0/dist/webapi/lib/jws_algorithms.js
+  - algo_id: ecdsa-p256
+    module_or_feature: dist/webapi/lib/jws_algorithms.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jose@6.3.0/dist/webapi/lib/jws_algorithms.js
+  - algo_id: ecdsa-p384
+    module_or_feature: dist/webapi/lib/jws_algorithms.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jose@6.3.0/dist/webapi/lib/jws_algorithms.js
+  - algo_id: ed25519
+    module_or_feature: dist/webapi/lib/jws_algorithms.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jose@6.3.0/dist/webapi/lib/jws_algorithms.js
   - algo_id: aes
     confidence: high
     evidence_url: https://www.npmjs.com/package/jose
+  is_multi_algo: 1
 - lib_id: pkg:npm/ripemd160-min
   name: ripemd160-min
   pkg_ecosystem: npm
@@ -409,16 +468,41 @@
   name: sha3
   pkg_ecosystem: npm
   mappings:
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/sha3@2.1.4/README.md
   - algo_id: sha3-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/sha3
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40cosmjs/crypto
   name: '@cosmjs/crypto'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: bip39
+    module_or_feature: build/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@cosmjs/crypto@0.39.0/build/index.js
+  - algo_id: slip10
+    module_or_feature: build/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@cosmjs/crypto@0.39.0/build/index.js
+  - algo_id: argon2
+    module_or_feature: build/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@cosmjs/crypto@0.39.0/build/index.js
+  - algo_id: hmac
+    module_or_feature: build/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@cosmjs/crypto@0.39.0/build/index.js
+  - algo_id: sha-256
+    module_or_feature: build/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@cosmjs/crypto@0.39.0/build/index.js
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/@cosmjs/crypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40stablelib/ed25519
   name: '@stablelib/ed25519'
   pkg_ecosystem: npm
@@ -458,16 +542,26 @@
   name: libsodium-sumo
   pkg_ecosystem: npm
   mappings:
+  - algo_id: chacha20-poly1305
+    module_or_feature: dist/modules-sumo/libsodium-sumo.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/libsodium-sumo@0.8.4/dist/modules-sumo/libsodium-sumo.js
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/libsodium-sumo
+  is_multi_algo: 1
 - lib_id: pkg:npm/libsodium-wrappers-sumo
   name: libsodium-wrappers-sumo
   pkg_ecosystem: npm
   mappings:
+  - algo_id: chacha20-poly1305
+    module_or_feature: dist/modules-sumo/libsodium-wrappers.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/libsodium-wrappers-sumo@0.8.4/dist/modules-sumo/libsodium-wrappers.js
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/libsodium-wrappers-sumo
+  is_multi_algo: 1
 - lib_id: pkg:npm/poseidon-lite
   name: poseidon-lite
   pkg_ecosystem: npm
@@ -479,9 +573,13 @@
   name: tiny-secp256k1
   pkg_ecosystem: npm
   mappings:
+  - algo_id: bip340
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/tiny-secp256k1@2.2.5/README.md
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://www.npmjs.com/package/tiny-secp256k1
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40noble/ed25519
   name: '@noble/ed25519'
   pkg_ecosystem: npm
@@ -543,16 +641,39 @@
   name: '@ton/crypto'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: pbkdf2
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ton/crypto@3.3.0/dist/index.js
+  - algo_id: sha-512
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ton/crypto@3.3.0/dist/index.js
+  - algo_id: hmac
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ton/crypto@3.3.0/dist/index.js
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/@ton/crypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40ton/crypto-primitives
   name: '@ton/crypto-primitives'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: pbkdf2
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ton/crypto-primitives@2.1.0/README.md
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ton/crypto-primitives@2.1.0/README.md
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ton/crypto-primitives@2.1.0/README.md
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/@ton/crypto-primitives
+  is_multi_algo: 1
 - lib_id: pkg:npm/blake2b
   name: blake2b
   pkg_ecosystem: npm
@@ -571,16 +692,33 @@
   name: fast-sha256
   pkg_ecosystem: npm
   mappings:
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/fast-sha256@1.3.0/README.md
+  - algo_id: pbkdf2
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/fast-sha256@1.3.0/README.md
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/fast-sha256
+  is_multi_algo: 1
 - lib_id: pkg:npm/hasha
   name: hasha
   pkg_ecosystem: npm
   mappings:
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hasha@7.0.0/readme.md
+  - algo_id: sha-1
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hasha@7.0.0/readme.md
+  - algo_id: md5
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hasha@7.0.0/readme.md
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/hasha
+  is_multi_algo: 1
 - lib_id: pkg:npm/js-sha256
   name: js-sha256
   pkg_ecosystem: npm
@@ -592,16 +730,39 @@
   name: jsonwebtoken
   pkg_ecosystem: npm
   mappings:
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jsonwebtoken@9.0.3/README.md
+  - algo_id: ecdsa
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jsonwebtoken@9.0.3/README.md
   - algo_id: hmac
     confidence: high
     evidence_url: https://www.npmjs.com/package/jsonwebtoken
+  is_multi_algo: 1
 - lib_id: pkg:npm/jssha
   name: jssha
   pkg_ecosystem: npm
   mappings:
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jssha@3.3.3/README.md
+  - algo_id: sha-384
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jssha@3.3.3/README.md
+  - algo_id: sha-1
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jssha@3.3.3/README.md
+  - algo_id: sha3-256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jssha@3.3.3/README.md
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jssha@3.3.3/README.md
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/jssha
+  is_multi_algo: 1
 - lib_id: pkg:npm/keccak256
   name: keccak256
   pkg_ecosystem: npm
@@ -634,9 +795,14 @@
   name: '@bitcoinerlab/secp256k1'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: bip340
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@bitcoinerlab/secp256k1@2.0.0/index.js
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://www.npmjs.com/package/@bitcoinerlab/secp256k1
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40chainsafe/hashtree
   name: '@chainsafe/hashtree'
   pkg_ecosystem: npm
@@ -655,16 +821,33 @@
   name: '@peculiar/webcrypto'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: aes-gcm
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@peculiar/webcrypto@2.0.0/README.md
+  - algo_id: rsa-encryption
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@peculiar/webcrypto@2.0.0/README.md
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@peculiar/webcrypto@2.0.0/README.md
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@peculiar/webcrypto@2.0.0/README.md
   - algo_id: aes
     confidence: high
     evidence_url: https://www.npmjs.com/package/@peculiar/webcrypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40scure/starknet
   name: '@scure/starknet'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: stark-pedersen
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@scure/starknet@2.4.0/README.md
   - algo_id: poseidon
     confidence: high
     evidence_url: https://www.npmjs.com/package/@scure/starknet
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40textile/crypto
   name: '@textile/crypto'
   pkg_ecosystem: npm
@@ -683,30 +866,78 @@
   name: crypto-hash
   pkg_ecosystem: npm
   mappings:
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/crypto-hash@5.0.0/readme.md
+  - algo_id: sha-384
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/crypto-hash@5.0.0/readme.md
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/crypto-hash
+  is_multi_algo: 1
 - lib_id: pkg:npm/eccrypto
   name: eccrypto
   pkg_ecosystem: npm
   mappings:
+  - algo_id: ecies
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eccrypto@1.1.6/README.md
+  - algo_id: ecdh-secp256k1
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eccrypto@1.1.6/README.md
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eccrypto@1.1.6/README.md
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://www.npmjs.com/package/eccrypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/hash-wasm
   name: hash-wasm
   pkg_ecosystem: npm
   mappings:
+  - algo_id: argon2
+    module_or_feature: lib/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hash-wasm@4.13.0/lib/index.ts
+  - algo_id: blake2b
+    module_or_feature: lib/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hash-wasm@4.13.0/lib/index.ts
+  - algo_id: blake2s
+    module_or_feature: lib/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hash-wasm@4.13.0/lib/index.ts
+  - algo_id: blake3
+    module_or_feature: lib/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hash-wasm@4.13.0/lib/index.ts
+  - algo_id: sha-512
+    module_or_feature: lib/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hash-wasm@4.13.0/lib/index.ts
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/hash-wasm
+  is_multi_algo: 1
 - lib_id: pkg:npm/libp2p-crypto
   name: libp2p-crypto
   pkg_ecosystem: npm
   mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/libp2p-crypto@0.21.2/README.md
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/libp2p-crypto@0.21.2/README.md
+  - algo_id: pbkdf2
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/libp2p-crypto@0.21.2/README.md
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/libp2p-crypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/md5
   name: md5
   pkg_ecosystem: npm
@@ -725,9 +956,13 @@
   name: snarkjs
   pkg_ecosystem: npm
   mappings:
+  - algo_id: plonk
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/snarkjs@0.7.6/README.md
   - algo_id: groth16
     confidence: high
     evidence_url: https://www.npmjs.com/package/snarkjs
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40aws-sdk/md5-js
   name: '@aws-sdk/md5-js'
   pkg_ecosystem: npm
@@ -767,51 +1002,114 @@
   name: '@keplr-wallet/crypto'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: sha-256
+    module_or_feature: src/hash.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@keplr-wallet/crypto@0.13.41/src/hash.ts
+  - algo_id: keccak-256
+    module_or_feature: src/hash.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@keplr-wallet/crypto@0.13.41/src/hash.ts
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://www.npmjs.com/package/@keplr-wallet/crypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40libp2p/crypto
   name: '@libp2p/crypto'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/keys/secp256k1/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@libp2p/crypto@5.2.1/src/keys/secp256k1/index.ts
+  - algo_id: sha-256
+    module_or_feature: src/keys/secp256k1/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@libp2p/crypto@5.2.1/src/keys/secp256k1/index.ts
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/@libp2p/crypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40near-js/crypto
   name: '@near-js/crypto'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: lib/esm/key_pair_secp256k1.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@near-js/crypto@2.5.1/lib/esm/key_pair_secp256k1.js
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/@near-js/crypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40polkadot/util-crypto
   name: '@polkadot/util-crypto'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: sr25519
+    module_or_feature: sr25519/sign.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@polkadot/util-crypto@14.0.3/sr25519/sign.js
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/@polkadot/util-crypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40polkadot/wasm-crypto
   name: '@polkadot/wasm-crypto'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: sr25519
+    module_or_feature: bundle.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@polkadot/wasm-crypto@7.5.4/bundle.js
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: bundle.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@polkadot/wasm-crypto@7.5.4/bundle.js
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/@polkadot/wasm-crypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40polkadot/wasm-crypto-asmjs
   name: '@polkadot/wasm-crypto-asmjs'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: sr25519
+    module_or_feature: cjs/data.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@polkadot/wasm-crypto-asmjs@7.5.4/cjs/data.js
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: cjs/data.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@polkadot/wasm-crypto-asmjs@7.5.4/cjs/data.js
+  - algo_id: sha-256
+    module_or_feature: cjs/data.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@polkadot/wasm-crypto-asmjs@7.5.4/cjs/data.js
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/@polkadot/wasm-crypto-asmjs
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40polkadot/wasm-crypto-wasm
   name: '@polkadot/wasm-crypto-wasm'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: sr25519
+    module_or_feature: cjs/bytes.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@polkadot/wasm-crypto-wasm@7.5.4/cjs/bytes.js
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: cjs/bytes.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@polkadot/wasm-crypto-wasm@7.5.4/cjs/bytes.js
+  - algo_id: sha-256
+    module_or_feature: cjs/bytes.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@polkadot/wasm-crypto-wasm@7.5.4/cjs/bytes.js
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/@polkadot/wasm-crypto-wasm
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40railgun-community/poseidon-hash-wasm
   name: '@railgun-community/poseidon-hash-wasm'
   pkg_ecosystem: npm
@@ -830,9 +1128,19 @@
   name: '@toruslabs/eccrypto'
   pkg_ecosystem: npm
   mappings:
+  - algo_id: ecies
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@toruslabs/eccrypto@8.0.0/README.md
+  - algo_id: ecdh-secp256k1
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@toruslabs/eccrypto@8.0.0/README.md
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@toruslabs/eccrypto@8.0.0/README.md
   - algo_id: ecdsa-secp256k1
     confidence: high
     evidence_url: https://www.npmjs.com/package/@toruslabs/eccrypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40web3-js/scrypt-shim
   name: '@web3-js/scrypt-shim'
   pkg_ecosystem: npm
@@ -858,9 +1166,22 @@
   name: bcrypto
   pkg_ecosystem: npm
   mappings:
+  - algo_id: blake2b
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bcrypto@5.5.2/README.md
+  - algo_id: blake2s
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bcrypto@5.5.2/README.md
+  - algo_id: chacha20
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bcrypto@5.5.2/README.md
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bcrypto@5.5.2/README.md
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/bcrypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/bip-schnorr
   name: bip-schnorr
   pkg_ecosystem: npm
@@ -879,16 +1200,33 @@
   name: crypto-es
   pkg_ecosystem: npm
   mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/crypto-es@3.1.3/README.md
+  - algo_id: des
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/crypto-es@3.1.3/README.md
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/crypto-es@3.1.3/README.md
+  - algo_id: md5
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/crypto-es@3.1.3/README.md
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/crypto-es
+  is_multi_algo: 1
 - lib_id: pkg:npm/eth-crypto
   name: eth-crypto
   pkg_ecosystem: npm
   mappings:
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eth-crypto@4.1.0/README.md
   - algo_id: ecies
     confidence: high
     evidence_url: https://www.npmjs.com/package/eth-crypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/futoin-hkdf
   name: futoin-hkdf
   pkg_ecosystem: npm
@@ -914,9 +1252,19 @@
   name: jscrypto
   pkg_ecosystem: npm
   mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jscrypto@1.0.3/README.md
+  - algo_id: des
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jscrypto@1.0.3/README.md
+  - algo_id: sha-1
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jscrypto@1.0.3/README.md
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/jscrypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/keccakjs
   name: keccakjs
   pkg_ecosystem: npm
@@ -928,23 +1276,37 @@
   name: libsodium
   pkg_ecosystem: npm
   mappings:
+  - algo_id: chacha20-poly1305
+    module_or_feature: dist/modules/libsodium.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/libsodium@0.8.4/dist/modules/libsodium.js
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/libsodium
+  is_multi_algo: 1
 - lib_id: pkg:npm/libsodium-wrappers
   name: libsodium-wrappers
   pkg_ecosystem: npm
   mappings:
+  - algo_id: chacha20-poly1305
+    module_or_feature: dist/modules/libsodium-wrappers.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/libsodium-wrappers@0.8.4/dist/modules/libsodium-wrappers.js
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/libsodium-wrappers
+  is_multi_algo: 1
 - lib_id: pkg:npm/maci-crypto
   name: maci-crypto
   pkg_ecosystem: npm
   mappings:
+  - algo_id: baby-jubjub
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/maci-crypto@2.5.0/README.md
   - algo_id: poseidon
     confidence: high
     evidence_url: https://www.npmjs.com/package/maci-crypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/md5-hex
   name: md5-hex
   pkg_ecosystem: npm
@@ -970,23 +1332,51 @@
   name: sjcl
   pkg_ecosystem: npm
   mappings:
+  - algo_id: aes
+    module_or_feature: core/aes.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/sjcl@1.0.9/core/aes.js
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/sjcl
+  is_multi_algo: 1
 - lib_id: pkg:npm/ton-crypto
   name: ton-crypto
   pkg_ecosystem: npm
   mappings:
+  - algo_id: pbkdf2
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ton-crypto@3.2.0/dist/index.js
+  - algo_id: sha-512
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ton-crypto@3.2.0/dist/index.js
+  - algo_id: hmac
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ton-crypto@3.2.0/dist/index.js
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/ton-crypto
+  is_multi_algo: 1
 - lib_id: pkg:npm/ton-crypto-primitives
   name: ton-crypto-primitives
   pkg_ecosystem: npm
   mappings:
+  - algo_id: pbkdf2
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ton-crypto-primitives@2.0.0/README.md
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ton-crypto-primitives@2.0.0/README.md
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ton-crypto-primitives@2.0.0/README.md
   - algo_id: sha-256
     confidence: high
     evidence_url: https://www.npmjs.com/package/ton-crypto-primitives
+  is_multi_algo: 1
 - lib_id: pkg:npm/%40aws-crypto/sha256-universal
   name: '@aws-crypto/sha256-universal'
   pkg_ecosystem: npm
@@ -1080,6 +1470,2014 @@
   name: tweetnacl-ts
   pkg_ecosystem: npm
   mappings:
+  - algo_id: x25519
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/tweetnacl-ts@1.0.3/README.md
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/tweetnacl-ts@1.0.3/README.md
+  - algo_id: xsalsa20-poly1305
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/tweetnacl-ts@1.0.3/README.md
   - algo_id: ed25519
     confidence: high
     evidence_url: https://www.npmjs.com/package/tweetnacl-ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40bitcoin-js/tiny-secp256k1-asmjs
+  name: '@bitcoin-js/tiny-secp256k1-asmjs'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@bitcoin-js/tiny-secp256k1-asmjs@2.2.5/README.md
+  - algo_id: bip340
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@bitcoin-js/tiny-secp256k1-asmjs@2.2.5/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40chainsafe/as-chacha20poly1305
+  name: '@chainsafe/as-chacha20poly1305'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: chacha20-poly1305
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/as-chacha20poly1305@0.1.0/README.md
+- lib_id: pkg:npm/%40chainsafe/blst
+  name: '@chainsafe/blst'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/blst@2.2.0/README.md
+- lib_id: pkg:npm/%40chainsafe/blst-darwin-arm64
+  name: '@chainsafe/blst-darwin-arm64'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/blst-darwin-arm64@2.2.0/package.json
+- lib_id: pkg:npm/%40chainsafe/blst-darwin-x64
+  name: '@chainsafe/blst-darwin-x64'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/blst-darwin-x64@2.2.0/package.json
+- lib_id: pkg:npm/%40chainsafe/blst-linux-arm64-gnu
+  name: '@chainsafe/blst-linux-arm64-gnu'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/blst-linux-arm64-gnu@2.2.0/package.json
+- lib_id: pkg:npm/%40chainsafe/blst-linux-arm64-musl
+  name: '@chainsafe/blst-linux-arm64-musl'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/blst-linux-arm64-musl@2.2.0/package.json
+- lib_id: pkg:npm/%40chainsafe/blst-linux-x64-gnu
+  name: '@chainsafe/blst-linux-x64-gnu'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/blst-linux-x64-gnu@2.2.0/package.json
+- lib_id: pkg:npm/%40chainsafe/blst-linux-x64-musl
+  name: '@chainsafe/blst-linux-x64-musl'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/blst-linux-x64-musl@2.2.0/package.json
+- lib_id: pkg:npm/%40chainsafe/blst-win32-x64-msvc
+  name: '@chainsafe/blst-win32-x64-msvc'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/blst-win32-x64-msvc@2.2.0/package.json
+- lib_id: pkg:npm/%40chainsafe/hashtree-darwin-arm64
+  name: '@chainsafe/hashtree-darwin-arm64'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/hashtree-darwin-arm64@1.0.2/package.json
+- lib_id: pkg:npm/%40chainsafe/hashtree-linux-arm64-gnu
+  name: '@chainsafe/hashtree-linux-arm64-gnu'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/hashtree-linux-arm64-gnu@1.0.2/package.json
+- lib_id: pkg:npm/%40chainsafe/persistent-merkle-tree
+  name: '@chainsafe/persistent-merkle-tree'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: lib/hasher/noble.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/persistent-merkle-tree@1.3.2/lib/hasher/noble.js
+  - algo_id: merkle-tree
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@chainsafe/persistent-merkle-tree@1.3.2/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40coinbase/wallet-sdk
+  name: '@coinbase/wallet-sdk'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes-gcm
+    module_or_feature: dist/util/cipher.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@coinbase/wallet-sdk@4.4.0/dist/util/cipher.js
+  - algo_id: ecdh-p256
+    module_or_feature: dist/util/cipher.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@coinbase/wallet-sdk@4.4.0/dist/util/cipher.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40cosmjs/amino
+  name: '@cosmjs/amino'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: build/secp256k1hdwallet.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@cosmjs/amino@0.39.0/build/secp256k1hdwallet.js
+  - algo_id: bip39
+    module_or_feature: build/secp256k1hdwallet.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@cosmjs/amino@0.39.0/build/secp256k1hdwallet.js
+  - algo_id: slip10
+    module_or_feature: build/secp256k1hdwallet.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@cosmjs/amino@0.39.0/build/secp256k1hdwallet.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40cosmjs/proto-signing
+  name: '@cosmjs/proto-signing'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: build/directsecp256k1hdwallet.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@cosmjs/proto-signing@0.39.0/build/directsecp256k1hdwallet.js
+  - algo_id: bip39
+    module_or_feature: build/directsecp256k1hdwallet.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@cosmjs/proto-signing@0.39.0/build/directsecp256k1hdwallet.js
+  - algo_id: slip10
+    module_or_feature: build/directsecp256k1hdwallet.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@cosmjs/proto-signing@0.39.0/build/directsecp256k1hdwallet.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40dfinity/identity-secp256k1
+  name: '@dfinity/identity-secp256k1'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/secp256k1.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@dfinity/identity-secp256k1@3.4.3/src/secp256k1.ts
+  - algo_id: bip32
+    module_or_feature: src/secp256k1.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@dfinity/identity-secp256k1@3.4.3/src/secp256k1.ts
+  - algo_id: bip39
+    module_or_feature: src/secp256k1.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@dfinity/identity-secp256k1@3.4.3/src/secp256k1.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40ecies/ciphers
+  name: '@ecies/ciphers'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes-gcm
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ecies/ciphers@0.2.7/README.md
+  - algo_id: chacha20-poly1305
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ecies/ciphers@0.2.7/README.md
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ecies/ciphers@0.2.7/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40ensdomains/eth-ens-namehash
+  name: '@ensdomains/eth-ens-namehash'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ensdomains/eth-ens-namehash@2.0.15/dist/index.js
+- lib_id: pkg:npm/%40ethereumjs/ethash
+  name: '@ethereumjs/ethash'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ethash
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethereumjs/ethash@10.0.0/src/index.ts
+  - algo_id: keccak-256
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethereumjs/ethash@10.0.0/src/index.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40ethereumjs/util
+  name: '@ethereumjs/util'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/signature.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethereumjs/util@10.1.3/src/signature.ts
+  - algo_id: keccak-256
+    module_or_feature: src/signature.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethereumjs/util@10.1.3/src/signature.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40ethersproject/hash
+  name: '@ethersproject/hash'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    module_or_feature: src.ts/id.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethersproject/hash@5.8.0/src.ts/id.ts
+- lib_id: pkg:npm/%40ethersproject/json-wallets
+  name: '@ethersproject/json-wallets'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    module_or_feature: src.ts/keystore.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethersproject/json-wallets@5.8.0/src.ts/keystore.ts
+  - algo_id: scrypt
+    module_or_feature: src.ts/keystore.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethersproject/json-wallets@5.8.0/src.ts/keystore.ts
+  - algo_id: pbkdf2
+    module_or_feature: src.ts/keystore.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethersproject/json-wallets@5.8.0/src.ts/keystore.ts
+  - algo_id: keccak-256
+    module_or_feature: src.ts/keystore.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethersproject/json-wallets@5.8.0/src.ts/keystore.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40ethersproject/signing-key
+  name: '@ethersproject/signing-key'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src.ts/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethersproject/signing-key@5.8.0/src.ts/index.ts
+  - algo_id: ecdh-secp256k1
+    module_or_feature: src.ts/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethersproject/signing-key@5.8.0/src.ts/index.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40ethersproject/wallet
+  name: '@ethersproject/wallet'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src.ts/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethersproject/wallet@5.8.0/src.ts/index.ts
+  - algo_id: keccak-256
+    module_or_feature: src.ts/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@ethersproject/wallet@5.8.0/src.ts/index.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40expo/code-signing-certificates
+  name: '@expo/code-signing-certificates'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: rsa
+    module_or_feature: build/main.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@expo/code-signing-certificates@0.0.7/build/main.js
+  - algo_id: sha-256
+    module_or_feature: build/main.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@expo/code-signing-certificates@0.0.7/build/main.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40fuel-ts/crypto
+  name: '@fuel-ts/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: scrypt
+    module_or_feature: dist/index.mjs
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@fuel-ts/crypto@0.103.0/dist/index.mjs
+  - algo_id: keccak-256
+    module_or_feature: dist/index.mjs
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@fuel-ts/crypto@0.103.0/dist/index.mjs
+  - algo_id: ripemd-160
+    module_or_feature: dist/index.mjs
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@fuel-ts/crypto@0.103.0/dist/index.mjs
+  - algo_id: pbkdf2
+    module_or_feature: dist/index.mjs
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@fuel-ts/crypto@0.103.0/dist/index.mjs
+  - algo_id: aes
+    module_or_feature: dist/index.mjs
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@fuel-ts/crypto@0.103.0/dist/index.mjs
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40gemini-wallet/core
+  name: '@gemini-wallet/core'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    module_or_feature: src/utils/calculateWalletAddress.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@gemini-wallet/core@0.3.2/src/utils/calculateWalletAddress.ts
+- lib_id: pkg:npm/%40hapi/cryptiles
+  name: '@hapi/cryptiles'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: csprng-sampling
+    module_or_feature: randomDigits
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@hapi/cryptiles@6.0.3/lib/index.js
+- lib_id: pkg:npm/%40harmony-js/crypto
+  name: '@harmony-js/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    module_or_feature: src/keystore.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@harmony-js/crypto@0.1.56/src/keystore.ts
+  - algo_id: keccak-256
+    module_or_feature: src/keystore.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@harmony-js/crypto@0.1.56/src/keystore.ts
+  - algo_id: pbkdf2
+    module_or_feature: src/keystore.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@harmony-js/crypto@0.1.56/src/keystore.ts
+  - algo_id: scrypt
+    module_or_feature: src/keystore.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@harmony-js/crypto@0.1.56/src/keystore.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40hashgraph/cryptography
+  name: '@hashgraph/cryptography'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/primitive/ecdsa.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@hashgraph/cryptography@1.17.0/src/primitive/ecdsa.js
+  - algo_id: ed25519
+    module_or_feature: src/Ed25519PublicKey.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@hashgraph/cryptography@1.17.0/src/Ed25519PublicKey.js
+  - algo_id: bip32
+    module_or_feature: src/primitive/bip32.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@hashgraph/cryptography@1.17.0/src/primitive/bip32.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40hashgraph/sdk
+  name: '@hashgraph/sdk'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/PublicKey.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@hashgraph/sdk@2.81.0/src/PublicKey.js
+  - algo_id: ed25519
+    module_or_feature: src/PublicKey.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@hashgraph/sdk@2.81.0/src/PublicKey.js
+  - algo_id: sha-384
+    module_or_feature: src/cryptography/sha384.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@hashgraph/sdk@2.81.0/src/cryptography/sha384.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40hiero-ledger/cryptography
+  name: '@hiero-ledger/cryptography'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/primitive/ecdsa.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@hiero-ledger/cryptography@1.24.0/src/primitive/ecdsa.js
+  - algo_id: ed25519
+    module_or_feature: src/Ed25519PublicKey.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@hiero-ledger/cryptography@1.24.0/src/Ed25519PublicKey.js
+  - algo_id: bip32
+    module_or_feature: src/primitive/bip32.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@hiero-ledger/cryptography@1.24.0/src/primitive/bip32.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40interchainjs/crypto
+  name: '@interchainjs/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip39
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@interchainjs/crypto@1.22.1/index.js
+  - algo_id: hmac
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@interchainjs/crypto@1.22.1/index.js
+  - algo_id: ed25519
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@interchainjs/crypto@1.22.1/index.js
+  - algo_id: sha-256
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@interchainjs/crypto@1.22.1/index.js
+  - algo_id: sha-512
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@interchainjs/crypto@1.22.1/index.js
+  - algo_id: slip10
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@interchainjs/crypto@1.22.1/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40iota/crypto.js
+  name: '@iota/crypto.js'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip39
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iota/crypto.js@1.8.6/src/index.ts
+  - algo_id: ed25519
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iota/crypto.js@1.8.6/src/index.ts
+  - algo_id: blake2b
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iota/crypto.js@1.8.6/src/index.ts
+  - algo_id: pbkdf2
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iota/crypto.js@1.8.6/src/index.ts
+  - algo_id: sha-256
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iota/crypto.js@1.8.6/src/index.ts
+  - algo_id: sha-512
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iota/crypto.js@1.8.6/src/index.ts
+  - algo_id: hmac
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iota/crypto.js@1.8.6/src/index.ts
+  - algo_id: x25519
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iota/crypto.js@1.8.6/src/index.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40iov/crypto
+  name: '@iov/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip39
+    module_or_feature: build/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iov/crypto@2.5.0/build/index.js
+  - algo_id: hmac
+    module_or_feature: build/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iov/crypto@2.5.0/build/index.js
+  - algo_id: ed25519
+    module_or_feature: build/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iov/crypto@2.5.0/build/index.js
+  - algo_id: sha-1
+    module_or_feature: build/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iov/crypto@2.5.0/build/index.js
+  - algo_id: sha-256
+    module_or_feature: build/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iov/crypto@2.5.0/build/index.js
+  - algo_id: sha-512
+    module_or_feature: build/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@iov/crypto@2.5.0/build/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40keplr-wallet/cosmos
+  name: '@keplr-wallet/cosmos'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/adr-36/amino.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@keplr-wallet/cosmos@0.13.41/src/adr-36/amino.ts
+  - algo_id: keccak-256
+    module_or_feature: src/adr-36/amino.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@keplr-wallet/cosmos@0.13.41/src/adr-36/amino.ts
+  - algo_id: sha-256
+    module_or_feature: src/adr-36/amino.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@keplr-wallet/cosmos@0.13.41/src/adr-36/amino.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40metamask/cryptography
+  name: '@metamask/cryptography'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: dist/sha.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@metamask/cryptography@1.1.2/dist/sha.js
+  - algo_id: sha-384
+    module_or_feature: dist/sha.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@metamask/cryptography@1.1.2/dist/sha.js
+  - algo_id: sha-512
+    module_or_feature: dist/sha.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@metamask/cryptography@1.1.2/dist/sha.js
+  - algo_id: aes-gcm
+    module_or_feature: dist/aes-gcm.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@metamask/cryptography@1.1.2/dist/aes-gcm.js
+  - algo_id: ed25519
+    module_or_feature: dist/ed25519.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@metamask/cryptography@1.1.2/dist/ed25519.js
+  - algo_id: hkdf
+    module_or_feature: dist/hkdf.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@metamask/cryptography@1.1.2/dist/hkdf.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40metamask/eth-sig-util
+  name: '@metamask/eth-sig-util'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: x25519
+    module_or_feature: dist/encryption.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@metamask/eth-sig-util@10.0.1/dist/encryption.js
+  - algo_id: xsalsa20-poly1305
+    module_or_feature: dist/encryption.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@metamask/eth-sig-util@10.0.1/dist/encryption.js
+  - algo_id: keccak-256
+    module_or_feature: dist/sign-typed-data.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@metamask/eth-sig-util@10.0.1/dist/sign-typed-data.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40metamask/scure-bip39
+  name: '@metamask/scure-bip39'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip39
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@metamask/scure-bip39@2.1.1/README.md
+- lib_id: pkg:npm/%40near-js/signers
+  name: '@near-js/signers'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: lib/esm/key_pair_signer.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@near-js/signers@2.5.1/lib/esm/key_pair_signer.js
+- lib_id: pkg:npm/%40nomicfoundation/ethereumjs-ethash
+  name: '@nomicfoundation/ethereumjs-ethash'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ethash
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@nomicfoundation/ethereumjs-ethash@3.0.4/src/index.ts
+  - algo_id: keccak-256
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@nomicfoundation/ethereumjs-ethash@3.0.4/src/index.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40nomicfoundation/ethereumjs-verkle
+  name: '@nomicfoundation/ethereumjs-verkle'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: verkle-ipa
+    module_or_feature: src/util/crypto.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@nomicfoundation/ethereumjs-verkle@0.0.2/src/util/crypto.ts
+- lib_id: pkg:npm/%40nomicfoundation/hardhat-keystore
+  name: '@nomicfoundation/hardhat-keystore'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes-gcm-siv
+    module_or_feature: src/internal/keystores/encryption.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@nomicfoundation/hardhat-keystore@3.1.3/src/internal/keystores/encryption.ts
+  - algo_id: scrypt
+    module_or_feature: src/internal/keystores/encryption.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@nomicfoundation/hardhat-keystore@3.1.3/src/internal/keystores/encryption.ts
+  - algo_id: hmac
+    module_or_feature: src/internal/keystores/encryption.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@nomicfoundation/hardhat-keystore@3.1.3/src/internal/keystores/encryption.ts
+  - algo_id: sha-256
+    module_or_feature: src/internal/keystores/encryption.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@nomicfoundation/hardhat-keystore@3.1.3/src/internal/keystores/encryption.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40particle-network/crypto
+  name: '@particle-network/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    module_or_feature: es/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@particle-network/crypto@1.0.1/es/index.js
+- lib_id: pkg:npm/%40peculiar/x509
+  name: '@peculiar/x509'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-p256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@peculiar/x509@3.1.0/README.md
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@peculiar/x509@3.1.0/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40polkadot/keyring
+  name: '@polkadot/keyring'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sr25519
+    module_or_feature: pair/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@polkadot/keyring@14.0.3/pair/index.js
+  - algo_id: ed25519
+    module_or_feature: pair/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@polkadot/keyring@14.0.3/pair/index.js
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: pair/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@polkadot/keyring@14.0.3/pair/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40rabby-wallet/wc-iso-crypto
+  name: '@rabby-wallet/wc-iso-crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    module_or_feature: dist/esm/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@rabby-wallet/wc-iso-crypto@1.8.10/dist/esm/index.js
+  - algo_id: hmac
+    module_or_feature: dist/esm/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@rabby-wallet/wc-iso-crypto@1.8.10/dist/esm/index.js
+  - algo_id: sha-256
+    module_or_feature: dist/esm/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@rabby-wallet/wc-iso-crypto@1.8.10/dist/esm/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40railgun-community/curve25519-scalarmult-wasm
+  name: '@railgun-community/curve25519-scalarmult-wasm'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: edwards25519
+    module_or_feature: lib.rs
+    confidence: high
+    evidence_url: https://github.com/Railgun-Community/curve25519-scalarmult-wasm/blob/main/src/lib.rs
+- lib_id: pkg:npm/%40scure/btc-signer
+  name: '@scure/btc-signer'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/utils.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@scure/btc-signer@2.4.1/src/utils.ts
+  - algo_id: bip340
+    module_or_feature: src/utils.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@scure/btc-signer@2.4.1/src/utils.ts
+  - algo_id: sha-256
+    module_or_feature: src/utils.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@scure/btc-signer@2.4.1/src/utils.ts
+  - algo_id: ripemd-160
+    module_or_feature: src/utils.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@scure/btc-signer@2.4.1/src/utils.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40scure/sr25519
+  name: '@scure/sr25519'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sr25519
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@scure/sr25519@2.4.0/README.md
+  - algo_id: strobe128
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@scure/sr25519@2.4.0/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40smithy/signature-v4
+  name: '@smithy/signature-v4'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hmac
+    module_or_feature: dist-cjs/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@smithy/signature-v4@5.7.6/dist-cjs/index.js
+  - algo_id: sha-256
+    module_or_feature: dist-cjs/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@smithy/signature-v4@5.7.6/dist-cjs/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40solana/keys
+  name: '@solana/keys'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: src/signatures.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@solana/keys@8.6.0/src/signatures.ts
+- lib_id: pkg:npm/%40solana/signers
+  name: '@solana/signers'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: src/keypair-signer.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@solana/signers@8.6.0/src/keypair-signer.ts
+- lib_id: pkg:npm/%40solana/wallet-adapter-unsafe-burner
+  name: '@solana/wallet-adapter-unsafe-burner'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: src/adapter.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@solana/wallet-adapter-unsafe-burner@0.1.13/src/adapter.ts
+- lib_id: pkg:npm/%40stablelib/blake2b
+  name: '@stablelib/blake2b'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: blake2b
+    module_or_feature: blake2b.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@stablelib/blake2b@2.0.1/blake2b.ts
+- lib_id: pkg:npm/%40stablelib/blake2s
+  name: '@stablelib/blake2s'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: blake2s
+    module_or_feature: blake2s.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@stablelib/blake2s@2.0.1/blake2s.ts
+- lib_id: pkg:npm/%40stablelib/blake2xs
+  name: '@stablelib/blake2xs'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: blake2xs
+    module_or_feature: blake2xs.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@stablelib/blake2xs@2.0.1/blake2xs.ts
+- lib_id: pkg:npm/%40stablelib/nacl
+  name: '@stablelib/nacl'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: x25519
+    module_or_feature: box.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@stablelib/nacl@2.0.1/box.ts
+  - algo_id: xsalsa20-poly1305
+    module_or_feature: secretbox.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@stablelib/nacl@2.0.1/secretbox.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40stablelib/pbkdf2
+  name: '@stablelib/pbkdf2'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: pbkdf2
+    module_or_feature: pbkdf2.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@stablelib/pbkdf2@2.0.3/pbkdf2.ts
+- lib_id: pkg:npm/%40stablelib/random
+  name: '@stablelib/random'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: csprng-sampling
+    module_or_feature: randomString
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@stablelib/random@2.0.1/random.ts
+- lib_id: pkg:npm/%40stablelib/salsa20
+  name: '@stablelib/salsa20'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: salsa20
+    module_or_feature: salsa20.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@stablelib/salsa20@2.0.1/salsa20.ts
+- lib_id: pkg:npm/%40stablelib/x25519-session
+  name: '@stablelib/x25519-session'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: x25519
+    module_or_feature: x25519-session.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@stablelib/x25519-session@2.0.1/x25519-session.ts
+  - algo_id: blake2b
+    module_or_feature: x25519-session.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@stablelib/x25519-session@2.0.1/x25519-session.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40taceo/poseidon2
+  name: '@taceo/poseidon2'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: poseidon2
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@taceo/poseidon2@0.2.1/README.md
+- lib_id: pkg:npm/%40tetherto/wdk-wallet
+  name: '@tetherto/wdk-wallet'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip39
+    module_or_feature: src/wallet-manager.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@tetherto/wdk-wallet@1.0.0-beta.28/src/wallet-manager.js
+- lib_id: pkg:npm/%40tetherto/wdk-wallet-evm
+  name: '@tetherto/wdk-wallet-evm'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/memory-safe/signing-key.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@tetherto/wdk-wallet-evm@1.0.0-beta.29/src/memory-safe/signing-key.js
+  - algo_id: hmac
+    module_or_feature: src/memory-safe/signing-key.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@tetherto/wdk-wallet-evm@1.0.0-beta.29/src/memory-safe/signing-key.js
+  - algo_id: sha-256
+    module_or_feature: src/memory-safe/signing-key.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@tetherto/wdk-wallet-evm@1.0.0-beta.29/src/memory-safe/signing-key.js
+  - algo_id: bip32
+    module_or_feature: src/memory-safe/hd-node-wallet.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@tetherto/wdk-wallet-evm@1.0.0-beta.29/src/memory-safe/hd-node-wallet.js
+  - algo_id: ripemd-160
+    module_or_feature: src/memory-safe/hd-node-wallet.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@tetherto/wdk-wallet-evm@1.0.0-beta.29/src/memory-safe/hd-node-wallet.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40toruslabs/tweetnacl-js
+  name: '@toruslabs/tweetnacl-js'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: x25519
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@toruslabs/tweetnacl-js@1.0.4/README.md
+  - algo_id: xsalsa20-poly1305
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@toruslabs/tweetnacl-js@1.0.4/README.md
+  - algo_id: ed25519
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@toruslabs/tweetnacl-js@1.0.4/README.md
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@toruslabs/tweetnacl-js@1.0.4/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40truffle/hdwallet
+  name: '@truffle/hdwallet'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip32
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@truffle/hdwallet@0.1.4/src/index.ts
+  - algo_id: hmac
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@truffle/hdwallet@0.1.4/src/index.ts
+  - algo_id: sha-512
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@truffle/hdwallet@0.1.4/src/index.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40truffle/hdwallet-provider
+  name: '@truffle/hdwallet-provider'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip39
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@truffle/hdwallet-provider@2.1.15/dist/index.js
+- lib_id: pkg:npm/%40trufflesuite/eth-sig-util
+  name: '@trufflesuite/eth-sig-util'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@trufflesuite/eth-sig-util@1.4.2/index.js
+- lib_id: pkg:npm/%40turnkey/crypto
+  name: '@turnkey/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hpke
+    module_or_feature: dist/crypto.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@turnkey/crypto@2.15.0/dist/crypto.js
+  - algo_id: aes-gcm
+    module_or_feature: dist/crypto.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@turnkey/crypto@2.15.0/dist/crypto.js
+  - algo_id: hkdf
+    module_or_feature: dist/crypto.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@turnkey/crypto@2.15.0/dist/crypto.js
+  - algo_id: sha-256
+    module_or_feature: dist/crypto.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@turnkey/crypto@2.15.0/dist/crypto.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40turnkey/wallet-stamper
+  name: '@turnkey/wallet-stamper'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: dist/ethereum.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@turnkey/wallet-stamper@1.1.33/dist/ethereum.js
+- lib_id: pkg:npm/%40walletconnect/core
+  name: '@walletconnect/core'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: x25519
+    module_or_feature: dist/index.umd.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/core@2.26.1/dist/index.umd.js
+  - algo_id: ed25519
+    module_or_feature: dist/index.umd.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/core@2.26.1/dist/index.umd.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40walletconnect/crypto
+  name: '@walletconnect/crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/crypto@1.1.0/README.md
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/crypto@1.1.0/README.md
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/crypto@1.1.0/README.md
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/crypto@1.1.0/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40walletconnect/iso-crypto
+  name: '@walletconnect/iso-crypto'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    module_or_feature: dist/esm/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/iso-crypto@1.8.0/dist/esm/index.js
+  - algo_id: hmac
+    module_or_feature: dist/esm/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/iso-crypto@1.8.0/dist/esm/index.js
+  - algo_id: sha-256
+    module_or_feature: dist/esm/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/iso-crypto@1.8.0/dist/esm/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40walletconnect/relay-auth
+  name: '@walletconnect/relay-auth'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: dist/index.es.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/relay-auth@1.1.0/dist/index.es.js
+- lib_id: pkg:npm/%40walletconnect/utils
+  name: '@walletconnect/utils'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: chacha20-poly1305
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/utils@2.26.1/dist/index.js
+  - algo_id: x25519
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/utils@2.26.1/dist/index.js
+  - algo_id: sha-256
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@walletconnect/utils@2.26.1/dist/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40zk-kit/poseidon-cipher
+  name: '@zk-kit/poseidon-cipher'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: poseidon
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@zk-kit/poseidon-cipher@0.3.2/README.md
+- lib_id: pkg:npm/%40zkpassport/poseidon2
+  name: '@zkpassport/poseidon2'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: poseidon2
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/@zkpassport/poseidon2@0.6.2/README.md
+- lib_id: pkg:npm/apache-md5
+  name: apache-md5
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: md5
+    module_or_feature: src/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/apache-md5@1.1.8/src/index.js
+- lib_id: pkg:npm/asmcrypto.js
+  name: asmcrypto.js
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes-gcm
+    module_or_feature: dist_es8/entry-export_all.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/asmcrypto.js@2.3.2/dist_es8/entry-export_all.js
+  - algo_id: cmac
+    module_or_feature: dist_es8/entry-export_all.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/asmcrypto.js@2.3.2/dist_es8/entry-export_all.js
+  - algo_id: sha-256
+    module_or_feature: dist_es8/entry-export_all.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/asmcrypto.js@2.3.2/dist_es8/entry-export_all.js
+  - algo_id: sha-512
+    module_or_feature: dist_es8/entry-export_all.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/asmcrypto.js@2.3.2/dist_es8/entry-export_all.js
+  - algo_id: sha-1
+    module_or_feature: dist_es8/entry-export_all.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/asmcrypto.js@2.3.2/dist_es8/entry-export_all.js
+  - algo_id: hmac
+    module_or_feature: dist_es8/entry-export_all.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/asmcrypto.js@2.3.2/dist_es8/entry-export_all.js
+  - algo_id: pbkdf2
+    module_or_feature: dist_es8/entry-export_all.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/asmcrypto.js@2.3.2/dist_es8/entry-export_all.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/bare-crypto
+  name: bare-crypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bare-crypto@1.16.1/README.md
+  - algo_id: hmac
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bare-crypto@1.16.1/index.js
+  - algo_id: pbkdf2
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bare-crypto@1.16.1/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/bip39-light
+  name: bip39-light
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip39
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bip39-light@1.0.7/index.js
+  - algo_id: sha-256
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bip39-light@1.0.7/index.js
+  - algo_id: pbkdf2
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bip39-light@1.0.7/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/bitcoinjs-lib
+  name: bitcoinjs-lib
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: src/esm/crypto.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bitcoinjs-lib@7.0.5/src/esm/crypto.js
+  - algo_id: sha-1
+    module_or_feature: src/esm/crypto.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bitcoinjs-lib@7.0.5/src/esm/crypto.js
+  - algo_id: ripemd-160
+    module_or_feature: src/esm/crypto.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bitcoinjs-lib@7.0.5/src/esm/crypto.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/browserify-cipher
+  name: browserify-cipher
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    module_or_feature: browser.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/browserify-cipher@1.0.1/browser.js
+  - algo_id: des
+    module_or_feature: browser.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/browserify-cipher@1.0.1/browser.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/browserify-sha3
+  name: browserify-sha3
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/browserify-sha3@0.0.5/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/bs58check
+  name: bs58check
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: src/esm/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/bs58check@4.0.0/src/esm/index.js
+- lib_id: pkg:npm/cookie-signature
+  name: cookie-signature
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hmac
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/cookie-signature@1.2.2/index.js
+  - algo_id: sha-256
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/cookie-signature@1.2.2/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/create-ecdh
+  name: create-ecdh
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdh-secp256k1
+    module_or_feature: browser.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/create-ecdh@4.0.5/browser.js
+  - algo_id: ecdh-p256
+    module_or_feature: browser.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/create-ecdh@4.0.5/browser.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/crypto-random-string
+  name: crypto-random-string
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: csprng-sampling
+    module_or_feature: generateForCustomCharacters
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/crypto-random-string@6.0.0/index.js
+- lib_id: pkg:npm/curve25519-js
+  name: curve25519-js
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: x25519
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/curve25519-js@0.0.4/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/did-jwt
+  name: did-jwt
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-p256
+    module_or_feature: src/signers/ES256Signer.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/did-jwt@9.0.3/src/signers/ES256Signer.ts
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/signers/ES256KSigner.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/did-jwt@9.0.3/src/signers/ES256KSigner.ts
+  - algo_id: sha-256
+    module_or_feature: src/signers/ES256KSigner.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/did-jwt@9.0.3/src/signers/ES256KSigner.ts
+  - algo_id: ed25519
+    module_or_feature: src/signers/EdDSASigner.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/did-jwt@9.0.3/src/signers/EdDSASigner.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/ecurve
+  name: ecurve
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: secp256k1-group
+    module_or_feature: lib/curves.json
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ecurve@1.0.6/lib/curves.json
+  - algo_id: p256-group
+    module_or_feature: lib/curves.json
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ecurve@1.0.6/lib/curves.json
+  is_multi_algo: 1
+- lib_id: pkg:npm/ed25519-hd-key
+  name: ed25519-hd-key
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: slip10
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ed25519-hd-key@2.0.0/README.md
+  - algo_id: hmac
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ed25519-hd-key@2.0.0/dist/index.js
+  - algo_id: sha-512
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ed25519-hd-key@2.0.0/dist/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/ed2curve
+  name: ed2curve
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: edwards25519-montgomery-map
+    module_or_feature: convertPublicKey
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ed2curve@0.3.0/ed2curve.js
+- lib_id: pkg:npm/eosjs-ecc
+  name: eosjs-ecc
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: lib/signature.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eosjs-ecc@4.0.7/lib/signature.js
+  - algo_id: aes
+    module_or_feature: lib/aes.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eosjs-ecc@4.0.7/lib/aes.js
+  - algo_id: sha-256
+    module_or_feature: lib/hash.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eosjs-ecc@4.0.7/lib/hash.js
+  - algo_id: sha-512
+    module_or_feature: lib/hash.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eosjs-ecc@4.0.7/lib/hash.js
+  - algo_id: hmac
+    module_or_feature: lib/hash.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eosjs-ecc@4.0.7/lib/hash.js
+  - algo_id: ripemd-160
+    module_or_feature: lib/hash.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eosjs-ecc@4.0.7/lib/hash.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/eth-ens-namehash
+  name: eth-ens-namehash
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eth-ens-namehash@2.0.8/index.js
+- lib_id: pkg:npm/eth-lib
+  name: eth-lib
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/account.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eth-lib@0.1.29/src/account.js
+  - algo_id: keccak-256
+    module_or_feature: src/account.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eth-lib@0.1.29/src/account.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/eth-sig-util
+  name: eth-sig-util
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eth-sig-util@3.0.1/dist/index.js
+  - algo_id: keccak-256
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eth-sig-util@3.0.1/dist/index.js
+  - algo_id: x25519
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eth-sig-util@3.0.1/dist/index.js
+  - algo_id: xsalsa20-poly1305
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/eth-sig-util@3.0.1/dist/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/ethashjs
+  name: ethashjs
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ethash
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethashjs@0.0.8/index.js
+  - algo_id: keccak-256
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethashjs@0.0.8/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/ethereumjs-abi
+  name: ethereumjs-abi
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    module_or_feature: lib/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethereumjs-abi@0.6.8/lib/index.js
+- lib_id: pkg:npm/ethereumjs-util
+  name: ethereumjs-util
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    module_or_feature: src/hash.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethereumjs-util@7.1.5/src/hash.ts
+  - algo_id: sha-256
+    module_or_feature: src/hash.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethereumjs-util@7.1.5/src/hash.ts
+  - algo_id: ripemd-160
+    module_or_feature: src/hash.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethereumjs-util@7.1.5/src/hash.ts
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/signature.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethereumjs-util@7.1.5/src/signature.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/ethereumjs-wallet
+  name: ethereumjs-wallet
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethereumjs-wallet@1.0.2/src/index.ts
+  - algo_id: scrypt
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethereumjs-wallet@1.0.2/src/index.ts
+  - algo_id: pbkdf2
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethereumjs-wallet@1.0.2/src/index.ts
+  - algo_id: keccak-256
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethereumjs-wallet@1.0.2/src/index.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/expo-crypto
+  name: expo-crypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-1
+    module_or_feature: src/Crypto.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/expo-crypto@58.0.9/src/Crypto.ts
+  - algo_id: sha-256
+    module_or_feature: src/Crypto.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/expo-crypto@58.0.9/src/Crypto.ts
+  - algo_id: sha-384
+    module_or_feature: src/Crypto.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/expo-crypto@58.0.9/src/Crypto.ts
+  - algo_id: sha-512
+    module_or_feature: src/Crypto.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/expo-crypto@58.0.9/src/Crypto.ts
+  - algo_id: md5
+    module_or_feature: src/Crypto.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/expo-crypto@58.0.9/src/Crypto.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/git-sha1
+  name: git-sha1
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-1
+    module_or_feature: git-sha1.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/git-sha1@0.1.2/git-sha1.js
+- lib_id: pkg:npm/hashery
+  name: hashery
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hashery@3.0.6/README.md
+  - algo_id: sha-384
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hashery@3.0.6/README.md
+  - algo_id: sha-512
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hashery@3.0.6/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/hdkey
+  name: hdkey
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bip32
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hdkey@2.1.0/README.md
+  - algo_id: hmac
+    module_or_feature: lib/hdkey.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hdkey@2.1.0/lib/hdkey.js
+  - algo_id: sha-512
+    module_or_feature: lib/hdkey.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hdkey@2.1.0/lib/hdkey.js
+  - algo_id: ripemd-160
+    module_or_feature: lib/hdkey.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/hdkey@2.1.0/lib/hdkey.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/http-signature
+  name: http-signature
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: rsa
+    module_or_feature: lib/utils.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/http-signature@1.4.0/lib/utils.js
+  - algo_id: ecdsa
+    module_or_feature: lib/utils.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/http-signature@1.4.0/lib/utils.js
+  - algo_id: ed25519
+    module_or_feature: lib/utils.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/http-signature@1.4.0/lib/utils.js
+  - algo_id: hmac
+    module_or_feature: lib/signer.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/http-signature@1.4.0/lib/signer.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/iron-webcrypto
+  name: iron-webcrypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/iron-webcrypto@2.0.0/index.js
+  - algo_id: hmac
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/iron-webcrypto@2.0.0/index.js
+  - algo_id: pbkdf2
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/iron-webcrypto@2.0.0/index.js
+  - algo_id: sha-256
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/iron-webcrypto@2.0.0/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/isomorphic-webcrypto
+  name: isomorphic-webcrypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/isomorphic-webcrypto@2.3.8/README.md
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/isomorphic-webcrypto@2.3.8/README.md
+  - algo_id: ecdsa-p256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/isomorphic-webcrypto@2.3.8/README.md
+  - algo_id: ecdsa-p384
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/isomorphic-webcrypto@2.3.8/README.md
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/isomorphic-webcrypto@2.3.8/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/js-crypto-hash
+  name: js-crypto-hash
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: dist/params.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/js-crypto-hash@1.0.8/dist/params.js
+  - algo_id: sha-384
+    module_or_feature: dist/params.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/js-crypto-hash@1.0.8/dist/params.js
+  - algo_id: sha-512
+    module_or_feature: dist/params.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/js-crypto-hash@1.0.8/dist/params.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/js-crypto-hkdf
+  name: js-crypto-hkdf
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hkdf
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/js-crypto-hkdf@1.0.9/README.md
+- lib_id: pkg:npm/js-crypto-hmac
+  name: js-crypto-hmac
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/js-crypto-hmac@1.0.8/README.md
+- lib_id: pkg:npm/js-sha1
+  name: js-sha1
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-1
+    module_or_feature: src/sha1.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/js-sha1@0.9.0/src/sha1.js
+- lib_id: pkg:npm/jwa
+  name: jwa
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jwa@2.0.1/README.md
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jwa@2.0.1/README.md
+  - algo_id: ecdsa
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jwa@2.0.1/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/jws
+  name: jws
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jws@4.0.1/readme.md
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jws@4.0.1/readme.md
+  - algo_id: ecdsa
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/jws@4.0.1/readme.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/key-did-provider-ed25519
+  name: key-did-provider-ed25519
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ed25519
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/key-did-provider-ed25519@4.0.2/dist/index.js
+  - algo_id: x25519
+    module_or_feature: dist/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/key-did-provider-ed25519@4.0.2/dist/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/md5-file
+  name: md5-file
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: md5
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/md5-file@5.0.0/index.js
+- lib_id: pkg:npm/merkle-patricia-tree
+  name: merkle-patricia-tree
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: keccak-256
+    module_or_feature: src/secure.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/merkle-patricia-tree@4.2.4/src/secure.ts
+  - algo_id: merkle-patricia-trie
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/merkle-patricia-tree@4.2.4/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/merkletreejs
+  name: merkletreejs
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: merkle-tree
+    module_or_feature: dist/MerkleTree.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/merkletreejs@0.6.0/dist/MerkleTree.js
+  - algo_id: sha-256
+    module_or_feature: dist/MerkleTree.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/merkletreejs@0.6.0/dist/MerkleTree.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/micro-eth-signer
+  name: micro-eth-signer
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/utils.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/micro-eth-signer@0.20.1/src/utils.ts
+  - algo_id: kzg
+    module_or_feature: src/kzg.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/micro-eth-signer@0.20.1/src/kzg.ts
+  - algo_id: sha-256
+    module_or_feature: src/kzg.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/micro-eth-signer@0.20.1/src/kzg.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/micro-key-producer
+  name: micro-key-producer
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: slip10
+    module_or_feature: src/slip10.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/micro-key-producer@0.10.2/src/slip10.ts
+  - algo_id: hmac
+    module_or_feature: src/slip10.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/micro-key-producer@0.10.2/src/slip10.ts
+  - algo_id: sha-512
+    module_or_feature: src/slip10.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/micro-key-producer@0.10.2/src/slip10.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/micro-rsa-dsa-dh
+  name: micro-rsa-dsa-dh
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/micro-rsa-dsa-dh@0.4.0/README.md
+  - algo_id: rsa-encryption
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/micro-rsa-dsa-dh@0.4.0/README.md
+  - algo_id: dsa
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/micro-rsa-dsa-dh@0.4.0/README.md
+  - algo_id: finite-field-dh
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/micro-rsa-dsa-dh@0.4.0/README.md
+  - algo_id: elgamal
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/micro-rsa-dsa-dh@0.4.0/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/msrcrypto
+  name: msrcrypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: msrcrypto.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/msrcrypto@1.5.8/msrcrypto.js
+  - algo_id: sha-512
+    module_or_feature: msrcrypto.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/msrcrypto@1.5.8/msrcrypto.js
+  - algo_id: aes-gcm
+    module_or_feature: msrcrypto.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/msrcrypto@1.5.8/msrcrypto.js
+  - algo_id: hmac
+    module_or_feature: msrcrypto.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/msrcrypto@1.5.8/msrcrypto.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/multihashing-async
+  name: multihashing-async
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-1
+    module_or_feature: src/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/multihashing-async@2.1.4/src/index.js
+  - algo_id: sha-256
+    module_or_feature: src/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/multihashing-async@2.1.4/src/index.js
+  - algo_id: sha-512
+    module_or_feature: src/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/multihashing-async@2.1.4/src/index.js
+  - algo_id: sha3-256
+    module_or_feature: src/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/multihashing-async@2.1.4/src/index.js
+  - algo_id: keccak-256
+    module_or_feature: src/index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/multihashing-async@2.1.4/src/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/node-rsa
+  name: node-rsa
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/node-rsa@2.1.0/README.md
+  - algo_id: rsa-encryption
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/node-rsa@2.1.0/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/object-hash
+  name: object-hash
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-1
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/object-hash@3.0.0/index.js
+  - algo_id: md5
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/object-hash@3.0.0/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/ohash
+  name: ohash
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: dist/crypto/node/index.mjs
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ohash@2.0.12/dist/crypto/node/index.mjs
+- lib_id: pkg:npm/package-hash
+  name: package-hash
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/package-hash@4.0.1/index.js
+- lib_id: pkg:npm/react-native-aes-crypto
+  name: react-native-aes-crypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: aes
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-aes-crypto@3.3.0/README.md
+  - algo_id: pbkdf2
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-aes-crypto@3.3.0/README.md
+  - algo_id: hmac
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-aes-crypto@3.3.0/README.md
+  - algo_id: sha-1
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-aes-crypto@3.3.0/README.md
+  - algo_id: sha-256
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-aes-crypto@3.3.0/README.md
+  is_multi_algo: 1
+- lib_id: pkg:npm/react-native-crypto
+  name: react-native-crypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-1
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-crypto@2.2.1/index.js
+  - algo_id: sha-256
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-crypto@2.2.1/index.js
+  - algo_id: sha-384
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-crypto@2.2.1/index.js
+  - algo_id: sha-512
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-crypto@2.2.1/index.js
+  - algo_id: hmac
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-crypto@2.2.1/index.js
+  - algo_id: pbkdf2
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-crypto@2.2.1/index.js
+  - algo_id: md5
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-crypto@2.2.1/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/react-native-quick-crypto
+  name: react-native-quick-crypto
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: hmac
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-quick-crypto@1.1.10/src/index.ts
+  - algo_id: pbkdf2
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-quick-crypto@1.1.10/src/index.ts
+  - algo_id: scrypt
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-quick-crypto@1.1.10/src/index.ts
+  - algo_id: hkdf
+    module_or_feature: src/index.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/react-native-quick-crypto@1.1.10/src/index.ts
+  is_multi_algo: 1
+- lib_id: pkg:npm/sha1-file
+  name: sha1-file
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-1
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/sha1-file@3.0.0/index.js
+- lib_id: pkg:npm/sha256-file
+  name: sha256-file
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/sha256-file@1.0.0/index.js
+- lib_id: pkg:npm/sodium-native
+  name: sodium-native
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: sha-256
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/sodium-native@5.2.2/index.js
+  - algo_id: sha-512
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/sodium-native@5.2.2/index.js
+  - algo_id: chacha20-poly1305
+    module_or_feature: index.js
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/sodium-native@5.2.2/index.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/starknet
+  name: starknet
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: stark-pedersen
+    module_or_feature: dist/index.mjs
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/starknet@10.8.0/dist/index.mjs
+  - algo_id: poseidon
+    module_or_feature: dist/index.mjs
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/starknet@10.8.0/dist/index.mjs
+  is_multi_algo: 1
+- lib_id: pkg:npm/unix-crypt-td-js
+  name: unix-crypt-td-js
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: des
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/unix-crypt-td-js@1.1.4/package.json
+- lib_id: pkg:npm/wasmcurves
+  name: wasmcurves
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bls12-381-pairing
+    module_or_feature: build_bls12381.js
+    confidence: high
+    evidence_url: https://github.com/iden3/wasmcurves/blob/61d5b0d3d62a035d6af6d34e827b237b475c94c3/src/bls12381/build_bls12381.js
+  - algo_id: bn254-pairing
+    module_or_feature: build_bn128.js
+    confidence: high
+    evidence_url: https://github.com/iden3/wasmcurves/blob/61d5b0d3d62a035d6af6d34e827b237b475c94c3/src/bn128/build_bn128.js
+  is_multi_algo: 1
+- lib_id: pkg:npm/%40openzeppelin/contracts
+  name: '@openzeppelin/contracts'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/OpenZeppelin/openzeppelin-contracts
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: utils/cryptography/ECDSA.sol
+    confidence: high
+    evidence_url: https://unpkg.com/@openzeppelin/contracts@5.0.2/utils/cryptography/ECDSA.sol
+  - algo_id: merkle-tree
+    module_or_feature: utils/cryptography/MerkleProof.sol
+    confidence: high
+    evidence_url: https://unpkg.com/@openzeppelin/contracts@5.0.2/utils/cryptography/MerkleProof.sol
+- lib_id: pkg:npm/%40openzeppelin/contracts-upgradeable
+  name: '@openzeppelin/contracts-upgradeable'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: utils/cryptography/ECDSAUpgradeable.sol
+    confidence: high
+    evidence_url: https://unpkg.com/@openzeppelin/contracts-upgradeable@4.9.6/utils/cryptography/ECDSAUpgradeable.sol
+  - algo_id: merkle-tree
+    module_or_feature: utils/cryptography/MerkleProofUpgradeable.sol
+    confidence: high
+    evidence_url: https://unpkg.com/@openzeppelin/contracts-upgradeable@4.9.6/utils/cryptography/MerkleProofUpgradeable.sol
+- lib_id: pkg:npm/openzeppelin-solidity
+  name: openzeppelin-solidity
+  pkg_ecosystem: npm
+  repo_url: https://github.com/OpenZeppelin/openzeppelin-contracts
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: contracts/cryptography/ECDSA.sol
+    confidence: high
+    evidence_url: https://unpkg.com/openzeppelin-solidity@2.5.1/contracts/cryptography/ECDSA.sol
+- lib_id: pkg:npm/%40openzeppelin/merkle-tree
+  name: '@openzeppelin/merkle-tree'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/OpenZeppelin/merkle-tree
+  is_multi_algo: 1
+  mappings:
+  - algo_id: merkle-tree
+    module_or_feature: src/hashes.ts
+    confidence: high
+    evidence_url: https://unpkg.com/@openzeppelin/merkle-tree@1.0.8/src/hashes.ts
+  - algo_id: keccak-256
+    module_or_feature: src/hashes.ts
+    confidence: high
+    evidence_url: https://unpkg.com/@openzeppelin/merkle-tree@1.0.8/src/hashes.ts
+- lib_id: pkg:npm/solady
+  name: solady
+  pkg_ecosystem: npm
+  repo_url: https://github.com/Vectorized/solady
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/utils/ECDSA.sol
+    confidence: high
+    evidence_url: https://unpkg.com/solady@0.1.27/src/utils/ECDSA.sol
+  - algo_id: merkle-tree
+    module_or_feature: src/utils/MerkleProofLib.sol
+    confidence: high
+    evidence_url: https://unpkg.com/solady@0.1.27/src/utils/MerkleProofLib.sol
+- lib_id: pkg:npm/solmate
+  name: solmate
+  pkg_ecosystem: npm
+  repo_url: https://github.com/transmissions11/solmate
+  is_multi_algo: 0
+  mappings:
+  - algo_id: merkle-tree
+    module_or_feature: src/utils/MerkleProofLib.sol
+    confidence: high
+    evidence_url: https://unpkg.com/solmate@6.8.0/src/utils/MerkleProofLib.sol
+- lib_id: pkg:npm/circomlib
+  name: circomlib
+  pkg_ecosystem: npm
+  repo_url: https://github.com/iden3/circomlib
+  is_multi_algo: 1
+  mappings:
+  - algo_id: poseidon
+    module_or_feature: circuits/poseidon.circom
+    confidence: high
+    evidence_url: https://unpkg.com/circomlib@2.0.5/circuits/poseidon.circom
+  - algo_id: eddsa-poseidon
+    module_or_feature: circuits/eddsaposeidon.circom
+    confidence: high
+    evidence_url: https://unpkg.com/circomlib@2.0.5/circuits/eddsaposeidon.circom
+- lib_id: pkg:npm/circomlibjs
+  name: circomlibjs
+  pkg_ecosystem: npm
+  repo_url: https://github.com/iden3/circomlibjs
+  is_multi_algo: 1
+  mappings:
+  - algo_id: poseidon
+    module_or_feature: src/poseidon_reference.js
+    confidence: high
+    evidence_url: https://unpkg.com/circomlibjs@0.1.7/src/poseidon_reference.js
+  - algo_id: eddsa-poseidon
+    module_or_feature: src/eddsa.js
+    confidence: high
+    evidence_url: https://unpkg.com/circomlibjs@0.1.7/src/eddsa.js

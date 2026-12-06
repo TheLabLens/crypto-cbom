@@ -1,1 +1,112 @@
-[]
+- lib_id: pkg:github/openzeppelin/openzeppelin-contracts
+  name: OpenZeppelin/openzeppelin-contracts
+  pkg_ecosystem: solidity
+  repo_url: https://github.com/OpenZeppelin/openzeppelin-contracts
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: contracts/utils/cryptography/ECDSA.sol
+    confidence: high
+    evidence_url: https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.0.2/contracts/utils/cryptography/ECDSA.sol
+  - algo_id: merkle-tree
+    module_or_feature: contracts/utils/cryptography/MerkleProof.sol
+    confidence: high
+    evidence_url: https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.0.2/contracts/utils/cryptography/MerkleProof.sol
+- lib_id: pkg:github/openzeppelin/openzeppelin-contracts-upgradeable
+  name: OpenZeppelin/openzeppelin-contracts-upgradeable
+  pkg_ecosystem: solidity
+  repo_url: https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: contracts/utils/cryptography/ECDSAUpgradeable.sol
+    confidence: high
+    evidence_url: https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable/blob/v4.9.6/contracts/utils/cryptography/ECDSAUpgradeable.sol
+  - algo_id: merkle-tree
+    module_or_feature: contracts/utils/cryptography/MerkleProofUpgradeable.sol
+    confidence: high
+    evidence_url: https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable/blob/v4.9.6/contracts/utils/cryptography/MerkleProofUpgradeable.sol
+- lib_id: pkg:github/vectorized/solady
+  name: Vectorized/solady
+  pkg_ecosystem: solidity
+  repo_url: https://github.com/Vectorized/solady
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src/utils/ECDSA.sol
+    confidence: high
+    evidence_url: https://github.com/Vectorized/solady/blob/v0.1.26/src/utils/ECDSA.sol
+  - algo_id: merkle-tree
+    module_or_feature: src/utils/MerkleProofLib.sol
+    confidence: high
+    evidence_url: https://github.com/Vectorized/solady/blob/v0.1.26/src/utils/MerkleProofLib.sol
+- lib_id: pkg:github/transmissions11/solmate
+  name: transmissions11/solmate
+  pkg_ecosystem: solidity
+  repo_url: https://github.com/transmissions11/solmate
+  is_multi_algo: 0
+  mappings:
+  - algo_id: merkle-tree
+    module_or_feature: src/utils/MerkleProofLib.sol
+    confidence: high
+    evidence_url: https://github.com/transmissions11/solmate/blob/main/src/utils/MerkleProofLib.sol
+- lib_id: pkg:github/rdubois-crypto/freshcryptolib
+  name: rdubois-crypto/freshcryptolib
+  pkg_ecosystem: solidity
+  repo_url: https://github.com/rdubois-crypto/freshcryptolib
+  mappings:
+  - algo_id: ecdsa-p256
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/rdubois-crypto/FreshCryptoLib/HEAD/solidity/src/FCL_ecdsa.sol
+    module_or_feature: FCL_ecdsa.ecdsa_verify
+  is_multi_algo: 1
+- lib_id: pkg:github/ethereum-optimism/lib-keccak
+  name: ethereum-optimism/lib-keccak
+  pkg_ecosystem: solidity
+  repo_url: https://github.com/ethereum-optimism/lib-keccak
+  mappings:
+  - algo_id: keccak-f1600
+    confidence: high
+    evidence_url: https://raw.githubusercontent.com/ethereum-optimism/lib-keccak/HEAD/README.md
+- lib_id: pkg:github/dmfxyz/murky
+  name: dmfxyz/murky
+  pkg_ecosystem: solidity
+  repo_url: https://github.com/dmfxyz/murky
+  is_multi_algo: 1
+  mappings:
+  - algo_id: merkle-tree
+    module_or_feature: src/Merkle.sol
+    confidence: high
+    evidence_url: https://github.com/dmfxyz/murky/blob/991e371eb1dfa9f86701869eb08ec4e98c3cc0b0/src/Merkle.sol
+  - algo_id: keccak-256
+    module_or_feature: src/Merkle.sol
+    confidence: high
+    evidence_url: https://github.com/dmfxyz/murky/blob/991e371eb1dfa9f86701869eb08ec4e98c3cc0b0/src/Merkle.sol
+- lib_id: pkg:github/layr-labs/eigenlayer-middleware
+  name: layr-labs/eigenlayer-middleware
+  pkg_ecosystem: solidity
+  repo_url: https://github.com/layr-labs/eigenlayer-middleware
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bls-bn254-signature
+    module_or_feature: src/BLSSignatureChecker.sol
+    confidence: high
+    evidence_url: https://github.com/layr-labs/eigenlayer-middleware/blob/75bce01b8c9f33eeae8dda387035f33030fc6382/src/BLSSignatureChecker.sol
+  - algo_id: bn254-pairing
+    module_or_feature: src/BLSSignatureChecker.sol
+    confidence: high
+    evidence_url: https://github.com/layr-labs/eigenlayer-middleware/blob/75bce01b8c9f33eeae8dda387035f33030fc6382/src/BLSSignatureChecker.sol
+- lib_id: pkg:github/succinctlabs/sp1-contracts
+  name: succinctlabs/sp1-contracts
+  pkg_ecosystem: solidity
+  repo_url: https://github.com/succinctlabs/sp1-contracts
+  is_multi_algo: 1
+  mappings:
+  - algo_id: groth16
+    module_or_feature: contracts/src/v5.0.0/Groth16Verifier.sol
+    confidence: high
+    evidence_url: https://github.com/succinctlabs/sp1-contracts/blob/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/src/v5.0.0/Groth16Verifier.sol
+  - algo_id: plonk
+    module_or_feature: contracts/src/v5.0.0/PlonkVerifier.sol
+    confidence: high
+    evidence_url: https://github.com/succinctlabs/sp1-contracts/blob/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/src/v5.0.0/PlonkVerifier.sol

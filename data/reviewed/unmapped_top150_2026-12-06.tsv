@@ -1,0 +1,151 @@
+rank	package_purl	project_count	decision	algorithms_or_reason	evidence_url
+1	pkg:npm/uncrypto	48	exclude	Platform WebCrypto selector exports the ambient subtle, getRandomValues and randomUUID methods without selecting or implementing a fixed primitive.	https://cdn.jsdelivr.net/npm/uncrypto@0.1.3/dist/crypto.web.mjs
+2	pkg:npm/crypto-random-string	47	mapped	csprng-sampling	https://cdn.jsdelivr.net/npm/crypto-random-string@6.0.0/index.js
+3	pkg:npm/iron-webcrypto	47	mapped	aes, hmac, pbkdf2, sha-256	https://cdn.jsdelivr.net/npm/iron-webcrypto@2.0.0/index.js
+4	pkg:npm/ethereumjs-wallet	46	mapped	aes, keccak-256, pbkdf2, scrypt	https://cdn.jsdelivr.net/npm/ethereumjs-wallet@1.0.2/src/index.ts
+5	pkg:cargo/sct	33	mapped	ecdsa-p256, ecdsa-p384, rsa	https://docs.rs/crate/sct/0.7.1/source/src/lib.rs
+6	pkg:golang/github.com/davidlazar/go-crypto	28	mapped	hmac-drbg, poly1305, salsa20	https://pkg.go.dev/github.com/davidlazar/go-crypto
+7	pkg:golang/github.com/gliderlabs/ssh	22	exclude	SSH server framework delegates the transport and signature algorithms to x/crypto/ssh.	https://pkg.go.dev/github.com/gliderlabs/ssh
+8	pkg:cargo/p3-merkle-tree	15	mapped	merkle-tree	https://docs.rs/p3-merkle-tree/latest/p3_merkle_tree/
+9	pkg:npm/wasmcurves	12	mapped	bls12-381-pairing, bn254-pairing	https://github.com/iden3/wasmcurves/blob/61d5b0d3d62a035d6af6d34e827b237b475c94c3/src/bls12381/build_bls12381.js
+10	pkg:cargo/sp1-curves	12	mapped	p256-group, secp256k1-group	https://docs.rs/sp1-curves/latest/sp1_curves/
+11	pkg:cargo/sp1-recursion-gnark-ffi	12	mapped	groth16, plonk	https://docs.rs/sp1-recursion-gnark-ffi/latest/sp1_recursion_gnark_ffi/
+12	pkg:npm/hashery	11	mapped	sha-256, sha-384, sha-512	https://cdn.jsdelivr.net/npm/hashery@3.0.6/README.md
+13	pkg:npm/points-on-curve	11	exclude	Approximates points on geometric Bézier curves for rendering.	https://cdn.jsdelivr.net/npm/points-on-curve@1.0.1/README.md
+14	pkg:npm/%40walletconnect/crypto	10	mapped	aes, hmac, sha-256, sha-512	https://cdn.jsdelivr.net/npm/@walletconnect/crypto@1.1.0/README.md
+15	pkg:cargo/slop-keccak-air	10	mapped	keccak-f1600	https://docs.rs/slop-keccak-air/latest/slop_keccak_air/
+16	pkg:npm/dag-jose	9	exclude	IPLD codec encodes or decodes supplied JWS/JWE objects; its signing module serializes signature bytes.	https://cdn.jsdelivr.net/npm/dag-jose@5.1.1/lib/signing.js
+17	pkg:golang/github.com/coinbase/kryptology	9	mapped	bls12-381-signature, gg20	https://pkg.go.dev/github.com/coinbase/kryptology/pkg/tecdsa/gg20
+18	pkg:cargo/solana-curve25519	8	mapped	edwards25519, ristretto255	https://docs.rs/solana-curve25519/latest/solana_curve25519/
+19	pkg:npm/ed2curve	8	mapped	edwards25519-montgomery-map	https://cdn.jsdelivr.net/npm/ed2curve@0.3.0/ed2curve.js
+20	pkg:npm/%40walletconnect/iso-crypto	8	mapped	aes, hmac, sha-256	https://cdn.jsdelivr.net/npm/@walletconnect/iso-crypto@1.8.0/dist/esm/index.js
+21	pkg:npm/%40trezor/crypto-utils	7	exclude	Exports derivation-path helpers and a BIP39 English word list; the package has no mnemonic or child-key derivation operation.	https://cdn.jsdelivr.net/npm/@trezor/crypto-utils@10.0.1/lib/index.js
+22	pkg:golang/github.com/decred/dcrd/dcrec/secp256k1/v2	7	mapped	ecdsa-secp256k1	https://pkg.go.dev/github.com/decred/dcrd/dcrec/secp256k1/v2
+23	pkg:npm/bip32-path	7	exclude	Parses and formats BIP32 derivation paths without deriving any child key.	https://cdn.jsdelivr.net/npm/bip32-path@0.4.2/README.md
+24	pkg:golang/gopkg.in/square/go-jose.v2	7	mapped	aes-gcm, ed25519, hmac, rsa	https://pkg.go.dev/gopkg.in/square/go-jose.v2
+25	pkg:cargo/substrate-bip39	6	mapped	pbkdf2	https://docs.rs/crate/substrate-bip39/0.6.1/source/src/lib.rs
+26	pkg:cargo/solana-ed25519-program	6	mapped	ed25519	https://docs.rs/crate/solana-ed25519-program/2.2.3/source/src/lib.rs
+27	pkg:cargo/solana-secp256k1-program	6	mapped	ecdsa-secp256k1, keccak-256	https://docs.rs/solana-secp256k1-program/latest/solana_secp256k1_program/
+28	pkg:cargo/solana-secp256r1-program	6	mapped	ecdsa-p256	https://docs.rs/crate/solana-secp256r1-program/3.0.0/source/src/lib.rs
+29	pkg:npm/ecurve	6	mapped	p256-group, secp256k1-group	https://cdn.jsdelivr.net/npm/ecurve@1.0.6/lib/curves.json
+30	pkg:npm/sodium-native	6	mapped	chacha20-poly1305, sha-256, sha-512	https://cdn.jsdelivr.net/npm/sodium-native@5.2.2/index.js
+31	pkg:cargo/const-crypto	6	mapped	edwards25519, keccak-256, sha-256	https://docs.rs/const-crypto/latest/const_crypto/
+32	pkg:golang/github.com/tyler-smith/go-bip32	6	mapped	bip32	https://pkg.go.dev/github.com/tyler-smith/go-bip32
+33	pkg:npm/react-native-quick-crypto	6	mapped	hkdf, hmac, pbkdf2, scrypt	https://cdn.jsdelivr.net/npm/react-native-quick-crypto@1.1.10/src/index.ts
+34	pkg:cargo/near-crypto	5	mapped	ecdsa-secp256k1, ed25519, ml-dsa-65	https://docs.rs/near-crypto/latest/near_crypto/
+35	pkg:cargo/sp-application-crypto	5	mapped	ecdsa, ed25519, sr25519	https://docs.rs/sp-application-crypto/latest/sp_application_crypto/
+36	pkg:npm/%40ledgerhq/cryptoassets-evm-signatures	5	exclude	Static asset metadata and precomputed token/EIP-712 signature tables.	https://cdn.jsdelivr.net/npm/@ledgerhq/cryptoassets-evm-signatures@13.7.1/src/data/eip712_v2-hash.json
+37	pkg:npm/%40types/ed2curve	5	exclude	Type declarations, wire schema or generated protocol types.	https://cdn.jsdelivr.net/npm/@types/ed2curve@0.2.4/package.json
+38	pkg:golang/github.com/agl/ed25519	5	mapped	ed25519	https://raw.githubusercontent.com/agl/ed25519/5312a6153412/ed25519.go
+39	pkg:golang/github.com/libp2p/go-openssl	5	mapped	hmac, sha-256	https://raw.githubusercontent.com/libp2p/go-openssl/HEAD/hmac.go
+40	pkg:npm/%40turnkey/crypto	5	mapped	aes-gcm, hkdf, hpke, sha-256	https://cdn.jsdelivr.net/npm/@turnkey/crypto@2.15.0/dist/crypto.js
+41	pkg:golang/github.com/hashicorp/vault/api	5	exclude	Client methods call the remote Vault API. The server or configured backend supplies cryptography.	https://pkg.go.dev/github.com/hashicorp/vault/api
+42	pkg:cargo/orchard	4	mapped	blake2b, poseidon	https://docs.rs/crate/orchard/0.16.0/source/src/zip32.rs
+43	pkg:golang/github.com/gxed/hashland/keccakpg	4	mapped	keccak-256	https://raw.githubusercontent.com/gxed/hashland/HEAD/keccakpg/keccak.go
+44	pkg:cargo/zcash_primitives	4	mapped	blake2b-256	https://docs.rs/crate/zcash_primitives/0.31.1/source/src/transaction/txid.rs
+45	pkg:golang/golang.org/x/crypto/openpgp	4	mapped	dsa, ecdsa, rsa	https://raw.githubusercontent.com/golang/crypto/refs/tags/v0.10.0/openpgp/packet/public_key.go
+46	pkg:cargo/starknet-curve	4	exclude	Publishes Stark curve parameter constants. Hash and signature operations live in starknet-crypto.	https://docs.rs/starknet-curve/latest/starknet_curve/
+47	pkg:golang/github.com/tjfoc/gmsm	4	mapped	sm3, sm4	https://pkg.go.dev/github.com/tjfoc/gmsm/sm3
+48	pkg:npm/%40visx/curve	4	exclude	Charting curve interpolation for use with the visx visualization components.	https://cdn.jsdelivr.net/npm/@visx/curve@4.0.0/package.json
+49	pkg:npm/asmcrypto.js	4	mapped	aes-gcm, cmac, hmac, pbkdf2, sha-1, sha-256, sha-512	https://cdn.jsdelivr.net/npm/asmcrypto.js@2.3.2/dist_es8/entry-export_all.js
+50	pkg:npm/ed25519-hd-key	4	mapped	hmac, sha-512, slip10	https://cdn.jsdelivr.net/npm/ed25519-hd-key@2.0.0/README.md
+51	pkg:npm/expo-crypto	4	mapped	md5, sha-1, sha-256, sha-384, sha-512	https://cdn.jsdelivr.net/npm/expo-crypto@58.0.9/src/Crypto.ts
+52	pkg:npm/md5-file	4	mapped	md5	https://cdn.jsdelivr.net/npm/md5-file@5.0.0/index.js
+53	pkg:npm/react-native-aes-crypto	4	mapped	aes, hmac, pbkdf2, sha-1, sha-256	https://cdn.jsdelivr.net/npm/react-native-aes-crypto@3.3.0/README.md
+54	pkg:npm/react-native-crypto	4	mapped	hmac, md5, pbkdf2, sha-1, sha-256, sha-384, sha-512	https://cdn.jsdelivr.net/npm/react-native-crypto@2.2.1/index.js
+55	pkg:cargo/chacha	3	mapped	chacha20	https://docs.rs/chacha/latest/chacha/
+56	pkg:cargo/parity-secp256k1	3	mapped	ecdsa-secp256k1	https://docs.rs/crate/parity-secp256k1/0.7.0/source/src/lib.rs
+57	pkg:golang/github.com/ingonyama-zk/icicle-gnark/v3	3	mapped	ecc-msm	https://pkg.go.dev/github.com/ingonyama-zk/icicle-gnark/v3/wrappers/golang/curves/bn254/msm
+58	pkg:golang/github.com/spacemonkeygo/openssl	3	mapped	hmac, sha-1, sha-256	https://pkg.go.dev/github.com/spacemonkeygo/openssl
+59	pkg:npm/%40nomicfoundation/ethereumjs-verkle	3	mapped	verkle-ipa	https://cdn.jsdelivr.net/npm/@nomicfoundation/ethereumjs-verkle@0.0.2/src/util/crypto.ts
+60	pkg:npm/%40particle-network/crypto	3	mapped	aes	https://cdn.jsdelivr.net/npm/@particle-network/crypto@1.0.1/es/index.js
+61	pkg:npm/%40zk-kit/poseidon-cipher	3	mapped	poseidon	https://cdn.jsdelivr.net/npm/@zk-kit/poseidon-cipher@0.3.2/README.md
+62	pkg:cargo/ark-ed-on-bls12-377	3	mapped	ed-on-bls12-377	https://docs.rs/ark-ed-on-bls12-377/latest/ark_ed_on_bls12_377/
+63	pkg:cargo/ark-ed-on-bls12-377-ext	3	mapped	ed-on-bls12-377	https://docs.rs/ark-ed-on-bls12-377-ext/latest/ark_ed_on_bls12_377_ext/
+64	pkg:cargo/celestia-proto	3	exclude	Protobuf-generated message types.	https://docs.rs/celestia-proto/latest/celestia_proto/
+65	pkg:cargo/celestia-types	3	mapped	merkle-tree	https://docs.rs/crate/celestia-types/1.3.1/source/src/merkle_proof.rs
+66	pkg:cargo/cpuid-bool	3	exclude	CPU capability selection helper.	https://docs.rs/crate/cpuid-bool/latest
+67	pkg:cargo/p3-monty-31	3	mapped	poseidon, poseidon2	https://docs.rs/p3-monty-31/latest/p3_monty_31/
+68	pkg:cargo/rust-bls-bn254	3	mapped	bls-bn254-signature	https://docs.rs/rust-bls-bn254/latest/rust_bls_bn254/
+69	pkg:cargo/ssz_types	3	exclude	SSZ vectors and lists for serialization and Merklization, without a fixed hash.	https://docs.rs/ssz_types/latest/ssz_types/
+70	pkg:cargo/zcash_history	3	mapped	blake2b-256	https://docs.rs/crate/zcash_history/0.6.0/source/src/version.rs
+71	pkg:github/arnaucube/poseidon-ark	3	mapped	poseidon	https://raw.githubusercontent.com/arnaucube/poseidon-ark/HEAD/README.md
+72	pkg:golang/github.com/tendermint/crypto	3	mapped	chacha20-poly1305, scrypt	https://pkg.go.dev/github.com/tendermint/crypto
+73	pkg:npm/%40cspell/dict-cryptocurrencies	3	exclude	Spellchecker word list of cryptocurrency names and symbols.	https://cdn.jsdelivr.net/npm/@cspell/dict-cryptocurrencies@5.0.5/package.json
+74	pkg:npm/%40hashgraph/cryptography	3	mapped	bip32, ecdsa-secp256k1, ed25519	https://cdn.jsdelivr.net/npm/@hashgraph/cryptography@1.17.0/src/primitive/ecdsa.js
+75	pkg:npm/apache-md5	3	mapped	md5	https://cdn.jsdelivr.net/npm/apache-md5@1.1.8/src/index.js
+76	pkg:cargo/fuel-core	2	exclude	Fuel node service aggregation component. No direct algorithm implementation established.	https://docs.rs/crate/fuel-core/latest
+77	pkg:cargo/fuel-core-chain-config	2	exclude	Fuel node chain-config component. No direct algorithm implementation established.	https://docs.rs/fuel-core-chain-config/latest/fuel_core_chain_config/
+78	pkg:cargo/fuel-core-client	2	exclude	Fuel node client component. No direct algorithm implementation established.	https://docs.rs/fuel-core-client/latest/fuel_core_client/
+79	pkg:cargo/ic-certification	2	mapped	sha-256	https://docs.rs/crate/ic-certification/4.0.1/source/src/hash_tree/mod.rs
+80	pkg:cargo/near-crypto-hash	2	exclude	Type alias CryptoHash = [u8; 32], with no hash computation.	https://docs.rs/near-crypto-hash/latest/near_crypto_hash/
+81	pkg:cargo/blake2_ce	2	mapped	blake2b, blake2s	https://docs.rs/blake2_ce/latest/blake2_ce/
+82	pkg:cargo/fuel-core-database	2	exclude	Fuel node database component. No direct algorithm implementation established.	https://docs.rs/fuel-core-database/latest/fuel_core_database/
+83	pkg:cargo/fuel-core-metrics	2	exclude	Fuel node metrics component. No direct algorithm implementation established.	https://docs.rs/fuel-core-metrics/latest/fuel_core_metrics/
+84	pkg:cargo/fuel-core-p2p	2	exclude	Fuel node p2p component. No direct algorithm implementation established.	https://docs.rs/fuel-core-p2p/latest/fuel_core_p2p/
+85	pkg:cargo/fuel-core-storage	2	exclude	Fuel node storage component. No direct algorithm implementation established.	https://docs.rs/fuel-core-storage/latest/fuel_core_storage/
+86	pkg:cargo/fuel-core-txpool	2	exclude	Fuel node txpool component. No direct algorithm implementation established.	https://docs.rs/fuel-core-txpool/latest/fuel_core_txpool/
+87	pkg:cargo/sha2_ce	2	mapped	sha-256, sha-384, sha-512	https://docs.rs/sha2_ce/latest/sha2_ce/
+88	pkg:cargo/solana-bls12-381-syscall	2	mapped	bls12-381-pairing	https://docs.rs/solana-bls12-381-syscall/latest/solana_bls12_381_syscall/
+89	pkg:cargo/solar-compiler	2	exclude	Solidity compiler component for compiler, without an evidenced crypto primitive.	https://docs.rs/solar-compiler/latest/solar/
+90	pkg:cargo/ssi-crypto	2	mapped	ed25519	https://docs.rs/ssi-crypto/latest/ssi_crypto/
+91	pkg:cargo/tor-hscrypto	2	mapped	aes, ctr, sha3-256	https://docs.rs/crate/tor-hscrypto/0.49.0/source/src/ops.rs
+92	pkg:cargo/tor-llcrypto	2	mapped	sha-1, sha-256, sha-512, sha3-256, shake128, shake256	https://docs.rs/crate/tor-llcrypto/0.49.0/source/src/d.rs
+93	pkg:cargo/zksync_pairing	2	mapped	bls12-381-pairing, bn254-pairing	https://docs.rs/zksync_pairing/latest/zksync_pairing/
+94	pkg:github/mystenlabs/fastcrypto	2	mapped	bls12-381-signature, ecdsa-secp256k1, ed25519	https://raw.githubusercontent.com/MystenLabs/fastcrypto/main/fastcrypto/src/ed25519.rs
+95	pkg:golang/github.com/drand/kyber	2	mapped	ecies	https://pkg.go.dev/github.com/drand/kyber
+96	pkg:golang/github.com/libp2p/go-libp2p-crypto	2	mapped	ed25519	https://raw.githubusercontent.com/libp2p/go-libp2p-crypto/v0.0.1/ed25519.go
+97	pkg:npm/%40fuel-ts/crypto	2	mapped	aes, keccak-256, pbkdf2, ripemd-160, scrypt	https://cdn.jsdelivr.net/npm/@fuel-ts/crypto@0.103.0/dist/index.mjs
+98	pkg:npm/%40railgun-community/curve25519-scalarmult-wasm	2	mapped	edwards25519	https://github.com/Railgun-Community/curve25519-scalarmult-wasm/blob/main/src/lib.rs
+99	pkg:cargo/blake2b-ref	2	mapped	blake2b	https://docs.rs/blake2b-ref/latest/blake2b_ref/
+100	pkg:cargo/celestia-tendermint	2	mapped	ecdsa-secp256k1, ed25519	https://docs.rs/crate/celestia-tendermint/0.33.0/source/src/crypto/default/signature.rs
+101	pkg:cargo/celestia-tendermint-proto	2	exclude	Types and serialization from the Tendermint protocol definitions.	https://docs.rs/celestia-tendermint-proto/latest/celestia_tendermint_proto/
+102	pkg:cargo/curve25519-dalek-fiat	2	mapped	edwards25519, ristretto255	https://docs.rs/crate/curve25519-dalek-fiat/0.1.0/source/src/edwards.rs
+103	pkg:cargo/did-method-key	2	exclude	DID key resolution and encoding, without an identified signature operation.	https://docs.rs/did-method-key/latest/did_method_key/
+104	pkg:cargo/ed25519-dalek-fiat	2	mapped	ed25519	https://docs.rs/crate/ed25519-dalek-fiat/latest
+105	pkg:cargo/eigen-crypto-bls	2	mapped	bls-bn254-signature	https://docs.rs/crate/eigen-crypto-bls/2.0.0/source/src/lib.rs
+106	pkg:cargo/eigen-crypto-bn254	2	mapped	bn254-pairing	https://docs.rs/crate/eigen-crypto-bn254/2.0.0/source/src/utils.rs
+107	pkg:cargo/elliptic-curve-tools	2	exclude	Curve-generic serialization and multiexponentiation adapters. No specific group selected.	https://docs.rs/elliptic-curve-tools/latest/elliptic_curve_tools/
+108	pkg:cargo/franklin-crypto	2	mapped	jubjub, redjubjub	https://docs.rs/crate/franklin-crypto/0.32.11/source/src/redjubjub.rs
+109	pkg:cargo/halo2curves-axiom	2	mapped	bls12-381-pairing, bn254-pairing, pasta	https://docs.rs/crate/halo2curves-axiom/0.7.3/source/src/bn256/engine.rs
+110	pkg:cargo/p3-bn254	2	exclude	Implements BN254 scalar-field arithmetic, not the BN254 pairing.	https://docs.rs/p3-bn254/latest/p3_bn254/
+111	pkg:cargo/p3-keccak	2	mapped	keccak-256, keccak-f1600	https://docs.rs/p3-keccak/latest/p3_keccak/
+112	pkg:cargo/p3-poseidon2-air	2	mapped	poseidon2	https://docs.rs/p3-poseidon2-air/latest/p3_poseidon2_air/
+113	pkg:cargo/pairing_ce	2	mapped	bls12-381-pairing, bn254-pairing	https://docs.rs/pairing_ce/latest/pairing_ce/
+114	pkg:cargo/phc	2	exclude	Formats and parses PHC strings; algorithms in example strings are not implementations.	https://docs.rs/phc/latest/phc/
+115	pkg:cargo/rescue_poseidon	2	mapped	poseidon, poseidon2	https://docs.rs/crate/rescue_poseidon/0.32.11/source/src/poseidon/poseidon.rs
+116	pkg:cargo/rust-argon2	2	mapped	argon2	https://docs.rs/rust-argon2/latest/argon2/
+117	pkg:cargo/rust-kzg-bn254-primitives	2	exclude	Blob, polynomial and point encoding helpers. Commitment and proof implementation is in rust-kzg-bn254-prover.	https://docs.rs/rust-kzg-bn254-primitives/latest/rust_kzg_bn254_primitives/
+118	pkg:cargo/rust-kzg-bn254-prover	2	mapped	kzg	https://docs.rs/rust-kzg-bn254-prover/latest/rust_kzg_bn254_prover/
+119	pkg:cargo/solar-ast	2	exclude	Solidity compiler component for ast, without an evidenced crypto primitive.	https://docs.rs/crate/solar-ast/latest
+120	pkg:cargo/solar-config	2	exclude	Solidity compiler component for config, without an evidenced crypto primitive.	https://docs.rs/solar-config/latest/solar_config/
+121	pkg:cargo/solar-data-structures	2	exclude	Solidity compiler component for data-structures, without an evidenced crypto primitive.	https://docs.rs/crate/solar-data-structures/latest
+122	pkg:cargo/solar-interface	2	exclude	Solidity compiler component for interface, without an evidenced crypto primitive.	https://docs.rs/crate/solar-interface/latest
+123	pkg:cargo/solar-macros	2	exclude	Solidity compiler component for macros, without an evidenced crypto primitive.	https://docs.rs/solar-macros/latest/solar_macros/
+124	pkg:cargo/solar-parse	2	exclude	Solidity compiler component for parse, without an evidenced crypto primitive.	https://docs.rs/crate/solar-parse/latest
+125	pkg:cargo/solar-sema	2	exclude	Solidity compiler component for sema, without an evidenced crypto primitive.	https://docs.rs/solar-sema/latest/solar_sema/
+126	pkg:cargo/ssh-key	2	mapped	dsa, ecdsa, ed25519, rsa	https://docs.rs/crate/ssh-key/0.7.0/source/src/signature.rs
+127	pkg:cargo/starknet-crypto-codegen	2	exclude	Generates lookup tables and constants at compile time for a different crate.	https://docs.rs/starknet-crypto-codegen/latest/starknet_crypto_codegen/
+128	pkg:cargo/tempo-contracts	2	exclude	Contract bindings and predeployed contract addresses.	https://docs.rs/tempo-contracts/latest/tempo_contracts/
+129	pkg:cargo/tempo-primitives	2	mapped	ecdsa-p256, sha-256	https://docs.rs/crate/tempo-primitives/1.11.0/source/src/transaction/tt_signature.rs
+130	pkg:cargo/zksync_consensus_crypto	2	mapped	bls12-381-signature, ed25519, keccak-256	https://docs.rs/zksync_consensus_crypto/latest/zksync_consensus_crypto/
+131	pkg:github/risc0/rustcrypto-hashes	2	mapped	sha-256, sha-512	https://raw.githubusercontent.com/risc0/RustCrypto-hashes/HEAD/sha2/src/lib.rs
+132	pkg:github/succinctlabs/kzg-rs	2	mapped	kzg	https://raw.githubusercontent.com/succinctlabs/kzg-rs/HEAD/README.md
+133	pkg:golang/github.com/miekg/pkcs11	2	exclude	PKCS #11 mechanism dispatch calls a provider or token. Provider selection determines algorithm availability.	https://pkg.go.dev/github.com/miekg/pkcs11
+134	pkg:npm/%40bitcoin-js/tiny-secp256k1-asmjs	2	mapped	bip340, ecdsa-secp256k1	https://cdn.jsdelivr.net/npm/@bitcoin-js/tiny-secp256k1-asmjs@2.2.5/README.md
+135	pkg:npm/%40dfinity/identity-secp256k1	2	mapped	bip32, bip39, ecdsa-secp256k1	https://cdn.jsdelivr.net/npm/@dfinity/identity-secp256k1@3.4.3/src/secp256k1.ts
+136	pkg:npm/%40hapi/cryptiles	2	mapped	csprng-sampling	https://cdn.jsdelivr.net/npm/@hapi/cryptiles@6.0.3/lib/index.js
+137	pkg:npm/%40harmony-js/crypto	2	mapped	aes, keccak-256, pbkdf2, scrypt	https://cdn.jsdelivr.net/npm/@harmony-js/crypto@0.1.56/src/keystore.ts
+138	pkg:npm/%40stablelib/blake2b	2	mapped	blake2b	https://cdn.jsdelivr.net/npm/@stablelib/blake2b@2.0.1/blake2b.ts
+139	pkg:npm/%40stablelib/blake2s	2	mapped	blake2s	https://cdn.jsdelivr.net/npm/@stablelib/blake2s@2.0.1/blake2s.ts
+140	pkg:npm/%40stablelib/blake2xs	2	mapped	blake2xs	https://cdn.jsdelivr.net/npm/@stablelib/blake2xs@2.0.1/blake2xs.ts
+141	pkg:npm/%40types/aes-js	2	exclude	Type declarations, wire schema or generated protocol types.	https://cdn.jsdelivr.net/npm/@types/aes-js@3.1.4/package.json
+142	pkg:npm/%40types/keccak	2	exclude	Type declarations, wire schema or generated protocol types.	https://cdn.jsdelivr.net/npm/@types/keccak@3.0.5/package.json
+143	pkg:npm/%40zerodev/ecdsa-validator	2	exclude	Configures a kernel validator plugin and delegates signing to the supplied account/signer.	https://cdn.jsdelivr.net/npm/@zerodev/ecdsa-validator@5.4.9/toECDSAValidatorPlugin.ts
+144	pkg:npm/bare-crypto	2	mapped	hmac, pbkdf2, sha-256	https://cdn.jsdelivr.net/npm/bare-crypto@1.16.1/README.md
+145	pkg:npm/bip39-light	2	mapped	bip39, pbkdf2, sha-256	https://cdn.jsdelivr.net/npm/bip39-light@1.0.7/index.js
+146	pkg:npm/browserify-sha3	2	mapped	keccak-256	https://cdn.jsdelivr.net/npm/browserify-sha3@0.0.5/index.js
+147	pkg:npm/crypto	2	exclude	Deprecated npm placeholder for the separate built-in Node module.	https://cdn.jsdelivr.net/npm/crypto@1.0.1/README.md
+148	pkg:npm/curve25519-js	2	mapped	x25519	https://cdn.jsdelivr.net/npm/curve25519-js@0.0.4/README.md
+149	pkg:npm/eosjs-ecc	2	mapped	aes, ecdsa-secp256k1, hmac, ripemd-160, sha-256, sha-512	https://cdn.jsdelivr.net/npm/eosjs-ecc@4.0.7/lib/signature.js
+150	pkg:npm/isomorphic-webcrypto	2	mapped	ecdsa-p256, ecdsa-p384, hmac, rsa, sha-256	https://cdn.jsdelivr.net/npm/isomorphic-webcrypto@2.3.8/README.md
