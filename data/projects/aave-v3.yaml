@@ -17,3 +17,9 @@ repositories:
 claims: []
 website_url: https://aave.com
 github_org: aave
+onchain:
+- target_id: aave-v3/pool
+  chain: evm:1
+  address: '0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2'
+  role: core
+  source_url: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol

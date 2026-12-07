@@ -34,6 +34,12 @@ def main(argv=None):
     code.add_argument("--tiers", default="t0", help="comma-separated tiers to run (implemented: t0, t2; t2 includes the t3 confirmation pass)")
     code.add_argument("--fetch", action="store_true", help="download missing snapshots first")
 
+    onchain = layers.add_parser("onchain", help="EVM bytecode and Solana programs registered under `onchain:`")
+    group = onchain.add_mutually_exclusive_group(required=True)
+    group.add_argument("--bench", action="store_true", help="benchmark projects")
+    group.add_argument("--project", action="append", metavar="ID", help="a project id (repeatable)")
+    group.add_argument("--all", action="store_true", help="every project with registered targets")
+
     args = parser.parse_args(argv)
     try:
         if args.command == "bench":
@@ -44,6 +50,9 @@ def main(argv=None):
             return module.run_fetch(args)
         if args.command == "scan" and args.layer == "code":
             return module.run_scan(args)
+        if args.command == "scan" and args.layer == "onchain":
+            from cbom import onchain
+            return onchain.run(args)
     except (OSError, ValueError) as exc:
         print(f"cbom {args.command}: {exc}", file=sys.stderr)
         return 1

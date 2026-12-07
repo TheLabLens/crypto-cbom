@@ -44,3 +44,9 @@ claims:
 website_url: https://zksync.io/
 docs_url: https://docs.zksync.io/
 github_org: matter-labs
+onchain:
+- target_id: zksync-era/diamond-proxy
+  chain: evm:1
+  address: '0x32400084C286CF3E17e7B677ea9583e60a000324'
+  role: rollup
+  source_url: https://github.com/matter-labs/era-contracts/blob/dff4535dec9f92c5f8a98208641f65823aee1ef1/l1-contracts/scripts/upgrade-consistency-checker.ts

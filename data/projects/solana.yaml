@@ -49,3 +49,24 @@ claims:
   evidence_url: https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/core/programs/syscall-reference.mdx
   verbatim_quote: Computes a Keccak-256 hash over one or more byte slices.
 github_org: anza-xyz
+onchain:
+- target_id: solana/ed25519-precompile
+  chain: solana:mainnet
+  address: Ed25519SigVerify111111111111111111111111111
+  role: native_precompile
+  source_url: https://github.com/anza-xyz/solana-sdk/blob/916c242ffb0dd7318de6ff6b8996bf13aceb50ae/sdk-ids/src/lib.rs#L29
+- target_id: solana/secp256k1-precompile
+  chain: solana:mainnet
+  address: KeccakSecp256k11111111111111111111111111111
+  role: native_precompile
+  source_url: https://github.com/anza-xyz/solana-sdk/blob/916c242ffb0dd7318de6ff6b8996bf13aceb50ae/sdk-ids/src/lib.rs#L53
+- target_id: solana/secp256r1-precompile
+  chain: solana:mainnet
+  address: Secp256r1SigVerify1111111111111111111111111
+  role: native_precompile
+  source_url: https://github.com/anza-xyz/solana-sdk/blob/916c242ffb0dd7318de6ff6b8996bf13aceb50ae/sdk-ids/src/lib.rs#L57
+- target_id: solana/zk-elgamal-proof
+  chain: solana:mainnet
+  address: ZkE1Gama1Proof11111111111111111111111111111
+  role: native_program
+  source_url: https://github.com/anza-xyz/solana-sdk/blob/916c242ffb0dd7318de6ff6b8996bf13aceb50ae/sdk-ids/src/lib.rs#L121

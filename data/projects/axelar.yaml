@@ -29,3 +29,9 @@ repositories:
 claims: []
 website_url: https://axelar.network
 github_org: axelarnetwork
+onchain:
+- target_id: axelar/gateway
+  chain: evm:1
+  address: '0x4F4495243837681061C4743b74B3eEdf548D56A5'
+  role: bridge
+  source_url: https://github.com/axelarnetwork/axelar-contract-deployments/blob/main/axelar-chains-config/info/mainnet.json

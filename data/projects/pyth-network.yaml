@@ -17,3 +17,14 @@ repositories:
 claims: []
 website_url: https://pyth.network/
 github_org: pyth-network
+onchain:
+- target_id: pyth-network/solana-receiver
+  chain: solana:mainnet
+  address: rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ
+  role: oracle_program
+  source_url: https://docs.pyth.network/price-feeds/core/contract-addresses/solana
+- target_id: pyth-network/solana-push-oracle
+  chain: solana:mainnet
+  address: pythWSnswVUd12oZpeFP8e9CVaEqJg25g1Vtc2biRsT
+  role: oracle_program
+  source_url: https://docs.pyth.network/price-feeds/core/contract-addresses/solana

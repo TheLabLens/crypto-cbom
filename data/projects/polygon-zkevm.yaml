@@ -24,3 +24,9 @@ claims: []
 website_url: https://polygon.technology/polygon-zkevm
 docs_url: https://docs.polygon.technology/zkEVM/
 github_org: 0xPolygon
+onchain:
+- target_id: polygon-zkevm/rollup-manager
+  chain: evm:1
+  address: '0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2'
+  role: rollup
+  source_url: https://github.com/0xPolygon/cdk-contracts-tooling/blob/f5141ea76d3101fcaf556074936e09b92bdedad3/networks/mainnet/mainnet/rollupManager.json

@@ -30,3 +30,9 @@ claims: []
 website_url: https://scroll.io
 docs_url: https://docs.scroll.io/en/home/
 github_org: scroll-tech
+onchain:
+- target_id: scroll/scroll-chain
+  chain: evm:1
+  address: '0xa13BAF47339d63B743e7Da8741db5456DAc1E556'
+  role: rollup
+  source_url: https://docs.scroll.io/en/developers/scroll-contracts/

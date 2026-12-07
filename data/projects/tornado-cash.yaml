@@ -11,3 +11,14 @@ repositories:
 claims: []
 website_url: https://tornadocash.eth.limo/
 github_org: tornadocash
+onchain:
+- target_id: tornado-cash/eth-0.1-pool
+  chain: evm:1
+  address: '0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc'
+  role: mixer_pool
+  source_url: https://github.com/tornadocash/tornado-cli/blob/master/config.js
+- target_id: tornado-cash/groth16-verifier
+  chain: evm:1
+  address: '0xce172ce1F20EC0B3728c9965470eaf994A03557A'
+  role: verifier
+  source_url: https://sourcify.dev/server/v2/contract/1/0xce172ce1F20EC0B3728c9965470eaf994A03557A

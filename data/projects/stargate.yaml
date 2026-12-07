@@ -18,3 +18,9 @@ claims: []
 website_url: https://stargate.vechain.org/
 docs_url: https://docs.stargate.finance/
 github_org: stargate-protocol
+onchain:
+- target_id: stargate/pool-native
+  chain: evm:1
+  address: '0x77b2043768d28E9C9aB44E1aBfC95944bcE57931'
+  role: bridge
+  source_url: https://stargateprotocol.gitbook.io/stargate/v2-developer-docs/technical-reference/mainnet-contracts

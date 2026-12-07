@@ -219,3 +219,31 @@ CREATE VIEW v_code_detected_algos AS
 SELECT DISTINCT r.project_id, f.algo_id, f.tier, f.confidence
 FROM code_findings f JOIN repositories r ON r.repo_id = f.repo_id
 WHERE f.scope = 'production';
+-- On-chain targets registered in project YAML (`onchain:`) and what scanning them found.
+CREATE TABLE onchain_targets (
+    target_id TEXT NOT NULL PRIMARY KEY,
+    project_id TEXT NOT NULL REFERENCES projects(project_id),
+    chain TEXT NOT NULL,                 -- evm:<chain id> or solana:<cluster>
+    address TEXT NOT NULL,
+    role TEXT NOT NULL,
+    source_url TEXT NOT NULL,            -- where the address is published
+    notes TEXT
+);
+CREATE TABLE onchain_findings (
+    finding_id TEXT NOT NULL PRIMARY KEY,
+    project_id TEXT NOT NULL REFERENCES projects(project_id),
+    target_id TEXT NOT NULL REFERENCES onchain_targets(target_id),
+    chain TEXT NOT NULL,
+    address TEXT NOT NULL,               -- the target or the implementation behind its proxy
+    address_role TEXT NOT NULL CHECK (address_role IN ('target', 'implementation')),
+    block INTEGER NOT NULL,              -- block (EVM) or slot (Solana) the code was read at
+    code_sha256 TEXT,
+    method TEXT NOT NULL,                -- bytecode / verified_source / syscall / native_program / native_program_ref
+    rule_id TEXT NOT NULL,
+    algo_id TEXT NOT NULL REFERENCES algorithms(algo_id),
+    detail TEXT NOT NULL,
+    confidence TEXT NOT NULL CHECK (confidence IN ('high', 'medium', 'low')),
+    scanner_version TEXT NOT NULL
+);
+CREATE VIEW v_onchain_detected_algos AS
+SELECT DISTINCT project_id, algo_id, method FROM onchain_findings;

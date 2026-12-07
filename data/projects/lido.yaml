@@ -35,3 +35,9 @@ repositories:
 claims: []
 website_url: https://lido.fi/
 github_org: lidofinance
+onchain:
+- target_id: lido/steth
+  chain: evm:1
+  address: '0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84'
+  role: core
+  source_url: https://github.com/lidofinance/docs/blob/main/docs/deployed-contracts/index.md

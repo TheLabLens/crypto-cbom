@@ -17,3 +17,9 @@ repositories:
 claims: []
 website_url: https://app.uniswap.org/
 github_org: Uniswap
+onchain:
+- target_id: uniswap-v4/pool-manager
+  chain: evm:1
+  address: '0x000000000004444c5dc75cB358380D2e3dE08A90'
+  role: core
+  source_url: https://github.com/Uniswap/sdks/blob/main/sdks/sdk-core/src/addresses.ts

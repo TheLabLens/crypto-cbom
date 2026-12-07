@@ -57,3 +57,9 @@ claims:
   verbatim_quote: 'Four areas have been identified as requiring post-quantum upgrades:
     validator consensus signatures (BLS), the commitment schemes used for data availability
     (KZG), account signatures (ECDSA), and the ZK-proof systems used by rollups.'
+onchain:
+- target_id: ethereum/deposit-contract
+  chain: evm:1
+  address: '0x00000000219ab540356cBB839Cbe05303d7705Fa'
+  role: staking_deposit
+  source_url: https://ethereum.org/en/staking/deposit-contract/

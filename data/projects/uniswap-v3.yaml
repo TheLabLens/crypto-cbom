@@ -17,3 +17,14 @@ repositories:
 claims: []
 website_url: https://app.uniswap.org/
 github_org: Uniswap
+onchain:
+- target_id: uniswap-v3/factory
+  chain: evm:1
+  address: '0x1F98431c8aD98523631AE4a59f267346ea31F984'
+  role: core
+  source_url: https://github.com/Uniswap/v3-periphery/blob/main/deploys.md
+- target_id: uniswap-v3/position-manager
+  chain: evm:1
+  address: '0xC36442b4a4522E871399CD717aBDD847Ab11FE88'
+  role: periphery
+  source_url: https://github.com/Uniswap/v3-periphery/blob/main/deploys.md

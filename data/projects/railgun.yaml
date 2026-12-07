@@ -17,3 +17,9 @@ repositories:
 claims: []
 website_url: https://railgun.org
 github_org: Railgun-Community
+onchain:
+- target_id: railgun/smart-wallet
+  chain: evm:1
+  address: '0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9'
+  role: core
+  source_url: https://github.com/Railgun-Community/shared-models/blob/main/src/models/network-config.ts

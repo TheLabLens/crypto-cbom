@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One on-chain finding (data/scans/onchain_findings.jsonl)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "finding_id",
+    "project_id",
+    "target_id",
+    "chain",
+    "address",
+    "address_role",
+    "block",
+    "method",
+    "rule_id",
+    "algo_id",
+    "detail",
+    "confidence",
+    "scanner_version"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "chain": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "address_role": {
+      "enum": [
+        "target",
+        "implementation"
+      ]
+    },
+    "block": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "code_sha256": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{64}$"
+    },
+    "method": {
+      "enum": [
+        "bytecode",
+        "verified_source",
+        "syscall",
+        "native_program",
+        "native_program_ref"
+      ]
+    },
+    "rule_id": {
+      "type": "string"
+    },
+    "algo_id": {
+      "type": "string"
+    },
+    "detail": {
+      "type": "string"
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "scanner_version": {
+      "type": "string"
+    }
+  }
+}

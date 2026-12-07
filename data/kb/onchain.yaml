@@ -1,0 +1,111 @@
+# On-chain knowledge base used by `cbom scan onchain`.
+
+# EVM precompiles: called with STATICCALL/CALL to a fixed address.
+evm_precompiles:
+- address: 0x01
+  name: ECRECOVER
+  algo_ids: [ecdsa-secp256k1]
+- address: 0x02
+  name: SHA256
+  algo_ids: [sha-256]
+- address: 0x03
+  name: RIPEMD160
+  algo_ids: [ripemd-160]
+- address: 0x06
+  name: BN254_ADD (EIP-196)
+  algo_ids: [bn254-pairing]
+- address: 0x07
+  name: BN254_MUL (EIP-196)
+  algo_ids: [bn254-pairing]
+- address: 0x08
+  name: BN254_PAIRING (EIP-197)
+  algo_ids: [bn254-pairing]
+- address: 0x09
+  name: BLAKE2F (EIP-152)
+  algo_ids: [blake2b]
+- address: 0x0a
+  name: KZG_POINT_EVALUATION (EIP-4844)
+  algo_ids: [kzg]
+- address: 0x0b
+  name: BLS12_G1ADD (EIP-2537)
+  algo_ids: [bls12-381-pairing]
+- address: 0x0c
+  name: BLS12_G1MSM (EIP-2537)
+  algo_ids: [bls12-381-pairing]
+- address: 0x0d
+  name: BLS12_G2ADD (EIP-2537)
+  algo_ids: [bls12-381-pairing]
+- address: 0x0e
+  name: BLS12_G2MSM (EIP-2537)
+  algo_ids: [bls12-381-pairing]
+- address: 0x0f
+  name: BLS12_PAIRING_CHECK (EIP-2537)
+  algo_ids: [bls12-381-pairing]
+- address: 0x10
+  name: BLS12_MAP_FP_TO_G1 (EIP-2537)
+  algo_ids: [bls12-381-pairing]
+- address: 0x11
+  name: BLS12_MAP_FP2_TO_G2 (EIP-2537)
+  algo_ids: [bls12-381-pairing]
+- address: 0x100
+  name: P256VERIFY (RIP-7212 / EIP-7951)
+  algo_ids: [ecdsa-p256]
+
+# 32-byte constants pushed by contracts that implement curve arithmetic themselves.
+evm_push32_constants:
+- value: 30644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd47
+  name: BN254 base field prime
+  algo_ids: [bn254-pairing]
+- value: 30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001
+  name: BN254 scalar field prime
+  algo_ids: [bn254-pairing]
+- value: ffffffff00000001000000000000000000000000ffffffffffffffffffffffff
+  name: P-256 field prime
+  algo_ids: [ecdsa-p256]
+- value: ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551
+  name: P-256 group order
+  algo_ids: [ecdsa-p256]
+- value: fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141
+  name: secp256k1 group order
+  algo_ids: [ecdsa-secp256k1]
+- value: 73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001
+  name: BLS12-381 scalar field prime
+  algo_ids: [bls12-381-pairing]
+
+# Solana syscalls imported by on-chain programs (by symbol name or murmur3 hash).
+solana_syscalls:
+- name: sol_sha256
+  algo_ids: [sha-256]
+- name: sol_keccak256
+  algo_ids: [keccak-256]
+- name: sol_blake3
+  algo_ids: [blake3]
+- name: sol_secp256k1_recover
+  algo_ids: [ecdsa-secp256k1]
+- name: sol_poseidon
+  algo_ids: [poseidon]
+- name: sol_alt_bn128_group_op
+  algo_ids: [bn254-pairing]
+- name: sol_alt_bn128_compression
+  algo_ids: [bn254-pairing]
+- name: sol_curve_validate_point
+  algo_ids: [edwards25519]
+- name: sol_curve_group_op
+  algo_ids: [edwards25519]
+- name: sol_curve_multiscalar_mul
+  algo_ids: [edwards25519]
+
+# Solana native programs that implement a primitive in the validator.
+solana_native_programs:
+- program_id: Ed25519SigVerify111111111111111111111111111
+  name: Ed25519 signature verification precompile
+  algo_ids: [ed25519]
+- program_id: KeccakSecp256k11111111111111111111111111111
+  name: secp256k1 signature recovery precompile
+  algo_ids: [ecdsa-secp256k1, keccak-256]
+- program_id: Secp256r1SigVerify1111111111111111111111111
+  name: secp256r1 signature verification precompile (SIMD-0075)
+  algo_ids: [ecdsa-p256]
+- program_id: ZkE1Gama1Proof11111111111111111111111111111
+  name: ZK ElGamal proof program
+  algo_ids: [elgamal, ristretto255, bulletproofs]

@@ -187,6 +187,48 @@
         },
         "additionalProperties": false
       }
+    },
+    "onchain": {
+      "description": "Deployed contracts and programs scanned by `cbom scan onchain`",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target_id",
+          "chain",
+          "address",
+          "role",
+          "source_url"
+        ],
+        "properties": {
+          "target_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$"
+          },
+          "chain": {
+            "type": "string",
+            "pattern": "^(evm:[0-9]+|solana:(mainnet|devnet|testnet))$"
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^(0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   },
   "additionalProperties": false

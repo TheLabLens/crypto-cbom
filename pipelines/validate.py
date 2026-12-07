@@ -112,7 +112,7 @@ def compile_catalogue(db, data_dir=DATA):
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript((SCHEMA / "schema.sql").read_text())
     checks = {}
-    for kind in ("algorithms", "libs", "project", "scan", "bench", "kb_paths", "code_finding"):
+    for kind in ("algorithms", "libs", "project", "scan", "bench", "kb_paths", "code_finding", "onchain_finding"):
         schema = json.loads((SCHEMA / f"{kind}.schema.json").read_text())
         Draft202012Validator.check_schema(schema)
         checks[kind] = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -158,7 +158,11 @@ def compile_catalogue(db, data_dir=DATA):
         pid = project["project_id"]
         require(pid == path.stem, "project_id", "must match filename")
         repos, claims = project.pop("repositories"), project.pop("claims")
+        onchain = project.pop("onchain", [])
         insert(db, "projects", project, path, marks, parts)
+        for i, row in enumerate(onchain):
+            require(row["target_id"].split("/")[0] == pid, "onchain", "target_id must start with the project id")
+            insert(db, "onchain_targets", dict(row, project_id=pid), path, marks, ("onchain", i))
         repo_ids = {r["repo_id"] for r in repos}
         for i, row in enumerate(repos):
             insert(db, "repositories", dict(row, project_id=pid), path, marks, ("repositories", i))
@@ -192,7 +196,7 @@ def compile_catalogue(db, data_dir=DATA):
     load_repo_relations(db, data_dir / "scans")
     for path in sorted((data_dir / "scans").glob("*.jsonl")):
         if path.name in {"repo_relations.jsonl", "repository_evidence.jsonl", "dep_chain_edges.jsonl",
-                         "code_findings.jsonl"}:
+                         "code_findings.jsonl", "onchain_findings.jsonl"}:
             continue
         with path.open(encoding="utf-8") as lines:
             for number, line in enumerate(lines, 1):
@@ -223,6 +227,16 @@ def compile_catalogue(db, data_dir=DATA):
             for algo in rule["algo_ids"]:
                 found = db.execute("SELECT 1 FROM algorithms WHERE algo_id = ?", (algo,)).fetchone()
                 require(found, "algo_ids", f"unknown algo_id {algo!r}")
+    path = data_dir / "scans" / "onchain_findings.jsonl"
+    if path.exists():
+        with path.open(encoding="utf-8") as lines:
+            for number, line in enumerate(lines, 1):
+                parts, marks = (), {(): number}
+                row = json.loads(line)
+                check(checks["onchain_finding"], row, marks, path)
+                reference("onchain_targets", "target_id", "target_id", row)
+                reference("algorithms", "algo_id", "algo_id", row)
+                insert(db, "onchain_findings", row, path, marks, parts)
     path = data_dir / "scans" / "code_findings.jsonl"
     if path.exists():
         with path.open(encoding="utf-8") as lines:

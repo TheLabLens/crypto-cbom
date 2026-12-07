@@ -18,3 +18,14 @@ claims: []
 website_url: https://across.to
 docs_url: https://docs.across.to/
 github_org: across-protocol
+onchain:
+- target_id: across/hub-pool
+  chain: evm:1
+  address: '0xc186fA914353c44b2E33eBE05f21846F1048bEda'
+  role: bridge
+  source_url: https://github.com/across-protocol/contracts/blob/master/deployments/mainnet/HubPool.json
+- target_id: across/spoke-pool-impl
+  chain: evm:1
+  address: '0xFBc81a18EcDa8E6A91275cFDF5FC6d91A7C5AE80'
+  role: bridge
+  source_url: https://github.com/across-protocol/contracts/blob/master/deployments/mainnet/Ethereum_SpokePool.json

@@ -12,3 +12,9 @@ claims: []
 website_url: https://privacypools.com/
 docs_url: https://docs.privacypools.com
 github_org: 0xbow-io
+onchain:
+- target_id: privacy-pools-v1/entrypoint
+  chain: evm:1
+  address: '0x6818809EefCe719E480a7526D76bD3e561526b46'
+  role: core
+  source_url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/contracts/test/upgrades/EntrypointUpgrade.t.sol#L21

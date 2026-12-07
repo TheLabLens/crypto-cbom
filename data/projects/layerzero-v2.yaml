@@ -11,3 +11,9 @@ repositories:
 claims: []
 website_url: https://layerzero.network/
 github_org: LayerZero-Labs
+onchain:
+- target_id: layerzero-v2/endpoint-v2
+  chain: evm:1
+  address: '0x1a44076050125825900e736c501f859c50fE728c'
+  role: messaging
+  source_url: https://metadata.layerzero-api.com/v1/metadata/deployments

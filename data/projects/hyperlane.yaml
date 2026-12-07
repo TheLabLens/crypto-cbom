@@ -18,3 +18,9 @@ claims: []
 website_url: https://www.hyperlane.xyz/
 docs_url: https://docs.hyperlane.xyz/
 github_org: hyperlane-xyz
+onchain:
+- target_id: hyperlane/mailbox
+  chain: evm:1
+  address: '0xc005dc82818d67AF737725bD4bf75435d065D239'
+  role: messaging
+  source_url: https://github.com/hyperlane-xyz/hyperlane-registry/blob/main/chains/ethereum/addresses.yaml
