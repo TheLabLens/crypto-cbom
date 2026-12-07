@@ -131,6 +131,6 @@ def export(db_path, lens_dir, output):
 
 if __name__ == "__main__":
     try:
-        export(ROOT / "dist/crypto_cbom.duckdb", ROOT / "queries/lenses", ROOT / "web/public/data")
+        export(ROOT / "dist/crypto_cbom.duckdb", ROOT / "queries/lenses", ROOT / "dist/legacy")
     except (OSError, ValueError, duckdb.Error) as exc:
         sys.exit(str(exc))

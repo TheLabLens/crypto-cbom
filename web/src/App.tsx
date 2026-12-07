@@ -1,0 +1,83 @@
+import { lazy, Suspense, useEffect } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { Header } from './components/Header'
+import { TipProvider } from './components/kit'
+import { SearchPalette } from './components/Search'
+import { Loading } from './components/ui'
+import { useT } from './i18n'
+import { href, navigate, useRoute } from './router'
+import { useStore } from './store'
+import { REPO } from './nav'
+import { Home } from './pages/Home'
+
+const pages = {
+  atlas: lazy(() => import('./pages/Atlas')),
+  matrix: lazy(() => import('./pages/Matrix')),
+  flow: lazy(() => import('./pages/Flow')),
+  projects: lazy(() => import('./pages/Projects')),
+  project: lazy(() => import('./pages/Project')),
+  primitives: lazy(() => import('./pages/Primitives')),
+  primitive: lazy(() => import('./pages/Primitive')),
+  libraries: lazy(() => import('./pages/Libraries')),
+  library: lazy(() => import('./pages/Library')),
+  ecosystems: lazy(() => import('./pages/Ecosystems')),
+  ecosystem: lazy(() => import('./pages/Ecosystem')),
+  quantum: lazy(() => import('./pages/Quantum')),
+  lenses: lazy(() => import('./pages/Lenses')),
+  lens: lazy(() => import('./pages/Lens')),
+  onchain: lazy(() => import('./pages/Onchain')),
+  method: lazy(() => import('./pages/Method')),
+  data: lazy(() => import('./pages/Data')),
+} as Record<string, React.LazyExoticComponent<(p: { id: string }) => React.ReactNode>>
+
+const FULL_BLEED = new Set(['atlas', 'matrix'])
+
+export function App() {
+  const route = useRoute()
+  const { lang, setLang } = useStore()
+  const { t } = useT()
+
+  useEffect(() => {
+    if (!/^#\/(zh|en)\b/.test(location.hash)) navigate(href(lang, route.page, route.id), true)
+    else if (route.lang !== lang) setLang(route.lang)
+  }, [route, lang, setLang])
+  useEffect(() => { window.scrollTo({ top: 0 }) }, [route.page, route.id])
+  useEffect(() => { document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en' }, [lang])
+  useEffect(() => {
+    const titleKey = route.page ? `page.${route.page}` : 'page.home'
+    const label = t(titleKey)
+    document.title = `${label === titleKey ? 'crypto-cbom' : label} · crypto-cbom`
+  }, [route.page, t])
+
+  const Page = pages[route.page]
+  const full = FULL_BLEED.has(route.page)
+  return (
+    <TipProvider>
+      <div className={`shell${full ? ' full' : ''}`}>
+        <a className="sr-only" href="#main">Skip to content</a>
+        <Header />
+        <main id="main">
+          <AnimatePresence mode="wait">
+            <motion.div key={`${route.page}/${route.id}`} className="route"
+              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}>
+              <Suspense fallback={<Loading />}>{Page ? <Page id={route.id} /> : <Home />}</Suspense>
+            </motion.div>
+          </AnimatePresence>
+        </main>
+        {!full && (
+          <footer className="footer">
+            <div className="inner">
+              <span>{t('footer.note')}</span>
+              <span className="footer-links">
+                <a href={REPO}>{t('common.github')}</a>
+                <a href={`${REPO}/releases`}>{t('common.download')}</a>
+              </span>
+            </div>
+          </footer>
+        )}
+        <SearchPalette />
+      </div>
+    </TipProvider>
+  )
+}

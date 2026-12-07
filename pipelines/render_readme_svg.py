@@ -159,7 +159,7 @@ def main():
     parser.add_argument("--update-readme", action="store_true")
     args = parser.parse_args()
     try:
-        graph = json.loads((ROOT / "web/public/data/graph.json").read_bytes())
+        graph = json.loads((ROOT / "dist/legacy/graph.json").read_bytes())
     except FileNotFoundError as exc:
         parser.exit(1, f"Missing {exc.filename}. Run pipelines/export_graph.py first.\n")
     columns, routes = select_flow(graph)

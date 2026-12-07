@@ -1,0 +1,213 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { Chips, Select, Switch, Tip } from '../components/kit'
+import { Loading, QuantumChip, useAsync } from '../components/ui'
+import { loadAtlas, loadIndexed, type EvidenceKey, type Indexed } from '../data'
+import { GraphCanvas, type GraphHandle } from '../graph/GraphCanvas'
+import { atlasGraph, LINK_EV, neighbourhood, type Atlas, type AtlasGraph } from '../graph/atlas'
+import type { Hit } from '../graph/renderer'
+import { useT } from '../i18n'
+import { href, navigate, useRoute } from '../router'
+import { useStore } from '../store'
+import { palette } from '../theme'
+
+const KINDS: EvidenceKey[] = ['source', 'onchain', 'dep', 'path', 'claim']
+
+export default function AtlasPage() {
+  const atlas = useAsync(loadAtlas, [])
+  const idx = useAsync(loadIndexed, [])
+  if (!atlas.data || !idx.data) return <Loading error={atlas.error ?? idx.error} />
+  return <AtlasView atlas={atlas.data} idx={idx.data} />
+}
+
+function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
+  const { t, lang, category, family, num } = useT()
+  const theme = useStore((s) => s.theme)
+  const nonprod = useStore((s) => s.includeNonprod)
+  const setNonprod = useStore((s) => s.setIncludeNonprod)
+  const route = useRoute()
+  const canvas = useRef<GraphHandle>(null)
+  const [kinds, setKinds] = useState<EvidenceKey[]>(KINDS)
+  const [cat, setCat] = useState('all')
+  const [lens, setLens] = useState('none')
+  const [selected, setSelected] = useState<number | null>(null)
+  const [hover, setHover] = useState<Hit | null>(null)
+  const [progress, setProgress] = useState(0)
+
+  const ringLabels = [t('layer.family'), t('layer.primitive'), t('layer.library'), t('layer.project')]
+  const graph: AtlasGraph = useMemo(() => atlasGraph(atlas, palette(theme), ringLabels),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [atlas, theme, lang])
+  const byKey = useMemo(() => new Map(graph.meta.map((m, i) => [`${m.type}:${m.id}`, i])), [graph])
+
+  const visible = useCallback((li: number) => {
+    const kind = graph.linkKind[li]
+    if (kind === 0 || kind === 7) return true
+    const ev = LINK_EV[kind]
+    if (ev === 'depNonprod') return nonprod && kinds.includes('dep')
+    return kinds.includes(ev)
+  }, [graph, kinds, nonprod])
+
+  useEffect(() => { canvas.current?.renderer?.setLinkVisibility((_, i) => visible(i)) }, [visible, graph, progress === 0])
+
+  // Highlight: selection beats lens, lens beats category.
+  useEffect(() => {
+    const r = canvas.current?.renderer
+    if (!r) return
+    if (selected !== null) {
+      const n = neighbourhood(graph, selected, visible)
+      r.highlight(n.nodes, n.links)
+      return
+    }
+    let set: Set<number> | null = null
+    if (lens !== 'none') {
+      const l = idx.summary.lenses.find((x) => x.id === lens)
+      set = new Set()
+      const typeOf = { project: 'project', crypto_lib: 'library', algorithm: 'primitive' } as const
+      for (const [k, hits] of Object.entries(l?.nodes ?? {})) for (const [id] of hits ?? []) {
+        const i = byKey.get(`${typeOf[k as keyof typeof typeOf]}:${id}`)
+        if (i !== undefined) set.add(i)
+      }
+    } else if (cat !== 'all') {
+      set = new Set()
+      graph.meta.forEach((m, i) => { if (m.type === 'project' && m.group === cat) set!.add(i) })
+    }
+    if (!set) { r.highlight(null); return }
+    const links: number[] = []
+    for (const i of set) for (const li of graph.linkIndex[i]) {
+      const l = graph.links[li]
+      if (visible(li) && set.has(l.s) && set.has(l.t)) links.push(li)
+    }
+    if (lens === 'none') { // category: also light the primitives its projects reach
+      for (const i of [...set]) for (const li of graph.linkIndex[i]) if (visible(li) && graph.linkKind[li] >= 3) { set.add(graph.links[li].s === i ? graph.links[li].t : graph.links[li].s); links.push(li) }
+    }
+    r.highlight(set, links)
+  }, [selected, lens, cat, graph, visible, idx, byKey])
+
+  // Deep link: #/zh/atlas?focus=project:ethereum
+  const focusParam = route.query.get('focus')
+  useEffect(() => {
+    if (!focusParam || progress < 1) return
+    const i = byKey.get(focusParam)
+    if (i !== undefined) { setSelected(i); canvas.current?.flyTo(i, 0.65) }
+  }, [focusParam, progress >= 1, byKey])
+
+  const onClick = (i: number | null) => {
+    setSelected(i)
+    if (i !== null) canvas.current?.flyTo(i, 0.7)
+  }
+  const meta = selected !== null ? graph.meta[selected] : null
+  const hoverMeta = hover ? graph.meta[hover.index] : null
+  const pageOf = (m: AtlasGraph['meta'][number]) =>
+    m.type === 'project' ? href(lang, 'project', m.id) : m.type === 'primitive' ? href(lang, 'primitive', m.id)
+      : m.type === 'library' ? href(lang, 'library', m.id) : href(lang, 'primitives')
+  const typeLabel = (type: string) => t(`kind.${type}`)
+  const nameOf = (i: number) => (graph.meta[i].type === 'family' ? family(graph.meta[i].id) : graph.nodes[i].label)
+  const subOf = (m: AtlasGraph['meta'][number]) =>
+    m.type === 'project' ? category(m.group) : m.type === 'library' ? `${m.extra} · ${family(m.group)}` : m.type === 'primitive' ? family(m.group) : `${num(m.weight)}`
+
+  const neighbours = useMemo(() => {
+    if (selected === null) return null
+    const n = neighbourhood(graph, selected, visible)
+    const groups = new Map<string, number[]>()
+    for (const i of n.nodes) if (i !== selected) {
+      const k = graph.meta[i].type
+      ;(groups.get(k) ?? groups.set(k, []).get(k)!).push(i)
+    }
+    for (const list of groups.values()) list.sort((a, b) => graph.meta[b].weight - graph.meta[a].weight)
+    return { total: n.nodes.size - 1, groups: ['family', 'primitive', 'library', 'project'].filter((k) => groups.has(k)).map((k) => [k, groups.get(k)!] as const) }
+  }, [selected, graph, visible])
+
+  const counts = idx.summary.counts
+  return (
+    <div className="atlas">
+      <GraphCanvas ref={canvas} graph={graph} onHover={setHover} onClick={onClick} onProgress={setProgress} />
+      <motion.div className="atlas-progress" initial={false} animate={{ scaleX: progress, opacity: progress >= 1 ? 0 : 1 }} transition={{ duration: 0.3 }} />
+
+      <div className="atlas-top">
+        <span className="kicker">{t('page.atlas')}</span>
+        <div className="atlas-counts mono">
+          {num(counts.projects)} {t('stat.projects')} · {num(graph.meta.filter((m) => m.type === 'library').length)} {t('stat.libraries')} · {num(graph.meta.filter((m) => m.type === 'primitive').length)} {t('stat.primitives')} · {num(graph.links.length)} {t('stat.links')}
+        </div>
+      </div>
+
+      <div className="atlas-controls glass">
+        <div className="ctl-label">{t('atlas.filters')}</div>
+        <Chips label={t('atlas.filters')} value={kinds} onChange={setKinds}
+          options={KINDS.map((k) => ({ value: k, label: t(`ev.${k}`), color: `var(--ev-${k})`, title: t(`ev.${k}.d`) }))} />
+        <div className="ctl-row">
+          <Select label={t('atlas.category')} value={cat} onChange={(v) => { setCat(v); setSelected(null) }}
+            options={[{ value: 'all', label: t('atlas.all') }, ...idx.categories.map((c) => ({ value: c, label: category(c) }))]} />
+          <Select label={t('atlas.lens')} value={lens} onChange={(v) => { setLens(v); setSelected(null) }}
+            options={[{ value: 'none', label: t('atlas.noLens') }, ...idx.summary.lenses.map((l) => ({ value: l.id, label: l.title[lang] }))]} />
+        </div>
+        <Switch checked={nonprod} onChange={setNonprod} label={t('filter.nonprod')} />
+      </div>
+
+      <div className="atlas-legend glass">
+        {(['family', 'primitive', 'library', 'project'] as const).map((k, i) => (
+          <span key={k} className="ring-key"><span className={`shape s${i}`} />{t(`layer.${k}`)}</span>
+        ))}
+        <span className="ring-key"><span className="qdot" />{t('q.vulnerable_shor')}</span>
+      </div>
+
+      <div className="atlas-zoom glass">
+        <Tip content={t('atlas.zoomIn')}><button onClick={() => canvas.current?.zoomBy(1.5)} aria-label={t('atlas.zoomIn')}>+</button></Tip>
+        <Tip content={t('atlas.zoomOut')}><button onClick={() => canvas.current?.zoomBy(1 / 1.5)} aria-label={t('atlas.zoomOut')}>−</button></Tip>
+        <Tip content={t('atlas.fit')}><button onClick={() => { setSelected(null); canvas.current?.fit() }} aria-label={t('atlas.fit')}>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
+        </button></Tip>
+      </div>
+      <div className="atlas-hint faint">{t('atlas.hint')}</div>
+
+      <AnimatePresence>
+        {hover && hoverMeta && hover.index !== selected && (
+          <motion.div className="atlas-tip glass" key="tip" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
+            transition={{ duration: 0.12 }} style={{ left: hover.sx + 14, top: hover.sy + 14 }}>
+            <span className="tag">{typeLabel(hoverMeta.type)}</span>
+            <strong>{nameOf(hover.index)}</strong>
+            <span className="faint small">{subOf(hoverMeta)} · {t('atlas.weight')} {num(hoverMeta.weight)}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {meta && selected !== null && neighbours && (
+          <motion.aside className="atlas-drawer glass" key={selected} initial={{ x: 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 40, opacity: 0 }}
+            transition={{ duration: 0.32, ease: [0.2, 0.8, 0.2, 1] }} aria-label={nameOf(selected)}>
+            <div className="drawer-top">
+              <span className="tag">{typeLabel(meta.type)}</span>
+              <button className="tool-btn icon" onClick={() => setSelected(null)} aria-label={t('common.close')}>×</button>
+            </div>
+            <h2>{nameOf(selected)}</h2>
+            <p className="faint small">{subOf(meta)}</p>
+            {meta.type === 'primitive' && meta.extra && <QuantumChip q={meta.extra} />}
+            <div className="drawer-actions">
+              <a className="btn primary" href={pageOf(meta)}>{t('atlas.open')} <span className="arrow">→</span></a>
+              <button className="btn" onClick={() => canvas.current?.flyTo(selected, 1.3)}>{t('atlas.focus')}</button>
+            </div>
+            <p className="small muted">{t('atlas.neighbours', { n: num(neighbours.total) })}</p>
+            <div className="drawer-groups">
+              {neighbours.groups.map(([k, list]) => (
+                <section key={k}>
+                  <h3 className="tag">{t(`layer.${k}`)} · {num(list.length)}</h3>
+                  <ul>
+                    {list.slice(0, 40).map((i) => (
+                      <li key={i}>
+                        <button className="link-btn" onClick={() => onClick(i)}>
+                          <span className="dotc" style={{ background: graph.nodes[i].rim }} />{nameOf(i)}
+                          <span className="faint num">{num(graph.meta[i].weight)}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
+      <button className="sr-only" onClick={() => navigate(href(lang, 'projects'))}>{t('page.projects')}</button>
+    </div>
+  )
+}

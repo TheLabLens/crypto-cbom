@@ -9,6 +9,9 @@ __pycache__/
 .mypy_cache/
 node_modules/
 /web/dist/
+/web/public/data/
+/web/test-results/
+/web/playwright-report/
 
 # Downloaded evidence, transient files, and reproducible databases
 /data/staging/

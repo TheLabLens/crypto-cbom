@@ -1,6 +1,8 @@
 -- lens_id: claim_vs_code_gap
 -- title: 声明与代码差异
 -- description: 对照已收录的文档声明与依赖扫描；差异反映当前证据覆盖范围。
+-- title_en: Claim vs code gap
+-- description_en: Project and primitive pairs supported by only one evidence track: documented but not found in code, or found in code but never documented.
 -- theme: warning
 WITH gaps AS (
   SELECT project_id, algo_id,

@@ -1,0 +1,288 @@
+"""`cbom export site`: write the sharded JSON the explorer loads.
+
+Layout under the output directory (default web/public/data):
+  summary.json          catalogue, per-project evidence masks, lenses, headline counts
+  libs.json             crypto libraries with mapped primitives and the projects that use them
+  project/<id>.json     one project: sources, components, evidence per primitive
+  methodology.json      benchmark scores and scan coverage
+
+Evidence masks are bit sets per (project, primitive):
+  1 official claim, 2 production dependency, 4 non-production dependency only,
+  8 T0 path rule, 16 confirmed source match (T3), 32 on-chain finding.
+"""
+import json
+import re
+import shutil
+import sqlite3
+from collections import defaultdict
+from contextlib import closing
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import quote
+
+from cbom.paths import DIST, REPORTS, ROOT, SQLITE_DB
+
+CLAIM, DEP, DEP_NONPROD, PATH, SOURCE, ONCHAIN = 1, 2, 4, 8, 16, 32
+LENS_DIR = ROOT / "queries" / "lenses"
+MAX_EXAMPLES = 3
+
+
+def _rows(db, sql, *args):
+    cur = db.execute(sql, args)
+    cols = [c[0] for c in cur.description]
+    return [dict(zip(cols, r)) for r in cur]
+
+
+def _blob(slug, sha, path, line=None):
+    return f"https://github.com/{slug}/blob/{sha}/{quote(path, safe='/')}" + (f"#L{line}" if line else "")
+
+
+def _write(path: Path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def _lenses(duck_path):
+    import duckdb
+
+    out = []
+    with duckdb.connect(str(duck_path), read_only=True) as db:
+        for sql_file in sorted(LENS_DIR.glob("*.sql")):
+            text = sql_file.read_text()
+            meta = dict(re.findall(r"^--\s*([a-z_]+):\s*(.+)$", text, re.M))
+            hits = db.execute(text).fetchall()
+            nodes = defaultdict(dict)
+            for node_type, node_id, reason in hits:
+                nodes[node_type].setdefault(node_id, reason)
+            out.append(dict(
+                id=meta["lens_id"], theme=meta.get("theme", "info"),
+                title={"zh": meta.get("title"), "en": meta.get("title_en", meta.get("title"))},
+                description={"zh": meta.get("description"), "en": meta.get("description_en", meta.get("description"))},
+                nodes={k: [[i, r] for i, r in sorted(v.items())] for k, v in nodes.items()},
+            ))
+    return out
+
+
+def export(out: Path, db_path: Path = SQLITE_DB):
+    if not db_path.exists():
+        raise ValueError(f"{db_path} not found; run `make build-db` first")
+    shutil.rmtree(out / "project", ignore_errors=True)
+    with closing(sqlite3.connect(db_path)) as db:
+        algos = _rows(db, "SELECT * FROM algorithms ORDER BY family, algo_id")
+        projects = _rows(db, "SELECT * FROM projects ORDER BY project_id")
+        repos = _rows(db, """SELECT r.*, s.commit_sha, s.scan_status FROM repositories r
+                             LEFT JOIN scan_snapshots s USING (repo_id) ORDER BY r.project_id, r.repo_id""")
+        slug = {r["repo_id"]: r["repo_url"].removeprefix("https://github.com/") for r in repos}
+        lib_algos = defaultdict(list)
+        for lib, algo, feature in db.execute("SELECT lib_id, algo_id, module_or_feature FROM lib_algorithm_map"):
+            lib_algos[lib].append(algo)
+
+        masks = defaultdict(lambda: defaultdict(int))
+        for p, a in db.execute("SELECT project_id, algo_id FROM project_algo_claims"):
+            masks[p][a] |= CLAIM
+        for p, a, scope in db.execute("""
+            SELECT DISTINCT r.project_id, m.algo_id, d.scope FROM repo_lib_deps d
+            JOIN repositories r USING (repo_id) JOIN lib_algorithm_map m ON m.lib_id = d.package_purl"""):
+            masks[p][a] |= DEP if scope == "production" else DEP_NONPROD
+        for p, a, tier in db.execute("SELECT DISTINCT project_id, algo_id, tier FROM v_code_detected_algos"):
+            if tier == "T0":
+                masks[p][a] |= PATH
+            elif tier == "T3":
+                masks[p][a] |= SOURCE
+        for p, a in db.execute("SELECT DISTINCT project_id, algo_id FROM onchain_findings"):
+            masks[p][a] |= ONCHAIN
+        for p in masks:
+            for a in list(masks[p]):
+                if masks[p][a] & DEP:
+                    masks[p][a] &= ~DEP_NONPROD
+
+        code_scanned = {p for (p,) in db.execute(
+            "SELECT DISTINCT r.project_id FROM code_findings f JOIN repositories r USING (repo_id)")}
+        onchain_targets = defaultdict(list)
+        for t in _rows(db, "SELECT * FROM onchain_targets ORDER BY target_id"):
+            onchain_targets[t["project_id"]].append(t)
+
+        # Library usage: production first, then any scope.
+        lib_use = defaultdict(lambda: defaultdict(lambda: dict(scopes=defaultdict(int), versions=set(), repos=set())))
+        for d in _rows(db, """SELECT r.project_id, d.repo_id, d.package_purl, d.version, d.scope, d.dep_type, d.manifest_path
+                               FROM repo_lib_deps d JOIN repositories r USING (repo_id)"""):
+            u = lib_use[d["project_id"]][d["package_purl"]]
+            u["scopes"][d["scope"]] += 1
+            u["repos"].add(d["repo_id"])
+            if d["version"]:
+                u["versions"].add(d["version"])
+        libs = _rows(db, "SELECT lib_id, name, pkg_ecosystem, repo_url FROM crypto_libs ORDER BY lib_id")
+        lib_projects = defaultdict(lambda: [[], []])  # production, non-production only
+        for p, uses in lib_use.items():
+            for lib, u in uses.items():
+                lib_projects[lib][0 if u["scopes"].get("production") else 1].append(p)
+
+        algo_projects = defaultdict(int)
+        for p in masks:
+            for a, m in masks[p].items():
+                if m & ~DEP_NONPROD:
+                    algo_projects[a] += 1
+
+        # ---------- per-project shards ----------
+        for proj in projects:
+            pid = proj["project_id"]
+            prepos = [r for r in repos if r["project_id"] == pid]
+            components = []
+            for lib, u in sorted(lib_use[pid].items()):
+                if not lib_algos.get(lib):
+                    continue
+                components.append(dict(
+                    kind="library", id=lib, algos=sorted(set(lib_algos[lib])), repos=sorted(u["repos"]),
+                    production=bool(u["scopes"].get("production")), scopes=dict(u["scopes"]),
+                    versions=sorted(u["versions"])[:6]))
+            code = defaultdict(lambda: dict(files=0, examples=[], repos=set(), tiers=set()))
+            for f in _rows(db, """SELECT f.* FROM code_findings f JOIN repositories r USING (repo_id)
+                                   WHERE r.project_id = ? AND f.scope = 'production' AND f.tier IN ('T0','T3')
+                                   ORDER BY f.confidence, f.path""", pid):
+                c = code[(f["rule_id"], f["algo_id"])]
+                c["files"] += 1
+                c["repos"].add(f["repo_id"])
+                c["tiers"].add(f["tier"])
+                c["vendored"] = c.get("vendored", 0) or f["is_vendored"]
+                if len(c["examples"]) < MAX_EXAMPLES:
+                    c["examples"].append(dict(repo=f["repo_id"], path=f["path"], line=f["line"], tier=f["tier"],
+                                              url=_blob(slug[f["repo_id"]], f["commit_sha"], f["path"], f["line"]),
+                                              snippet=(f["snippet"] or "")[:160]))
+            for (rule, algo), c in sorted(code.items()):
+                components.append(dict(kind="code", id=rule, algos=[algo], repos=sorted(c["repos"]), files=c["files"],
+                                       tiers=sorted(c["tiers"]), vendored=bool(c.get("vendored")), examples=c["examples"]))
+            onchain = defaultdict(lambda: dict(details=[], targets=set()))
+            for f in _rows(db, "SELECT * FROM onchain_findings WHERE project_id = ? ORDER BY target_id, method", pid):
+                key = (f["method"], f["rule_id"])
+                o = onchain[key]
+                o.setdefault("algos", set()).add(f["algo_id"])
+                o["targets"].add(f["target_id"])
+                if len(o["details"]) < MAX_EXAMPLES:
+                    o["details"].append(dict(target=f["target_id"], address=f["address"], role=f["address_role"],
+                                             block=f["block"], detail=f["detail"]))
+            for (method, rule), o in sorted(onchain.items()):
+                components.append(dict(kind="onchain", id=f"{method}:{rule}", method=method, rule=rule,
+                                       algos=sorted(o["algos"]), targets=sorted(o["targets"]), details=o["details"]))
+            claims = _rows(db, """SELECT algo_id, usage_context, source_type, evidence_url, confidence, notes, verbatim_quote
+                                  FROM project_algo_claims WHERE project_id = ? ORDER BY algo_id""", pid)
+            _write(out / "project" / f"{pid}.json", dict(
+                project={k: proj[k] for k in ("project_id", "name", "category", "ecosystem", "website_url", "docs_url",
+                                                "github_org", "description")},
+                repos=[dict(id=r["repo_id"], url=r["repo_url"], role=r["role"], lang=r["primary_lang"], stars=r["stars"],
+                            commit=r["commit_sha"], status=r["scan_status"]) for r in prepos],
+                onchain=[{k: t[k] for k in ("target_id", "chain", "address", "role", "source_url")} for t in onchain_targets[pid]],
+                code_scanned=pid in code_scanned,
+                primitives={a: m for a, m in sorted(masks[pid].items())},
+                components=components,
+                claims=claims,
+            ))
+
+        counts = dict(
+            projects=len(projects), repos=len(repos), libraries=len(libs), primitives=len(algos),
+            dependencies=db.execute("SELECT COUNT(*) FROM repo_lib_deps").fetchone()[0],
+            code_findings=db.execute("SELECT COUNT(*) FROM code_findings").fetchone()[0],
+            onchain_targets=db.execute("SELECT COUNT(*) FROM onchain_targets").fetchone()[0],
+            onchain_findings=db.execute("SELECT COUNT(*) FROM onchain_findings").fetchone()[0],
+            claims=db.execute("SELECT COUNT(*) FROM project_algo_claims").fetchone()[0],
+            code_scanned_projects=len(code_scanned),
+        )
+        algo_index = {a["algo_id"]: i for i, a in enumerate(algos)}
+        summary = dict(
+            generated_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            counts=counts,
+            algorithms=[dict(id=a["algo_id"], name=a["name"], family=a["family"], primitive=a["primitive"],
+                             params=a["curve_or_params"], quantum=a["quantum_status"], assumption=a["math_assumption"],
+                             risk=[t for t in (a["risk_tags"] or "").split(",") if t], ref=a["standard_ref"],
+                             projects=algo_projects.get(a["algo_id"], 0)) for a in algos],
+            projects=[dict(id=p["project_id"], name=p["name"], category=p["category"],
+                           repos=sum(1 for r in repos if r["project_id"] == p["project_id"]),
+                           onchain=len(onchain_targets[p["project_id"]]), code=p["project_id"] in code_scanned,
+                           e=[[algo_index[a], m] for a, m in sorted(masks[p["project_id"]].items())])
+                      for p in projects],
+            lenses=_lenses(db_path.with_suffix(".duckdb")),
+        )
+        _write(out / "summary.json", summary)
+        _write(out / "libs.json", [dict(id=l["lib_id"], name=l["name"], eco=l["pkg_ecosystem"], repo=l["repo_url"],
+                                        algos=sorted(set(lib_algos.get(l["lib_id"], []))),
+                                        projects=sorted(lib_projects[l["lib_id"]][0]),
+                                        nonprod=sorted(lib_projects[l["lib_id"]][1]))
+                                   for l in libs])
+        _write(out / "atlas.json", _atlas(algos, projects, libs, lib_algos, lib_use, masks))
+        _write(out / "onchain.json", _rows(db, """
+            SELECT t.target_id, t.project_id, t.chain, t.address, t.role, t.source_url,
+                   f.method, f.rule_id, f.algo_id, f.address AS code_address, f.address_role, f.block, f.detail
+            FROM onchain_targets t LEFT JOIN onchain_findings f USING (target_id)
+            ORDER BY t.project_id, t.target_id, f.method, f.rule_id"""))
+        bench = REPORTS / "bench" / "reviewed.json"
+        _write(out / "methodology.json", dict(
+            bench=json.loads(bench.read_text()) if bench.exists() else None,
+            coverage=_rows(db, "SELECT scan_status AS status, COUNT(*) AS repos FROM scan_snapshots GROUP BY scan_status"),
+        ))
+    size = sum(f.stat().st_size for f in out.rglob("*.json"))
+    print(f"export site: {len(projects)} project shards, {size / 1e6:.1f} MB under {out}")
+    return 0
+
+
+# Link kinds in atlas.json
+L_MAP, L_DEP, L_DEP_NONPROD, L_CLAIM, L_SOURCE, L_ONCHAIN, L_PATH, L_FAMILY = range(8)
+
+
+def _atlas(algos, projects, libs, lib_algos, lib_use, masks):
+    """Global topology for the WebGL atlas: family, primitive, library and project nodes.
+
+    nodes: [type, id, label, weight, group, extra]; type 0 family, 1 primitive, 2 library, 3 project.
+    links: flat [source, target, kind, ...] using the L_* kinds above.
+    """
+    nodes, index, links = [], {}, []
+
+    def add(key, row):
+        index[key] = len(nodes)
+        nodes.append(row)
+        return index[key]
+
+    used_libs = {lib for uses in lib_use.values() for lib in uses if lib_algos.get(lib)}
+    algo_weight = defaultdict(int)
+    for p, m in masks.items():
+        for a, mask in m.items():
+            if mask & ~DEP_NONPROD:
+                algo_weight[a] += 1
+    used_algos = {a for m in masks.values() for a in m} | {a for l in used_libs for a in lib_algos[l]}
+    families = sorted({a["family"] for a in algos if a["algo_id"] in used_algos})
+    algo_family = {a["algo_id"]: a["family"] for a in algos}
+    fam_weight = defaultdict(int)
+    for a in used_algos:
+        fam_weight[algo_family[a]] += algo_weight[a]
+    for f in families:
+        add(("f", f), [0, f, f, fam_weight[f], f, None])
+    for a in algos:
+        if a["algo_id"] in used_algos:
+            i = add(("a", a["algo_id"]), [1, a["algo_id"], a["name"], algo_weight[a["algo_id"]], a["family"], a["quantum_status"]])
+            links += [i, index[("f", a["family"])], L_FAMILY]
+    lib_users = defaultdict(int)
+    for uses in lib_use.values():
+        for lib, u in uses.items():
+            if u["scopes"].get("production"):
+                lib_users[lib] += 1
+    for l in libs:
+        if l["lib_id"] not in used_libs:
+            continue
+        fam = algo_family[sorted(lib_algos[l["lib_id"]])[0]]
+        i = add(("l", l["lib_id"]), [2, l["lib_id"], l["name"], lib_users[l["lib_id"]], fam, l["pkg_ecosystem"]])
+        for a in sorted(set(lib_algos[l["lib_id"]])):
+            links += [i, index[("a", a)], L_MAP]
+    for p in projects:
+        pid = p["project_id"]
+        i = add(("p", pid), [3, pid, p["name"], len(masks[pid]), p["category"], None])
+        for lib, u in sorted(lib_use[pid].items()):
+            if ("l", lib) in index:
+                links += [i, index[("l", lib)], L_DEP if u["scopes"].get("production") else L_DEP_NONPROD]
+        for a, mask in sorted(masks[pid].items()):
+            for bit, kind in ((ONCHAIN, L_ONCHAIN), (SOURCE, L_SOURCE), (PATH, L_PATH), (CLAIM, L_CLAIM)):
+                if mask & bit and ("a", a) in index:
+                    links += [i, index[("a", a)], kind]
+                    break
+    return dict(nodes=nodes, links=links)
+
+
+def run(args):
+    return export(Path(args.out) if args.out else ROOT / "web" / "public" / "data")

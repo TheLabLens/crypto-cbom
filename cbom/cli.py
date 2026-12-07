@@ -40,6 +40,11 @@ def main(argv=None):
     group.add_argument("--project", action="append", metavar="ID", help="a project id (repeatable)")
     group.add_argument("--all", action="store_true", help="every project with registered targets")
 
+    export = commands.add_parser("export", help="write derived artifacts")
+    targets = export.add_subparsers(dest="target", required=True)
+    site = targets.add_parser("site", help="sharded JSON for the explorer (default: web/public/data)")
+    site.add_argument("--out", help="output directory")
+
     args = parser.parse_args(argv)
     try:
         if args.command == "bench":
@@ -50,6 +55,9 @@ def main(argv=None):
             return module.run_fetch(args)
         if args.command == "scan" and args.layer == "code":
             return module.run_scan(args)
+        if args.command == "export" and args.target == "site":
+            from cbom import site
+            return site.run(args)
         if args.command == "scan" and args.layer == "onchain":
             from cbom import onchain
             return onchain.run(args)

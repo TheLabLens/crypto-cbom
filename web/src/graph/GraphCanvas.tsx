@@ -1,0 +1,82 @@
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { useStore } from '../store'
+import { GraphRenderer, type Hit, type RLink, type RNode, type RRing } from './renderer'
+import type { LayoutInput } from './layout.worker'
+
+export interface CanvasGraph {
+  nodes: (RNode & { band: number; sector?: number })[]
+  links: RLink[]
+  rings: RRing[]
+}
+export interface GraphHandle {
+  renderer: GraphRenderer | null
+  fit: () => void
+  zoomBy: (f: number) => void
+  flyTo: (i: number, zoom?: number) => void
+}
+
+/** Lays out a ring graph in a worker and renders it with GraphRenderer. */
+export const GraphCanvas = forwardRef<GraphHandle, {
+  graph: CanvasGraph
+  onHover?: (hit: Hit | null) => void
+  onClick?: (index: number | null) => void
+  onProgress?: (p: number) => void
+  className?: string
+  ticks?: number
+  ambient?: boolean
+}>(function GraphCanvas({ graph, onHover, onClick, onProgress, className, ticks, ambient }, ref) {
+  const host = useRef<HTMLDivElement>(null)
+  const [r, setR] = useState<GraphRenderer | null>(null)
+  const theme = useStore((s) => s.theme)
+  const handlers = useRef({ onHover, onClick, onProgress })
+  handlers.current = { onHover, onClick, onProgress }
+
+  useEffect(() => {
+    const renderer = new GraphRenderer(host.current!)
+    renderer.onHover = (h) => handlers.current.onHover?.(h)
+    renderer.onClick = (i) => handlers.current.onClick?.(i)
+    setR(renderer)
+    return () => renderer.dispose()
+  }, [])
+  useEffect(() => { r?.setTheme(theme === 'dark') }, [r, theme])
+  useEffect(() => { r?.setAmbient(Boolean(ambient)) }, [r, ambient])
+
+  useEffect(() => {
+    if (!r) return
+    r.setGraph(graph.nodes, graph.links, graph.rings)
+    const n = graph.nodes.length
+    const input: LayoutInput = {
+      ring: Uint8Array.from(graph.nodes.map((x) => x.band)),
+      radius: Float32Array.from(graph.nodes.map((x) => x.size)),
+      sector: Float32Array.from(graph.nodes.map((x) => x.sector ?? NaN)),
+      links: Uint32Array.from(graph.links.flatMap((l) => [l.s, l.t])),
+      radii: graph.rings.map((x) => x.radius),
+      ticks,
+    }
+    // First frame: nodes on their rings at seeded angles, so something is visible at once.
+    const seed = new Float32Array(n * 2)
+    graph.nodes.forEach((x, i) => {
+      const a = x.sector ?? (i * 2.399963) // golden angle spread until the worker answers
+      seed[i * 2] = Math.cos(a) * graph.rings[x.band].radius; seed[i * 2 + 1] = Math.sin(a) * graph.rings[x.band].radius
+    })
+    r.setPositions(seed)
+    r.fit(0.92)
+    const worker = new Worker(new URL('./layout.worker.ts', import.meta.url), { type: 'module' })
+    worker.onmessage = (e: MessageEvent<{ positions: Float32Array; done: boolean; progress: number }>) => {
+      r.setPositions(e.data.positions)
+      handlers.current.onProgress?.(e.data.progress)
+      if (e.data.done) worker.terminate()
+    }
+    worker.postMessage(input)
+    return () => worker.terminate()
+  }, [r, graph, ticks])
+
+  useImperativeHandle(ref, () => ({
+    renderer: r,
+    fit: () => r?.fit(0.92),
+    zoomBy: (f) => r?.zoomBy(f),
+    flyTo: (i, z) => r?.flyTo(i, z),
+  }), [r])
+
+  return <div ref={host} className={`gl-host ${className ?? ''}`} />
+})
