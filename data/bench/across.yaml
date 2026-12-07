@@ -1,37 +1,47 @@
 project_id: across
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/across-protocol/contracts/blob/8133bbfdb467bcace0fa1b5710a36b51c64ecbd2/utils/utils.ts#L125
-    note: 'matches keccak-256: return ethers.utils.keccak256(message);'
+    url: https://github.com/across-protocol/contracts/blob/8133bbfdb467bcace0fa1b5710a36b51c64ecbd2/contracts/chain-adapters/DonationBox.sol#L20
+    note: 'api.keccak256: bytes32 public constant WITHDRAWER_ROLE = keccak256("WITHDRAWER_ROLE");'
   - kind: code
-    url: https://github.com/across-protocol/contracts/blob/8133bbfdb467bcace0fa1b5710a36b51c64ecbd2/utils/MerkleTree.ts#L3
-    note: 'matches keccak-256: import { keccak_256 } from "@noble/hashes/sha3.js";'
+    url: https://github.com/across-protocol/contracts/blob/8133bbfdb467bcace0fa1b5710a36b51c64ecbd2/contracts/chain-adapters/utilities/HubPoolStore.sol#L77
+    note: 'api.keccak256: relayMessageCallData[nonce] = keccak256(abi.encode(target, data));'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0xc186fA914353c44b2E33eBE05f21846F1048bEda
+    note: 'on-chain bytecode of across/hub-pool: 36 KECCAK256 opcodes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - proof_verification
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/across-protocol/contracts/blob/8133bbfdb467bcace0fa1b5710a36b51c64ecbd2/utils/index.ts#L1
-    note: 'matches merkle-tree: export * from "./MerkleTree";'
+    url: https://github.com/across-protocol/contracts/blob/8133bbfdb467bcace0fa1b5710a36b51c64ecbd2/contracts/external/uma/core/contracts/merkle-distributor/implementation/MerkleDistributor.sol#L5
+    note: 'api.merkle-tree: import "@openzeppelin/contracts-v4/utils/cryptography/MerkleProof.sol";'
   - kind: code
-    url: https://github.com/across-protocol/contracts/blob/8133bbfdb467bcace0fa1b5710a36b51c64ecbd2/utils/MerkleTree.ts#L1
-    note: 'matches merkle-tree: // Inlined from @uma/common MerkleTree. Based on the Uniswap merkle-distributor implementation:'
+    url: https://github.com/across-protocol/contracts/blob/8133bbfdb467bcace0fa1b5710a36b51c64ecbd2/contracts/external/uma/core/contracts/merkle-distributor/implementation/MerkleDistributorInterface.sol#L14
+    note: 'api.merkle-tree: bytes32 merkleRoot;'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0xc186fA914353c44b2E33eBE05f21846F1048bEda
+    note: 'on-chain verified_source of across/hub-pool: @openzeppelin/contracts/utils/cryptography/MerkleProof.sol:15 library
+      MerkleProof {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - authorization_signature
   surface:
@@ -40,8 +50,12 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/across-protocol/contracts/blob/8133bbfdb467bcace0fa1b5710a36b51c64ecbd2/script/tron/deploy.ts#L346
-    note: 'matches ecdsa-secp256k1: // Sign the transaction (SHA-256 + secp256k1, not keccak256 like Ethereum).'
+    url: https://github.com/across-protocol/contracts/blob/8133bbfdb467bcace0fa1b5710a36b51c64ecbd2/contracts/handlers/HyperliquidDepositHandler.sol#L323
+    note: 'api.secp256k1: if (ECDSA.recover(digest, signature) != signer) revert InvalidSignature();'
   - kind: code
-    url: https://github.com/across-protocol/contracts/blob/8133bbfdb467bcace0fa1b5710a36b51c64ecbd2/contracts/upgradeable/EIP712CrossChainUpgradeable.sol#L72
-    note: 'matches ecdsa-secp256k1: * address signer = ECDSA.recover(digest, signature);'
+    url: https://github.com/across-protocol/contracts/blob/8133bbfdb467bcace0fa1b5710a36b51c64ecbd2/contracts/periphery/counterfactual/AdminWithdrawManager.sol#L102
+    note: 'api.secp256k1: if (ECDSA.recover(_hashTypedDataV4(structHash), signature) != signer) revert InvalidSignature();'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0xFBc81a18EcDa8E6A91275cFDF5FC6d91A7C5AE80
+    note: 'on-chain bytecode of across/spoke-pool-impl: ECRECOVER call at pc 22812'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'

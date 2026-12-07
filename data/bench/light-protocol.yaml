@@ -1,9 +1,10 @@
 project_id: light-protocol
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: poseidon
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   - state_commitment
@@ -12,14 +13,18 @@ labels:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/sdk/src/merkle_tree.rs#L8
-    note: 'matches poseidon: use light_hasher::Poseidon;'
+    url: https://github.com/Lightprotocol/light-sdks/blob/de6d24498a9a2752e6e2ddb9f62c47bdf84e0dd6/client/src/rpc/merkle_tree.rs#L5
+    note: 'api.poseidon: copy::ConcurrentMerkleTreeCopy, errors::ConcurrentMerkleTreeError, light_hasher::Poseidon,'
   - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/macros/src/hasher/data_hasher.rs#L42
-    note: 'matches poseidon: // Apply field size truncation for non-Poseidon hashers'
+    url: https://github.com/Lightprotocol/light-sdks/blob/de6d24498a9a2752e6e2ddb9f62c47bdf84e0dd6/concurrent-merkle-tree/src/copy.rs#L118
+    note: 'api.poseidon: use light_hasher::Poseidon;'
+  - kind: code
+    url: https://explorer.solana.com/address/compr6CUsB5m2jS4Y3831ztGSTnDpnKJTKS95d64XVq
+    note: 'on-chain syscall of light-protocol/account-compression: imports sol_poseidon'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: groth16
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   - proof_verification
@@ -28,79 +33,96 @@ labels:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/xtask/src/create_vkeyrs_from_gnark_key.rs#L8
-    note: 'matches groth16: use groth16_solana::groth16::Groth16Verifyingkey;'
+    url: https://github.com/Lightprotocol/groth16-solana/blob/dad4eb60852e1d1ae7473a444f0cad93c541d60d/src/decompression.rs#L1
+    note: 'api.groth16: use crate::errors::Groth16Error;'
   - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/prover/server/prover/common/circuit_utils.go#L7
-    note: 'matches groth16: "github.com/consensys/gnark/backend/groth16"'
+    url: https://github.com/Lightprotocol/groth16-solana/blob/dad4eb60852e1d1ae7473a444f0cad93c541d60d/src/errors.rs#L7
+    note: 'api.groth16: pub enum Groth16Error {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bn254-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - proof_verification
   surface:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/xtask/src/hash_set.rs#L1
-    note: 'matches bn254-pairing: use ark_bn254::Fr;'
+    url: https://github.com/Lightprotocol/groth16-solana/blob/dad4eb60852e1d1ae7473a444f0cad93c541d60d/src/decompression.rs#L16
+    note: 'api.bn254: use ark_bn254;'
   - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/stateless.js/src/rpc-interface.ts#L30
-    note: 'matches bn254-pairing: BN254,'
+    url: https://github.com/Lightprotocol/groth16-solana/blob/dad4eb60852e1d1ae7473a444f0cad93c541d60d/src/groth16.rs#L186
+    note: 'api.bn254: if CHECK && !is_less_than_bn254_field_size_be(input) {'
+  - kind: code
+    url: https://explorer.solana.com/address/compr6CUsB5m2jS4Y3831ztGSTnDpnKJTKS95d64XVq
+    note: 'on-chain syscall of light-protocol/account-compression: imports sol_alt_bn128_compression'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/xtask/src/create_state_tree.rs#L3
-    note: 'matches merkle-tree: use account_compression::{NullifierQueueConfig, StateMerkleTreeConfig};'
+    url: https://github.com/Lightprotocol/light-sdks/blob/de6d24498a9a2752e6e2ddb9f62c47bdf84e0dd6/client/src/fee.rs#L8
+    note: 'api.merkle-tree: pub state_merkle_tree_rollover: u64,'
   - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/prover/server/main.go#L126
-    note: 'matches merkle-tree: var system *common.MerkleProofSystem'
+    url: https://github.com/Lightprotocol/light-sdks/blob/de6d24498a9a2752e6e2ddb9f62c47bdf84e0dd6/client/src/indexer/error.rs#L39
+    note: 'api.merkle-tree: ReferenceIndexedMerkleTreeError('
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/xtask/src/zero_indexed_leaf.rs#L4
-    note: 'matches sha-256: use light_hasher::{Hasher, Keccak, Poseidon, Sha256};'
+    url: https://github.com/Lightprotocol/groth16-solana/blob/dad4eb60852e1d1ae7473a444f0cad93c541d60d/src/hash_to_field.rs#L33
+    note: 'api.sha256: use crate::syscalls::sha256;'
   - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/xtask/src/zero_bytes.rs#L4
-    note: 'matches sha-256: use light_hasher::{Hasher, Keccak, Poseidon, Sha256};'
+    url: https://github.com/Lightprotocol/groth16-solana/blob/dad4eb60852e1d1ae7473a444f0cad93c541d60d/src/syscalls.rs#L104
+    note: 'api.sha256: pub(crate) fn sha256(input: &[u8]) -> [u8; 32] {'
+  - kind: code
+    url: https://explorer.solana.com/address/compr6CUsB5m2jS4Y3831ztGSTnDpnKJTKS95d64XVq
+    note: 'on-chain syscall of light-protocol/account-compression: imports sol_sha256'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/compressed-token-sdk/src/compressed_token/v2/token_metadata_ui.rs#L17
-    note: 'matches keccak-256: /// 0: Poseidon, 1: Sha256, 2: Keccak256, 3: Sha256Flat'
+    url: https://github.com/Lightprotocol/light-sdks/blob/de6d24498a9a2752e6e2ddb9f62c47bdf84e0dd6/hasher/src/hash_to_field_size.rs#L7
+    note: 'api.keccak256: use crate::{keccak::Keccak, Hasher, HasherError};'
   - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/macros/src/hasher/light_hasher.rs#L20
-    note: 'matches keccak-256: ///        hash to bn254 field size (less than 254 bit), hash with keccak256 and truncate to
-      31 bytes'
+    url: https://github.com/Lightprotocol/light-sdks/blob/de6d24498a9a2752e6e2ddb9f62c47bdf84e0dd6/hasher/src/keccak.rs#L21
+    note: 'api.keccak256: use sha3::{Digest, Keccak256};'
+  - kind: code
+    url: https://explorer.solana.com/address/compr6CUsB5m2jS4Y3831ztGSTnDpnKJTKS95d64XVq
+    note: 'on-chain syscall of light-protocol/account-compression: imports sol_keccak256'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ed25519
-  present: true
-  status: candidate
-  usage:
-  - account_signature
-  surface:
-  - sdk
-  evidence:
-  - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/program-libs/account-checks/src/account_info/pinocchio.rs#L255
-    note: 'matches ed25519: // which can fail if the result happens to land on the ed25519 curve.'
-  - kind: code
-    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/program-libs/account-checks/src/account_info/solana.rs#L176
-    note: 'matches ed25519: // which can fail if the result happens to land on the ed25519 curve.'
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: Only a transitive dependency of the Solana SDK; signing happens in wallets and the runtime'
+- algo_id: poseidon2
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: gnark two-input Poseidon struct, not Poseidon2'
+- algo_id: sumcheck
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: lamport sum check error, not the sumcheck protocol'

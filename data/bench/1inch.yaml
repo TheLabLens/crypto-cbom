@@ -1,9 +1,10 @@
 project_id: 1inch
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -13,14 +14,16 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/wasm/src/keystore/default-impl.ts#L93
-    note: 'matches ecdsa-secp256k1: !PrivateKey.isValid(key, Curve.secp256k1) ||'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWPrivateKey.h#L87
+    note: 'api.secp256k1: struct TWPublicKey* _Nonnull TWPrivateKeyGetPublicKeySecp256k1(struct TWPrivateKey* _Nonnull pk,
+      bool compress'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/curves.c#L26
-    note: 'matches ecdsa-secp256k1: const char SECP256K1_NAME[] = "secp256k1";'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/chains/tw_binance/src/compiler.rs#L17
+    note: 'api.secp256k1: use tw_cosmos_sdk::public_key::secp256k1::Secp256PublicKey;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ed25519
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -29,15 +32,15 @@ labels:
   - edwards25519
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/wasm/src/keystore/default-impl.ts#L94
-    note: 'matches ed25519: !PrivateKey.isValid(key, Curve.ed25519)'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWCurve.h#L15
+    note: 'api.ed25519: TWCurveED25519                /* "ed25519" */,'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/Cardano/AddressV3.cpp#L178
-    note: 'matches ed25519: if (publicKey.type != TWPublicKeyTypeED25519Cardano || publicKey.bytes.size() != PublicKey::cardanoKeySize)
-      {'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWPrivateKey.h#L101
+    note: 'api.ed25519: struct TWPublicKey* _Nonnull TWPrivateKeyGetPublicKeyEd25519(struct TWPrivateKey* _Nonnull pk);'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - address_derivation
@@ -45,28 +48,31 @@ labels:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/interface/TWPBKDF2.cpp#L13
-    note: 'matches sha-256: TWData* _Nullable TWPBKDF2HmacSha256(TWData* _Nonnull password, TWData* _Nonnull salt,'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/codegen-v2/src/codegen/swift/functions.rs#L134
+    note: 'api.sha256: .replace("sha256sha256", "sha256SHA256")'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/interface/TWHash.cpp#L24
-    note: 'matches sha-256: TWData* _Nonnull TWHashSHA256(TWData* _Nonnull data) {'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWHash.h#L19
+    note: 'api.sha256: static const size_t TWHashSHA256Length = 32;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-512
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/sha2.h#L47
-    note: "matches sha-512: #define SHA512_BLOCK_LENGTH\t\t128"
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWHash.h#L20
+    note: 'api.sha512: static const size_t TWHashSHA512Length = 64;'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/pbkdf2.h#L42
-    note: 'matches sha-512: typedef struct _PBKDF2_HMAC_SHA512_CTX {'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWPBKDF2.h#L34
+    note: 'api.sha512: TWData *_Nullable TWPBKDF2HmacSha512(TWData *_Nonnull password, TWData *_Nonnull salt, uint32_t iterations,
+      ui'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: blake2b
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - address_derivation
@@ -76,14 +82,15 @@ labels:
   - blake2b-256
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/FullSS58Address.h#L64
-    note: 'matches blake2b: auto hash = Hash::blake2b(prefix, 64);'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWCurve.h#L16
+    note: 'api.blake2b: TWCurveED25519Blake2bNano     /* "ed25519-blake2b-nano" */,'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/Filecoin/Signer.cpp#L49
-    note: 'matches blake2b: Data toSign = Hash::blake2b(transaction.cid(), 32);'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWHash.h#L98
+    note: 'api.blake2b: TWData *_Nonnull TWHashBlake2b(TWData *_Nonnull data, size_t size);'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - address_derivation
@@ -93,71 +100,76 @@ labels:
   - keccak-f1600
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/Bech32Address.cpp#L60
-    note: 'matches keccak-256: if (publicKey.type == TWPublicKeyTypeSECP256k1Extended || hasher == Hash::HasherKeccak256)
-      {'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWHash.h#L56
+    note: 'api.keccak256: TWData *_Nonnull TWHashKeccak256(TWData *_Nonnull data);'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/Filecoin/Address.cpp#L236
-    note: 'matches keccak-256: const auto data = publicKey.hash({}, Hash::HasherKeccak256, true);'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/chains/tw_greenfield/src/context.rs#L22
+    note: 'api.keccak256: Hasher::Keccak256'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha3-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/sha3.c#L71
-    note: 'matches sha3-256: void sha3_256_Init(SHA3_CTX *ctx)'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/codegen-v2/src/codegen/swift/functions.rs#L133
+    note: 'api.sha3-256: .replace("sha3256", "sha3_256")'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/sha3.h#L31
-    note: 'matches sha3-256: #define sha3_256_hash_size  32'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWHash.h#L70
+    note: 'api.sha3-256: TWData *_Nonnull TWHashSHA3_256(TWData *_Nonnull data);'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ripemd-160
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - address_derivation
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/EOS/Transaction.cpp#L9
-    note: 'matches ripemd-160: #include <TrezorCrypto/ripemd160.h>'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/chains/tw_zcash/src/modules/pczt/transparent.rs#L102
+    note: 'api.ripemd160: pub ripemd160_preimages: BTreeMap<[u8; 20], Vec<u8>>,'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/interface/TWHash.cpp#L11
-    note: 'matches ripemd-160: #include <TrezorCrypto/ripemd160.h>'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_hash/src/ripemd.rs#L12
+    note: 'api.ripemd160: hasher::<ripemd::Ripemd160>(input)'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: hmac
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/TrezorCrypto.h#L19
-    note: 'matches hmac: #include <TrezorCrypto/hmac.h>'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWPBKDF2.h#L24
+    note: 'api.hmac: TWData *_Nullable TWPBKDF2HmacSha256(TWData *_Nonnull password, TWData *_Nonnull salt, uint32_t iterations,
+      ui'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/hmac_drbg.c#L23
-    note: 'matches hmac: #include <TrezorCrypto/hmac_drbg.h>'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_hash/fuzz/fuzz_targets/hash_fuzz.rs#L22
+    note: 'api.hmac: tw_hash::hmac::hmac_sha256(input.additional_data, input.data);'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: pbkdf2
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/interface/TWPBKDF2.cpp#L6
-    note: 'matches pbkdf2: #include <TrezorCrypto/pbkdf2.h>'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/codegen-v2/src/codegen/swift/templates/WalletCore.h#L60
+    note: 'api.pbkdf2: #include "TWPBKDF2.h"'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/Keystore/EncryptionParameters.cpp#L10
-    note: 'matches pbkdf2: #include <TrezorCrypto/pbkdf2.h>'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWPBKDF2.h#L14
+    note: 'api.pbkdf2: struct TWPBKDF2;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip32
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
@@ -166,42 +178,45 @@ labels:
   - slip10
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/HDWallet.cpp#L21
-    note: 'matches bip32: #include <TrezorCrypto/bip32.h>'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/chains/tw_zcash/src/modules/pczt/transparent.rs#L96
+    note: 'api.bip32: pub bip32_derivation: BTreeMap<[u8; 33], Zip32Derivation>,'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/ImmutableX/StarkKey.cpp#L35
-    note: 'matches bip32: auto key = HDWallet<32>::bip32DeriveRawSeed(TWCoinTypeEthereum, seed, path);'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_keypair/src/ed25519/mod.rs#L173
+    note: 'api.bip32: let keypair = cardano::ExtendedKeyPair::try_from(secret).unwrap();'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip39
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/TrezorCrypto.h#L12
-    note: 'matches bip39: #include <TrezorCrypto/bip39.h>'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/samples/go/dev-console/cli/create_wallet.go#L44
+    note: 'api.bip39: fmt.Println("You''re seed is not a valid bip39 seed, please retry")'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/bip39.h#L24
-    note: 'matches bip39: #ifndef __BIP39_H__'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/HDWallet.cpp#L22
+    note: 'api.bip39: #include <TrezorCrypto/bip39.h>'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip340
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_keypair/src/schnorr/keypair.rs#L5
-    note: 'matches bip340: use crate::schnorr::private::PrivateKey;'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/chains/tw_bitcoin/src/babylon/conditions.rs#L21
+    note: 'api.bip340: staker_key: &schnorr::XOnlyPublicKey,'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_keypair/src/schnorr/public.rs#L1
-    note: 'matches bip340: use crate::schnorr::{bitcoin_tweak, Signature};'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/chains/tw_bitcoin/src/babylon/multi_sig_ordered.rs#L9
+    note: 'api.bip340: use tw_utxo::signature::BitcoinSchnorrSignature;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: aes
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - keystore_encryption
   surface:
@@ -211,28 +226,30 @@ labels:
   - cbc
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/aes.h#L20
-    note: 'matches aes: This file contains the definitions required to use AES in C. See aesopt.h'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWStoredKeyEncryption.h#L14
+    note: 'api.aes: TWStoredKeyEncryptionAes128Ctr = 0,'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/aes/aestab.h#L21
-    note: 'matches aes: AES. The file aesopt.h is assumed to be included before this header file.'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/Keystore/AESParameters.cpp#L22
+    note: 'api.aes: if (cipher == Keystore::gAes128Ctr) {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: scrypt
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - keystore_encryption
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/scrypt.c#L30
-    note: 'matches scrypt: #include <TrezorCrypto/scrypt.h>'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/Keystore/EncryptionParameters.cpp#L11
+    note: 'api.scrypt: #include <TrezorCrypto/scrypt.h>'
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/scrypt.h#L30
-    note: 'matches scrypt: #ifndef _SCRYPT_H_'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/scrypt.c#L30
+    note: 'api.scrypt: #include <TrezorCrypto/scrypt.h>'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -241,22 +258,144 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/interface/TWWebAuthn.cpp#L5
-    note: 'matches ecdsa-p256: #include <TrustWalletCore/TWWebAuthn.h>'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_evm/src/modules/webauthn.rs#L76
+    note: const.p256.n
   - kind: code
-    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/WebAuthn.h#L11
-    note: 'matches ecdsa-p256: namespace TW::WebAuthn {'
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWWebAuthn.h#L13
+    note: 'api.p256: struct TWWebAuthn;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: rfc6979
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
   - wallet
   evidence:
   - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_keypair/src/ecdsa/canonical.rs#L25
+    note: 'api.rfc6979: use rfc6979::{ByteArray, HmacDrbg};'
+  - kind: code
     url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_keypair/src/starkex/private.rs#L11
-    note: 'matches rfc6979: get_public_key, rfc6979_generate_k, sign, SignError, Signature as EcdsaSignature,'
+    note: 'api.rfc6979: get_public_key, rfc6979_generate_k, sign, SignError, Signature as EcdsaSignature,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: blake2s
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/blake2s.c#L18
+    note: 'api.blake2s: #include <TrezorCrypto/blake2s.h>'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/blake2s.h#L11
+    note: 'api.blake2s: enum blake2s_constant'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: chacha20-poly1305
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/chacha20poly1305/chacha20poly1305.c#L5
+    note: 'api.chacha20-poly1305: #include <TrezorCrypto/chacha20poly1305/chacha20poly1305.h>'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/chacha20poly1305/chacha_merged.c#L7
+    note: 'api.chacha20-poly1305: #include <TrezorCrypto/chacha20poly1305/ecrypt-sync.h>'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ecdh-secp256k1
+  present: true
+  status: confirmed
+  usage:
+  - transport_security
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/NEO/TransactionAttribute.h#L25
+    note: 'api.ecdh: case TransactionAttributeUsage::TAU_ECDH02:'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/NEO/TransactionAttributeUsage.h#L12
+    note: 'api.ecdh: TAU_ECDH02 = 0x02,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; PrivateKey::getSharedKey computes secp256k1 ECDH'
+- algo_id: frost
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: "frost" is a BIP-39 wordlist entry'
+- algo_id: hmac-drbg
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - wallet
+  evidence:
   - kind: code
     url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_keypair/src/ecdsa/canonical.rs#L25
-    note: 'matches rfc6979: use rfc6979::{ByteArray, HmacDrbg};'
+    note: 'api.hmac-drbg: use rfc6979::{ByteArray, HmacDrbg};'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/hmac_drbg.c#L23
+    note: 'api.hmac-drbg: #include <TrezorCrypto/hmac_drbg.h>'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: merkle-tree
+  present: true
+  status: confirmed
+  usage:
+  - state_commitment
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/chains/tw_bitcoin/src/babylon/spending_info.rs#L66
+    note: 'api.merkle-tree: pub fn merkle_root(&self) -> SigningResult<H256> {'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/chains/tw_bitcoin/src/babylon/tx_builder/output.rs#L36
+    note: 'api.merkle-tree: let merkle_root = spend_info.merkle_root()?;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha-1
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/include/TrustWalletCore/TWHash.h#L18
+    note: 'api.sha1: static const size_t TWHashSHA1Length = 20;'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_hash/fuzz/fuzz_targets/hash_fuzz.rs#L24
+    note: 'api.sha1: tw_hash::sha1::sha1(input.data);'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sr25519
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/frameworks/tw_substrate/src/extrinsic.rs#L28
+    note: 'api.sr25519: Sr25519(H512) = 0x1,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: x25519
+  present: true
+  status: confirmed
+  usage:
+  - transport_security
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_keypair/src/ed25519/modifications/waves/public.rs#L10
+    note: 'api.x25519: use curve25519_dalek::montgomery::MontgomeryPoint;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

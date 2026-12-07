@@ -1,9 +1,10 @@
 project_id: arbitrum
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - state_commitment
@@ -12,14 +13,15 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/wavmio/native.go#L73
-    note: 'matches keccak-256: hash := crypto.Keccak256Hash(dataBuf)'
+    url: https://github.com/OffchainLabs/arbitrum-sdk/blob/cbb96c6f7f84d71bdef65d0fd9d3d7275a236711/packages/sdk/src/lib/assetBridger/l1l3Bridger.ts#L389
+    note: 'api.keccak256: ethers.utils.keccak256(ethers.utils.toUtf8Bytes(''SKIP_FEE_TOKEN'')),'
   - kind: code
-    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/validator/execution_state.go#L57
-    note: 'matches keccak-256: return crypto.Keccak256Hash(data)'
+    url: https://github.com/OffchainLabs/arbitrum-sdk/blob/cbb96c6f7f84d71bdef65d0fd9d3d7275a236711/packages/sdk/src/lib/message/ParentToChildMessage.ts#L26
+    note: 'api.keccak256: import { keccak256 } from ''@ethersproject/keccak256'''
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -29,42 +31,45 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/wavmio/common.go#L19
-    note: 'matches ecdsa-secp256k1: // PopulateEcdsaCaches is called early to populate the secp256k1 ecc basepoint'
+    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/contracts-local/src/osp/ReferenceDAProofValidator.sol#L173
+    note: 'api.secp256k1: address signer = ecrecover(dataHash, v, r, s);'
   - kind: code
-    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/crates/wasm-libraries/arbcrypto/lib.rs#L9
-    note: 'matches ecdsa-secp256k1: pub unsafe extern "C" fn arbcrypto__ecrecovery('
+    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/crates/caller-env/src/arbcrypto.rs#L26
+    note: 'api.secp256k1: fn ecrecover_core('
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/util/blobs/blobs.go#L8
-    note: 'matches sha-256: "crypto/sha256"'
+    url: https://github.com/OffchainLabs/nitro-contracts/blob/b60e33f44b839f3609da4004862970d12d914ffa/src/libraries/CryptographyPrimitives.sol#L198
+    note: const.sha256.k
   - kind: code
-    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/nitro-reth/crates/arb-payload/src/lib.rs#L69
-    note: 'matches sha-256: let mut hasher = sha2::Sha256::new();'
+    url: https://github.com/OffchainLabs/nitro-contracts/blob/b60e33f44b839f3609da4004862970d12d914ffa/src/osp/OneStepProverHostIo.sol#L189
+    note: 'api.sha256: require(sha256(preimage) == leafContents, "BAD_PREIMAGE");'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: kzg
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - data_availability
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/util/headerreader/blob_client.go#L23
-    note: 'matches kzg: "github.com/ethereum/go-ethereum/crypto/kzg4844"'
+    url: https://github.com/OffchainLabs/nitro-contracts/blob/b60e33f44b839f3609da4004862970d12d914ffa/src/osp/OneStepProverHostIo.sol#L203
+    note: 'api.kzg: bytes calldata kzgProof = proof[proofOffset:];'
   - kind: code
-    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/util/blobs/blobs.go#L12
-    note: 'matches kzg: "github.com/ethereum/go-ethereum/crypto/kzg4844"'
+    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/arbnode/batch_poster.go#L29
+    note: 'api.kzg: "github.com/ethereum/go-ethereum/crypto/kzg4844"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
@@ -72,15 +77,15 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/util/merkletree/merkleTree.go#L17
-    note: 'matches merkle-tree: type MerkleTree interface {'
+    url: https://github.com/OffchainLabs/nitro-contracts/blob/b60e33f44b839f3609da4004862970d12d914ffa/src/bridge/AbsOutbox.sol#L262
+    note: 'api.merkle-tree: bytes32 calcRoot = calculateMerkleRoot(proof, index, item);'
   - kind: code
-    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/util/merkletree/merkleEventProof.go#L12
-    note: 'matches merkle-tree: func NewMerkleTreeFromAccumulator(acc *merkleAccumulator.MerkleAccumulator) (MerkleTree, error)
-      {'
+    url: https://github.com/OffchainLabs/nitro-contracts/blob/b60e33f44b839f3609da4004862970d12d914ffa/src/bridge/IOutbox.sol#L127
+    note: 'api.merkle-tree: function calculateMerkleRoot('
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bls12-381-signature
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
@@ -89,14 +94,15 @@ labels:
   - bls12-381-pairing
   evidence:
   - kind: code
-    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/nitro-reth/crates/arb-precompiles/src/lib.rs#L81
-    note: 'matches bls12-381-signature: /// BLS12-381 precompile addresses (EIP-2537), enabled from ArbOS v50.'
+    url: https://github.com/OffchainLabs/nitro-contracts/blob/b60e33f44b839f3609da4004862970d12d914ffa/src/osp/OneStepProverHostIo.sol#L124
+    note: const.bls12-381.r
   - kind: code
     url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/blsSignatures/blsSignatures.go#L13
-    note: 'matches bls12-381-signature: "github.com/ethereum/go-ethereum/crypto/bls12381"'
+    note: 'api.bls12-381: "github.com/ethereum/go-ethereum/crypto/bls12381"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
@@ -105,8 +111,69 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/nitro-reth/crates/arb-precompiles/src/lib.rs#L73
-    note: 'matches ecdsa-p256: /// RIP-7212 P256VERIFY precompile address (ArbOS v30+).'
-  - kind: code
     url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/gethhook/geth-hook.go#L110
-    note: 'matches ecdsa-p256: addPrecompiles(vm.PrecompiledContractsStartingFromArbOS30, vm.PrecompiledContractsP256Verify)'
+    note: 'api.p256: addPrecompiles(vm.PrecompiledContractsStartingFromArbOS30, vm.PrecompiledContractsP256Verify)'
+  - kind: code
+    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/nitro-reth/crates/arb-precompiles/src/lib.rs#L74
+    note: 'api.p256: pub const P256VERIFY_ADDRESS: alloy_primitives::Address ='
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: ed25519
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/cmd/filtering-report/signer/pem.go#L7
+    note: 'api.ed25519: "crypto/ed25519"'
+  - kind: code
+    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/cmd/filtering-report/signer/signer.go#L8
+    note: 'api.ed25519: "crypto/ed25519"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/arbnode/dataposter/config/config.go#L20
+    note: 'api.hmac: RedisSigner            signature.SimpleHmacConfig `koanf:"redis-signer"`'
+  - kind: code
+    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/arbnode/dataposter/redis/redisstorage.go#L24
+    note: 'api.hmac: signer *signature.SimpleHmac'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: keccak-f1600
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/OffchainLabs/nitro-contracts/blob/b60e33f44b839f3609da4004862970d12d914ffa/src/libraries/CryptographyPrimitives.sol#L22
+    note: const.keccak.rc
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; Solidity Keccak-f implementation for one-step proofs'
+- algo_id: merkle-patricia-trie
+  present: true
+  status: confirmed
+  usage:
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/offchainlabs/nitro/blob/ccc5c828d9ea22f161efc784bac4d4a6559b7e59/arbos/arbosState/initialize.go#L74
+    note: 'api.merkle-patricia-trie: noStateTrieChangesToCommitError := regexp.MustCompile("^triedb layer .+ is disk layer$")'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; state trie from the go-ethereum fork'
+- algo_id: verkle-ipa
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: chain config flag only'

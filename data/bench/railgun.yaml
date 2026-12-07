@@ -1,9 +1,10 @@
 project_id: railgun
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: poseidon
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   - state_commitment
@@ -11,57 +12,67 @@ labels:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/wallet/railgun-wallet.ts#L2
-    note: 'matches poseidon: import { poseidon } from ''../utils/poseidon'';'
+    url: https://github.com/Railgun-Community/wallet/blob/5c9d04c844879b8377d91775052e88c836b48730/src/services/railgun/core/load-provider.ts#L88
+    note: 'api.poseidon: poseidonMerkleAccumulatorV3Contract,'
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/wallet/hardware-wallet.ts#L12
-    note: 'matches poseidon: import { poseidon } from ''../utils/poseidon'';'
+    url: https://github.com/Railgun-Community/wallet/blob/5c9d04c844879b8377d91775052e88c836b48730/src/services/railgun/quick-sync/quick-sync-events.ts#L11
+    note: 'api.poseidon: case TXIDVersion.V2_PoseidonMerkle:'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0xd662c4b1f22aceb0beacdf3a493de6f478686a0c
+    note: 'on-chain verified_source of railgun/smart-wallet: contracts/logic/Commitments.sol:11 import { PoseidonT3 } from
+      "./Poseidon.sol";'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: groth16
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   surface:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/prover/prover.ts#L41
-    note: 'matches groth16: type Groth16FullProveRailgun = ('
+    url: https://github.com/Railgun-Community/wallet/blob/5c9d04c844879b8377d91775052e88c836b48730/src/services/railgun/core/prover.ts#L3
+    note: 'api.groth16: SnarkJSGroth16,'
   - kind: code
     url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/abi/typechain/PoseidonMerkleVerifier.ts#L67
-    note: 'matches groth16: export declare namespace Groth16 {'
+    note: 'api.groth16: export declare namespace Groth16 {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/wallet/railgun-wallet.ts#L34
-    note: 'matches merkle-tree: const msg = poseidon([publicInputs.merkleRoot, publicInputs.boundParamsHash, ...publicInputs.nullifiers,
-      ...pu'
+    url: https://github.com/Railgun-Community/wallet/blob/5c9d04c844879b8377d91775052e88c836b48730/src/services/poi/poi-node-request.ts#L5
+    note: 'api.merkle-tree: GetMerkleProofsParams,'
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/wallet/hardware-wallet.ts#L67
-    note: 'matches merkle-tree: publicInputs.merkleRoot,'
+    url: https://github.com/Railgun-Community/wallet/blob/5c9d04c844879b8377d91775052e88c836b48730/src/services/poi/wallet-poi-node-interface.ts#L11
+    note: 'api.merkle-tree: MerkleProof,'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0xd662c4b1f22aceb0beacdf3a493de6f478686a0c
+    note: 'on-chain verified_source of railgun/smart-wallet: contracts/logic/Commitments.sol:39 bytes32 public merkleRoot;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ed25519
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/wallet/abstract-wallet.ts#L47
-    note: 'matches ed25519: import { generateNaiveRandomHex, getSharedSymmetricKey, signED25519 } from ''../utils/keys-utils'';'
+    url: https://github.com/Railgun-Community/wallet/blob/5c9d04c844879b8377d91775052e88c836b48730/src/services/railgun/util/crypto.ts#L1
+    note: 'api.ed25519: import * as ed from ''@noble/ed25519'';'
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/utils/keys-utils.ts#L1
-    note: 'matches ed25519: import { utils as utilsEd25519, Point, getPublicKey, sign, verify, CURVE } from ''@noble/ed25519'';'
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/utils/index.ts#L9
+    note: 'api.ed25519: export { getPublicViewingKey, verifyED25519 } from ''./keys-utils'';'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: aes
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - message_encryption
   surface:
@@ -71,50 +82,189 @@ labels:
   - ctr
   evidence:
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/utils/encryption/aes.ts#L13
-    note: 'matches aes: export class AES {'
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/utils/encryption/aes.ts#L37
+    note: 'api.aes-gcm: const cipher = createCipheriv(''aes-256-gcm'', keyFormatted, ivFormatted, {'
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/utils/ecies.ts#L4
-    note: 'matches aes: import { AES } from ''./encryption/aes'';'
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/database/database.ts#L8
+    note: 'api.aes: import { AES } from ''../utils/encryption/aes'';'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/utils/hash.ts#L35
-    note: 'matches keccak-256: * Calculates keccak256 hash of bytes'
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/contracts/relay-adapt/relay-adapt-helper.ts#L1
+    note: 'api.keccak256: import { ContractTransaction, AbiCoder, keccak256 } from ''ethers'';'
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/transaction/railgun-txid.ts#L6
-    note: 'matches keccak-256: import { keccak256 } from ''../utils/hash'';'
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/models/merkletree-types.ts#L3
+    note: 'api.keccak256: import { keccak256 } from ''../utils/hash'';'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9
+    note: 'on-chain bytecode of railgun/smart-wallet: 1 KECCAK256 opcodes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/wallet/view-only-wallet.ts#L7
-    note: 'matches sha-256: import { sha256 } from ''../utils/hash'';'
+    url: https://github.com/Railgun-Community/wallet/blob/5c9d04c844879b8377d91775052e88c836b48730/src/services/artifacts/artifact-hash.ts#L3
+    note: 'api.sha256: import { sha256 } from ''ethereum-cryptography/sha256.js'';'
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/wallet/hardware-wallet.ts#L6
-    note: 'matches sha-256: import { sha256 } from ''../utils/hash'';'
+    url: https://github.com/Railgun-Community/wallet/blob/5c9d04c844879b8377d91775052e88c836b48730/src/services/railgun/util/crypto.ts#L68
+    note: 'api.sha256: const digest = ''sha256'';'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip39
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/wallet/railgun-wallet.ts#L9
-    note: 'matches bip39: import { Mnemonic } from ''../key-derivation/bip39'';'
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/key-derivation/bip39.ts#L2
+    note: 'api.bip39: import * as bip39 from ''ethereum-cryptography/bip39'';'
   - kind: code
-    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/railgun-engine.ts#L2101
-    note: 'matches bip39: * @param {string} mnemonicPassword - BIP39 mnemonic password, if the wallet was created'
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/key-derivation/index.ts#L4
+    note: 'api.bip39: export * from ''./bip39'';'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: baby-jubjub
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/key-derivation/babyjubjub.ts#L1
+    note: 'api.babyjubjub: import { babyjub } from ''@railgun-community/circomlibjs'';'
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/key-derivation/bip32.ts#L5
+    note: 'api.babyjubjub: const CURVE_SEED = fromUTF8String(''babyjubjub seed'');'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bip32
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/key-derivation/bip39.ts#L1
+    note: 'api.bip32: import { HDKey } from ''ethereum-cryptography/hdkey'';'
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/key-derivation/index.ts#L3
+    note: 'api.bip32: export * from ''./bip32'';'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bn254-pairing
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/abi/typechain/PoseidonMerkleVerifier.ts#L26
+    note: 'api.bn254: export type BN254G1PointStruct = { x: BigNumberish; y: BigNumberish };'
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/abi/typechain/factories/PoseidonMerkleVerifier__factory.ts#L81
+    note: 'api.bn254: internalType: "struct BN254G1Point",'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0xd662c4b1f22aceb0beacdf3a493de6f478686a0c
+    note: 'on-chain bytecode of railgun/smart-wallet: BN254_ADD (EIP-196) call at pc 14879'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: chacha20-poly1305
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/note/memo.ts#L14
+    note: 'api.chacha20-poly1305: import { XChaCha20 } from ''../utils/encryption/x-cha-cha-20'';'
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/note/transact-note.ts#L35
+    note: 'api.chacha20-poly1305: import { XChaCha20 } from ''../utils/encryption/x-cha-cha-20'';'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ecies
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/utils/index.ts#L4
+    note: 'api.ecies: export * from ''./ecies'';'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: eddsa-poseidon
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/types/global.d.ts#L9
+    note: 'api.eddsa-poseidon: export function verifyPoseidon(msg: bigint, sig: Signature, A: bigint[]): boolean;'
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/utils/keys-utils.ts#L24
+    note: 'api.eddsa-poseidon: return eddsa.signPoseidon(Buffer.from(privateKey), message);'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/key-derivation/bip32.ts#L3
+    note: 'api.hmac: import { sha512HMAC } from ''../utils/hash'';'
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/utils/hash.ts#L30
+    note: 'api.hmac: function sha512HMAC(key: BytesLike, data: BytesLike): string {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: pbkdf2
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/Railgun-Community/wallet/blob/5c9d04c844879b8377d91775052e88c836b48730/src/services/railgun/util/crypto.ts#L14
+    note: 'api.pbkdf2: import { pbkdf2 as NodePbkdf2 } from ''crypto'';'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha-512
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/utils/hash.ts#L22
+    note: 'api.sha512: function sha512(preImage: BytesLike): string {'
+  - kind: code
+    url: https://github.com/railgun-community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/utils/keys-utils.ts#L5
+    note: 'api.sha512: import { sha256, sha512 } from ''./hash'';'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

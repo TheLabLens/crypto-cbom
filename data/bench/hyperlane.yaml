@@ -1,9 +1,10 @@
 project_id: hyperlane
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
@@ -11,14 +12,19 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/deploy-sdk/src/hook/hook-writer.ts#L81
-    note: 'matches merkle-tree: * - MerkleTree hooks are immutable (no updates)'
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/rust/main/agents/relayer/src/lib.rs#L9
+    note: 'api.merkle-tree: mod merkle_tree;'
   - kind: code
-    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/sdk/src/deploy/contracts.ts#L6
-    note: 'matches merkle-tree: StaticMerkleRootMultisigIsmFactory__factory,'
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/rust/main/agents/relayer/src/merkle_tree/builder.rs#L8
+    note: 'api.merkle-tree: accumulator::{incremental::IncrementalMerkle, merkle::MerkleTreeError, merkle::Proof},'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0x7b4d881c122a5e61adcffb56a2e3ce9927d53455
+    note: 'on-chain verified_source of hyperlane/mailbox: Mailbox.sol:10437 contract MerkleTreeHook is AbstractPostDispatchHook,
+      MailboxClient, Indexed {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
@@ -26,14 +32,18 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/svm-sdk/src/index.ts#L64
-    note: 'matches keccak-256: // Offchain quote signing primitives (secp256k1 / keccak256). Shared by the'
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/rust/main/agents/relayer/src/message_activity.rs#L259
+    note: 'api.keccak256: Succeeded { bytes: usize, keccak256: H256 },'
   - kind: code
-    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/svm-sdk/src/fee/types.ts#L2
-    note: 'matches keccak-256: import { keccak_256 } from ''@noble/hashes/sha3'';'
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/rust/main/agents/relayer/src/msg/metadata/ccip_read/mod.rs#L799
+    note: 'api.keccak256: keccak256: ethers::utils::keccak256(metadata.as_ref()).into(),'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0xc005dc82818d67AF737725bD4bf75435d065D239
+    note: 'on-chain bytecode of hyperlane/mailbox: 2 KECCAK256 opcodes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
@@ -44,28 +54,33 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/sdk/src/providers/transactionFeeEstimators.ts#L1
-    note: 'matches ecdsa-secp256k1: import { encodeSecp256k1Pubkey } from ''@cosmjs/amino'';'
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/rust/main/chains/hyperlane-cosmos/src/libs/account.rs#L37
+    note: 'api.secp256k1: cometbft::PublicKey::from_raw_secp256k1(&pub_key.to_bytes()).ok_or_else(|| {'
   - kind: code
-    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/sdk/src/utils/cosmos.ts#L93
-    note: 'matches ecdsa-secp256k1: .array(z.enum([''secp256k1'', ''ethsecp256k1'', ''ed25519'', ''sr25519'', ''bn254'']))'
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/rust/main/chains/hyperlane-cosmos/src/libs/account/tests.rs#L64
+    note: 'api.secp256k1: let cometbft_key = cometbft::PublicKey::from_raw_secp256k1(&hex).unwrap();'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0x7b4d881c122a5e61adcffb56a2e3ce9927d53455
+    note: 'on-chain verified_source of hyperlane/mailbox: Mailbox.sol:6819 address signer = ecrecover(hash, v, r, s);'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/scraper-proxy/src/scraperdb/response-cache.ts#L202
-    note: 'matches sha-256: return createHash(''sha256'')'
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/rust/main/chains/hyperlane-cosmos/src/indexer.rs#L192
+    note: 'api.sha256: let digest = hex::decode(sha256::digest(tx.as_slice()))?;'
   - kind: code
-    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/svm-sdk/src/instructions/version.ts#L7
-    note: 'matches sha-256: * First 8 bytes of `sha256(b"hyperlane:get-program-version")`.'
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/rust/main/chains/hyperlane-cosmos/src/providers/rpc.rs#L261
+    note: 'api.sha256: let tendermint_hash = Hash::from_bytes(Algorithm::Sha256, hash.as_bytes())'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ed25519
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -73,8 +88,54 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/sdk/src/utils/cosmos.ts#L93
-    note: 'matches ed25519: .array(z.enum([''secp256k1'', ''ethsecp256k1'', ''ed25519'', ''sr25519'', ''bn254'']))'
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/rust/main/chains/hyperlane-cosmos/src/utils.rs#L52
+    note: 'api.ed25519: if pk.type_url != PublicKey::ED25519_TYPE_URL'
   - kind: code
-    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/svm-sdk/src/fork/impersonation.ts#L16
-    note: 'matches ed25519: * address is its deterministic ed25519 public key.'
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/rust/main/chains/hyperlane-radix/src/signer.rs#L2
+    note: 'api.ed25519: use scrypto::{crypto::Ed25519PrivateKey, types::ComponentAddress};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: bip32
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - offchain_service
+  evidence:
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/infra/src/funding/deterministic-keys.ts#L32
+    note: 'api.bip32: const seed = utils.HDNode.fromSeed(deployerKey.privateKey);'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bn254-pairing
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: key-type enum entry'
+- algo_id: ripemd-160
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: local test harness'
+- algo_id: sr25519
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: key-type enum entry'
+- algo_id: x25519
+  present: true
+  status: confirmed
+  usage:
+  - transport_security
+  surface:
+  - offchain_service
+  evidence:
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/rust/main/chains/hyperlane-aleo/src/provider/fallback.rs#L22
+    note: 'api.x25519: use crate::{EncryptedProvingRequest, HyperlaneAleoError, ProvingResponse, X25519PublicKey};'
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/rust/main/chains/hyperlane-aleo/src/types.rs#L378
+    note: 'api.x25519: pub struct X25519PublicKey {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

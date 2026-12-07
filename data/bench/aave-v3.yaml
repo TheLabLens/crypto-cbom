@@ -1,23 +1,28 @@
 project_id: aave-v3
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/aave/aave-v3-core/blob/782f51917056a53a2c228701058a6c3fb233684a/test-suites/helpers/utils/helpers.ts#L153
-    note: 'matches keccak-256: sigHash = utils.keccak256(utils.toUtf8Bytes(contractEvent));'
+    url: https://github.com/aave/aave-v3-core/blob/782f51917056a53a2c228701058a6c3fb233684a/contracts/dependencies/openzeppelin/upgradeability/AdminUpgradeabilityProxy.sol#L26
+    note: 'api.keccak256: assert(ADMIN_SLOT == bytes32(uint256(keccak256(''eip1967.proxy.admin'')) - 1));'
   - kind: code
-    url: https://github.com/aave/aave-v3-core/blob/782f51917056a53a2c228701058a6c3fb233684a/test-suites/helpers/utils/tokenization-events.ts#L568
-    note: 'matches keccak-256: const encodedSig = ethers.utils.keccak256(ethers.utils.toUtf8Bytes(eventSig.sig));'
+    url: https://github.com/aave/aave-v3-core/blob/782f51917056a53a2c228701058a6c3fb233684a/contracts/dependencies/openzeppelin/upgradeability/InitializableAdminUpgradeabilityProxy.sol#L28
+    note: 'api.keccak256: assert(ADMIN_SLOT == bytes32(uint256(keccak256(''eip1967.proxy.admin'')) - 1));'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2
+    note: 'on-chain bytecode of aave-v3/pool: 1 KECCAK256 opcodes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - authorization_signature
   surface:
@@ -27,145 +32,146 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/aave/aave-v3-core/blob/782f51917056a53a2c228701058a6c3fb233684a/contracts/protocol/tokenization/AToken.sol#L190
-    note: 'matches ecdsa-secp256k1: require(owner == ecrecover(digest, v, r, s), Errors.INVALID_SIGNATURE);'
+    note: 'api.secp256k1: require(owner == ecrecover(digest, v, r, s), Errors.INVALID_SIGNATURE);'
   - kind: code
     url: https://github.com/aave/aave-v3-core/blob/782f51917056a53a2c228701058a6c3fb233684a/contracts/protocol/tokenization/base/DebtTokenBase.sol#L65
-    note: 'matches ecdsa-secp256k1: require(delegator == ecrecover(digest, v, r, s), Errors.INVALID_SIGNATURE);'
+    note: 'api.secp256k1: require(delegator == ecrecover(digest, v, r, s), Errors.INVALID_SIGNATURE);'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: aes
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: aes-gcm
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: bcrypt-pbkdf
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: bip32
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: bip39
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: blake2s
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: bls12-381-pairing
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: chacha20
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: chacha20-poly1305
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: ecdh-p256
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: ecdsa-p384
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: ed25519
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: ethash
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: hmac-drbg
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: md5
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: poly1305
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: rsa
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: salsa20
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: scrypt
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: sha-1
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: sha3-256
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: x25519
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: xsalsa20-poly1305
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'

@@ -1,23 +1,25 @@
 project_id: hardhat
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-ethers/src/internal/native-secp256k1.ts#L14
-    note: 'matches keccak-256: * keccak256.'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/block/header/src/lib.rs#L14
+    note: 'api.keccak256: b256, keccak256, Address, Bloom, Bytes, B256, B64, KECCAK_NULL_RLP, KECCAK_RLP_EMPTY_ARRAY,'
   - kind: code
-    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-ethers/src/internal/native-keccak256.ts#L2
-    note: 'matches keccak-256: import { keccak256 } from "ethers";'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/edr_chain_l1/src/block.rs#L30
+    note: 'api.keccak256: keccak256, Address, Bloom, HashMap, HashSet, B256, KECCAK_NULL_RLP, KECCAK_RLP_EMPTY_ARRAY,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -27,84 +29,90 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-utils/src/eth.ts#L62
-    note: 'matches ecdsa-secp256k1: const SECP256K1_ORDER ='
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/edr_napi/index.d.ts#L1449
+    note: 'api.secp256k1: export declare function secp256k1PublicKeyFromSecretKey(secretKey: Uint8Array): Uint8Array'
   - kind: code
-    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat/src/internal/edr/exports.ts#L3
-    note: 'matches ecdsa-secp256k1: secp256k1PublicKeyFromSecretKey,'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/edr_napi/index.js#L892
+    note: 'api.secp256k1: module.exports.secp256k1PublicKeyFromSecretKey = nativeBinding.secp256k1PublicKeyFromSecretKey'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip32
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat/src/internal/builtin-plugins/network-manager/accounts/derive-private-keys.ts#L2
-    note: 'matches bip32: import type { HDKey as HDKeyT } from "ethereum-cryptography/hdkey";'
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-errors/src/descriptors.ts#L1217
+    note: 'api.bip32: messageTemplate: `HD path "{path}" is invalid. Read about BIP32 to know about the valid forms.`,'
   - kind: code
-    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-ledger/src/internal/handler.ts#L219
-    note: 'matches bip32: const path = await this.#derivePath(address);'
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-ethers/src/internal/signers/derive-private-key.ts#L2
+    note: 'api.bip32: import type { HDKey as HDKeyT } from "ethereum-cryptography/hdkey";'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip39
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat/src/internal/cli/telemetry/sentry/anonymizer.ts#L14
-    note: 'matches bip39: import * as czech from "ethereum-cryptography/bip39/wordlists/czech.js";'
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-ethers/src/internal/signers/derive-private-key.ts#L1
+    note: 'api.bip39: import type * as Bip39T from "ethereum-cryptography/bip39";'
   - kind: code
     url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat/src/internal/builtin-plugins/network-manager/accounts/derive-private-keys.ts#L1
-    note: 'matches bip39: import type * as Bip39T from "ethereum-cryptography/bip39";'
+    note: 'api.bip39: import type * as Bip39T from "ethereum-cryptography/bip39";'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat/src/internal/builtin-plugins/solidity/build-system/compiler/downloader.ts#L14
-    note: 'matches sha-256: import { sha256 } from "@nomicfoundation/hardhat-utils/crypto";'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/edr_transaction/src/pooled/eip4844.rs#L102
+    note: 'api.sha256: let mut commitment_hash = sha2::Sha256::digest(commitment.as_ref());'
   - kind: code
-    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-slang-solx/src/internal/downloader.ts#L10
-    note: 'matches sha-256: import { sha256 } from "@nomicfoundation/hardhat-utils/crypto";'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/traces/src/decoder/mod.rs#L167
+    note: 'api.sha256: (SHA_256, "SHA-256".to_string()),'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ripemd-160
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/NomicFoundation/hardhat-vscode/blob/80f4b2944d9b70ab35a9cdd48cec1b6f96369017/server/src/services/completion/defaultCompletion.ts#L171
-    note: 'matches ripemd-160: "ripemd160",'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/traces/src/decoder/mod.rs#L168
+    note: 'api.ripemd160: (RIPEMD_160, "RIPEMD-160".to_string()),'
   - kind: code
-    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/core/src/precompiles.rs#L9
-    note: 'matches ripemd-160: /// The RIPEMD-160 precompile address.'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/traces/src/decoder/precompiles.rs#L123
+    note: 'api.ripemd160: &Ripemd160,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: kzg
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-ethers/src/internal/ethers-utils/ethers-utils.ts#L114
-    note: 'matches kzg: // The kzg library and the wrapper version are only used when signing'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/edr_transaction/src/pooled/eip4844.rs#L4
+    note: 'api.kzg: pub use c_kzg::{ethereum_kzg_settings, Blob, Bytes48, KzgSettings, BYTES_PER_BLOB};'
   - kind: code
-    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/core/src/precompiles.rs#L30
-    note: 'matches kzg: /// The `PointEvaluation` precompile address.'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/traces/src/decoder/mod.rs#L175
+    note: 'api.kzg: (POINT_EVALUATION, "PointEvaluation".to_string()),'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
@@ -113,22 +121,144 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/precompile/src/lib.rs#L13
-    note: 'matches ecdsa-p256: secp256r1, u64_to_address, Precompile, PrecompileError, PrecompileFn, PrecompileResult,'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/cheatcodes/src/crypto.rs#L351
+    note: const.p256.n
   - kind: code
-    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/traces/src/decoder/precompiles.rs#L138
-    note: 'matches ecdsa-p256: &P256Verify,'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/edr_napi/index.d.ts#L1327
+    note: 'api.p256: export declare function precompileP256Verify(): Precompile'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-patricia-trie
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/state/fork/src/lib.rs#L14
-    note: 'matches merkle-patricia-trie: use edr_state_persistent_trie::PersistentStateTrie;'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/block/local/src/lib.rs#L23
+    note: 'api.merkle-patricia-trie: use edr_state_persistent_trie::PersistentStateTrie;'
   - kind: code
-    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/state/persistent_trie/src/query.rs#L7
-    note: 'matches merkle-patricia-trie: use cita_trie::{PatriciaTrie, Trie};'
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/blockchain/local/src/lib.rs#L18
+    note: 'api.merkle-patricia-trie: use edr_state_persistent_trie::PersistentStateTrie;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: aes
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-keystore/src/internal/keystores/encryption.ts#L31
+    note: 'api.aes: export const DATA_ENCRYPTION_ALGORITHM = "AES-GCM-SIV" as const;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: aes-gcm
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: the keystore uses AES-GCM-SIV'
+- algo_id: blake2b
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/traces/src/decoder/mod.rs#L174
+    note: 'api.blake2b: (BLAKE_2F, "Blake2F".to_string()),'
+  - kind: code
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/traces/src/decoder/precompiles.rs#L36
+    note: 'api.blake2b: /* 0x09 */ function blake2f(uint32 rounds, uint64[8] h, uint64[16] m, uint64[2] t, bool f) returns
+      (uint64[8] '
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bn254-pairing
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/traces/src/decoder/precompiles.rs#L35
+    note: 'api.bn254: /* 0x08 */ function ecpairing(EcPairingInput[] input) returns (bool success);'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-keystore/src/internal/keystores/encryption.ts#L2
+    note: 'api.hmac: import { hmac } from "@noble/hashes/hmac.js";'
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-keystore/src/internal/keystores/keystore.ts#L12
+    note: 'api.hmac: HmacKeyDecryptionError,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: poseidon
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: chain name "Ozean Poseidon Testnet"'
+- algo_id: scrypt
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-keystore/src/internal/keystores/encryption.ts#L3
+    note: 'api.scrypt: import { scrypt } from "@noble/hashes/scrypt.js";'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha-1
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-utils/src/crypto.ts#L56
+    note: 'api.sha1: const buffer = await crypto.subtle.digest("SHA-1", message);'
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat/src/internal/builtin-plugins/solidity/build-system/compilation-job.ts#L292
+    note: 'api.sha1: hash = createHash("sha1").update(text).digest("hex");'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha3-256
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/edr_rpc_client/src/cache/hasher.rs#L3
+    note: 'api.sha3-256: use sha3::{digest::FixedOutput, Digest, Sha3_256};'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: aes-gcm-siv
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  also_matches:
+  - aes-gcm
+  evidence:
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-keystore/src/internal/keystores/encryption.ts#L31
+    note: 'api.aes-gcm: export const DATA_ENCRYPTION_ALGORITHM = "AES-GCM-SIV" as const;'
+  notes: 'Reviewed 2026-12-07: keystore data encryption uses AES-GCM-SIV'

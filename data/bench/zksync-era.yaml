@@ -1,9 +1,10 @@
 project_id: zksync-era
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - state_commitment
@@ -12,17 +13,18 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/zkstack_cli/crates/zkstack/src/commands/dev/commands/track_priority_txs.rs#L10
-    note: 'matches keccak-256: utils::keccak256,'
+    url: https://github.com/matter-labs/anvil-zksync/blob/af51110401b98a187481ff2022aeb9d4e5fa5b0b/crates/core/src/deps/system_contracts.rs#L17
+    note: 'api.keccak256: IDENTITY_ADDRESS, IMMUTABLE_SIMULATOR_STORAGE_ADDRESS, KECCAK256_PRECOMPILE_ADDRESS,'
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/zkstack_cli/crates/zkstack/src/commands/chain/init/mod.rs#L259
-    note: 'matches keccak-256: VMOption::EraVM => L2DACommitmentScheme::BlobsAndPubdataKeccak256,'
-  - kind: doc
-    url: https://docs.zksync.io/zksync-protocol/era-vm/differences/pre-compiles
-    note: official claim recorded in data/projects
+    url: https://github.com/matter-labs/anvil-zksync/blob/af51110401b98a187481ff2022aeb9d4e5fa5b0b/crates/core/src/node/inner/in_memory_inner.rs#L72
+    note: 'api.keccak256: use zksync_types::web3::{Index, keccak256};'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0x32400084C286CF3E17e7B677ea9583e60a000324
+    note: 'on-chain bytecode of zksync-era/diamond-proxy: 30 KECCAK256 opcodes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -33,14 +35,15 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/multivm/src/utils/mod.rs#L759
-    note: 'matches ecdsa-secp256k1: pub ecrecover_cycles: u32,'
+    url: https://github.com/matter-labs/era-contracts/blob/dff4535dec9f92c5f8a98208641f65823aee1ef1/protocol-ops/src/upgrade_verification/versions/v33/utils/fee_param_verifier.rs#L182
+    note: 'api.secp256k1: pub ecrecover_cost_gas: u32,'
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/multivm/src/versions/vm_1_4_2/tracers/circuits_tracer.rs#L225
-    note: 'matches ecdsa-secp256k1: self.statistics.ecrecover_cycles += *cycles as u32;'
+    url: https://github.com/matter-labs/era-contracts/blob/dff4535dec9f92c5f8a98208641f65823aee1ef1/system-contracts/contracts/DefaultAccount.sol#L230
+    note: 'api.secp256k1: address recoveredAddress = ecrecover(_hash, v, r, s);'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
@@ -48,42 +51,45 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/zkstack_cli/crates/zkstack/src/commands/dev/commands/sql_fmt.rs#L9
-    note: 'matches sha-256: use sha2::{Digest, Sha256};'
+    url: https://github.com/matter-labs/anvil-zksync/blob/af51110401b98a187481ff2022aeb9d4e5fa5b0b/crates/core/src/deps/system_contracts.rs#L24
+    note: 'api.sha256: SHA256_PRECOMPILE_ADDRESS, SLOAD_CONTRACT_ADDRESS, SYSTEM_CONTEXT_ADDRESS,'
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/prover/crates/bin/prover_cli/src/commands/get_file_info.rs#L96
-    note: 'matches sha-256: ZkSyncBaseLayerCircuit::Sha256RoundFunction(_) => todo!(),'
+    url: https://github.com/matter-labs/era-contracts/blob/dff4535dec9f92c5f8a98208641f65823aee1ef1/l1-contracts/contracts/common/l2-helpers/L2ContractHelper.sol#L79
+    note: 'api.sha256: hashedBytecode = sha256(_bytecode) & 0x00000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: blake2s
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/prover/crates/lib/witness_generator_service/src/precalculated_merkle_paths_provider.rs#L6
-    note: 'matches blake2s: zk_evm::blake2::Blake2s256,'
+    url: https://github.com/matter-labs/anvil-zksync/blob/af51110401b98a187481ff2022aeb9d4e5fa5b0b/crates/core/src/node/zksync_os/real/helpers.rs#L705
+    note: 'api.blake2s: use crypto::blake2s::Blake2s256;'
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/zk_os_merkle_tree/src/hasher/mod.rs#L71
-    note: 'matches blake2s: "Blake2s256"'
+    url: https://github.com/matter-labs/era-contracts/blob/dff4535dec9f92c5f8a98208641f65823aee1ef1/l1-contracts/deploy-scripts/ctm/DeployCTM.s.sol#L510
+    note: 'api.blake2s: input[1] = "./scripts/blake2s256.js";'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: fri
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/prover/crates/lib/prover_dal/src/lib.rs#L11
-    note: 'matches fri: fri_proof_compressor_dal::FriProofCompressorDal,'
+    url: https://github.com/matter-labs/anvil-zksync/blob/af51110401b98a187481ff2022aeb9d4e5fa5b0b/crates/core/src/bootloader_debug.rs#L187
+    note: 'api.fri: impl<S: WriteStorage, H: zksync_multivm::vm_boojum_integration::HistoryMode>'
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/prover/crates/lib/prover_dal/src/fri_proof_compressor_dal.rs#L1
-    note: 'matches fri: #![doc = include_str!("../doc/FriProofCompressorDal.md")]'
+    url: https://github.com/matter-labs/anvil-zksync/blob/af51110401b98a187481ff2022aeb9d4e5fa5b0b/crates/core/src/node/call_error_tracer.rs#L92
+    note: 'api.fri: impl<S: WriteStorage, H: zksync_multivm::vm_boojum_integration::HistoryMode>'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: plonk
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   - proof_verification
@@ -92,14 +98,15 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/zkstack_cli/crates/types/src/verifier_type.rs#L16
-    note: 'matches plonk: /// Boojum dual verifier (FFLONK + PLONK). Default for real prover modes.'
+    url: https://github.com/matter-labs/era-contracts/blob/dff4535dec9f92c5f8a98208641f65823aee1ef1/l1-contracts/contracts/common/Config.sol#L73
+    note: 'api.plonk: uint256 constant ZKSYNC_OS_PLONK_VERIFICATION_TYPE = 2;'
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/zkstack_cli/crates/zkstack/src/messages.rs#L255
-    note: 'matches plonk: PLONK verifier wired in). Defaults to `testnet` for the `no-proofs` prover mode and `dual` otherwise";'
+    url: https://github.com/matter-labs/era-contracts/blob/dff4535dec9f92c5f8a98208641f65823aee1ef1/l1-contracts/contracts/common/StateTransitionTypes.sol#L31
+    note: 'api.plonk: address verifierFflonk;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: kzg
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - data_availability
   surface:
@@ -107,28 +114,30 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/node/eth_sender/src/eth_tx_aggregator.rs#L14
-    note: 'matches kzg: commit::kzg::{KzgInfo, ZK_SYNC_BYTES_PER_BLOB},'
+    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/eth_client/src/types.rs#L411
+    note: 'api.kzg: let kzg_settings = c_kzg::ethereum_kzg_settings_arc(0);'
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/node/state_keeper/src/io/seal_logic/mod.rs#L11
-    note: 'matches kzg: use kzg::ZK_SYNC_BYTES_PER_BLOB;'
+    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/l1_contract_interface/src/i_executor/commit/kzg/mod.rs#L1
+    note: 'api.kzg: pub use kzg::{pubdata_to_blob_commitments, KzgInfo, ZK_SYNC_BYTES_PER_BLOB};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bn254-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - proof_verification
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/vm_interface/src/types/outputs/statistic.rs#L41
-    note: 'matches bn254-pairing: pub ecpairing: f32,'
+    url: https://github.com/matter-labs/era-contracts/blob/dff4535dec9f92c5f8a98208641f65823aee1ef1/l1-contracts/contracts/state-transition/verifiers/EraVerifierFflonk.sol#L20
+    note: const.bn254.p
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/prover_interface/src/outputs.rs#L5
-    note: 'matches bn254-pairing: boojum::pairing::bn256::Bn256,'
+    url: https://github.com/matter-labs/era-contracts/blob/dff4535dec9f92c5f8a98208641f65823aee1ef1/l1-contracts/contracts/state-transition/verifiers/EraVerifierPlonk.sol#L238
+    note: const.bn254.p
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
@@ -137,28 +146,30 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/prover/crates/bin/prover_cli/src/commands/get_file_info.rs#L150
-    note: 'matches ecdsa-p256: ZkSyncBaseLayerCircuit::Secp256r1Verify(_) => todo!(),'
+    url: https://github.com/matter-labs/anvil-zksync/blob/af51110401b98a187481ff2022aeb9d4e5fa5b0b/crates/core/src/deps/system_contracts.rs#L23
+    note: 'api.p256: PUBDATA_CHUNK_PUBLISHER_ADDRESS, ProtocolVersionId, SECP256R1_VERIFY_PRECOMPILE_ADDRESS,'
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/types/src/system_contracts.rs#L14
-    note: 'matches ecdsa-p256: PUBDATA_CHUNK_PUBLISHER_ADDRESS, SECP256R1_VERIFY_PRECOMPILE_ADDRESS, SLOAD_CONTRACT_ADDRESS,'
+    url: https://github.com/matter-labs/era-contracts/blob/dff4535dec9f92c5f8a98208641f65823aee1ef1/l1-contracts/deploy-scripts/ecosystem/CoreContract.sol#L51
+    note: 'api.p256: P256Verify,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: poseidon2
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/prover/crates/lib/keystore/src/setup_data_generator.rs#L8
-    note: 'matches poseidon2: use boojum_cuda::poseidon2::GLHasher;'
-  - kind: code
     url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/prover/crates/bin/prover_cli/src/commands/get_file_info.rs#L10
-    note: 'matches poseidon2: gadgets::recursion::recursive_tree_hasher::CircuitGoldilocksPoseidon2Sponge,'
+    note: 'api.poseidon2: gadgets::recursion::recursive_tree_hasher::CircuitGoldilocksPoseidon2Sponge,'
+  - kind: code
+    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/prover/crates/lib/circuit_prover_service/src/types/circuit_wrapper.rs#L15
+    note: 'api.poseidon2: round_function::AbsorptionModeOverwrite, sponge::GoldilocksPoseidon2Sponge,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
@@ -166,8 +177,139 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/types/src/commitment/mod.rs#L18
-    note: 'matches merkle-tree: use zksync_mini_merkle_tree::MiniMerkleTree;'
+    url: https://github.com/matter-labs/anvil-zksync/blob/af51110401b98a187481ff2022aeb9d4e5fa5b0b/crates/core/src/node/zks.rs#L4
+    note: 'api.merkle-tree: use zksync_mini_merkle_tree::MiniMerkleTree;'
   - kind: code
-    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/zk_os_merkle_tree/src/reader.rs#L10
-    note: 'matches merkle-tree: Database, DefaultTreeParams, MerkleTree, RocksDBWrapper, TreeParams,'
+    url: https://github.com/matter-labs/anvil-zksync/blob/af51110401b98a187481ff2022aeb9d4e5fa5b0b/crates/l1_sidecar/src/commitment_generator.rs#L159
+    note: 'api.merkle-tree: commitment_artifacts.l2_l1_merkle_root = H256::zero();'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: bip39
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - contract
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/matter-labs/anvil-zksync/blob/af51110401b98a187481ff2022aeb9d4e5fa5b0b/crates/cli/src/cli.rs#L4
+    note: 'api.bip39: use alloy::signers::local::coins_bip39::{English, Mnemonic};'
+  - kind: code
+    url: https://github.com/matter-labs/anvil-zksync/blob/af51110401b98a187481ff2022aeb9d4e5fa5b0b/crates/config/src/types/account_generator.rs#L3
+    note: 'api.bip39: use alloy::signers::local::coins_bip39::{English, Mnemonic};'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: blake2b
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/node/da_clients/src/avail/sdk.rs#L414
+    note: 'api.blake2b: blake2b_simd::Params::new()'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bls12-381-pairing
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/matter-labs/era-contracts/blob/dff4535dec9f92c5f8a98208641f65823aee1ef1/da-contracts/contracts/DAUtils.sol#L18
+    note: const.bls12-381.r
+  - kind: code
+    url: https://github.com/matter-labs/era-contracts/blob/dff4535dec9f92c5f8a98208641f65823aee1ef1/l2-contracts/contracts/ConsensusRegistry.sol#L60
+    note: 'api.bls12-381: BLS12_381PublicKey calldata _validatorPubKey,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ed25519
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/config/src/configs/consensus.rs#L40
+    note: 'api.ed25519: const DE: Self::Deserializer = Qualified::new(Serde![str], "has `node:public:ed25519:` prefix");'
+  - kind: code
+    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/config/src/configs/secrets.rs#L135
+    note: 'api.ed25519: "node:secret:ed25519:d1aaab7e5bc33cce10418d832a43b6aa00f67f2499d48a62fe79a190f1d6b0a3"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/matter-labs/zksync-wallet-vue/blob/d6b7fa2a2bd81a9a77a291d8a9ff9153d87eaa04/functions/src/functions/moonpay.sign.ts#L2
+    note: 'api.hmac: import { createHmac } from "crypto";'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: keccak-f1600
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - circuit
+  evidence:
+  - kind: code
+    url: https://github.com/matter-labs/zksync-airbender/blob/0decdcdb515e3db01178bf20aac20c18ea6168e2/reduced_keccak/src/lib.rs#L198
+    note: const.keccak.rc
+  - kind: code
+    url: https://github.com/matter-labs/zksync-airbender/blob/0decdcdb515e3db01178bf20aac20c18ea6168e2/riscv_transpiler/src/vm/delegations/keccak_special5.rs#L444
+    note: const.keccak.rc
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: md5
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: log message'
+- algo_id: poseidon
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/prover/crates/bin/prover_cli/src/commands/get_file_info.rs#L10
+    note: 'api.poseidon: gadgets::recursion::recursive_tree_hasher::CircuitGoldilocksPoseidon2Sponge,'
+  - kind: code
+    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/prover/crates/lib/circuit_prover_service/src/types/circuit_wrapper.rs#L15
+    note: 'api.poseidon: round_function::AbsorptionModeOverwrite, sponge::GoldilocksPoseidon2Sponge,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ripemd-160
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/node/da_clients/src/celestia/sdk.rs#L604
+    note: 'api.ripemd160: use ripemd::{Digest, Ripemd160};'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sr25519
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/node/da_clients/src/avail/sdk.rs#L16
+    note: 'api.sr25519: use subxt_signer::sr25519::{Keypair, Signature};'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

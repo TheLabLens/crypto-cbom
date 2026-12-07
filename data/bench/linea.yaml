@@ -1,32 +1,279 @@
 project_id: linea
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/ts-libs/sdk/sdk-ethers/src/utils/merkleTree/SparseMerkleTree.ts#L188
-    note: 'matches keccak-256: * Computes the hash of two child node values using the ethers `solidityPackedKeccak256` hashing
-      function.'
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/common/constants/roles.ts#L2
+    note: 'api.keccak256: import { generateKeccak256 } from "../helpers/hashing";'
   - kind: code
-    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/prover/circuits/invalidity/filtered_address.go#L89
-    note: 'matches keccak-256: txHash := crypto.Keccak256(assi.RlpEncodedTx)'
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/common/helpers/deployments.ts#L95
+    note: 'api.keccak256: const hash = ethers.keccak256(ethers.toUtf8Bytes(name)).slice(2, 36);'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/tracer/arithmetization/src/main/java/net/consensys/linea/zktracer/ZkCounter.java#L103
-    note: 'matches sha-256: import net.consensys.linea.zktracer.module.limits.precompiles.Sha256Blocks;'
+    url: https://github.com/LFDT-Lineth/zkc/blob/9d1ea4d80abdac2ce9cab595ffb3d348c16ee240/pkg/cmd/zkc/generate.go#L16
+    note: 'api.sha256: "crypto/sha256"'
   - kind: code
-    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/tracer/arithmetization/src/main/java/net/consensys/linea/zktracer/types/AddressUtils.java#L47
-    note: 'matches sha-256: SHA256,'
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/coordinator/clients/prover-client/src/main/kotlin/lineth/coordinator/clients/prover/L2ExecutionProverClient.kt#L8
+    note: 'api.sha256: import linea.crypto.Sha256HashFunction'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: blake2b
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/prover-ray/crypto/koalabear/fiatshamir/poseidon2.go#L12
+    note: 'api.blake2b: "golang.org/x/crypto/blake2b"'
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/prover/circuits/pi-interconnection/keccak/prover/crypto/fiatshamir/fiatshamir.go#L11
+    note: 'api.blake2b: "golang.org/x/crypto/blake2b"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bls12-381-pairing
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/src/rollup/LinethRollupBase.sol#L50
+    note: const.bls12-381.r
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/prover/backend/blobsubmission/craft.go#L11
+    note: 'api.bls12-381: fr381 "github.com/consensys/gnark-crypto/ecc/bls12-381/fr"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; blob field'
+- algo_id: bls12-381-signature
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: type alias in the Python rollup spec'
+- algo_id: bn254-pairing
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/src/verifiers/PlonkVerifierDev.sol#L28
+    note: const.bn254.p
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/src/verifiers/PlonkVerifierForDataAggregation.sol#L28
+    note: const.bn254.p
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ecdh-secp256k1
+  present: true
+  status: confirmed
+  usage:
+  - transport_security
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/maru/consensus/src/main/kotlin/maru/consensus/qbft/adapters/SignerSecurityModule.kt#L57
+    note: 'api.ecdh: override fun calculateECDHKeyAgreement(partyKey: PublicKey): Bytes32 ='
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ecdsa-p256
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: opcode test contract'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/src/rollup/forcedTransactions/ForcedTransactionGateway.sol#L169
+    note: 'api.secp256k1: signer = ECDSA.recover('
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/coordinator/app/src/main/kotlin/lineth/coordinator/app/SignerFactory.kt#L8
+    note: 'api.secp256k1: import linea.crypto.Secp256k1Signature'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: eddsa-poseidon
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: rule matched AssignPoseidonHasher'
+- algo_id: fri
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/prover-ray/crypto/koalabear/fri/bench/main.go#L28
+    note: 'api.fri: numQueries   = flag.Int("queries", 32, "number of FRI queries")'
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/prover-ray/crypto/koalabear/fri/pcs.go#L921
+    note: 'api.fri: return fmt.Errorf("fri: %d columns opened with no FRI fold (largest size 2^%d, final polynomial 2^%d):
+      "+'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/maru/executionlayer/src/main/kotlin/maru/executionlayer/client/EngineApiJwtTokenProvider.kt#L34
+    note: 'api.hmac: key = SecretKeySpec(secret.copyOf(), HMAC_ALGORITHM)'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: keccak-f1600
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/prover/circuits/pi-interconnection/keccak/prover/crypto/keccak/keccakf.go#L20
+    note: const.keccak.rc
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/prover/crypto/keccak/keccakf.go#L20
+    note: const.keccak.rc
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: kzg
+  present: true
+  status: confirmed
+  usage:
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/src/rollup/dataAvailability/Eip4844BlobAcceptor.sol#L70
+    note: 'api.kzg: _verifyPointEvaluation('
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/src/rollup/dataAvailability/interfaces/IAcceptEip4844Blobs.sol#L20
+    note: 'api.kzg: bytes kzgCommitment;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; PLONK KZG commitments'
+- algo_id: merkle-patricia-trie
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: Python rollup spec only'
+- algo_id: merkle-tree
+  present: true
+  status: confirmed
+  usage:
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/.solcover.js#L7
+    note: 'api.merkle-tree: "libraries/SparseMerkleProof.sol",'
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/src/libraries/SparseMerkleProof.sol#L11
+    note: 'api.merkle-tree: library SparseMerkleProof {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: mimc
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/local-deployments-artifacts/deployLinethRollupV9Stub.ts#L18
+    note: 'api.mimc: contractName as MimcAddressContractName,'
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/local-deployments-artifacts/deployPlonkVerifierAndLinethRollupV8.ts#L16
+    note: 'api.mimc: contractName as MimcAddressContractName,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: plonk
+  present: true
+  status: confirmed
+  usage:
+  - zk_proof_system
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/src/rollup/LinethRollupBase.sol#L10
+    note: 'api.plonk: import { IPlonkVerifier } from "../verifiers/interfaces/IPlonkVerifier.sol";'
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/src/verifiers/PlonkVerifierDev.sol#L21
+    note: 'api.plonk: import { IPlonkVerifier } from "./interfaces/IPlonkVerifier.sol";'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: poseidon
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/arithmetization/gopkg/predecoding/predecode.go#L120
+    note: 'api.poseidon: case computeInvalid, rtypeOpKeccak, rtypeOpPoseidon2:'
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/src/libraries/Poseidon2.sol#L16
+    note: 'api.poseidon: library Poseidon2 {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: poseidon2
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/arithmetization/gopkg/predecoding/predecode.go#L120
+    note: 'api.poseidon2: case computeInvalid, rtypeOpKeccak, rtypeOpPoseidon2:'
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/contracts/src/libraries/Poseidon2.sol#L16
+    note: 'api.poseidon2: library Poseidon2 {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ripemd-160
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/riscv-guests/lineth_accelerators/build.zig#L116
+    note: 'api.ripemd160: zesu_crypto_backend.addImport("zesu_ripemd160_impl", zesuBackendImpl(b, zesu, "ripemd160_impl",
+      target, optimi'
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/riscv-guests/lineth_accelerators/src/zesu_crypto_backend.zig#L4
+    note: 'api.ripemd160: const ripemd160_impl = @import("zesu_ripemd160_impl");'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

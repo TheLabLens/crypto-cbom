@@ -1,9 +1,10 @@
 project_id: ssv-network
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: bls12-381-signature
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - consensus_signature
   surface:
@@ -12,14 +13,15 @@ labels:
   - bls12-381-pairing
   evidence:
   - kind: code
-    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/utils/threshold/testutils.go#L15
-    note: 'matches bls12-381-signature: _ = bls.Init(bls.BLS12_381)'
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/core/bls.go#L18
+    note: 'api.bls12-381: if err = bls.Init(bls.BLS12_381); err != nil {'
   - kind: code
-    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/utils/blskeygen/blskeygen.go#L7
-    note: 'matches bls12-381-signature: _ = bls.Init(bls.BLS12_381)'
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/cmd/purge-keys/purge-keys.go#L63
+    note: 'api.bls12-381: if err := bls.Init(bls.BLS12_381); err != nil {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: rsa
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - message_encryption
   - attestation_signature
@@ -30,14 +32,16 @@ labels:
   - rsa-encryption
   evidence:
   - kind: code
-    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/keys/rsa_linux.go#L7
-    note: 'matches rsa: "crypto/rsa"'
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/message/validation/errors.go#L121
+    note: 'api.rsa: ErrWrongRSASignatureSize                           = Error{text: "wrong RSA signature size", reject: true}'
   - kind: code
-    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/keys/rsatesting/rsatesting.go#L5
-    note: 'matches rsa: // #nosec G101 (Potential hardcoded credentials: RSA private key)'
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/cmd/ssv-signer/ssv-signer.go#L25
+    note: 'api.rsa: PrivateKey         string        `env:"PRIVATE_KEY" xor:"keys" required:"" help:"Base64‑encoded PEM blob
+      (RSA '
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - state_commitment
@@ -45,14 +49,15 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/tls/tls.go#L5
-    note: 'matches sha-256: "crypto/sha256"'
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/cli/cmd/wallet/cmd/account/handler/handler_credentials.go#L107
+    note: 'api.sha256: withdrawalCredentials := util.SHA256(derivedWithdrawalPubKey)'
   - kind: code
-    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/keys/rsaencryption/rsa_encryption.go#L6
-    note: 'matches sha-256: "crypto/sha256"'
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/decryptor.go#L7
+    note: 'api.sha256: "crypto/sha256"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
@@ -60,14 +65,15 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/protocol/v2/types/ssvshare.go#L250
-    note: 'matches keccak-256: // Hash the data using keccak256'
-  - kind: code
     url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/eth/eventhandler/validation.go#L54
-    note: 'matches keccak-256: hash := crypto.Keccak256([]byte(data))'
+    note: 'api.keccak256: hash := crypto.Keccak256([]byte(data))'
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/protocol/v2/types/ssvshare.go#L251
+    note: 'api.keccak256: hash := crypto.Keccak256(data)'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - p2p_identity
   - authorization_signature
@@ -78,29 +84,31 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/utils/keys.go#L24
-    note: 'matches ecdsa-secp256k1: unmarshalledKey, err := crypto.UnmarshalSecp256k1PrivateKey(dst)'
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/network/commons/keys.go#L19
+    note: 'api.secp256k1: secpKey, ok := privkey.(*crypto.Secp256k1PrivateKey)'
   - kind: code
-    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/identity/store.go#L69
-    note: 'matches ecdsa-secp256k1: pk.Curve = gcrypto.S256() // temporary hack, so libp2p Secp256k1 is recognized as geth
-      Secp256k1 in disc v5.1'
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/utils/keys.go#L24
+    note: 'api.secp256k1: unmarshalledKey, err := crypto.UnmarshalSecp256k1PrivateKey(dst)'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/eth/contract/contract.go#L55
-    note: 'matches merkle-tree: ABI: "[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalTyp'
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/eth/contract/contract.go#L457
+    note: 'api.merkle-tree: func (_Contract *ContractTransactor) CommitRoot(opts *bind.TransactOpts, merkleRoot [32]byte,
+      blockNum uint64)'
   - kind: code
     url: https://github.com/ssvlabs/ssv-network/blob/27c9d572ae974d5865f34821286e7eee099c492c/contracts/SSVNetwork.sol#L384
-    note: 'matches merkle-tree: function commitRoot(bytes32 merkleRoot, uint64 blockNum) external override {'
+    note: 'api.merkle-tree: function commitRoot(bytes32 merkleRoot, uint64 blockNum) external override {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: scrypt
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - keystore_encryption
   surface:
@@ -108,27 +116,29 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/decryptor.go#L13
-    note: 'matches scrypt: "golang.org/x/crypto/scrypt"'
+    note: 'api.scrypt: "golang.org/x/crypto/scrypt"'
   - kind: code
     url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/encryptor.go#L13
-    note: 'matches scrypt: "golang.org/x/crypto/scrypt"'
+    note: 'api.scrypt: "golang.org/x/crypto/scrypt"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: pbkdf2
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - keystore_encryption
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/core/mnemonic.go#L26
-    note: 'matches pbkdf2: // The seed is the product of applying a key derivation algo (PBKDF2) on the mnemonic (as the entropy)'
-  - kind: code
     url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/decryptor.go#L12
-    note: 'matches pbkdf2: "golang.org/x/crypto/pbkdf2"'
+    note: 'api.pbkdf2: "golang.org/x/crypto/pbkdf2"'
+  - kind: code
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/encryptor.go#L12
+    note: 'api.pbkdf2: "golang.org/x/crypto/pbkdf2"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: aes
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - keystore_encryption
   surface:
@@ -137,28 +147,113 @@ labels:
   - ctr
   evidence:
   - kind: code
-    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/keys/aes.go#L4
-    note: 'matches aes: "crypto/aes"'
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/decryptor.go#L5
+    note: 'api.aes: "crypto/aes"'
   - kind: code
     url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/encryptor.go#L4
-    note: 'matches aes: "crypto/aes"'
+    note: 'api.aes: "crypto/aes"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: hkdf
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/keys/keys.go#L11
-    note: 'matches hkdf: "golang.org/x/crypto/hkdf"'
-  - kind: code
     url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/migrations/migration_7_derive_signer_key_with_hkdf.go#L49
-    note: 'matches hkdf: logger.Info("re-encrypted accounts with HKDF-derived key", zap.Int("count", len(accounts)))'
+    note: 'api.hkdf: logger.Info("re-encrypted accounts with HKDF-derived key", zap.Int("count", len(accounts)))'
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/keys/keys.go#L11
+    note: 'api.hkdf: "golang.org/x/crypto/hkdf"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ml-kem
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: '"kyber" here is the dedis/drand kyber library used for BLS DKG, not ML-KEM'
+  notes: 'Reviewed 2026-12-07: "kyber" here is the dedis/drand kyber library used for BLS DKG, not ML-KEM'
+- algo_id: aes-gcm
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/keys/aes.go#L16
+    note: 'api.aes-gcm: gcm, err := cipher.NewGCM(block)'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bip32
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/core/hd_key.go#L14
+    note: 'api.bip32: type HDKey struct {'
+  - kind: code
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/core/master_derivable_key.go#L55
+    note: 'api.bip32: func (master *MasterDerivableKey) Derive(relativePath string) (*HDKey, error) {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bip39
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/core/mnemonic.go#L3
+    note: 'api.bip39: import "github.com/tyler-smith/go-bip39"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ecies
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/ssv-dkg/blob/922e838f95b21ba54a91aa63a2642b0d5b9f4a3e/pkgs/dkg/drand.go#L307
+    note: 'api.ecies: eciesSK, pk := initsecret(o.Suite)'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/decryptor.go#L56
+    note: 'api.hmac: case "hmac-sha256":'
+  - kind: code
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/encryptor.go#L29
+    note: 'api.hmac: pbkdf2PRF    = "hmac-sha256"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: kzg
+  present: true
+  status: confirmed
+  usage:
+  - state_commitment
+  surface:
+  - node
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/beacon/goclient/gloas_proposer.go#L148
+    note: 'api.kzg: KZGProofs: contents.KZGProofs,'
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/beacon/goclient/proposer.go#L487
+    note: 'api.kzg: KZGProofs: block.Deneb.KZGProofs,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

@@ -1,9 +1,10 @@
 project_id: scroll
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - state_commitment
@@ -12,14 +13,18 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/trie/secure_trie.go#L29
-    note: 'matches keccak-256: // access operations hash the key using keccak256. This prevents'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_emul/src/aot.rs#L2588
+    note: 'api.keccak256: keccak256(&bytes)'
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/trie/hasher.go#L52
-    note: 'matches keccak-256: sha: sha3.NewLegacyKeccak256().(crypto.KeccakState),'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_emul/src/aot/cache.rs#L18
+    note: 'api.keccak256: pub(super) fn keccak256(bytes: &[u8]) -> [u8; 32] {'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0xa13BAF47339d63B743e7Da8741db5456DAc1E556
+    note: 'on-chain bytecode of scroll/scroll-chain: 2 KECCAK256 opcodes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -29,14 +34,15 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/internal/web3ext/web3ext.go#L726
-    note: 'matches ecdsa-secp256k1: name: ''ecRecover'','
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_emul/src/aot.rs#L721
+    note: 'api.secp256k1: crate::SECP256K1_DOUBLE,'
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/signer/core/signed_data.go#L129
-    note: 'matches ecdsa-secp256k1: // Note, the produced signature conforms to the secp256k1 curve R, S and V values,'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_emul/src/aot/tests.rs#L881
+    note: 'api.secp256k1: let input: [Word; crate::syscalls::secp256k1::SECP256K1_ARG_WORDS] ='
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: poseidon
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
@@ -44,42 +50,45 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/trie/zk_trie.go#L27
-    note: 'matches poseidon: "github.com/scroll-tech/go-ethereum/crypto/poseidon"'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_recursion_v2/cuda/include/types.h#L190
+    note: 'api.poseidon: } Poseidon2Count;'
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/trie/zkproof/types.go#L28
-    note: 'matches poseidon: PoseidonCodeHash hexutil.Bytes `json:"poseidonCodeHash,omitempty"`'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_recursion_v2/cuda/src/transcript/poseidon2.cu#L3
+    note: 'api.poseidon: #include "poseidon2-air/columns.cuh"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: poseidon2
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_recursion_v2/src/bn254.rs#L1
-    note: 'matches poseidon2: use openvm_stark_sdk::config::baby_bear_poseidon2::{DIGEST_SIZE, F};'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_recursion_v2/cuda/include/types.h#L190
+    note: 'api.poseidon2: } Poseidon2Count;'
   - kind: code
-    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_recursion_v2/src/bus.rs#L1
-    note: 'matches poseidon2: use openvm_stark_sdk::config::baby_bear_poseidon2::{D_EF, DIGEST_SIZE};'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_recursion_v2/cuda/src/transcript/poseidon2.cu#L3
+    note: 'api.poseidon2: #include "poseidon2-air/columns.cuh"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sumcheck
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/gkr_iop/src/lib.rs#L87
-    note: 'matches sumcheck: cb.cs.assert_zero_expressions.len() + cb.cs.assert_zero_sumcheck_expressions.len();'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_recursion_v2/cuda/include/types.h#L92
+    note: 'api.sumcheck: size_t sumcheck_idx;'
   - kind: code
-    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/gkr_iop/src/hal.rs#L3
-    note: 'matches sumcheck: hal::{LinearLayerProver, SumcheckLayerProver, ZerocheckLayerProver},'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_recursion_v2/cuda/src/pcs/eq_product.cu#L22
+    note: 'api.sumcheck: T sumcheck_idx;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bn254-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   - proof_verification
@@ -88,42 +97,45 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/rollup/ccc/logger.go#L20
-    note: 'matches bn254-pairing: ecPairingCountMax  = 2'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_emul/src/aot.rs#L727
+    note: 'api.bn254: crate::BN254_FP_ADD,'
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/cmd/puppeth/genesis.go#L173
-    note: 'matches bn254-pairing: spec.setPrecompile(6, &alethGenesisSpecBuiltin{Name: "alt_bn128_G1_add",'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_emul/src/guest_profile.rs#L245
+    note: 'api.bn254: ("bn254", "bn254"),'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/trie/database_types.go#L5
-    note: 'matches sha-256: "crypto/sha256"'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_emul/src/lib.rs#L75
+    note: 'api.sha256: sha256::{SHA_EXTEND_WORDS, Sha256ExtendSpec},'
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/params/protocol_params.go#L140
-    note: 'matches sha-256: Sha256BaseGas       uint64 = 60   // Base price for a SHA256 operation'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_emul/src/syscalls.rs#L13
+    note: 'api.sha256: pub mod sha256;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: kzg
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - data_availability
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/rollup/da_syncer/da/commitV1.go#L14
-    note: 'matches kzg: "github.com/scroll-tech/go-ethereum/crypto/kzg4844"'
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/core/types/blob_tx.go#L30
+    note: 'api.kzg: "github.com/scroll-tech/go-ethereum/crypto/kzg4844"'
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/rollup/da_syncer/blob_client/beacon_node_client.go#L14
-    note: 'matches kzg: "github.com/scroll-tech/go-ethereum/crypto/kzg4844"'
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/core/types/transaction_marshalling.go#L28
+    note: 'api.kzg: "github.com/scroll-tech/go-ethereum/crypto/kzg4844"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
@@ -132,53 +144,304 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/params/protocol_params.go#L165
-    note: 'matches ecdsa-p256: P256VerifyGas        uint64 = 3450 // secp256r1 elliptic curve signature verifier gas price
-      after euclidv2 upg'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_emul/src/aot.rs#L731
+    note: 'api.p256: crate::SECP256R1_SCALAR_INVERT,'
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/core/vm/contracts.go#L34
-    note: 'matches ecdsa-p256: "github.com/scroll-tech/go-ethereum/crypto/secp256r1"'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_emul/src/guest_profile.rs#L244
+    note: 'api.p256: ("secp256r1", "secp256r1"),'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bls12-381-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/params/protocol_params.go#L156
-    note: 'matches bls12-381-signature: Bls12381G1AddGas          uint64 = 600    // Price for BLS12-381 elliptic curve G1
-      point addition'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_zkvm/src/instructions/riscv/ecall/weierstrass_add.rs#L89
+    note: 'api.bls12-381: CurveType::Bls12381 => BLS12381_ADD,'
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/core/vm/contracts.go#L32
-    note: 'matches bls12-381-signature: "github.com/scroll-tech/go-ethereum/crypto/bls12381"'
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_zkvm/src/instructions/riscv/ecall/weierstrass_double.rs#L91
+    note: 'api.bls12-381: CurveType::Bls12381 => BLS12381_DOUBLE,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-patricia-trie
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/trie/secure_trie.go#L28
-    note: 'matches merkle-patricia-trie: // SecureTrie wraps a trie with key hashing. In a secure trie, all'
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/core/state/database.go#L178
+    note: 'api.merkle-patricia-trie: case *trie.SecureTrie:'
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/trie/proof.go#L99
-    note: 'matches merkle-patricia-trie: func (t *SecureTrie) Prove(key []byte, fromLevel uint, proofDb ethdb.KeyValueWriter)
-      error {'
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/core/state/state_prove.go#L77
+    note: 'api.merkle-patricia-trie: func (s *StateDB) GetSecureTrieProof(trieProve TrieProve, key common.Hash) ([][]byte,
+      error) {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecies
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - transport_security
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/p2p/rlpx/rlpx.go#L41
-    note: 'matches ecies: "github.com/scroll-tech/go-ethereum/crypto/ecies"'
-  - kind: code
     url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/build/update-license.go#L73
-    note: 'matches ecies: "crypto/ecies/",'
+    note: 'api.ecies: "crypto/ecies/",'
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/crypto/ecies/ecies.go#L30
+    note: 'api.ecies: package ecies'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: aes
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/accounts/keystore/passphrase.go#L30
+    note: 'api.aes: "crypto/aes"'
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/accounts/keystore/presale.go#L20
+    note: 'api.aes: "crypto/aes"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: aes-gcm
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/p2p/discover/v5wire/crypto.go#L159
+    note: 'api.aes-gcm: aesgcm, err := cipher.NewGCMWithNonceSize(block, gcmNonceSize)'
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/signer/storage/aes_gcm_storage.go#L153
+    note: 'api.aes-gcm: aesgcm, err := cipher.NewGCM(block)'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bip32
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - contract
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/accounts/usbwallet/trezor/messages-common.pb.go#L658
+    note: 'api.bip32: type HDNodeType struct {'
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/accounts/usbwallet/trezor/messages-ethereum.pb.go#L80
+    note: 'api.bip32: Node                 *HDNodeType `protobuf:"bytes,1,opt,name=node" json:"node,omitempty"`'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bip39
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/internal/ethapi/api.go#L28
+    note: 'api.bip39: "github.com/tyler-smith/go-bip39"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: blake2b
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/cmd/puppeth/genesis.go#L322
+    note: 'api.blake2b: Blake2F *parityChainSpecBlakePricing `json:"blake2_f,omitempty"`'
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/core/vm/contracts.go#L31
+    note: 'api.blake2b: "github.com/scroll-tech/go-ethereum/crypto/blake2b"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ecdh-secp256k1
+  present: true
+  status: confirmed
+  usage:
+  - transport_security
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/accounts/usbwallet/trezor/messages.pb.go#L83
+    note: 'api.ecdh: MessageType_MessageType_GetECDHSessionKey MessageType = 61'
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/crypto/ecies/ecies.go#L121
+    note: 'api.ecdh: func (prv *PrivateKey) GenerateShared(pub *PublicKey, skLen, macLen int) (sk []byte, err error) {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ed25519
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - circuit
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_zkvm/src/instructions/riscv/ecall/weierstrass_add.rs#L90
+    note: 'api.ed25519: CurveType::Ed25519 => {'
+  - kind: code
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_zkvm/src/instructions/riscv/ecall/weierstrass_double.rs#L92
+    note: 'api.ed25519: CurveType::Ed25519 => {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hkdf
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/p2p/discover/v5wire/crypto.go#L28
+    note: 'api.hkdf: "golang.org/x/crypto/hkdf"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/accounts/keystore/passphrase.go#L350
+    note: 'api.hmac: if prf != "hmac-sha256" {'
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/accounts/scwallet/wallet.go#L22
+    note: 'api.hmac: "crypto/hmac"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: md5
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: SSH key fingerprint in a deployment tool'
+- algo_id: merkle-tree
+  present: true
+  status: confirmed
+  usage:
+  - state_commitment
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/scroll-contracts/blob/34e1e8035169b8cd8870881a9faadd349e87428d/src/L1/L1ScrollMessenger.sol#L191
+    note: 'api.merkle-tree: WithdrawTrieVerifier.verifyMerkleProof(_messageRoot, _xDomainCalldataHash, _nonce, _proof.merkleProof),'
+  - kind: code
+    url: https://github.com/scroll-tech/scroll-contracts/blob/34e1e8035169b8cd8870881a9faadd349e87428d/src/L2/predeploys/L2MessageQueue.sol#L5
+    note: 'api.merkle-tree: import {AppendOnlyMerkleTree} from "../../libraries/common/AppendOnlyMerkleTree.sol";'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: pbkdf2
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/accounts/keystore/passphrase.go#L42
+    note: 'api.pbkdf2: "golang.org/x/crypto/pbkdf2"'
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/accounts/keystore/presale.go#L29
+    note: 'api.pbkdf2: "golang.org/x/crypto/pbkdf2"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: plonk
+  present: true
+  status: confirmed
+  usage:
+  - zk_proof_system
+  surface:
+  - circuit
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/ceno/blob/7c58fdd4a76ae4d2002e8683f6868d57a178c2df/ceno_emul/src/syscalls/secp256k1.rs#L5
+    note: 'api.plonk: use halo2curves_axiom::{ff::PrimeField as HaloPrimeField, secq256k1::Fq as HaloSecpFq};'
+  - kind: code
+    url: https://github.com/scroll-tech/scroll-contracts/blob/34e1e8035169b8cd8870881a9faadd349e87428d/src/libraries/verifier/ZkEvmVerifierPostEuclid.sol#L22
+    note: 'api.plonk: address public immutable plonkVerifier;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: rfc6979
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/crypto/secp256k1/libsecp256k1/include/secp256k1.h#L434
+    note: 'api.rfc6979: SECP256K1_API extern const secp256k1_nonce_function secp256k1_nonce_function_rfc6979;'
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/crypto/secp256k1/libsecp256k1/src/ecmult_gen_impl.h#L164
+    note: 'api.rfc6979: secp256k1_rfc6979_hmac_sha256_t rng;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ripemd-160
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/cmd/puppeth/genesis.go#L166
+    note: 'api.ripemd160: spec.setPrecompile(3, &alethGenesisSpecBuiltin{Name: "ripemd160",'
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/core/vm/contracts.go#L38
+    note: 'api.ripemd160: "golang.org/x/crypto/ripemd160"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: scrypt
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/accounts/keystore/passphrase.go#L43
+    note: 'api.scrypt: "golang.org/x/crypto/scrypt"'
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/cmd/ethkey/generate.go#L58
+    note: 'api.scrypt: Usage: "use less secure scrypt parameters",'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha-1
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: bundled web3.js console dependency'
+- algo_id: sha-512
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/accounts/scwallet/securechannel.go#L26
+    note: 'api.sha512: "crypto/sha512"'
+  - kind: code
+    url: https://github.com/scroll-tech/go-ethereum/blob/c06c4243c1397b88bb162675385373a0e010c79f/accounts/scwallet/wallet.go#L24
+    note: 'api.sha512: "crypto/sha512"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

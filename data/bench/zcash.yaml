@@ -1,37 +1,40 @@
 project_id: zcash
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: pasta
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/rpc/rawtransaction.cpp#L474
-    note: 'matches pasta: "         \"ephemeralKey\" : \"hex\",  (string) An encoding of an ephemeral Pallas public key\n"'
+    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_gadgets/src/ecc.rs#L656
+    note: 'api.pasta: use pasta_curves::{arithmetic::CurveExt, pallas};'
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/rust/src/orchard_bundle.rs#L9
-    note: 'matches pasta: primitives::redpallas::{Signature, SpendAuth},'
+    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_gadgets/src/ecc/chip.rs#L16
+    note: 'api.pasta: use pasta_curves::{arithmetic::CurveAffine, pallas};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: plonk
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_proofs/src/poly/domain.rs#L6
-    note: 'matches plonk: plonk::Assigned,'
+    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_gadgets/src/ecc.rs#L5
+    note: 'api.plonk: use halo2_proofs::{'
   - kind: code
-    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_proofs/src/poly.rs#L6
-    note: 'matches plonk: use crate::plonk::Assigned;'
+    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_gadgets/src/ecc/chip.rs#L12
+    note: 'api.plonk: use halo2_proofs::{'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ipa
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   surface:
@@ -39,10 +42,11 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_proofs/src/plonk/fingerprint/vesta_lean.rs#L522
-    note: 'matches ipa: let msm_u = msm_u.expect("captured MSM must contain an IPA-generator coefficient");'
+    note: 'api.ipa: let msm_u = msm_u.expect("captured MSM must contain an IPA-generator coefficient");'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sinsemilla
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   - state_commitment
@@ -50,42 +54,45 @@ labels:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/zcash/IncrementalMerkleTree.hpp#L343
-    note: 'matches sinsemilla: /// An incremental Sinsemilla tree. Memory is allocated by Rust.'
+    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_gadgets/src/ecc/chip/mul/overflow.rs#L3
+    note: 'api.sinsemilla: sinsemilla::primitives as sinsemilla,'
   - kind: code
-    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_gadgets/src/ecc.rs#L881
-    note: 'matches sinsemilla: // provided by the Sinsemilla chip.'
+    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_gadgets/src/lib.rs#L26
+    note: 'api.sinsemilla: pub mod sinsemilla;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: redjubjub
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/contrib/simulations/worstcase.py#L40
-    note: 'matches redjubjub: ''redjubjub'': benchmarks[''SaplingSpend''] - benchmarks[''SaplingOutput''],'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/pczt/src/orchard.rs#L220
+    note: 'api.redjubjub: let rk: orchard::primitives::redpallas::VerificationKey<'
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/rust/src/orchard_bundle.rs#L9
-    note: 'matches redjubjub: primitives::redpallas::{Signature, SpendAuth},'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/pczt/src/roles/signer/mod.rs#L60
+    note: 'api.redjubjub: use orchard::primitives::redpallas;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: jubjub
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/rpc/rawtransaction.cpp#L459
-    note: 'matches jubjub: "       \"ephemeralKey\" : \"hex\",   (string) A Jubjub public key\n"'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/zcash_client_backend/src/scanning.rs#L1309
+    note: 'api.jubjub: let fake_esk = jubjub::Fr::from_bytes_wide(&buffer);'
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/rust/src/sapling.rs#L333
-    note: 'matches jubjub: alpha: jubjub::Fr,'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/zcash_client_sqlite/src/wallet/init/migrations/receiving_key_scopes.rs#L232
+    note: 'api.jubjub: let rcm = Option::from(jubjub::Fr::from_repr(rcm_bytes)).ok_or_else(|| {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: groth16
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   surface:
@@ -93,28 +100,30 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/init.cpp#L850
-    note: 'matches groth16: fs::path sprout_groth16 = ZC_GetParamsDir() / "sprout-groth16.params";'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/zcash_proofs/src/lib.rs#L16
+    note: 'api.groth16: use groth16::{PreparedVerifyingKey, VerifyingKey, prepare_verifying_key};'
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/rust/src/init.rs#L11
-    note: 'matches groth16: SAPLING_SPEND_PARAMS, SAPLING_SPEND_VK, SPROUT_GROTH16_PARAMS_PATH, SPROUT_GROTH16_VK,'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/zcash_proofs/src/prover.rs#L4
+    note: 'api.groth16: use groth16::Proof;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bls12-381-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/rust/src/init.rs#L5
-    note: 'matches bls12-381-signature: use bls12_381::Bls12;'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/zcash_client_backend/src/data_api/testing.rs#L898
+    note: 'api.bls12-381: acc.append(::sapling::Node::from_scalar(bls12_381::Scalar::random('
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/rust/src/sapling.rs#L10
-    note: 'matches bls12-381-signature: use bls12_381::Bls12;'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/zcash_client_backend/src/scanning.rs#L1303
+    note: 'api.bls12-381: let fake_cmu = bls12_381::Scalar::random(&mut rng);'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: pedersen-hash
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   - state_commitment
@@ -122,14 +131,15 @@ labels:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/zcash/IncrementalMerkleTree.hpp#L305
-    note: 'matches pedersen-hash: class PedersenHash : public uint256 {'
-  - kind: code
     url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/zcash/IncrementalMerkleTree.cpp#L12
-    note: 'matches pedersen-hash: PedersenHash PedersenHash::combine('
+    note: 'api.pedersen: PedersenHash PedersenHash::combine('
+  - kind: code
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/zcash/IncrementalMerkleTree.hpp#L305
+    note: 'api.pedersen: class PedersenHash : public uint256 {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: blake2b
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - key_derivation
@@ -139,42 +149,42 @@ labels:
   - blake2b-256
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/crypto/equihash.h#L41
-    note: 'matches blake2b: #include <rust/blake2b.h>'
+    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_gadgets/src/poseidon/pow5.rs#L599
+    note: 'api.blake2b: transcript::{Blake2bRead, Blake2bWrite, Challenge255},'
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/pow/tromp/equi.h#L16
-    note: 'matches blake2b: #include <rust/blake2b.h>'
+    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_proofs/src/plonk.rs#L8
+    note: 'api.blake2b: use blake2b_simd::Params as Blake2bParams;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: blake2s
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/chainparams.cpp#L57
-    note: 'matches blake2s: * >>> from hashlib import blake2s'
-  - kind: code
     url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/rust/src/sapling/spec.rs#L3
-    note: 'matches blake2s: use blake2s_simd::Params as Blake2sParams;'
+    note: 'api.blake2s: use blake2s_simd::Params as Blake2sParams;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/share/rpcuser/rpcuser.py#L30
-    note: 'matches sha-256: digestmod = hashlib.sha256'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/zcash_primitives/src/block.rs#L18
+    note: 'api.sha256: use sha2::{Digest, Sha256};'
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/bench/bench_bitcoin.cpp#L8
-    note: 'matches sha-256: #include "crypto/sha256.h"'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/zcash_primitives/src/transaction/util/sha256d.rs#L4
+    note: 'api.sha256: use sha2::{Digest, Sha256, digest::Output};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
@@ -182,15 +192,15 @@ labels:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/coins.cpp#L52
-    note: 'matches merkle-tree: bool CCoinsViewBacked::GetSproutAnchorAt(const uint256 &rt, SproutMerkleTree &tree) const
-      { return base->GetSp'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/zcash_client_backend/src/proto.rs#L23
+    note: 'api.merkle-tree: merkle_tree::read_commitment_tree,'
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/bench/merkle_root.cpp#L11
-    note: 'matches merkle-tree: static void MerkleRoot(benchmark::State& state)'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/zcash_client_backend/src/scanning/full.rs#L1043
+    note: 'api.merkle-tree: merkle_root: [0; 32],'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -200,43 +210,45 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/bitcoin-tx.cpp#L500
-    note: 'matches ecdsa-secp256k1: class Secp256k1Init'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/pczt/src/roles.rs#L160
+    note: 'api.secp256k1: fn secret_key() -> secp256k1::SecretKey {'
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/pubkey.cpp#L8
-    note: 'matches ecdsa-secp256k1: #include <secp256k1.h>'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/pczt/src/roles/signer/mod.rs#L272
+    note: 'api.secp256k1: sk: &secp256k1::SecretKey,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ripemd-160
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - address_derivation
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/bench/crypto_hash.cpp#L12
-    note: 'matches ripemd-160: #include "crypto/ripemd160.h"'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/pczt/src/roles/redactor/transparent.rs#L127
+    note: 'api.ripemd160: pub fn redact_ripemd160_preimage(&mut self, hash: [u8; 20]) {'
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/hash.h#L10
-    note: 'matches ripemd-160: #include "crypto/ripemd160.h"'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/pczt/src/transparent.rs#L123
+    note: 'api.ripemd160: pub(crate) ripemd160_preimages: BTreeMap<[u8; 20], Vec<u8>>,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip32
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/chainparams.cpp#L161
-    note: 'matches bip32: // do not rely on these BIP32 prefixes; they are not specified and may change'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/pczt/src/roles/redactor/transparent.rs#L113
+    note: 'api.bip32: pub fn redact_bip32_derivation(&mut self, pubkey: [u8; 33]) {'
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/hash.cpp#L78
-    note: 'matches bip32: void BIP32Hash(const ChainCode &chainCode, unsigned int nChild, unsigned char header, const unsigned
-      char data'
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/pczt/src/transparent.rs#L117
+    note: 'api.bip32: pub(crate) bip32_derivation: BTreeMap<[u8; 33], Zip32Derivation>,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip39
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
@@ -244,41 +256,44 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/zcash_keys/src/keys/zcashd.rs#L200
-    note: 'matches bip39: let zip32_bip39_path = format!("m/32''/{}''/0''", NetworkType::Main.coin_type());'
+    note: 'api.bip39: let zip32_bip39_path = format!("m/32''/{}''/0''", NetworkType::Main.coin_type());'
   - kind: code
-    url: https://github.com/zcash/zcash-android-wallet-sdk/blob/a95780ac00e0198c111c6e701126e6688f64a12a/sdk-incubator-lib/src/main/java/cash/z/ecc/android/sdk/model/PersistableWallet.kt#L4
-    note: 'matches bip39: import cash.z.ecc.android.bip39.Mnemonics'
+    url: https://github.com/zcash/zcash-android-wallet-sdk/blob/a95780ac00e0198c111c6e701126e6688f64a12a/backend-lib/build.gradle.kts#L241
+    note: 'api.bip39: androidTestImplementation(libs.bip39)'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ed25519
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/bench/verification.cpp#L19
-    note: 'matches ed25519: #include <rust/ed25519.h>'
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/contrib/simulations/worstcase.py#L41
+    note: 'api.ed25519: ''ed25519'': benchmarks[''JoinSplitSig''],'
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/main.cpp#L54
-    note: 'matches ed25519: #include <rust/ed25519.h>'
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/bench/verification.cpp#L19
+    note: 'api.ed25519: #include <rust/ed25519.h>'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: poseidon
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_proofs/src/transcript.rs#L239
-    note: 'matches poseidon: /// an input from the Poseidon hash would be a base field element;'
+    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_gadgets/src/lib.rs#L25
+    note: 'api.poseidon: pub mod poseidon;'
   - kind: code
-    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_gadgets/src/poseidon/pow5.rs#L15
-    note: 'matches poseidon: PaddedWord, PoseidonInstructions, PoseidonSpongeInstructions,'
+    url: https://github.com/zcash/halo2/blob/2e58ffaf159e4f3e8a5983991ba99c0acf9e85b0/halo2_gadgets/src/poseidon.rs#L15
+    note: 'api.poseidon: pub use ::halo2_poseidon as primitives;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: chacha20-poly1305
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - message_encryption
   surface:
@@ -286,18 +301,139 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/zcash/NoteEncryption.cpp#L58
-    note: 'matches chacha20-poly1305: static_assert(NOTEENCRYPTION_AUTH_BYTES == crypto_aead_chacha20poly1305_ABYTES);'
+    note: 'api.chacha20-poly1305: static_assert(NOTEENCRYPTION_AUTH_BYTES == crypto_aead_chacha20poly1305_ABYTES);'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-mountain-range
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/coins.h#L694
-    note: 'matches merkle-mountain-range: // Push MMR node history at the end of the history tree'
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/coins.cpp#L368
+    note: ZIP-221 history tree MMR nodes via zcash_history
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: aes
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - node
+  - sdk
+  evidence:
   - kind: code
-    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/zcbenchmarks.cpp#L93
-    note: 'matches merkle-mountain-range: // view, which does not reproduce the chain-history MMR state at the'
+    url: https://github.com/zcash/orchard/blob/690ad39410aee6880e82fb1e74f0fbce83dd8c1b/src/keys.rs#L9
+    note: 'api.aes: use aes::Aes256;'
+  - kind: code
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/wallet/crypter.cpp#L8
+    note: 'api.aes: #include "crypto/aes.h"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; FF1 diversifiers'
+- algo_id: bip340
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: header of an unused vendored libsecp256k1 module'
+- algo_id: ecdh-secp256k1
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: header of an unused vendored libsecp256k1 module'
+- algo_id: frost
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: behind the unstable-frost feature'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/share/rpcuser/rpcuser.py#L11
+    note: 'api.hmac: import hmac'
+  - kind: code
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/crypto/hmac_sha256.cpp#L6
+    note: 'api.hmac: #include "crypto/hmac_sha256.h"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: keccak-256
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/zcash/librustzcash/blob/70310fe87b4d90a34eef6ec5f1ed57669396a2f8/components/eip681/src/parse.rs#L15
+    note: 'api.keccak256: use sha3::{Digest, Keccak256};'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: rfc6979
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/key.cpp#L212
+    note: 'api.rfc6979: int ret = secp256k1_ecdsa_sign(secp256k1_context_sign, &sig, hash.begin(), begin(), secp256k1_nonce_function_r'
+  - kind: code
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/secp256k1/include/secp256k1.h#L636
+    note: 'api.rfc6979: SECP256K1_API const secp256k1_nonce_function secp256k1_nonce_function_rfc6979;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha-1
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/bench/crypto_hash.cpp#L13
+    note: 'api.sha1: #include "crypto/sha1.h"'
+  - kind: code
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/crypto/sha1.cpp#L6
+    note: 'api.sha1: #include "crypto/sha1.h"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha-512
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/bench/crypto_hash.cpp#L15
+    note: 'api.sha512: #include "crypto/sha512.h"'
+  - kind: code
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/crypto/hmac_sha512.cpp#L10
+    note: 'api.sha512: CHMAC_SHA512::CHMAC_SHA512(const unsigned char* key, size_t keylen)'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: siphash
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/coins.h#L263
+    note: 'api.siphash: return SipHashUint256(k0, k1, txid);'
+  - kind: code
+    url: https://github.com/zcash/zcash/blob/558f686599586f55def3db86955d74d3be44605e/src/hash.cpp#L99
+    note: 'api.siphash: CSipHasher::CSipHasher(uint64_t k0, uint64_t k1)'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

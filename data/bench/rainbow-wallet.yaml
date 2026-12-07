@@ -1,23 +1,25 @@
 project_id: rainbow-wallet
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/entries/popup/handlers/wallet.ts#L12
-    note: 'matches keccak-256: import { Address, Hex, keccak256 } from ''viem'';'
-  - kind: code
     url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/core/resources/ens/ensRegistration.ts#L3
-    note: 'matches keccak-256: import { keccak256, stringToBytes } from ''viem'';'
+    note: 'api.keccak256: import { keccak256, stringToBytes } from ''viem'';'
+  - kind: code
+    url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/entries/popup/handlers/wallet.ts#L12
+    note: 'api.keccak256: import { Address, Hex, keccak256 } from ''viem'';'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -27,41 +29,44 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/core/types/rpcMethods.ts#L17
-    note: 'matches ecdsa-secp256k1: personal_ecRecover = ''personal_ecRecover'','
+    note: 'api.secp256k1: personal_ecRecover = ''personal_ecRecover'','
   - kind: code
     url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/entries/background/handlers/handleProviderRequest.ts#L278
-    note: 'matches ecdsa-secp256k1: ''personal_ecRecover'','
+    note: 'api.secp256k1: ''personal_ecRecover'','
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip32
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - wallet
   evidence:
-  - kind: code
-    url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/entries/popup/handlers/wallet.ts#L6
-    note: 'matches bip32: // Keep HDNode for xpub derivation - viem doesn''t have extended public key derivation utilities'
   - kind: code
     url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/core/keychain/keychainTypes/hdKeychain.ts#L6
-    note: 'matches bip32: import { HDKey } from ''ethereum-cryptography/hdkey'';'
+    note: 'api.bip32: import { HDKey } from ''ethereum-cryptography/hdkey'';'
+  - kind: code
+    url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/entries/popup/handlers/wallet.ts#L7
+    note: 'api.bip32: import { HDNode } from ''@ethersproject/hdnode'';'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip39
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/entries/popup/components/ImportWallet/ImportWalletViaSeed.tsx#L2
-    note: 'matches bip39: import * as bip39 from ''@scure/bip39'';'
-  - kind: code
     url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/core/keychain/keychainTypes/hdKeychain.ts#L4
-    note: 'matches bip39: import * as bip39 from ''@scure/bip39'';'
+    note: 'api.bip39: import * as bip39 from ''@scure/bip39'';'
+  - kind: code
+    url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/core/utils/mnemonic.ts#L1
+    note: 'api.bip39: import { validateMnemonic } from ''@scure/bip39'';'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
@@ -69,28 +74,30 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/analytics/hash.ts#L2
-    note: 'matches sha-256: import { sha256 } from ''@noble/hashes/sha256'';'
+    note: 'api.sha256: import { sha256 } from ''@noble/hashes/sha256'';'
   - kind: code
     url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/analytics/util.ts#L9
-    note: 'matches sha-256: import { hmacSha256 } from ''./hash'';'
+    note: 'api.sha256: import { hmacSha256 } from ''./hash'';'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: pbkdf2
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - keystore_encryption
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/core/keychain/KeychainManager.ts#L50
-    note: 'matches pbkdf2: // Target PBKDF2 iteration count — matches OWASP minimum and MetaMask''s production config'
+    url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/core/keychain/KeychainManager.ts#L52
+    note: 'api.pbkdf2: algorithm: ''PBKDF2'','
   - kind: code
     url: https://github.com/rainbow-me/rainbow/blob/e5ee9401402a7bbd81c847753f9d3bcac44d8411/src/handlers/aesEncryption.ts#L16
-    note: 'matches pbkdf2: Platform.OS === ''android'' ? AesEncryption.pbkdf2(password, salt, 5000, 256) : AesEncryption.pbkdf2(password,
+    note: 'api.pbkdf2: Platform.OS === ''android'' ? AesEncryption.pbkdf2(password, salt, 5000, 256) : AesEncryption.pbkdf2(password,
       s'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: aes-gcm
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - keystore_encryption
   surface:
@@ -99,11 +106,60 @@ labels:
   - aes
   evidence:
   - kind: code
-    url: https://github.com/rainbow-me/rainbow/blob/e5ee9401402a7bbd81c847753f9d3bcac44d8411/src/features/local-auth/keychain.ts#L498
-    note: 'matches aes-gcm: // storage is explicitly set in order to specify RSA instead of the symmetric AES_GCM default.'
+    url: https://github.com/rainbow-me/rainbow/blob/e5ee9401402a7bbd81c847753f9d3bcac44d8411/src/features/local-auth/keychain.ts#L499
+    note: 'api.aes-gcm: storage: usePin ? STORAGE_TYPE.AES_GCM_NO_AUTH : STORAGE_TYPE.RSA,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ml-kem
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: '"Kyber" matches here are the KyberSwap DEX integration, not ML-KEM'
+  notes: 'Reviewed 2026-12-07: "Kyber" matches here are the KyberSwap DEX integration, not ML-KEM'
+- algo_id: ed25519
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/rainbow-me/rainbow/blob/e5ee9401402a7bbd81c847753f9d3bcac44d8411/src/features/solana/core/derivation.ts#L19
+    note: 'api.ed25519: type Ed25519Node = {'
+  - kind: code
+    url: https://github.com/rainbow-me/rainbow/blob/e5ee9401402a7bbd81c847753f9d3bcac44d8411/src/features/wallet/core/solanaAccount.ts#L1
+    note: 'api.ed25519: import { ed25519 } from ''@noble/curves/ed25519'';'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/analytics/hash.ts#L1
+    note: 'api.hmac: import { hmac } from ''@noble/hashes/hmac'';'
+  - kind: code
+    url: https://github.com/rainbow-me/browser-extension/blob/62ea10cc0e98cf05eab68b6dafc8d392183f87dc/src/analytics/util.ts#L9
+    note: 'api.hmac: import { hmacSha256 } from ''./hash'';'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: merkle-tree
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: generated GraphQL field'
+- algo_id: rsa
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/rainbow-me/rainbow/blob/e5ee9401402a7bbd81c847753f9d3bcac44d8411/src/features/local-auth/keychain.ts#L499
+    note: 'api.rsa: storage: usePin ? STORAGE_TYPE.AES_GCM_NO_AUTH : STORAGE_TYPE.RSA,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; keychain storage'

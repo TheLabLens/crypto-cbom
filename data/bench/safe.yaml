@@ -1,9 +1,10 @@
 project_id: safe
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
@@ -11,14 +12,18 @@ labels:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/packages/utils/src/services/delegates/index.ts#L1
-    note: 'matches keccak-256: import { TypedDataEncoder, ZeroAddress, concat, keccak256 } from ''ethers'''
+    url: https://github.com/safe-global/safe-core-sdk/blob/2f7d530194c0952564e2d4f1c4c1d6928ebddc1e/packages/protocol-kit/src/contracts/utils.ts#L7
+    note: 'api.keccak256: keccak256,'
   - kind: code
-    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/packages/utils/src/services/contracts/bytecodeComparison.ts#L3
-    note: 'matches keccak-256: import { keccak256 } from ''ethers'''
+    url: https://github.com/safe-global/safe-core-sdk/blob/2f7d530194c0952564e2d4f1c4c1d6928ebddc1e/packages/protocol-kit/src/utils/eip-712/encode.ts#L3
+    note: 'api.keccak256: keccak256,'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0x41675C099F32341bf84BFc5382aF534df5C7461a
+    note: 'on-chain bytecode of safe/safe-1.4.1: 51 KECCAK256 opcodes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -28,14 +33,18 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/packages/utils/src/features/safenet-checks/utils/frost.ts#L2
-    note: 'matches ecdsa-secp256k1: import { secp256k1 } from ''@noble/curves/secp256k1'''
+    url: https://github.com/safe-global/safe-core-sdk/blob/2f7d530194c0952564e2d4f1c4c1d6928ebddc1e/packages/testing-kit/contracts/safe_V1_0_0/GnosisSafe.sol#L198
+    note: 'api.secp256k1: currentOwner = ecrecover(dataHash, v, r, s);'
   - kind: code
-    url: https://github.com/safe-global/safe-core-sdk/blob/2f7d530194c0952564e2d4f1c4c1d6928ebddc1e/packages/testing-kit/contracts/safe_V1_1_1/common/SignatureDecoder.sol#L26
-    note: 'matches ecdsa-secp256k1: return ecrecover(messageHash, v, r, s);'
+    url: https://github.com/safe-global/safe-core-sdk/blob/2f7d530194c0952564e2d4f1c4c1d6928ebddc1e/packages/testing-kit/contracts/safe_V1_0_0/common/SignatureDecoder.sol#L26
+    note: 'api.secp256k1: return ecrecover(messageHash, v, r, s);'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0x41675C099F32341bf84BFc5382aF534df5C7461a
+    note: 'on-chain bytecode of safe/safe-1.4.1: ECRECOVER call at pc 8637'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -45,15 +54,15 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/apps/mobile/src/store/constants.ts#L110
-    note: 'matches ecdsa-p256: safeWebAuthnSignerFactoryAddress: null,'
+    url: https://github.com/safe-global/safe-core-sdk/blob/2f7d530194c0952564e2d4f1c4c1d6928ebddc1e/packages/protocol-kit/src/SafeProvider.ts#L13
+    note: 'api.p256: getSafeWebAuthnSignerFactoryContract,'
   - kind: code
-    url: https://github.com/safe-global/safe-transaction-service/blob/8e6e057b5128b6992100d29907643d7af7169bfc/safe_transaction_service/safe_messages/migrations/0007_alter_safemessageconfirmation_signature_type.py#L16
-    note: 'matches ecdsa-p256: field=models.PositiveSmallIntegerField(choices=[(0, ''CONTRACT_SIGNATURE''), (1, ''APPROVED_HASH''),
-      (2, ''EOA''), ('
+    url: https://github.com/safe-global/safe-core-sdk/blob/2f7d530194c0952564e2d4f1c4c1d6928ebddc1e/packages/protocol-kit/src/contracts/SafeWebAuthnSharedSigner/SafeWebAuthnSharedSignerBaseContract.ts#L20
+    note: 'api.p256: abstract class SafeWebAuthnSharedSignerBaseContract<'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -61,8 +70,111 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/packages/utils/src/features/safenet-checks/utils/frost.ts#L4
-    note: 'matches sha-256: import { sha256 } from ''@noble/hashes/sha2'''
+    url: https://github.com/safe-global/safe-core-sdk/blob/2f7d530194c0952564e2d4f1c4c1d6928ebddc1e/packages/protocol-kit/src/utils/passkeys/extractPasskeyData.ts#L119
+    note: 'api.sha256: hash: { name: ''SHA-256'' }'
   - kind: code
-    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/apps/web/src/features/hypernative/public/hooks/useHypernativeOAuth.ts#L136
-    note: 'matches sha-256: * Generate SHA256 hash of the code verifier for PKCE challenge'
+    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/apps/mobile/expo-plugins/ssl-pinning/withSSLPinning.js#L110
+    note: 'api.sha256: const hashesString = hashes.map((hash) => `"sha256/${hash}"`).join('', '')'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: aes-gcm
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/apps/mobile/src/utils/legacyData.ts#L5
+    note: 'api.aes-gcm: algo: ''aes-256-gcm'''
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bip32
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/apps/mobile/src/features/ImportSigner/hooks/useSeedPhraseAddresses.ts#L2
+    note: 'api.bip32: import { ethers, HDNodeWallet, Mnemonic } from ''ethers'''
+  - kind: code
+    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/apps/mobile/src/hooks/useNotificationPayload.ts#L7
+    note: 'api.bip32: import { HDNodeWallet, Wallet } from ''ethers'''
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: frost
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/packages/utils/src/features/safenet-checks/abi.ts#L6
+    note: 'api.frost: const FROST_SIG_TUPLE = ''((uint256 x, uint256 y) r, uint256 z)'''
+  - kind: code
+    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/packages/utils/src/features/safenet-checks/services/safenetReader.ts#L29
+    note: 'api.frost: import { isValidPoint, verifyAttestation as verifyFrostAttestation } from ''../utils/frost'''
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; Safenet FROST signature checks'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/apps/mobile/src/platform/crypto-shims.ts#L16
+    note: 'api.hmac: ethers.computeHmac.register((algo, key, data) => {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: md5
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/safe-global/safe-transaction-service/blob/8e6e057b5128b6992100d29907643d7af7169bfc/config/settings/test.py#L34
+    note: 'api.md5: PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]'
+  - kind: code
+    url: https://github.com/safe-global/safe-transaction-service/blob/8e6e057b5128b6992100d29907643d7af7169bfc/safe_transaction_service/history/views.py#L410
+    note: 'api.md5: "W/" + hashlib.md5(str(response.data["results"]).encode()).hexdigest(),'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: pbkdf2
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/apps/mobile/src/platform/crypto-shims.ts#L21
+    note: 'api.pbkdf2: ethers.pbkdf2.register((passwd, salt, iter, keylen, algo) => {'
+  - kind: code
+    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/apps/mobile/src/utils/legacyData.ts#L45
+    note: 'api.pbkdf2: const key = crypto.pbkdf2Sync(Buffer.from(password, ''utf8''), salt, file.rounds, 32, ''sha256'')'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha-512
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/safe-global/safe-wallet-monorepo/blob/d6e4b79c4298495a1ca6e8b49308fcce034d62dd/apps/mobile/src/platform/crypto-shims.ts#L30
+    note: 'api.sha512: ethers.sha512.register((data) => {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: siphash
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: licenses page'

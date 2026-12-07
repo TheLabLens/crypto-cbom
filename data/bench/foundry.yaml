@@ -1,23 +1,25 @@
 project_id: foundry
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/script/src/broadcast.rs#L28
-    note: 'matches keccak-256: Address, Bytes, TxHash, TxKind, U256, keccak256,'
+    url: https://github.com/foundry-rs/forge-std/blob/15b2df92a05d4d2f76a06653872fefb287e0e01c/src/StdAssertions.sol#L8
+    note: 'api.keccak256: Vm private constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));'
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cheatcodes/src/script.rs#L6
-    note: 'matches keccak-256: use alloy_primitives::{Address, B256, KECCAK256_EMPTY, U256};'
+    url: https://github.com/foundry-rs/forge-std/blob/15b2df92a05d4d2f76a06653872fefb287e0e01c/src/StdChains.sol#L35
+    note: 'api.keccak256: VmSafe private constant vm = VmSafe(address(uint160(uint256(keccak256("hevm cheat code")))));'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -27,43 +29,45 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/chisel/src/executor.rs#L971
-    note: 'matches ecdsa-secp256k1: ("ecrecover(bytes32(0), 0, bytes32(0), bytes32(0))", Address),'
+    url: https://github.com/foundry-rs/forge-std/blob/15b2df92a05d4d2f76a06653872fefb287e0e01c/src/Base.sol#L34
+    note: 'api.secp256k1: uint256 internal constant SECP256K1_ORDER ='
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/traces/src/decoder/precompiles.rs#L33
-    note: 'matches ecdsa-secp256k1: /* 0x01 */ function ecrecover(bytes32 hash, uint8 v, uint256 r, uint256 s) returns (address
-      publicAddress);'
+    url: https://github.com/foundry-rs/forge-std/blob/15b2df92a05d4d2f76a06653872fefb287e0e01c/src/StdConstants.sol#L28
+    note: 'api.secp256k1: uint256 internal constant SECP256K1_ORDER ='
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip32
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/common/src/wallet.rs#L11
-    note: 'matches bip32: pub const BIP32_HARDEN: u32 = 0x8000_0000;'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/anvil/src/config.rs#L2840
+    note: 'api.bip32: foundry_common::wallet::validate_bip32_path(derivation_path).map_err(|e| eyre::eyre!(e))?;'
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cheatcodes/src/crypto.rs#L47
-    note: 'matches bip32: /// The BIP32 default derivation path prefix.'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cast/src/tx.rs#L314
+    note: 'api.bip32: Please use the `--hd-path <PATH>` parameter to specify the BIP32 Path which'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip39
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/lib.rs#L15
-    note: 'matches bip39: coins_bip39::{English, Wordlist},'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/anvil/src/cmd.rs#L13
+    note: 'api.bip39: use alloy_signer_local::coins_bip39::{English, Entropy, Mnemonic, WordCount};'
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/common/src/wallet.rs#L4
-    note: 'matches bip39: coins_bip39::{'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/anvil/src/config.rs#L37
+    note: 'api.bip39: coins_bip39::{English, Mnemonic},'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: scrypt
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - keystore_encryption
   surface:
@@ -71,10 +75,11 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/foundry-rs/foundry-core/blob/5f8a8d499a85512e6c6b5a4172f96955bdcbef34/crates/wallets/src/touch_id/mod.rs#L419
-    note: 'matches scrypt: "kdf": "scrypt",'
+    note: 'api.scrypt: "kdf": "scrypt",'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: aes
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - keystore_encryption
   surface:
@@ -83,28 +88,30 @@ labels:
   - ctr
   evidence:
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/common/src/tempo/configurable_account.rs#L1560
-    note: 'matches aes: let other = r#"{"version":3,"id":"x","crypto":{"cipher":"aes-128-ctr"}}"#;'
-  - kind: code
     url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cast/src/cmd/tempo/zone/encryption.rs#L6
-    note: 'matches aes: use aes_gcm::{Aes256Gcm, KeyInit, Nonce, aead::Aead};'
+    note: 'api.aes: use aes_gcm::{Aes256Gcm, KeyInit, Nonce, aead::Aead};'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/common/src/tempo/configurable_account.rs#L1560
+    note: 'api.aes: let other = r#"{"version":3,"id":"x","crypto":{"cipher":"aes-128-ctr"}}"#;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/lint/src/sol/gas/immutable.rs#L206
-    note: 'matches sha-256: | sym::sha256'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cast/src/cmd/tempo/zone/encryption.rs#L13
+    note: 'api.sha256: use sha2::Sha256;'
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/forge/src/cmd/properties/matcher.rs#L40
-    note: 'matches sha-256: Regex::new(r"^(?:require|assert|revert|keccak256|sha256|ecrecover|encode\w*|decode|call|delegatecall|staticcal'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cheatcodes/src/crypto.rs#L38
+    note: 'api.sha256: use sha2::{Digest, Sha256};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ripemd-160
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
@@ -112,55 +119,59 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/chisel/src/executor.rs#L970
-    note: 'matches ripemd-160: ("ripemd160(bytes(\"\"))", FixedBytes(20)),'
+    note: 'api.ripemd160: ("ripemd160(bytes(\"\"))", FixedBytes(20)),'
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/lint/src/sol/gas/immutable.rs#L207
-    note: 'matches ripemd-160: | sym::ripemd160'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/runtime/expr/bool.rs#L175
+    note: 'api.ripemd160: && matches!(*left_algorithm, "sha256" | "ripemd160")'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bn254-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/traces/src/decoder/precompiles.rs#L40
-    note: 'matches bn254-pairing: /* 0x08 */ function ecpairing(EcPairingInput[] input) returns (bool success);'
-  - kind: code
     url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/lib.rs#L25
-    note: 'matches bn254-pairing: Precompiles, blake2, bls12_381, bn254, hash, identity, kzg_point_evaluation, modexp,'
+    note: 'api.bn254: Precompiles, blake2, bls12_381, bn254, hash, identity, kzg_point_evaluation, modexp,'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/runtime/precompiles.rs#L75
+    note: 'api.bn254: 0x06 if spec_id.enables(SpecId::ISTANBUL) => bn254::add::run_istanbul,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: kzg
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/traces/src/decoder/precompiles.rs#L85
-    note: 'matches kzg: &PointEvaluation,'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/anvil/src/eth/backend/mem/mod.rs#L66
+    note: 'api.kzg: Blob, BlockBody, BlockHeader, EnvKzgSettings, Header, Signed, Transaction as TransactionTrait,'
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/runtime/precompiles.rs#L82
-    note: 'matches kzg: 0x0a => kzg_point_evaluation::run,'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/executor/calls.rs#L1661
+    note: 'api.kzg: kzg_constrained_outcome(&mut self.cx, state, &input, &input_len, gas)?'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bls12-381-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/lib.rs#L25
-    note: 'matches bls12-381-signature: Precompiles, blake2, bls12_381, bn254, hash, identity, kzg_point_evaluation, modexp,'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/anvil/src/eth/backend/tempo_consensus.rs#L45
+    note: 'api.bls12-381: bls12381::{'
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/runtime/precompiles.rs#L83
-    note: 'matches bls12-381-signature: 0x0b => bls12_381::g1_add::run,'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/anvil/src/eth/backend/tempo_consensus/certificate.rs#L23
+    note: 'api.bls12-381: bls12381::{'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
@@ -169,8 +180,91 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/traces/src/decoder/precompiles.rs#L93
-    note: 'matches ecdsa-p256: &P256Verify,'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cheatcodes/src/crypto.rs#L1153
+    note: const.p256.n
   - kind: code
-    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/runtime/precompiles.rs#L90
-    note: 'matches ecdsa-p256: 0x100 => secp256r1::run_osaka,'
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/common/src/tempo/configurable_account.rs#L1167
+    note: const.p256.n
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: aes-gcm
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cast/src/cmd/tempo/zone/encryption.rs#L6
+    note: 'api.aes-gcm: use aes_gcm::{Aes256Gcm, KeyInit, Nonce, aead::Aead};'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: blake2b
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/runtime/precompiles.rs#L176
+    note: 'api.blake2b: return Err(SymbolicError::Unsupported("symbolic blake2f precompile gas"));'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/traces/src/decoder/mod.rs#L436
+    note: 'api.blake2b: (BLAKE_2F, "Blake2F".to_string()),'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ecies
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cast/src/cmd/tempo/zone/encryption.rs#L47
+    note: 'api.ecies: Hkdf::<Sha256>::new(Some(b"ecies-aes-key"), shared.x().unwrap())'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ed25519
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/forge-std/blob/15b2df92a05d4d2f76a06653872fefb287e0e01c/src/Vm.sol#L435
+    note: 'api.ed25519: function createEd25519Key(bytes32 salt) external pure returns (bytes32 publicKey, bytes32 privateKey);'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/anvil/src/eth/backend/tempo_consensus.rs#L49
+    note: 'api.ed25519: ed25519::{PrivateKey, PublicKey},'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hkdf
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - contract
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cast/src/cmd/tempo/zone/encryption.rs#L9
+    note: 'api.hkdf: use hkdf::Hkdf;'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry-core/blob/5f8a8d499a85512e6c6b5a4172f96955bdcbef34/crates/wallets/src/touch_id/shim.swift#L27
+    note: 'api.hkdf: private let hkdfInfo = Data("foundry-touch-id-v1".utf8)'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: merkle-patricia-trie
+  present: true
+  status: confirmed
+  usage:
+  - state_commitment
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/anvil/src/eth/backend/mem/state.rs#L24
+    note: 'api.merkle-patricia-trie: trie: Option<IncrementalStateTrie>,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

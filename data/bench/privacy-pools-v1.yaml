@@ -1,9 +1,10 @@
 project_id: privacy-pools-v1
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: groth16
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   - proof_verification
@@ -12,14 +13,15 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/relayer/src/handlers/relayer/request.ts#L27
-    note: 'matches groth16: protocol: "groth16",'
+    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/circuits/src/index.ts#L6
+    note: 'api.groth16: protocol: "groth16",'
   - kind: code
-    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/sdk/src/types/withdrawal.ts#L2
-    note: 'matches groth16: import { Groth16Proof, PublicSignals } from "snarkjs";'
+    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/relayer/src/handlers/relayer/request.ts#L27
+    note: 'api.groth16: protocol: "groth16",'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: poseidon
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   - state_commitment
@@ -28,28 +30,34 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/sdk/src/types/commitment.ts#L17
-    note: 'matches poseidon: * All hashes are computed using Poseidon.'
+    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/circuits/circuits/commitment.circom#L3
+    note: 'api.poseidon: include "../../../node_modules/circomlib/circuits/poseidon.circom";'
   - kind: code
-    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/contracts/src/contracts/PrivacyPool.sol#L19
-    note: 'matches poseidon: import {PoseidonT4} from ''poseidon/PoseidonT4.sol'';'
+    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/circuits/circuits/merkleTree.circom#L3
+    note: 'api.poseidon: include "../../../node_modules/circomlib/circuits/poseidon.circom";'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/sdk/src/crypto.ts#L15
-    note: 'matches keccak-256: import { bytesToBigInt, encodeAbiParameters, Hex, keccak256, numberToHex } from "viem";'
-  - kind: code
     url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/contracts/src/contracts/Entrypoint.sol#L41
-    note: 'matches keccak-256: bytes32 internal constant _OWNER_ROLE = keccak256(''OWNER_ROLE'');'
+    note: 'api.keccak256: bytes32 internal constant _OWNER_ROLE = keccak256(''OWNER_ROLE'');'
+  - kind: code
+    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/contracts/src/contracts/PrivacyPool.sol#L48
+    note: 'api.keccak256: if (_proof.context() != uint256(keccak256(abi.encode(_withdrawal, SCOPE))) % Constants.SNARK_SCALAR_FIELD)
+      {'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0x15e355024de1cdc74addea7ebdf98418ba5b1a2c
+    note: 'on-chain bytecode of privacy-pools-v1/entrypoint: 38 KECCAK256 opcodes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
@@ -57,8 +65,36 @@ labels:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/sdk/src/types/withdrawal.ts#L3
-    note: 'matches merkle-tree: import { LeanIMTMerkleProof } from "@zk-kit/lean-imt";'
+    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/sdk/src/circuits/artifactHashes.ts#L32
+    note: 'api.merkle-tree: [CircuitName.MerkleTree]: {},'
   - kind: code
     url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/sdk/src/circuits/circuits.interface.ts#L27
-    note: 'matches merkle-tree: MerkleTree = "merkleTree",'
+    note: 'api.merkle-tree: MerkleTree = "merkleTree",'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: bn254-pairing
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/contracts/src/contracts/verifiers/CommitmentVerifier.sol#L28
+    note: const.bn254.p
+  - kind: code
+    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/contracts/src/contracts/verifiers/WithdrawalVerifier.sol#L28
+    note: const.bn254.p
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; Groth16 verifier'
+- algo_id: sha-256
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/0xbow-io/privacy-pools-core/blob/df4bf730214bf9d0c717a9258f7a74861758c269/packages/sdk/src/circuits/artifactHashes.ts#L46
+    note: 'api.sha256: "SHA-256",'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; circuit artifact hashes'

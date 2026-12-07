@@ -1,9 +1,10 @@
 project_id: eigencloud
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: bls-bn254-signature
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
@@ -13,14 +14,15 @@ labels:
   - bn254-pairing
   evidence:
   - kind: code
-    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/script/utils/ExistingDeploymentParser.sol#L27
-    note: 'matches bn254-pairing: import "../../src/contracts/multichain/BN254CertificateVerifier.sol";'
+    url: https://github.com/Layr-Labs/curvesma.sh/blob/8e5f4857888ddefd6fdf646419484abfdb07a651/submissions/bn254-gt-dlp/rho-baseline-v2-20261110/experiment.py#L73
+    note: 'api.bn254: "toy_walks": walks, "full_bn254_generator_order_check": True,'
   - kind: code
-    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/script/operations/update-generator/1-updateGenerator.s.sol#L11
-    note: 'matches bn254-pairing: import "src/contracts/libraries/BN254.sol";'
+    url: https://github.com/Layr-Labs/curvesma.sh/blob/8e5f4857888ddefd6fdf646419484abfdb07a651/submissions/bn254-pairing-inversion/rho-baseline-v2-20261110/experiment.py#L73
+    note: 'api.bn254: "toy_walks": walks, "full_bn254_generator_order_check": True,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bn254-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - proof_verification
   surface:
@@ -28,50 +30,154 @@ labels:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/script/utils/ExistingDeploymentParser.sol#L27
-    note: 'matches bn254-pairing: import "../../src/contracts/multichain/BN254CertificateVerifier.sol";'
+    url: https://github.com/Layr-Labs/curvesma.sh/blob/8e5f4857888ddefd6fdf646419484abfdb07a651/submissions/bn254-gt-dlp/rho-baseline-v2-20261110/experiment.py#L73
+    note: 'api.bn254: "toy_walks": walks, "full_bn254_generator_order_check": True,'
   - kind: code
-    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/script/operations/update-generator/1-updateGenerator.s.sol#L11
-    note: 'matches bn254-pairing: import "src/contracts/libraries/BN254.sol";'
+    url: https://github.com/Layr-Labs/curvesma.sh/blob/8e5f4857888ddefd6fdf646419484abfdb07a651/submissions/bn254-pairing-inversion/rho-baseline-v2-20261110/experiment.py#L73
+    note: 'api.bn254: "toy_walks": walks, "full_bn254_generator_order_check": True,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/src/contracts/permissions/KeyRegistrar.sol#L26
-    note: 'matches keccak-256: keccak256("ECDSAKeyRegistration(address operator,address avs,uint32 operatorSetId,address keyAddress)");'
+    url: https://github.com/Layr-Labs/eigenda/blob/bfa451e1aaa5eb53ec250758054bbc3267e66208/api/clients/retrieval_client.go#L15
+    note: 'api.keccak256: "github.com/wealdtech/go-merkletree/v2/keccak256"'
   - kind: code
-    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/src/contracts/pods/EigenPodManager.sol#L336
-    note: 'matches keccak-256: keccak256(abi.encodePacked(beaconProxyBytecode, abi.encode(eigenPodBeacon, ""))) //bytecode'
+    url: https://github.com/Layr-Labs/eigenda/blob/bfa451e1aaa5eb53ec250758054bbc3267e66208/api/hashing/authorize_payment_request_hashing.go#L14
+    note: 'api.keccak256: hasher := sha3.NewLegacyKeccak256()'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - proof_verification
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/src/contracts/libraries/BeaconChainProofs.sol#L124
-    note: 'matches sha-256: Merkle.verifyInclusionSha256({'
+    url: https://github.com/Layr-Labs/curvesma.sh/blob/8e5f4857888ddefd6fdf646419484abfdb07a651/submissions/bn254-gt-dlp/rho-baseline-v2-20261110/rho.py#L32
+    note: 'api.sha256: j = hashlib.sha256(salt + encode(y)).digest()[0] & 31'
   - kind: code
-    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/src/contracts/libraries/Merkle.sol#L14
-    note: 'matches sha-256: /// @notice Thrown when the provided proof was not a multiple of 32, or was empty for SHA256.'
+    url: https://github.com/Layr-Labs/curvesma.sh/blob/8e5f4857888ddefd6fdf646419484abfdb07a651/submissions/bn254-pairing-inversion/rho-baseline-v2-20261110/rho.py#L32
+    note: 'api.sha256: j = hashlib.sha256(salt + encode(y)).digest()[0] & 31'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - proof_verification
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/src/contracts/libraries/Merkle.sol#L2
-    note: 'matches merkle-tree: // Adapted from OpenZeppelin Contracts (last updated v4.8.0) (utils/cryptography/MerkleProof.sol)'
+    url: https://github.com/Layr-Labs/eigenda/blob/bfa451e1aaa5eb53ec250758054bbc3267e66208/api/grpc/node/node.pb.go#L594
+    note: 'api.merkle-tree: Proof *MerkleProof `protobuf:"bytes,2,opt,name=proof,proto3" json:"proof,omitempty"`'
   - kind: code
-    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/src/contracts/libraries/BN254.sol#L97
-    note: 'matches merkle-tree: bytes32 internal constant powersOfTauMerkleRoot ='
+    url: https://github.com/Layr-Labs/eigenda/blob/bfa451e1aaa5eb53ec250758054bbc3267e66208/core/serialization.go#L44
+    note: 'api.merkle-tree: func (h *BatchHeader) SetBatchRoot(blobHeaders []*BlobHeader) (*merkletree.MerkleTree, error)
+      {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: bls12-381-signature
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: BLSSignatureChecker verifies BLS over BN254, not BLS12-381'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/Layr-Labs/eigenda/blob/bfa451e1aaa5eb53ec250758054bbc3267e66208/common/aws/kms.go#L15
+    note: 'api.secp256k1: "github.com/ethereum/go-ethereum/crypto/secp256k1"'
+  - kind: code
+    url: https://github.com/Layr-Labs/eigenda/blob/bfa451e1aaa5eb53ec250758054bbc3267e66208/core/auth/authenticator.go#L47
+    note: 'api.secp256k1: sigPublicKeyECDSA, err := crypto.SigToPub(hash, sig)'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: kzg
+  present: true
+  status: confirmed
+  usage:
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/Layr-Labs/eigenda/blob/bfa451e1aaa5eb53ec250758054bbc3267e66208/api/clients/retrieval_client.go#L10
+    note: 'api.kzg: "github.com/Layr-Labs/eigenda/encoding/v1/kzg/verifier"'
+  - kind: code
+    url: https://github.com/Layr-Labs/eigenda/blob/bfa451e1aaa5eb53ec250758054bbc3267e66208/api/clients/v2/dispersal/disperser_client.go#L20
+    note: 'api.kzg: "github.com/Layr-Labs/eigenda/encoding/v2/kzg/committer"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; EigenDA KZG commitments'
+- algo_id: md5
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/Layr-Labs/eigenda/blob/bfa451e1aaa5eb53ec250758054bbc3267e66208/core/state.go#L5
+    note: 'api.md5: "crypto/md5"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: pbkdf2
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/Layr-Labs/eigensdk-rs/blob/98e85bffc4151836649c0df5b1f17e2359740b64/crates/eigen-cli/src/bls.rs#L3
+    note: 'api.pbkdf2: use rust_bls_bn254::keystores::{pbkdf2_keystore::Pbkdf2Keystore, scrypt_keystore::ScryptKeystore};'
+  - kind: code
+    url: https://github.com/Layr-Labs/eigensdk-rs/blob/98e85bffc4151836649c0df5b1f17e2359740b64/crates/eigen-cli/src/lib.rs#L213
+    note: 'api.pbkdf2: #[case(BlsKeystoreType::Pbkdf2)]'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: rsa
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: SSH test utility'
+- algo_id: scrypt
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/Layr-Labs/eigensdk-rs/blob/98e85bffc4151836649c0df5b1f17e2359740b64/crates/eigen-cli/src/bls.rs#L8
+    note: 'api.scrypt: Scrypt,'
+  - kind: code
+    url: https://github.com/Layr-Labs/eigensdk-rs/blob/98e85bffc4151836649c0df5b1f17e2359740b64/crates/eigen-cli/src/lib.rs#L212
+    note: 'api.scrypt: #[case(BlsKeystoreType::Scrypt)]'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: siphash
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/Layr-Labs/eigenda/blob/bfa451e1aaa5eb53ec250758054bbc3267e66208/litt/disktable/segment/metadata_file.go#L174
+    note: 'api.siphash: case SipHashSegmentVersion:'
+  - kind: code
+    url: https://github.com/Layr-Labs/eigenda/blob/bfa451e1aaa5eb53ec250758054bbc3267e66208/litt/disktable/segment/segment_version.go#L12
+    note: 'api.siphash: SipHashSegmentVersion SegmentVersion = 1'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

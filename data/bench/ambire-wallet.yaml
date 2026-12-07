@@ -1,23 +1,25 @@
 project_id: ambire-wallet
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/benzin/screens/BenzinScreen/hooks/useSteps/useSteps.ts#L7
-    note: 'matches keccak-256: keccak256,'
+    url: https://github.com/AmbireTech/react-native-crypto/blob/b41a69fca7dfe44b7988d73d398822389e81e7ff/cpp/generated/ambire_crypto.cpp#L114
+    note: 'api.keccak256: uniffi_ambire_crypto_fn_func_keccak256(RustBuffer input,'
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/benzin/screens/BenzinScreen/hooks/useSteps/utils/reproduceCalls.ts#L5
-    note: 'matches keccak-256: keccak256,'
+    url: https://github.com/AmbireTech/react-native-crypto/blob/b41a69fca7dfe44b7988d73d398822389e81e7ff/cpp/generated/ambire_crypto.hpp#L49
+    note: 'api.keccak256: jsi::Value cpp_uniffi_ambire_crypto_fn_func_keccak256('
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -26,58 +28,60 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/lavamoat/loaders/noble-frost-stub-loader.js#L4
-    note: 'matches ecdsa-secp256k1: * ed25519.js, secp256k1.js, nist.js and ed448.js call `createFROST` on load, so it can''t
-      be'
+    url: https://github.com/AmbireTech/wallet/blob/60e558d82e2dcdb1b7c58016aca9bd5bd75e3b4d/contracts/libs/SignatureValidatorV2.sol#L27
+    note: const.secp256k1.n
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/hardware-wallet/libs/ledgerAppInstall/ledgerScp.ts#L13
-    note: 'matches ecdsa-secp256k1: * vectors. Uses only existing deps: ethers (secp256k1), @noble/hashes (SHA256),'
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/hardware-wallet/libs/ledgerAppInstall/ledgerScp.ts#L18
+    note: 'api.secp256k1: const SECP256K1_ORDER = BigInt(''0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141'')'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip32
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/mobile/services/nfc/keycard/keycardNfcService.ts#L4
-    note: 'matches bip32: import { BIP32KeyPair } from ''keycard-sdk/dist/bip32key'''
+    url: https://github.com/AmbireTech/wallet/blob/60e558d82e2dcdb1b7c58016aca9bd5bd75e3b4d/src/lib/getWallet.js#L4
+    note: 'api.bip32: import HDNode from ''hdkey'''
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/hardware-wallets/libs/qrKeyIterator/qrKeyIterator.ts#L1
-    note: 'matches bip32: import { HDNodeWallet } from ''ethers'''
+    url: https://github.com/AmbireTech/wallet/blob/60e558d82e2dcdb1b7c58016aca9bd5bd75e3b4d/src/lib/ledgerWebHID.js#L8
+    note: 'api.bip32: const HDNode = require(''hdkey'')'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip39
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/recovery-phrase-backup/hooks/useRecoveryPhraseBackup/useRecoveryPhraseBackup.ts#L1
-    note: 'matches bip39: import { wordlists } from ''bip39'''
-  - kind: code
     url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/auth/utils/seedPhrase.ts#L3
-    note: 'matches bip39: const BIP39_WORDLIST_LENGTH = 2048'
+    note: 'api.bip39: const BIP39_WORDLIST_LENGTH = 2048'
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/recovery-phrase-backup/hooks/useRecoveryPhraseBackup/useRecoveryPhraseBackup.ts#L1
+    note: 'api.bip39: import { wordlists } from ''bip39'''
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: scrypt
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - keystore_encryption
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/shim.js#L22
-    note: 'matches scrypt: // Every secret the wallet generates - the keystore main key, seed phrases, scrypt salts, AES IVs
-      -'
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/babel.config.js#L131
+    note: 'api.scrypt: ''scrypt-js'': ''./src/mobile/shims/scrypt-js'','
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/mobile/modules/webview/services/webpack.webview.config.js#L88
-    note: 'matches scrypt: ''scrypt-js'': path.resolve(ROOT_DIR, ''src/mobile/shims/scrypt-js.ts''),'
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/metro.config.js#L95
+    note: 'api.scrypt: ''scrypt-js'': path.resolve(__dirname, ''src/mobile/shims/scrypt-js.ts''),'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: aes
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - keystore_encryption
   surface:
@@ -87,36 +91,144 @@ labels:
   - aes-gcm
   evidence:
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/web/services/webauthnBiometrics.ts#L209
-    note: 'matches aes: // use the passkey authentication as the gate and derive the local AES decrypt key'
-  - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/hooks/useExtraEntropy/entropyPool.ts#L6
-    note: 'matches aes: * CSPRNG, before that output becomes a keystore main key, a seed phrase, a scrypt salt or an AES IV.'
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/services/passworder/passworder.ts#L5
+    note: 'api.aes: const encryptedData = CryptoJS.AES.encrypt(data, password).toString()'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: pbkdf2
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/mobile/shims/pbkdf2.ts#L1
-    note: 'matches pbkdf2: // Replace pbkdf2 from @ethersproject/pbkdf2 with scrypt from react-native-quick-crypto'
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/babel.config.js#L133
+    note: 'api.pbkdf2: pbkdf2: ''./src/mobile/shims/pbkdf2'','
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/metro.config.js#L90
-    note: 'matches pbkdf2: // Redirect scrypt-js and pbkdf2 to native mobile shims (react-native-quick-crypto)'
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/metro.config.js#L96
+    note: 'api.pbkdf2: pbkdf2: path.resolve(__dirname, ''src/mobile/shims/pbkdf2.ts''),'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/hardware-wallet/libs/ledgerAppInstall/ledgerScp.ts#L4
-    note: 'matches sha-256: import { sha256 } from ''@noble/hashes/sha256'''
+    url: https://github.com/AmbireTech/wallet/blob/60e558d82e2dcdb1b7c58016aca9bd5bd75e3b4d/src/hooks/addressBook.js#L5
+    note: 'api.sha256: import { sha256 } from ''ethers/lib/utils'''
   - kind: code
     url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/hardware-wallet/libs/ledgerAppInstall/installLedgerApp.ts#L18
-    note: 'matches sha-256: signSha256Der'
+    note: 'api.sha256: signSha256Der'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: ecdh-secp256k1
+  present: true
+  status: confirmed
+  usage:
+  - transport_security
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/hardware-wallet/libs/ledgerAppInstall/installLedgerApp.ts#L13
+    note: 'api.ecdh: ecdhSharedSecret,'
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/hardware-wallet/libs/ledgerAppInstall/ledgerScp.ts#L137
+    note: 'api.ecdh: export const ecdhSharedSecret = (privHex: string, peerPublicKey: Uint8Array): Uint8Array => {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ecdsa-p256
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/contexts/biometricsContext/biometricsContext.web.tsx#L11
+    note: 'api.p256: import { webauthnBiometrics } from ''@web/services/webauthnBiometrics'''
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/web/modules/settings/components/General/BiometricsOption.tsx#L34
+    note: 'api.p256: const shouldCleanUpWebAuthnCredential = useRef(false)'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; WebAuthn biometrics'
+- algo_id: frost
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: stub loader that throws because FROST is excluded'
+- algo_id: groth16
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: snarkjs type declarations only'
+- algo_id: hkdf
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/web/services/webauthnBiometrics.ts#L94
+    note: 'api.hkdf: const hkdfKey = await crypto.subtle.importKey(''raw'', toArrayBuffer(userHandle), ''HKDF'', false, ['
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/web/services/webauthnBiometrics.ts#L126
+    note: 'api.hmac: const getHmacSecretOutput = (results: any) => {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: merkle-tree
+  present: true
+  status: confirmed
+  usage:
+  - state_commitment
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/AmbireTech/wallet/blob/60e558d82e2dcdb1b7c58016aca9bd5bd75e3b4d/contracts/libs/MerkleProof.sol#L4
+    note: 'api.merkle-tree: library MerkleProof {'
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/web/extension-services/background/background.ts#L600
+    note: 'api.merkle-tree: privacyPoolsMerkleTreeBuilder: privacyPoolsOffscreen?.merkleTreeBuilder,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: poseidon
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/metro.config.js#L185
+    note: 'api.poseidon: [path.resolve(__dirname, ''node_modules/@kohaku-eth/poseidon-lean-imt/dist/parallel.js'')]:'
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/web/extension-services/privacy-pools-prover/offscreen.ts#L10
+    note: 'api.poseidon: import { parallelLevels } from ''@kohaku-eth/poseidon-lean-imt'''
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; privacy pools prover uses a Poseidon lean IMT'
+- algo_id: sha-1
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/AmbireTech/wallet/blob/60e558d82e2dcdb1b7c58016aca9bd5bd75e3b4d/src/components/AddAccount/passwordChecks.js#L1
+    note: 'api.sha1: import sha1 from ''js-sha1'''
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; password breach check'

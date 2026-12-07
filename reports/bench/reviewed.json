@@ -1,0 +1,4647 @@
+{
+ "tag": "reviewed",
+ "generated_at": "2026-12-07T13:27:43Z",
+ "confirmed_only": true,
+ "label_projects": 51,
+ "positive_labels": 561,
+ "negative_labels": 211,
+ "tracks": {
+  "L0 claims": {
+   "total": {
+    "positives": 561,
+    "hits": 7,
+    "false_positives": 0,
+    "unreviewed": 0,
+    "recall": 0.0125,
+    "precision_reviewed": 1.0
+   },
+   "projects": {
+    "1inch": {
+     "positives": 25,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "aave-v3": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "across": {
+     "positives": 3,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "ambire-wallet": {
+     "positives": 15,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "aptos": {
+     "positives": 26,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "arbitrum": {
+     "positives": 11,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "axelar": {
+     "positives": 5,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "base": {
+     "positives": 18,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "ccip": {
+     "positives": 5,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "compound-v3": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "cosmoshub": {
+     "positives": 20,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "daimo": {
+     "positives": 5,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "eigencloud": {
+     "positives": 11,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "ethereum": {
+     "positives": 27,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "flashbots": {
+     "positives": 5,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "fluidkey": {
+     "positives": 3,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "foundry": {
+     "positives": 18,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "hardhat": {
+     "positives": 17,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "hyperlane": {
+     "positives": 7,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "layerzero-v2": {
+     "positives": 3,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "lido": {
+     "positives": 5,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "light-protocol": {
+     "positives": 6,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "linea": {
+     "positives": 17,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "metamask": {
+     "positives": 13,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "morpho-blue": {
+     "positives": 4,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "noir": {
+     "positives": 12,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "op-mainnet": {
+     "positives": 27,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "polygon-zkevm": {
+     "positives": 11,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "privacy-pools-v1": {
+     "positives": 6,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "pyth-network": {
+     "positives": 8,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "rabby-wallet": {
+     "positives": 9,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "railgun": {
+     "positives": 17,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "rainbow-wallet": {
+     "positives": 10,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "rocket-pool": {
+     "positives": 4,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "safe": {
+     "positives": 11,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "scroll": {
+     "positives": 28,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "solana": {
+     "positives": 18,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "ssv-network": {
+     "positives": 16,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "stargate": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "symbiotic": {
+     "positives": 18,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "taiko": {
+     "positives": 11,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "the-graph": {
+     "positives": 6,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "tornado-cash": {
+     "positives": 6,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "umbra": {
+     "positives": 4,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "unichain": {
+     "positives": 0,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "uniswap-v3": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "uniswap-v4": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "yearn-finance": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "zcash": {
+     "positives": 28,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "zk-email": {
+     "positives": 10,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "zksync-era": {
+     "positives": 20,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    }
+   },
+   "missed": {
+    "1inch": [
+     "ecdsa-secp256k1",
+     "ed25519",
+     "sha-256",
+     "sha-512",
+     "blake2b",
+     "keccak-256",
+     "sha3-256",
+     "ripemd-160",
+     "hmac",
+     "pbkdf2",
+     "bip32",
+     "bip39",
+     "bip340",
+     "aes",
+     "scrypt",
+     "ecdsa-p256",
+     "rfc6979",
+     "blake2s",
+     "chacha20-poly1305",
+     "ecdh-secp256k1",
+     "hmac-drbg",
+     "merkle-tree",
+     "sha-1",
+     "sr25519",
+     "x25519"
+    ],
+    "aave-v3": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "across": [
+     "keccak-256",
+     "merkle-tree",
+     "ecdsa-secp256k1"
+    ],
+    "ambire-wallet": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32",
+     "bip39",
+     "scrypt",
+     "aes",
+     "pbkdf2",
+     "sha-256",
+     "ecdh-secp256k1",
+     "ecdsa-p256",
+     "hkdf",
+     "hmac",
+     "merkle-tree",
+     "poseidon",
+     "sha-1"
+    ],
+    "aptos": [
+     "ed25519",
+     "bls12-381-signature",
+     "sha3-256",
+     "sha-256",
+     "keccak-256",
+     "bn254-pairing",
+     "groth16",
+     "poseidon",
+     "rsa",
+     "ecdsa-secp256k1",
+     "ecdsa-p256",
+     "x25519",
+     "aes-gcm",
+     "hkdf",
+     "bulletproofs",
+     "merkle-tree",
+     "slh-dsa",
+     "bip39",
+     "bip32",
+     "aes",
+     "blake2b",
+     "chacha20-poly1305",
+     "hmac",
+     "ripemd-160",
+     "sha-512",
+     "siphash"
+    ],
+    "arbitrum": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "kzg",
+     "merkle-tree",
+     "bls12-381-signature",
+     "ecdsa-p256",
+     "ed25519",
+     "hmac",
+     "keccak-f1600",
+     "merkle-patricia-trie"
+    ],
+    "axelar": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "ed25519",
+     "hmac"
+    ],
+    "base": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "kzg",
+     "ecdsa-p256",
+     "bn254-pairing",
+     "blake2b",
+     "ripemd-160",
+     "bls12-381-pairing",
+     "aes",
+     "aes-gcm",
+     "bip32",
+     "bip39",
+     "blake3",
+     "ecies",
+     "groth16",
+     "plonk",
+     "ecdh-p256"
+    ],
+    "ccip": [
+     "keccak-256",
+     "merkle-tree",
+     "ecdsa-secp256k1",
+     "ed25519",
+     "sha-256"
+    ],
+    "compound-v3": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "cosmoshub": [
+     "ecdsa-secp256k1",
+     "ed25519",
+     "sha-256",
+     "ripemd-160",
+     "bip39",
+     "bip32",
+     "merkle-tree",
+     "ecdsa-p256",
+     "argon2",
+     "blake2b",
+     "blake2s",
+     "blake3",
+     "bls12-381-pairing",
+     "chacha20-poly1305",
+     "hmac",
+     "keccak-256",
+     "rfc6979",
+     "sha-512",
+     "xsalsa20-poly1305",
+     "ml-dsa-65"
+    ],
+    "daimo": [
+     "ecdsa-p256",
+     "keccak-256",
+     "sha-256",
+     "bip39",
+     "ecdsa-secp256k1"
+    ],
+    "eigencloud": [
+     "bls-bn254-signature",
+     "bn254-pairing",
+     "keccak-256",
+     "sha-256",
+     "merkle-tree",
+     "ecdsa-secp256k1",
+     "kzg",
+     "md5",
+     "pbkdf2",
+     "scrypt",
+     "siphash"
+    ],
+    "ethereum": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "merkle-tree",
+     "merkle-patricia-trie",
+     "bls12-381-pairing",
+     "bn254-pairing",
+     "ripemd-160",
+     "blake2b",
+     "ecdsa-p256",
+     "ecies",
+     "ecdh-secp256k1",
+     "aes",
+     "aes-gcm",
+     "hmac",
+     "hkdf",
+     "scrypt",
+     "pbkdf2",
+     "bip39",
+     "sha-512",
+     "blake3",
+     "ed25519",
+     "rfc6979",
+     "siphash"
+    ],
+    "flashbots": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "kzg",
+     "sha-256",
+     "bls12-381-signature"
+    ],
+    "fluidkey": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32"
+    ],
+    "foundry": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32",
+     "bip39",
+     "scrypt",
+     "aes",
+     "sha-256",
+     "ripemd-160",
+     "bn254-pairing",
+     "kzg",
+     "bls12-381-pairing",
+     "ecdsa-p256",
+     "aes-gcm",
+     "blake2b",
+     "ecies",
+     "ed25519",
+     "hkdf",
+     "merkle-patricia-trie"
+    ],
+    "hardhat": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32",
+     "bip39",
+     "sha-256",
+     "ripemd-160",
+     "kzg",
+     "ecdsa-p256",
+     "merkle-patricia-trie",
+     "aes",
+     "blake2b",
+     "bn254-pairing",
+     "hmac",
+     "scrypt",
+     "sha-1",
+     "sha3-256",
+     "aes-gcm-siv"
+    ],
+    "hyperlane": [
+     "merkle-tree",
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "ed25519",
+     "bip32",
+     "x25519"
+    ],
+    "layerzero-v2": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "blake2b"
+    ],
+    "lido": [
+     "keccak-256",
+     "sha-256",
+     "merkle-tree",
+     "bls12-381-signature",
+     "ecdsa-secp256k1"
+    ],
+    "light-protocol": [
+     "poseidon",
+     "groth16",
+     "bn254-pairing",
+     "merkle-tree",
+     "sha-256",
+     "keccak-256"
+    ],
+    "linea": [
+     "keccak-256",
+     "sha-256",
+     "blake2b",
+     "bls12-381-pairing",
+     "bn254-pairing",
+     "ecdh-secp256k1",
+     "ecdsa-secp256k1",
+     "fri",
+     "hmac",
+     "keccak-f1600",
+     "kzg",
+     "merkle-tree",
+     "mimc",
+     "plonk",
+     "poseidon",
+     "poseidon2",
+     "ripemd-160"
+    ],
+    "metamask": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "ecdsa-p256",
+     "bip32",
+     "bip39",
+     "pbkdf2",
+     "aes-gcm",
+     "sha-256",
+     "ed25519",
+     "ecies",
+     "hmac",
+     "scrypt",
+     "sha-512"
+    ],
+    "morpho-blue": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "ecdsa-p256",
+     "sha-256"
+    ],
+    "noir": [
+     "poseidon",
+     "poseidon2",
+     "bn254-pairing",
+     "ecdsa-secp256k1",
+     "ecdsa-p256",
+     "blake2s",
+     "blake3",
+     "sha-256",
+     "pedersen-hash",
+     "keccak-256",
+     "aes",
+     "bls12-381-pairing"
+    ],
+    "op-mainnet": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "kzg",
+     "bn254-pairing",
+     "merkle-patricia-trie",
+     "ecdsa-p256",
+     "blake2b",
+     "ripemd-160",
+     "bls12-381-pairing",
+     "ecies",
+     "aes",
+     "bip32",
+     "bip39",
+     "bls12-381-signature",
+     "ecdh-secp256k1",
+     "ed25519",
+     "hkdf",
+     "hmac",
+     "keccak-f1600",
+     "merkle-tree",
+     "pbkdf2",
+     "plonk",
+     "rfc6979",
+     "scrypt",
+     "sha-512",
+     "siphash"
+    ],
+    "polygon-zkevm": [
+     "keccak-256",
+     "poseidon",
+     "merkle-tree",
+     "sha-256",
+     "plonk",
+     "blake2b",
+     "bls12-381-pairing",
+     "bn254-pairing",
+     "ecdsa-secp256k1",
+     "kzg",
+     "ripemd-160"
+    ],
+    "privacy-pools-v1": [
+     "groth16",
+     "poseidon",
+     "keccak-256",
+     "merkle-tree",
+     "bn254-pairing",
+     "sha-256"
+    ],
+    "pyth-network": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "ed25519",
+     "merkle-tree",
+     "sha-256",
+     "bip32",
+     "pedersen-hash",
+     "sha3-256"
+    ],
+    "rabby-wallet": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32",
+     "bip39",
+     "pbkdf2",
+     "aes-gcm",
+     "sha-256",
+     "hkdf",
+     "rsa"
+    ],
+    "railgun": [
+     "poseidon",
+     "groth16",
+     "merkle-tree",
+     "ed25519",
+     "aes",
+     "keccak-256",
+     "sha-256",
+     "bip39",
+     "baby-jubjub",
+     "bip32",
+     "bn254-pairing",
+     "chacha20-poly1305",
+     "ecies",
+     "eddsa-poseidon",
+     "hmac",
+     "pbkdf2",
+     "sha-512"
+    ],
+    "rainbow-wallet": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32",
+     "bip39",
+     "sha-256",
+     "pbkdf2",
+     "aes-gcm",
+     "ed25519",
+     "hmac",
+     "rsa"
+    ],
+    "rocket-pool": [
+     "keccak-256",
+     "merkle-tree",
+     "sha-256",
+     "ecdsa-secp256k1"
+    ],
+    "safe": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "ecdsa-p256",
+     "sha-256",
+     "aes-gcm",
+     "bip32",
+     "frost",
+     "hmac",
+     "md5",
+     "pbkdf2",
+     "sha-512"
+    ],
+    "scroll": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "poseidon",
+     "poseidon2",
+     "sumcheck",
+     "bn254-pairing",
+     "sha-256",
+     "kzg",
+     "ecdsa-p256",
+     "bls12-381-pairing",
+     "merkle-patricia-trie",
+     "ecies",
+     "aes",
+     "aes-gcm",
+     "bip32",
+     "bip39",
+     "blake2b",
+     "ecdh-secp256k1",
+     "ed25519",
+     "hkdf",
+     "hmac",
+     "merkle-tree",
+     "pbkdf2",
+     "plonk",
+     "rfc6979",
+     "ripemd-160",
+     "scrypt",
+     "sha-512"
+    ],
+    "solana": [
+     "ed25519",
+     "sha-256",
+     "ecdsa-secp256k1",
+     "ecdsa-p256",
+     "bn254-pairing",
+     "merkle-tree",
+     "bip39",
+     "bip32",
+     "bls12-381-pairing",
+     "bls12-381-signature",
+     "hmac",
+     "pbkdf2",
+     "sha-512",
+     "siphash",
+     "x25519"
+    ],
+    "ssv-network": [
+     "bls12-381-signature",
+     "rsa",
+     "sha-256",
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "merkle-tree",
+     "scrypt",
+     "pbkdf2",
+     "aes",
+     "hkdf",
+     "aes-gcm",
+     "bip32",
+     "bip39",
+     "ecies",
+     "hmac",
+     "kzg"
+    ],
+    "stargate": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "symbiotic": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bls-bn254-signature",
+     "ed25519",
+     "sha-256",
+     "argon2",
+     "bip32",
+     "bip39",
+     "bls12-381-pairing",
+     "chacha20-poly1305",
+     "ecdsa-p256",
+     "hmac",
+     "mimc",
+     "rfc6979",
+     "ripemd-160",
+     "sha-512",
+     "sr25519",
+     "xsalsa20-poly1305"
+    ],
+    "taiko": [
+     "keccak-256",
+     "kzg",
+     "sha-256",
+     "ecdsa-secp256k1",
+     "bn254-pairing",
+     "merkle-tree",
+     "plonk",
+     "groth16",
+     "bls12-381-pairing",
+     "ecdsa-p256",
+     "ed25519"
+    ],
+    "the-graph": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "blake3",
+     "bip32",
+     "md5",
+     "sha-256"
+    ],
+    "tornado-cash": [
+     "mimc",
+     "pedersen-hash",
+     "groth16",
+     "merkle-tree",
+     "keccak-256",
+     "bn254-pairing"
+    ],
+    "umbra": [
+     "ecdh-secp256k1",
+     "ecdsa-secp256k1",
+     "keccak-256",
+     "sha-256"
+    ],
+    "uniswap-v3": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "uniswap-v4": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "yearn-finance": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "zcash": [
+     "pasta",
+     "plonk",
+     "ipa",
+     "sinsemilla",
+     "redjubjub",
+     "jubjub",
+     "groth16",
+     "bls12-381-pairing",
+     "pedersen-hash",
+     "blake2b",
+     "blake2s",
+     "sha-256",
+     "merkle-tree",
+     "ecdsa-secp256k1",
+     "ripemd-160",
+     "bip32",
+     "bip39",
+     "ed25519",
+     "poseidon",
+     "chacha20-poly1305",
+     "merkle-mountain-range",
+     "aes",
+     "hmac",
+     "keccak-256",
+     "rfc6979",
+     "sha-1",
+     "sha-512",
+     "siphash"
+    ],
+    "zk-email": [
+     "rsa",
+     "sha-256",
+     "poseidon",
+     "groth16",
+     "bn254-pairing",
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "ed25519",
+     "plonk",
+     "sha-1"
+    ],
+    "zksync-era": [
+     "ecdsa-secp256k1",
+     "sha-256",
+     "blake2s",
+     "fri",
+     "plonk",
+     "kzg",
+     "bn254-pairing",
+     "ecdsa-p256",
+     "poseidon2",
+     "merkle-tree",
+     "bip39",
+     "blake2b",
+     "bls12-381-pairing",
+     "ed25519",
+     "hmac",
+     "keccak-f1600",
+     "poseidon",
+     "ripemd-160",
+     "sr25519"
+    ]
+   }
+  },
+  "v1 deps (all)": {
+   "total": {
+    "positives": 561,
+    "hits": 498,
+    "false_positives": 185,
+    "unreviewed": 1425,
+    "recall": 0.8877,
+    "precision_reviewed": 0.7291
+   },
+   "projects": {
+    "1inch": {
+     "positives": 25,
+     "hits": 14,
+     "false_positives": 0,
+     "unreviewed": 9
+    },
+    "aave-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 23,
+     "unreviewed": 10
+    },
+    "across": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 40
+    },
+    "ambire-wallet": {
+     "positives": 15,
+     "hits": 15,
+     "false_positives": 1,
+     "unreviewed": 41
+    },
+    "aptos": {
+     "positives": 26,
+     "hits": 25,
+     "false_positives": 1,
+     "unreviewed": 33
+    },
+    "arbitrum": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 0,
+     "unreviewed": 51
+    },
+    "axelar": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 45
+    },
+    "base": {
+     "positives": 18,
+     "hits": 16,
+     "false_positives": 0,
+     "unreviewed": 46
+    },
+    "ccip": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 36
+    },
+    "compound-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 9,
+     "unreviewed": 11
+    },
+    "cosmoshub": {
+     "positives": 20,
+     "hits": 14,
+     "false_positives": 0,
+     "unreviewed": 30
+    },
+    "daimo": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 2,
+     "unreviewed": 22
+    },
+    "eigencloud": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 40
+    },
+    "ethereum": {
+     "positives": 27,
+     "hits": 25,
+     "false_positives": 1,
+     "unreviewed": 16
+    },
+    "flashbots": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 36
+    },
+    "fluidkey": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 36
+    },
+    "foundry": {
+     "positives": 18,
+     "hits": 15,
+     "false_positives": 0,
+     "unreviewed": 23
+    },
+    "hardhat": {
+     "positives": 17,
+     "hits": 17,
+     "false_positives": 1,
+     "unreviewed": 27
+    },
+    "hyperlane": {
+     "positives": 7,
+     "hits": 7,
+     "false_positives": 2,
+     "unreviewed": 52
+    },
+    "layerzero-v2": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 42
+    },
+    "lido": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 34
+    },
+    "light-protocol": {
+     "positives": 6,
+     "hits": 5,
+     "false_positives": 1,
+     "unreviewed": 47
+    },
+    "linea": {
+     "positives": 17,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 23
+    },
+    "metamask": {
+     "positives": 13,
+     "hits": 13,
+     "false_positives": 1,
+     "unreviewed": 25
+    },
+    "morpho-blue": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 3,
+     "unreviewed": 3
+    },
+    "noir": {
+     "positives": 12,
+     "hits": 10,
+     "false_positives": 1,
+     "unreviewed": 27
+    },
+    "op-mainnet": {
+     "positives": 27,
+     "hits": 25,
+     "false_positives": 3,
+     "unreviewed": 26
+    },
+    "polygon-zkevm": {
+     "positives": 11,
+     "hits": 9,
+     "false_positives": 0,
+     "unreviewed": 15
+    },
+    "privacy-pools-v1": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 0,
+     "unreviewed": 24
+    },
+    "pyth-network": {
+     "positives": 8,
+     "hits": 7,
+     "false_positives": 0,
+     "unreviewed": 59
+    },
+    "rabby-wallet": {
+     "positives": 9,
+     "hits": 9,
+     "false_positives": 3,
+     "unreviewed": 26
+    },
+    "railgun": {
+     "positives": 17,
+     "hits": 12,
+     "false_positives": 0,
+     "unreviewed": 26
+    },
+    "rainbow-wallet": {
+     "positives": 10,
+     "hits": 10,
+     "false_positives": 1,
+     "unreviewed": 29
+    },
+    "rocket-pool": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 16,
+     "unreviewed": 9
+    },
+    "safe": {
+     "positives": 11,
+     "hits": 10,
+     "false_positives": 0,
+     "unreviewed": 29
+    },
+    "scroll": {
+     "positives": 28,
+     "hits": 26,
+     "false_positives": 2,
+     "unreviewed": 33
+    },
+    "solana": {
+     "positives": 18,
+     "hits": 17,
+     "false_positives": 4,
+     "unreviewed": 23
+    },
+    "ssv-network": {
+     "positives": 16,
+     "hits": 16,
+     "false_positives": 1,
+     "unreviewed": 32
+    },
+    "stargate": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 23,
+     "unreviewed": 14
+    },
+    "symbiotic": {
+     "positives": 18,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 16
+    },
+    "taiko": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 48
+    },
+    "the-graph": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 3,
+     "unreviewed": 34
+    },
+    "tornado-cash": {
+     "positives": 6,
+     "hits": 2,
+     "false_positives": 19,
+     "unreviewed": 13
+    },
+    "umbra": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 35
+    },
+    "unichain": {
+     "positives": 0,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 2
+    },
+    "uniswap-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 22,
+     "unreviewed": 11
+    },
+    "uniswap-v4": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 14,
+     "unreviewed": 10
+    },
+    "yearn-finance": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 15,
+     "unreviewed": 11
+    },
+    "zcash": {
+     "positives": 28,
+     "hits": 26,
+     "false_positives": 1,
+     "unreviewed": 20
+    },
+    "zk-email": {
+     "positives": 10,
+     "hits": 10,
+     "false_positives": 3,
+     "unreviewed": 32
+    },
+    "zksync-era": {
+     "positives": 20,
+     "hits": 18,
+     "false_positives": 1,
+     "unreviewed": 43
+    }
+   },
+   "missed": {
+    "1inch": [
+     "pbkdf2",
+     "bip32",
+     "bip39",
+     "bip340",
+     "aes",
+     "scrypt",
+     "chacha20-poly1305",
+     "ecdh-secp256k1",
+     "hmac-drbg",
+     "merkle-tree",
+     "sr25519"
+    ],
+    "aptos": [
+     "slh-dsa"
+    ],
+    "base": [
+     "ecies",
+     "ecdh-p256"
+    ],
+    "cosmoshub": [
+     "bip32",
+     "argon2",
+     "chacha20-poly1305",
+     "rfc6979",
+     "xsalsa20-poly1305",
+     "ml-dsa-65"
+    ],
+    "ethereum": [
+     "ecies",
+     "ecdh-secp256k1"
+    ],
+    "foundry": [
+     "blake2b",
+     "ecies",
+     "merkle-patricia-trie"
+    ],
+    "light-protocol": [
+     "merkle-tree"
+    ],
+    "linea": [
+     "fri",
+     "keccak-f1600",
+     "mimc",
+     "plonk",
+     "poseidon",
+     "poseidon2"
+    ],
+    "noir": [
+     "poseidon2",
+     "pedersen-hash"
+    ],
+    "op-mainnet": [
+     "ecdh-secp256k1",
+     "scrypt"
+    ],
+    "polygon-zkevm": [
+     "plonk",
+     "ripemd-160"
+    ],
+    "pyth-network": [
+     "pedersen-hash"
+    ],
+    "railgun": [
+     "merkle-tree",
+     "baby-jubjub",
+     "chacha20-poly1305",
+     "ecies",
+     "eddsa-poseidon"
+    ],
+    "safe": [
+     "frost"
+    ],
+    "scroll": [
+     "sumcheck",
+     "ecies"
+    ],
+    "solana": [
+     "bip32"
+    ],
+    "symbiotic": [
+     "argon2",
+     "bip32",
+     "chacha20-poly1305",
+     "mimc",
+     "rfc6979",
+     "sr25519",
+     "xsalsa20-poly1305"
+    ],
+    "tornado-cash": [
+     "mimc",
+     "pedersen-hash",
+     "groth16",
+     "bn254-pairing"
+    ],
+    "zcash": [
+     "pedersen-hash",
+     "merkle-mountain-range"
+    ],
+    "zksync-era": [
+     "fri",
+     "plonk"
+    ]
+   }
+  },
+  "v1 deps (non-dev)": {
+   "total": {
+    "positives": 561,
+    "hits": 493,
+    "false_positives": 164,
+    "unreviewed": 1392,
+    "recall": 0.8788,
+    "precision_reviewed": 0.7504
+   },
+   "projects": {
+    "1inch": {
+     "positives": 25,
+     "hits": 14,
+     "false_positives": 0,
+     "unreviewed": 9
+    },
+    "aave-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 19,
+     "unreviewed": 8
+    },
+    "across": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 40
+    },
+    "ambire-wallet": {
+     "positives": 15,
+     "hits": 15,
+     "false_positives": 1,
+     "unreviewed": 41
+    },
+    "aptos": {
+     "positives": 26,
+     "hits": 25,
+     "false_positives": 0,
+     "unreviewed": 23
+    },
+    "arbitrum": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 0,
+     "unreviewed": 51
+    },
+    "axelar": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 37
+    },
+    "base": {
+     "positives": 18,
+     "hits": 16,
+     "false_positives": 0,
+     "unreviewed": 46
+    },
+    "ccip": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 36
+    },
+    "compound-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 9,
+     "unreviewed": 11
+    },
+    "cosmoshub": {
+     "positives": 20,
+     "hits": 14,
+     "false_positives": 0,
+     "unreviewed": 30
+    },
+    "daimo": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 2,
+     "unreviewed": 22
+    },
+    "eigencloud": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 40
+    },
+    "ethereum": {
+     "positives": 27,
+     "hits": 25,
+     "false_positives": 1,
+     "unreviewed": 16
+    },
+    "flashbots": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 36
+    },
+    "fluidkey": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 36
+    },
+    "foundry": {
+     "positives": 18,
+     "hits": 15,
+     "false_positives": 0,
+     "unreviewed": 23
+    },
+    "hardhat": {
+     "positives": 17,
+     "hits": 16,
+     "false_positives": 1,
+     "unreviewed": 26
+    },
+    "hyperlane": {
+     "positives": 7,
+     "hits": 7,
+     "false_positives": 2,
+     "unreviewed": 52
+    },
+    "layerzero-v2": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 42
+    },
+    "lido": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 34
+    },
+    "light-protocol": {
+     "positives": 6,
+     "hits": 5,
+     "false_positives": 1,
+     "unreviewed": 46
+    },
+    "linea": {
+     "positives": 17,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 23
+    },
+    "metamask": {
+     "positives": 13,
+     "hits": 13,
+     "false_positives": 1,
+     "unreviewed": 25
+    },
+    "morpho-blue": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 3,
+     "unreviewed": 3
+    },
+    "noir": {
+     "positives": 12,
+     "hits": 10,
+     "false_positives": 1,
+     "unreviewed": 27
+    },
+    "op-mainnet": {
+     "positives": 27,
+     "hits": 25,
+     "false_positives": 3,
+     "unreviewed": 26
+    },
+    "polygon-zkevm": {
+     "positives": 11,
+     "hits": 9,
+     "false_positives": 0,
+     "unreviewed": 15
+    },
+    "privacy-pools-v1": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 0,
+     "unreviewed": 24
+    },
+    "pyth-network": {
+     "positives": 8,
+     "hits": 7,
+     "false_positives": 0,
+     "unreviewed": 59
+    },
+    "rabby-wallet": {
+     "positives": 9,
+     "hits": 9,
+     "false_positives": 3,
+     "unreviewed": 26
+    },
+    "railgun": {
+     "positives": 17,
+     "hits": 12,
+     "false_positives": 0,
+     "unreviewed": 26
+    },
+    "rainbow-wallet": {
+     "positives": 10,
+     "hits": 10,
+     "false_positives": 1,
+     "unreviewed": 29
+    },
+    "rocket-pool": {
+     "positives": 4,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "safe": {
+     "positives": 11,
+     "hits": 10,
+     "false_positives": 0,
+     "unreviewed": 29
+    },
+    "scroll": {
+     "positives": 28,
+     "hits": 26,
+     "false_positives": 2,
+     "unreviewed": 33
+    },
+    "solana": {
+     "positives": 18,
+     "hits": 17,
+     "false_positives": 4,
+     "unreviewed": 23
+    },
+    "ssv-network": {
+     "positives": 16,
+     "hits": 16,
+     "false_positives": 1,
+     "unreviewed": 31
+    },
+    "stargate": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 23,
+     "unreviewed": 13
+    },
+    "symbiotic": {
+     "positives": 18,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 16
+    },
+    "taiko": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 48
+    },
+    "the-graph": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 3,
+     "unreviewed": 34
+    },
+    "tornado-cash": {
+     "positives": 6,
+     "hits": 2,
+     "false_positives": 19,
+     "unreviewed": 13
+    },
+    "umbra": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 35
+    },
+    "unichain": {
+     "positives": 0,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 2
+    },
+    "uniswap-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 22,
+     "unreviewed": 11
+    },
+    "uniswap-v4": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 14,
+     "unreviewed": 10
+    },
+    "yearn-finance": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 15,
+     "unreviewed": 11
+    },
+    "zcash": {
+     "positives": 28,
+     "hits": 26,
+     "false_positives": 1,
+     "unreviewed": 20
+    },
+    "zk-email": {
+     "positives": 10,
+     "hits": 10,
+     "false_positives": 3,
+     "unreviewed": 32
+    },
+    "zksync-era": {
+     "positives": 20,
+     "hits": 18,
+     "false_positives": 1,
+     "unreviewed": 43
+    }
+   },
+   "missed": {
+    "1inch": [
+     "pbkdf2",
+     "bip32",
+     "bip39",
+     "bip340",
+     "aes",
+     "scrypt",
+     "chacha20-poly1305",
+     "ecdh-secp256k1",
+     "hmac-drbg",
+     "merkle-tree",
+     "sr25519"
+    ],
+    "aptos": [
+     "slh-dsa"
+    ],
+    "base": [
+     "ecies",
+     "ecdh-p256"
+    ],
+    "cosmoshub": [
+     "bip32",
+     "argon2",
+     "chacha20-poly1305",
+     "rfc6979",
+     "xsalsa20-poly1305",
+     "ml-dsa-65"
+    ],
+    "ethereum": [
+     "ecies",
+     "ecdh-secp256k1"
+    ],
+    "foundry": [
+     "blake2b",
+     "ecies",
+     "merkle-patricia-trie"
+    ],
+    "hardhat": [
+     "merkle-patricia-trie"
+    ],
+    "light-protocol": [
+     "merkle-tree"
+    ],
+    "linea": [
+     "fri",
+     "keccak-f1600",
+     "mimc",
+     "plonk",
+     "poseidon",
+     "poseidon2"
+    ],
+    "noir": [
+     "poseidon2",
+     "pedersen-hash"
+    ],
+    "op-mainnet": [
+     "ecdh-secp256k1",
+     "scrypt"
+    ],
+    "polygon-zkevm": [
+     "plonk",
+     "ripemd-160"
+    ],
+    "pyth-network": [
+     "pedersen-hash"
+    ],
+    "railgun": [
+     "merkle-tree",
+     "baby-jubjub",
+     "chacha20-poly1305",
+     "ecies",
+     "eddsa-poseidon"
+    ],
+    "rocket-pool": [
+     "keccak-256",
+     "merkle-tree",
+     "sha-256",
+     "ecdsa-secp256k1"
+    ],
+    "safe": [
+     "frost"
+    ],
+    "scroll": [
+     "sumcheck",
+     "ecies"
+    ],
+    "solana": [
+     "bip32"
+    ],
+    "symbiotic": [
+     "argon2",
+     "bip32",
+     "chacha20-poly1305",
+     "mimc",
+     "rfc6979",
+     "sr25519",
+     "xsalsa20-poly1305"
+    ],
+    "tornado-cash": [
+     "mimc",
+     "pedersen-hash",
+     "groth16",
+     "bn254-pairing"
+    ],
+    "zcash": [
+     "pedersen-hash",
+     "merkle-mountain-range"
+    ],
+    "zksync-era": [
+     "fri",
+     "plonk"
+    ]
+   }
+  },
+  "v1 deps (production scope)": {
+   "total": {
+    "positives": 561,
+    "hits": 488,
+    "false_positives": 150,
+    "unreviewed": 1354,
+    "recall": 0.8699,
+    "precision_reviewed": 0.7649
+   },
+   "projects": {
+    "1inch": {
+     "positives": 25,
+     "hits": 14,
+     "false_positives": 0,
+     "unreviewed": 9
+    },
+    "aave-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 19,
+     "unreviewed": 8
+    },
+    "across": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 40
+    },
+    "ambire-wallet": {
+     "positives": 15,
+     "hits": 15,
+     "false_positives": 1,
+     "unreviewed": 41
+    },
+    "aptos": {
+     "positives": 26,
+     "hits": 25,
+     "false_positives": 0,
+     "unreviewed": 23
+    },
+    "arbitrum": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 0,
+     "unreviewed": 50
+    },
+    "axelar": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 25
+    },
+    "base": {
+     "positives": 18,
+     "hits": 16,
+     "false_positives": 0,
+     "unreviewed": 46
+    },
+    "ccip": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 36
+    },
+    "compound-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 9,
+     "unreviewed": 11
+    },
+    "cosmoshub": {
+     "positives": 20,
+     "hits": 14,
+     "false_positives": 0,
+     "unreviewed": 26
+    },
+    "daimo": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 2,
+     "unreviewed": 22
+    },
+    "eigencloud": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 40
+    },
+    "ethereum": {
+     "positives": 27,
+     "hits": 25,
+     "false_positives": 1,
+     "unreviewed": 16
+    },
+    "flashbots": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 36
+    },
+    "fluidkey": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 36
+    },
+    "foundry": {
+     "positives": 18,
+     "hits": 15,
+     "false_positives": 0,
+     "unreviewed": 23
+    },
+    "hardhat": {
+     "positives": 17,
+     "hits": 16,
+     "false_positives": 1,
+     "unreviewed": 26
+    },
+    "hyperlane": {
+     "positives": 7,
+     "hits": 7,
+     "false_positives": 2,
+     "unreviewed": 52
+    },
+    "layerzero-v2": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 42
+    },
+    "lido": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 34
+    },
+    "light-protocol": {
+     "positives": 6,
+     "hits": 5,
+     "false_positives": 1,
+     "unreviewed": 45
+    },
+    "linea": {
+     "positives": 17,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 23
+    },
+    "metamask": {
+     "positives": 13,
+     "hits": 13,
+     "false_positives": 1,
+     "unreviewed": 25
+    },
+    "morpho-blue": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 3,
+     "unreviewed": 3
+    },
+    "noir": {
+     "positives": 12,
+     "hits": 10,
+     "false_positives": 1,
+     "unreviewed": 26
+    },
+    "op-mainnet": {
+     "positives": 27,
+     "hits": 25,
+     "false_positives": 3,
+     "unreviewed": 26
+    },
+    "polygon-zkevm": {
+     "positives": 11,
+     "hits": 9,
+     "false_positives": 0,
+     "unreviewed": 15
+    },
+    "privacy-pools-v1": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 0,
+     "unreviewed": 22
+    },
+    "pyth-network": {
+     "positives": 8,
+     "hits": 7,
+     "false_positives": 0,
+     "unreviewed": 58
+    },
+    "rabby-wallet": {
+     "positives": 9,
+     "hits": 9,
+     "false_positives": 3,
+     "unreviewed": 26
+    },
+    "railgun": {
+     "positives": 17,
+     "hits": 12,
+     "false_positives": 0,
+     "unreviewed": 26
+    },
+    "rainbow-wallet": {
+     "positives": 10,
+     "hits": 10,
+     "false_positives": 1,
+     "unreviewed": 29
+    },
+    "rocket-pool": {
+     "positives": 4,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "safe": {
+     "positives": 11,
+     "hits": 10,
+     "false_positives": 0,
+     "unreviewed": 29
+    },
+    "scroll": {
+     "positives": 28,
+     "hits": 26,
+     "false_positives": 2,
+     "unreviewed": 33
+    },
+    "solana": {
+     "positives": 18,
+     "hits": 17,
+     "false_positives": 4,
+     "unreviewed": 22
+    },
+    "ssv-network": {
+     "positives": 16,
+     "hits": 16,
+     "false_positives": 1,
+     "unreviewed": 30
+    },
+    "stargate": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 23,
+     "unreviewed": 13
+    },
+    "symbiotic": {
+     "positives": 18,
+     "hits": 9,
+     "false_positives": 2,
+     "unreviewed": 13
+    },
+    "taiko": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 48
+    },
+    "the-graph": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 3,
+     "unreviewed": 34
+    },
+    "tornado-cash": {
+     "positives": 6,
+     "hits": 2,
+     "false_positives": 19,
+     "unreviewed": 13
+    },
+    "umbra": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 35
+    },
+    "unichain": {
+     "positives": 0,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 2
+    },
+    "uniswap-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 22,
+     "unreviewed": 11
+    },
+    "uniswap-v4": {
+     "positives": 2,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "yearn-finance": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 15,
+     "unreviewed": 11
+    },
+    "zcash": {
+     "positives": 28,
+     "hits": 26,
+     "false_positives": 1,
+     "unreviewed": 20
+    },
+    "zk-email": {
+     "positives": 10,
+     "hits": 10,
+     "false_positives": 3,
+     "unreviewed": 32
+    },
+    "zksync-era": {
+     "positives": 20,
+     "hits": 16,
+     "false_positives": 1,
+     "unreviewed": 41
+    }
+   },
+   "missed": {
+    "1inch": [
+     "pbkdf2",
+     "bip32",
+     "bip39",
+     "bip340",
+     "aes",
+     "scrypt",
+     "chacha20-poly1305",
+     "ecdh-secp256k1",
+     "hmac-drbg",
+     "merkle-tree",
+     "sr25519"
+    ],
+    "aptos": [
+     "slh-dsa"
+    ],
+    "base": [
+     "ecies",
+     "ecdh-p256"
+    ],
+    "cosmoshub": [
+     "bip32",
+     "argon2",
+     "chacha20-poly1305",
+     "rfc6979",
+     "xsalsa20-poly1305",
+     "ml-dsa-65"
+    ],
+    "ethereum": [
+     "ecies",
+     "ecdh-secp256k1"
+    ],
+    "foundry": [
+     "blake2b",
+     "ecies",
+     "merkle-patricia-trie"
+    ],
+    "hardhat": [
+     "merkle-patricia-trie"
+    ],
+    "light-protocol": [
+     "merkle-tree"
+    ],
+    "linea": [
+     "fri",
+     "keccak-f1600",
+     "mimc",
+     "plonk",
+     "poseidon",
+     "poseidon2"
+    ],
+    "noir": [
+     "poseidon2",
+     "pedersen-hash"
+    ],
+    "op-mainnet": [
+     "ecdh-secp256k1",
+     "scrypt"
+    ],
+    "polygon-zkevm": [
+     "plonk",
+     "ripemd-160"
+    ],
+    "pyth-network": [
+     "pedersen-hash"
+    ],
+    "railgun": [
+     "merkle-tree",
+     "baby-jubjub",
+     "chacha20-poly1305",
+     "ecies",
+     "eddsa-poseidon"
+    ],
+    "rocket-pool": [
+     "keccak-256",
+     "merkle-tree",
+     "sha-256",
+     "ecdsa-secp256k1"
+    ],
+    "safe": [
+     "frost"
+    ],
+    "scroll": [
+     "sumcheck",
+     "ecies"
+    ],
+    "solana": [
+     "bip32"
+    ],
+    "symbiotic": [
+     "bls-bn254-signature",
+     "argon2",
+     "bip32",
+     "bls12-381-pairing",
+     "chacha20-poly1305",
+     "mimc",
+     "rfc6979",
+     "sr25519",
+     "xsalsa20-poly1305"
+    ],
+    "tornado-cash": [
+     "mimc",
+     "pedersen-hash",
+     "groth16",
+     "bn254-pairing"
+    ],
+    "uniswap-v4": [
+     "keccak-256"
+    ],
+    "zcash": [
+     "pedersen-hash",
+     "merkle-mountain-range"
+    ],
+    "zksync-era": [
+     "fri",
+     "plonk",
+     "poseidon2",
+     "poseidon"
+    ]
+   }
+  },
+  "T0 paths": {
+   "total": {
+    "positives": 561,
+    "hits": 192,
+    "false_positives": 0,
+    "unreviewed": 18,
+    "recall": 0.3422,
+    "precision_reviewed": 1.0
+   },
+   "projects": {
+    "1inch": {
+     "positives": 25,
+     "hits": 13,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "aave-v3": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "across": {
+     "positives": 3,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "ambire-wallet": {
+     "positives": 15,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "aptos": {
+     "positives": 26,
+     "hits": 10,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "arbitrum": {
+     "positives": 11,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "axelar": {
+     "positives": 5,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "base": {
+     "positives": 18,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 2
+    },
+    "ccip": {
+     "positives": 5,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "compound-v3": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "cosmoshub": {
+     "positives": 20,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "daimo": {
+     "positives": 5,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "eigencloud": {
+     "positives": 11,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "ethereum": {
+     "positives": 27,
+     "hits": 18,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "flashbots": {
+     "positives": 5,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "fluidkey": {
+     "positives": 3,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "foundry": {
+     "positives": 18,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "hardhat": {
+     "positives": 17,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "hyperlane": {
+     "positives": 7,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "layerzero-v2": {
+     "positives": 3,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "lido": {
+     "positives": 5,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "light-protocol": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "linea": {
+     "positives": 17,
+     "hits": 9,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "metamask": {
+     "positives": 13,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "morpho-blue": {
+     "positives": 4,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "noir": {
+     "positives": 12,
+     "hits": 6,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "op-mainnet": {
+     "positives": 27,
+     "hits": 12,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "polygon-zkevm": {
+     "positives": 11,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "privacy-pools-v1": {
+     "positives": 6,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "pyth-network": {
+     "positives": 8,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "rabby-wallet": {
+     "positives": 9,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "railgun": {
+     "positives": 17,
+     "hits": 6,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "rainbow-wallet": {
+     "positives": 10,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "rocket-pool": {
+     "positives": 4,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "safe": {
+     "positives": 11,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "scroll": {
+     "positives": 28,
+     "hits": 16,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "solana": {
+     "positives": 18,
+     "hits": 10,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "ssv-network": {
+     "positives": 16,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "stargate": {
+     "positives": 2,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "symbiotic": {
+     "positives": 18,
+     "hits": 6,
+     "false_positives": 0,
+     "unreviewed": 2
+    },
+    "taiko": {
+     "positives": 11,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "the-graph": {
+     "positives": 6,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "tornado-cash": {
+     "positives": 6,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "umbra": {
+     "positives": 4,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "unichain": {
+     "positives": 0,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "uniswap-v3": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "uniswap-v4": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "yearn-finance": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "zcash": {
+     "positives": 28,
+     "hits": 13,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "zk-email": {
+     "positives": 10,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "zksync-era": {
+     "positives": 20,
+     "hits": 8,
+     "false_positives": 0,
+     "unreviewed": 1
+    }
+   },
+   "missed": {
+    "1inch": [
+     "sha-512",
+     "sha3-256",
+     "hmac",
+     "bip340",
+     "rfc6979",
+     "chacha20-poly1305",
+     "ecdh-secp256k1",
+     "hmac-drbg",
+     "merkle-tree",
+     "sha-1",
+     "sr25519",
+     "x25519"
+    ],
+    "aave-v3": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "across": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "ambire-wallet": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32",
+     "bip39",
+     "aes",
+     "sha-256",
+     "ecdh-secp256k1",
+     "ecdsa-p256",
+     "hkdf",
+     "hmac",
+     "sha-1"
+    ],
+    "aptos": [
+     "sha3-256",
+     "sha-256",
+     "keccak-256",
+     "x25519",
+     "aes-gcm",
+     "hkdf",
+     "bulletproofs",
+     "slh-dsa",
+     "bip39",
+     "aes",
+     "blake2b",
+     "chacha20-poly1305",
+     "hmac",
+     "ripemd-160",
+     "sha-512",
+     "siphash"
+    ],
+    "arbitrum": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "bls12-381-signature",
+     "ecdsa-p256",
+     "ed25519",
+     "hmac",
+     "keccak-f1600",
+     "merkle-patricia-trie"
+    ],
+    "axelar": [
+     "keccak-256",
+     "sha-256",
+     "ed25519",
+     "hmac"
+    ],
+    "base": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "kzg",
+     "ecdsa-p256",
+     "blake2b",
+     "ripemd-160",
+     "aes",
+     "aes-gcm",
+     "bip32",
+     "bip39",
+     "blake3",
+     "ecies",
+     "ecdh-p256"
+    ],
+    "ccip": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "ed25519",
+     "sha-256"
+    ],
+    "compound-v3": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "cosmoshub": [
+     "sha-256",
+     "ripemd-160",
+     "bip32",
+     "merkle-tree",
+     "argon2",
+     "blake2b",
+     "blake2s",
+     "blake3",
+     "bls12-381-pairing",
+     "chacha20-poly1305",
+     "hmac",
+     "keccak-256",
+     "rfc6979",
+     "sha-512",
+     "xsalsa20-poly1305",
+     "ml-dsa-65"
+    ],
+    "daimo": [
+     "ecdsa-p256",
+     "keccak-256",
+     "sha-256",
+     "ecdsa-secp256k1"
+    ],
+    "eigencloud": [
+     "sha-256",
+     "ecdsa-secp256k1",
+     "md5",
+     "pbkdf2",
+     "scrypt",
+     "siphash"
+    ],
+    "ethereum": [
+     "bls12-381-signature",
+     "bls12-381-pairing",
+     "ecdh-secp256k1",
+     "aes-gcm",
+     "hmac",
+     "hkdf",
+     "blake3",
+     "rfc6979",
+     "siphash"
+    ],
+    "flashbots": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "kzg",
+     "sha-256",
+     "bls12-381-signature"
+    ],
+    "fluidkey": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32"
+    ],
+    "foundry": [
+     "bip32",
+     "bip39",
+     "scrypt",
+     "aes",
+     "sha-256",
+     "ripemd-160",
+     "bn254-pairing",
+     "kzg",
+     "bls12-381-pairing",
+     "aes-gcm",
+     "blake2b",
+     "ecies",
+     "ed25519",
+     "hkdf",
+     "merkle-patricia-trie"
+    ],
+    "hardhat": [
+     "bip32",
+     "bip39",
+     "sha-256",
+     "ripemd-160",
+     "kzg",
+     "merkle-patricia-trie",
+     "aes",
+     "blake2b",
+     "bn254-pairing",
+     "hmac",
+     "scrypt",
+     "sha-1",
+     "sha3-256",
+     "aes-gcm-siv"
+    ],
+    "hyperlane": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "ed25519",
+     "bip32",
+     "x25519"
+    ],
+    "layerzero-v2": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "blake2b"
+    ],
+    "lido": [
+     "sha-256",
+     "merkle-tree",
+     "bls12-381-signature"
+    ],
+    "linea": [
+     "blake2b",
+     "bn254-pairing",
+     "ecdh-secp256k1",
+     "ecdsa-secp256k1",
+     "hmac",
+     "keccak-f1600",
+     "kzg",
+     "ripemd-160"
+    ],
+    "metamask": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32",
+     "sha-256",
+     "ed25519",
+     "ecies",
+     "hmac",
+     "scrypt",
+     "sha-512"
+    ],
+    "morpho-blue": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "ecdsa-p256",
+     "sha-256"
+    ],
+    "noir": [
+     "bn254-pairing",
+     "blake2s",
+     "blake3",
+     "pedersen-hash",
+     "keccak-256",
+     "bls12-381-pairing"
+    ],
+    "op-mainnet": [
+     "sha-256",
+     "ripemd-160",
+     "bip39",
+     "bls12-381-signature",
+     "ecdh-secp256k1",
+     "ed25519",
+     "hkdf",
+     "hmac",
+     "keccak-f1600",
+     "pbkdf2",
+     "plonk",
+     "rfc6979",
+     "scrypt",
+     "sha-512",
+     "siphash"
+    ],
+    "polygon-zkevm": [
+     "keccak-256",
+     "poseidon",
+     "sha-256",
+     "blake2b",
+     "bls12-381-pairing",
+     "bn254-pairing",
+     "ecdsa-secp256k1",
+     "kzg",
+     "ripemd-160"
+    ],
+    "privacy-pools-v1": [
+     "poseidon",
+     "keccak-256",
+     "bn254-pairing",
+     "sha-256"
+    ],
+    "pyth-network": [
+     "ecdsa-secp256k1",
+     "sha-256",
+     "bip32",
+     "pedersen-hash",
+     "sha3-256"
+    ],
+    "rabby-wallet": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "pbkdf2",
+     "aes-gcm",
+     "sha-256",
+     "hkdf",
+     "rsa"
+    ],
+    "railgun": [
+     "groth16",
+     "ed25519",
+     "keccak-256",
+     "sha-256",
+     "baby-jubjub",
+     "bn254-pairing",
+     "chacha20-poly1305",
+     "eddsa-poseidon",
+     "hmac",
+     "pbkdf2",
+     "sha-512"
+    ],
+    "rainbow-wallet": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "pbkdf2",
+     "ed25519",
+     "hmac",
+     "rsa"
+    ],
+    "rocket-pool": [
+     "keccak-256",
+     "sha-256",
+     "ecdsa-secp256k1"
+    ],
+    "safe": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "ecdsa-p256",
+     "sha-256",
+     "aes-gcm",
+     "bip32",
+     "frost",
+     "hmac",
+     "md5",
+     "pbkdf2",
+     "sha-512"
+    ],
+    "scroll": [
+     "aes-gcm",
+     "bip32",
+     "bip39",
+     "ecdh-secp256k1",
+     "ed25519",
+     "hkdf",
+     "hmac",
+     "pbkdf2",
+     "rfc6979",
+     "ripemd-160",
+     "scrypt",
+     "sha-512"
+    ],
+    "solana": [
+     "sha-256",
+     "bls12-381-pairing",
+     "bls12-381-signature",
+     "hmac",
+     "pbkdf2",
+     "sha-512",
+     "siphash",
+     "x25519"
+    ],
+    "ssv-network": [
+     "bls12-381-signature",
+     "sha-256",
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "merkle-tree",
+     "scrypt",
+     "pbkdf2",
+     "hkdf",
+     "aes-gcm",
+     "bip32",
+     "ecies",
+     "hmac",
+     "kzg"
+    ],
+    "stargate": [
+     "keccak-256"
+    ],
+    "symbiotic": [
+     "keccak-256",
+     "sha-256",
+     "argon2",
+     "bip32",
+     "chacha20-poly1305",
+     "hmac",
+     "mimc",
+     "rfc6979",
+     "ripemd-160",
+     "sha-512",
+     "sr25519",
+     "xsalsa20-poly1305"
+    ],
+    "taiko": [
+     "keccak-256",
+     "kzg",
+     "sha-256",
+     "ecdsa-secp256k1",
+     "bn254-pairing",
+     "plonk",
+     "bls12-381-pairing",
+     "ecdsa-p256",
+     "ed25519"
+    ],
+    "the-graph": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "blake3",
+     "bip32",
+     "md5",
+     "sha-256"
+    ],
+    "tornado-cash": [
+     "mimc",
+     "pedersen-hash",
+     "keccak-256",
+     "bn254-pairing"
+    ],
+    "umbra": [
+     "ecdh-secp256k1",
+     "ecdsa-secp256k1",
+     "keccak-256",
+     "sha-256"
+    ],
+    "uniswap-v3": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "uniswap-v4": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "yearn-finance": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "zcash": [
+     "pasta",
+     "ipa",
+     "jubjub",
+     "groth16",
+     "bls12-381-pairing",
+     "pedersen-hash",
+     "blake2s",
+     "bip32",
+     "chacha20-poly1305",
+     "merkle-mountain-range",
+     "hmac",
+     "keccak-256",
+     "rfc6979",
+     "sha-1",
+     "siphash"
+    ],
+    "zk-email": [
+     "sha-256",
+     "poseidon",
+     "bn254-pairing",
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "ed25519",
+     "plonk",
+     "sha-1"
+    ],
+    "zksync-era": [
+     "ecdsa-secp256k1",
+     "kzg",
+     "bn254-pairing",
+     "poseidon2",
+     "bip39",
+     "bls12-381-pairing",
+     "ed25519",
+     "hmac",
+     "keccak-f1600",
+     "poseidon",
+     "ripemd-160",
+     "sr25519"
+    ]
+   }
+  },
+  "on-chain": {
+   "total": {
+    "positives": 561,
+    "hits": 45,
+    "false_positives": 0,
+    "unreviewed": 3,
+    "recall": 0.0802,
+    "precision_reviewed": 1.0
+   },
+   "projects": {
+    "1inch": {
+     "positives": 25,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "aave-v3": {
+     "positives": 2,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "across": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "ambire-wallet": {
+     "positives": 15,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "aptos": {
+     "positives": 26,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "arbitrum": {
+     "positives": 11,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "axelar": {
+     "positives": 5,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "base": {
+     "positives": 18,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "ccip": {
+     "positives": 5,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "compound-v3": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "cosmoshub": {
+     "positives": 20,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "daimo": {
+     "positives": 5,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "eigencloud": {
+     "positives": 11,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "ethereum": {
+     "positives": 27,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "flashbots": {
+     "positives": 5,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "fluidkey": {
+     "positives": 3,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "foundry": {
+     "positives": 18,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "hardhat": {
+     "positives": 17,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "hyperlane": {
+     "positives": 7,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "layerzero-v2": {
+     "positives": 3,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "lido": {
+     "positives": 5,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "light-protocol": {
+     "positives": 6,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "linea": {
+     "positives": 17,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "metamask": {
+     "positives": 13,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "morpho-blue": {
+     "positives": 4,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "noir": {
+     "positives": 12,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "op-mainnet": {
+     "positives": 27,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "polygon-zkevm": {
+     "positives": 11,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "privacy-pools-v1": {
+     "positives": 6,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "pyth-network": {
+     "positives": 8,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "rabby-wallet": {
+     "positives": 9,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "railgun": {
+     "positives": 17,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "rainbow-wallet": {
+     "positives": 10,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "rocket-pool": {
+     "positives": 4,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "safe": {
+     "positives": 11,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "scroll": {
+     "positives": 28,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "solana": {
+     "positives": 18,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 3
+    },
+    "ssv-network": {
+     "positives": 16,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "stargate": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "symbiotic": {
+     "positives": 18,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "taiko": {
+     "positives": 11,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "the-graph": {
+     "positives": 6,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "tornado-cash": {
+     "positives": 6,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "umbra": {
+     "positives": 4,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "unichain": {
+     "positives": 0,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "uniswap-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "uniswap-v4": {
+     "positives": 2,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "yearn-finance": {
+     "positives": 2,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "zcash": {
+     "positives": 28,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "zk-email": {
+     "positives": 10,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "zksync-era": {
+     "positives": 20,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    }
+   },
+   "missed": {
+    "1inch": [
+     "ecdsa-secp256k1",
+     "ed25519",
+     "sha-256",
+     "sha-512",
+     "blake2b",
+     "keccak-256",
+     "sha3-256",
+     "ripemd-160",
+     "hmac",
+     "pbkdf2",
+     "bip32",
+     "bip39",
+     "bip340",
+     "aes",
+     "scrypt",
+     "ecdsa-p256",
+     "rfc6979",
+     "blake2s",
+     "chacha20-poly1305",
+     "ecdh-secp256k1",
+     "hmac-drbg",
+     "merkle-tree",
+     "sha-1",
+     "sr25519",
+     "x25519"
+    ],
+    "aave-v3": [
+     "ecdsa-secp256k1"
+    ],
+    "ambire-wallet": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32",
+     "bip39",
+     "scrypt",
+     "aes",
+     "pbkdf2",
+     "sha-256",
+     "ecdh-secp256k1",
+     "ecdsa-p256",
+     "hkdf",
+     "hmac",
+     "merkle-tree",
+     "poseidon",
+     "sha-1"
+    ],
+    "aptos": [
+     "ed25519",
+     "bls12-381-signature",
+     "sha3-256",
+     "sha-256",
+     "keccak-256",
+     "bn254-pairing",
+     "groth16",
+     "poseidon",
+     "rsa",
+     "ecdsa-secp256k1",
+     "ecdsa-p256",
+     "x25519",
+     "aes-gcm",
+     "hkdf",
+     "bulletproofs",
+     "merkle-tree",
+     "slh-dsa",
+     "bip39",
+     "bip32",
+     "aes",
+     "blake2b",
+     "chacha20-poly1305",
+     "hmac",
+     "ripemd-160",
+     "sha-512",
+     "siphash"
+    ],
+    "arbitrum": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "kzg",
+     "merkle-tree",
+     "bls12-381-signature",
+     "ecdsa-p256",
+     "ed25519",
+     "hmac",
+     "keccak-f1600",
+     "merkle-patricia-trie"
+    ],
+    "axelar": [
+     "sha-256",
+     "ed25519",
+     "hmac"
+    ],
+    "base": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "kzg",
+     "ecdsa-p256",
+     "bn254-pairing",
+     "blake2b",
+     "ripemd-160",
+     "bls12-381-pairing",
+     "aes",
+     "aes-gcm",
+     "bip32",
+     "bip39",
+     "blake3",
+     "ecies",
+     "groth16",
+     "plonk",
+     "ecdh-p256"
+    ],
+    "ccip": [
+     "keccak-256",
+     "merkle-tree",
+     "ecdsa-secp256k1",
+     "ed25519",
+     "sha-256"
+    ],
+    "compound-v3": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "cosmoshub": [
+     "ecdsa-secp256k1",
+     "ed25519",
+     "sha-256",
+     "ripemd-160",
+     "bip39",
+     "bip32",
+     "merkle-tree",
+     "ecdsa-p256",
+     "argon2",
+     "blake2b",
+     "blake2s",
+     "blake3",
+     "bls12-381-pairing",
+     "chacha20-poly1305",
+     "hmac",
+     "keccak-256",
+     "rfc6979",
+     "sha-512",
+     "xsalsa20-poly1305",
+     "ml-dsa-65"
+    ],
+    "daimo": [
+     "ecdsa-p256",
+     "keccak-256",
+     "sha-256",
+     "bip39",
+     "ecdsa-secp256k1"
+    ],
+    "eigencloud": [
+     "bls-bn254-signature",
+     "bn254-pairing",
+     "keccak-256",
+     "sha-256",
+     "merkle-tree",
+     "ecdsa-secp256k1",
+     "kzg",
+     "md5",
+     "pbkdf2",
+     "scrypt",
+     "siphash"
+    ],
+    "ethereum": [
+     "ecdsa-secp256k1",
+     "merkle-tree",
+     "merkle-patricia-trie",
+     "bls12-381-signature",
+     "bls12-381-pairing",
+     "kzg",
+     "bn254-pairing",
+     "ripemd-160",
+     "blake2b",
+     "ecdsa-p256",
+     "ecies",
+     "ecdh-secp256k1",
+     "aes",
+     "aes-gcm",
+     "hmac",
+     "hkdf",
+     "scrypt",
+     "pbkdf2",
+     "bip32",
+     "bip39",
+     "sha-512",
+     "blake3",
+     "ed25519",
+     "rfc6979",
+     "siphash"
+    ],
+    "flashbots": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "kzg",
+     "sha-256",
+     "bls12-381-signature"
+    ],
+    "fluidkey": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32"
+    ],
+    "foundry": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32",
+     "bip39",
+     "scrypt",
+     "aes",
+     "sha-256",
+     "ripemd-160",
+     "bn254-pairing",
+     "kzg",
+     "bls12-381-pairing",
+     "ecdsa-p256",
+     "aes-gcm",
+     "blake2b",
+     "ecies",
+     "ed25519",
+     "hkdf",
+     "merkle-patricia-trie"
+    ],
+    "hardhat": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32",
+     "bip39",
+     "sha-256",
+     "ripemd-160",
+     "kzg",
+     "ecdsa-p256",
+     "merkle-patricia-trie",
+     "aes",
+     "blake2b",
+     "bn254-pairing",
+     "hmac",
+     "scrypt",
+     "sha-1",
+     "sha3-256",
+     "aes-gcm-siv"
+    ],
+    "hyperlane": [
+     "sha-256",
+     "ed25519",
+     "bip32",
+     "x25519"
+    ],
+    "layerzero-v2": [
+     "ecdsa-secp256k1",
+     "blake2b"
+    ],
+    "lido": [
+     "sha-256",
+     "merkle-tree",
+     "bls12-381-signature",
+     "ecdsa-secp256k1"
+    ],
+    "light-protocol": [
+     "groth16",
+     "merkle-tree"
+    ],
+    "linea": [
+     "keccak-256",
+     "sha-256",
+     "blake2b",
+     "bls12-381-pairing",
+     "bn254-pairing",
+     "ecdh-secp256k1",
+     "ecdsa-secp256k1",
+     "fri",
+     "hmac",
+     "keccak-f1600",
+     "kzg",
+     "merkle-tree",
+     "mimc",
+     "plonk",
+     "poseidon",
+     "poseidon2",
+     "ripemd-160"
+    ],
+    "metamask": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "ecdsa-p256",
+     "bip32",
+     "bip39",
+     "pbkdf2",
+     "aes-gcm",
+     "sha-256",
+     "ed25519",
+     "ecies",
+     "hmac",
+     "scrypt",
+     "sha-512"
+    ],
+    "morpho-blue": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "ecdsa-p256",
+     "sha-256"
+    ],
+    "noir": [
+     "poseidon",
+     "poseidon2",
+     "bn254-pairing",
+     "ecdsa-secp256k1",
+     "ecdsa-p256",
+     "blake2s",
+     "blake3",
+     "sha-256",
+     "pedersen-hash",
+     "keccak-256",
+     "aes",
+     "bls12-381-pairing"
+    ],
+    "op-mainnet": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "sha-256",
+     "kzg",
+     "bn254-pairing",
+     "merkle-patricia-trie",
+     "ecdsa-p256",
+     "blake2b",
+     "ripemd-160",
+     "bls12-381-pairing",
+     "ecies",
+     "aes",
+     "bip32",
+     "bip39",
+     "bls12-381-signature",
+     "ecdh-secp256k1",
+     "ed25519",
+     "hkdf",
+     "hmac",
+     "keccak-f1600",
+     "merkle-tree",
+     "pbkdf2",
+     "plonk",
+     "rfc6979",
+     "scrypt",
+     "sha-512",
+     "siphash"
+    ],
+    "polygon-zkevm": [
+     "poseidon",
+     "merkle-tree",
+     "plonk",
+     "blake2b",
+     "bls12-381-pairing",
+     "ecdsa-secp256k1",
+     "kzg",
+     "ripemd-160"
+    ],
+    "privacy-pools-v1": [
+     "groth16",
+     "poseidon",
+     "merkle-tree",
+     "bn254-pairing",
+     "sha-256"
+    ],
+    "pyth-network": [
+     "ed25519",
+     "merkle-tree",
+     "bip32",
+     "pedersen-hash",
+     "sha3-256"
+    ],
+    "rabby-wallet": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32",
+     "bip39",
+     "pbkdf2",
+     "aes-gcm",
+     "sha-256",
+     "hkdf",
+     "rsa"
+    ],
+    "railgun": [
+     "groth16",
+     "ed25519",
+     "aes",
+     "sha-256",
+     "bip39",
+     "baby-jubjub",
+     "bip32",
+     "chacha20-poly1305",
+     "ecies",
+     "eddsa-poseidon",
+     "hmac",
+     "pbkdf2",
+     "sha-512"
+    ],
+    "rainbow-wallet": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bip32",
+     "bip39",
+     "sha-256",
+     "pbkdf2",
+     "aes-gcm",
+     "ed25519",
+     "hmac",
+     "rsa"
+    ],
+    "rocket-pool": [
+     "keccak-256",
+     "merkle-tree",
+     "sha-256",
+     "ecdsa-secp256k1"
+    ],
+    "safe": [
+     "ecdsa-p256",
+     "sha-256",
+     "aes-gcm",
+     "bip32",
+     "frost",
+     "hmac",
+     "md5",
+     "pbkdf2",
+     "sha-512"
+    ],
+    "scroll": [
+     "ecdsa-secp256k1",
+     "poseidon",
+     "poseidon2",
+     "sumcheck",
+     "bn254-pairing",
+     "sha-256",
+     "kzg",
+     "ecdsa-p256",
+     "bls12-381-pairing",
+     "merkle-patricia-trie",
+     "ecies",
+     "aes",
+     "aes-gcm",
+     "bip32",
+     "bip39",
+     "blake2b",
+     "ecdh-secp256k1",
+     "ed25519",
+     "hkdf",
+     "hmac",
+     "merkle-tree",
+     "pbkdf2",
+     "plonk",
+     "rfc6979",
+     "ripemd-160",
+     "scrypt",
+     "sha-512"
+    ],
+    "solana": [
+     "sha-256",
+     "blake3",
+     "poseidon",
+     "bn254-pairing",
+     "merkle-tree",
+     "bip39",
+     "bip32",
+     "bls12-381-pairing",
+     "bls12-381-signature",
+     "hmac",
+     "pbkdf2",
+     "sha-512",
+     "siphash",
+     "x25519"
+    ],
+    "ssv-network": [
+     "bls12-381-signature",
+     "rsa",
+     "sha-256",
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "merkle-tree",
+     "scrypt",
+     "pbkdf2",
+     "aes",
+     "hkdf",
+     "aes-gcm",
+     "bip32",
+     "bip39",
+     "ecies",
+     "hmac",
+     "kzg"
+    ],
+    "symbiotic": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "bls-bn254-signature",
+     "ed25519",
+     "sha-256",
+     "argon2",
+     "bip32",
+     "bip39",
+     "bls12-381-pairing",
+     "chacha20-poly1305",
+     "ecdsa-p256",
+     "hmac",
+     "mimc",
+     "rfc6979",
+     "ripemd-160",
+     "sha-512",
+     "sr25519",
+     "xsalsa20-poly1305"
+    ],
+    "taiko": [
+     "keccak-256",
+     "kzg",
+     "sha-256",
+     "ecdsa-secp256k1",
+     "bn254-pairing",
+     "merkle-tree",
+     "plonk",
+     "groth16",
+     "bls12-381-pairing",
+     "ecdsa-p256",
+     "ed25519"
+    ],
+    "the-graph": [
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "blake3",
+     "bip32",
+     "md5",
+     "sha-256"
+    ],
+    "tornado-cash": [
+     "pedersen-hash",
+     "groth16"
+    ],
+    "umbra": [
+     "ecdh-secp256k1",
+     "ecdsa-secp256k1",
+     "keccak-256",
+     "sha-256"
+    ],
+    "uniswap-v4": [
+     "ecdsa-secp256k1"
+    ],
+    "yearn-finance": [
+     "keccak-256",
+     "ecdsa-secp256k1"
+    ],
+    "zcash": [
+     "pasta",
+     "plonk",
+     "ipa",
+     "sinsemilla",
+     "redjubjub",
+     "jubjub",
+     "groth16",
+     "bls12-381-pairing",
+     "pedersen-hash",
+     "blake2b",
+     "blake2s",
+     "sha-256",
+     "merkle-tree",
+     "ecdsa-secp256k1",
+     "ripemd-160",
+     "bip32",
+     "bip39",
+     "ed25519",
+     "poseidon",
+     "chacha20-poly1305",
+     "merkle-mountain-range",
+     "aes",
+     "hmac",
+     "keccak-256",
+     "rfc6979",
+     "sha-1",
+     "sha-512",
+     "siphash"
+    ],
+    "zk-email": [
+     "rsa",
+     "sha-256",
+     "poseidon",
+     "groth16",
+     "bn254-pairing",
+     "keccak-256",
+     "ecdsa-secp256k1",
+     "ed25519",
+     "plonk",
+     "sha-1"
+    ],
+    "zksync-era": [
+     "ecdsa-secp256k1",
+     "sha-256",
+     "blake2s",
+     "fri",
+     "plonk",
+     "kzg",
+     "bn254-pairing",
+     "ecdsa-p256",
+     "poseidon2",
+     "merkle-tree",
+     "bip39",
+     "blake2b",
+     "bls12-381-pairing",
+     "ed25519",
+     "hmac",
+     "keccak-f1600",
+     "poseidon",
+     "ripemd-160",
+     "sr25519"
+    ]
+   }
+  },
+  "T2+T3 source (confirmed)": {
+   "total": {
+    "positives": 561,
+    "hits": 558,
+    "false_positives": 61,
+    "unreviewed": 0,
+    "recall": 0.9947,
+    "precision_reviewed": 0.9015
+   },
+   "projects": {
+    "1inch": {
+     "positives": 25,
+     "hits": 25,
+     "false_positives": 1,
+     "unreviewed": 0
+    },
+    "aave-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "across": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "ambire-wallet": {
+     "positives": 15,
+     "hits": 15,
+     "false_positives": 2,
+     "unreviewed": 0
+    },
+    "aptos": {
+     "positives": 26,
+     "hits": 26,
+     "false_positives": 3,
+     "unreviewed": 0
+    },
+    "arbitrum": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 1,
+     "unreviewed": 0
+    },
+    "axelar": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "base": {
+     "positives": 18,
+     "hits": 18,
+     "false_positives": 1,
+     "unreviewed": 0
+    },
+    "ccip": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "compound-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "cosmoshub": {
+     "positives": 20,
+     "hits": 20,
+     "false_positives": 1,
+     "unreviewed": 0
+    },
+    "daimo": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 3,
+     "unreviewed": 0
+    },
+    "eigencloud": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 1,
+     "unreviewed": 0
+    },
+    "ethereum": {
+     "positives": 27,
+     "hits": 27,
+     "false_positives": 3,
+     "unreviewed": 0
+    },
+    "flashbots": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "fluidkey": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "foundry": {
+     "positives": 18,
+     "hits": 18,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "hardhat": {
+     "positives": 17,
+     "hits": 17,
+     "false_positives": 2,
+     "unreviewed": 0
+    },
+    "hyperlane": {
+     "positives": 7,
+     "hits": 7,
+     "false_positives": 3,
+     "unreviewed": 0
+    },
+    "layerzero-v2": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "lido": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "light-protocol": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 2,
+     "unreviewed": 0
+    },
+    "linea": {
+     "positives": 17,
+     "hits": 17,
+     "false_positives": 3,
+     "unreviewed": 0
+    },
+    "metamask": {
+     "positives": 13,
+     "hits": 13,
+     "false_positives": 1,
+     "unreviewed": 0
+    },
+    "morpho-blue": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "noir": {
+     "positives": 12,
+     "hits": 12,
+     "false_positives": 1,
+     "unreviewed": 0
+    },
+    "op-mainnet": {
+     "positives": 27,
+     "hits": 27,
+     "false_positives": 4,
+     "unreviewed": 0
+    },
+    "polygon-zkevm": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "privacy-pools-v1": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "pyth-network": {
+     "positives": 8,
+     "hits": 8,
+     "false_positives": 1,
+     "unreviewed": 0
+    },
+    "rabby-wallet": {
+     "positives": 9,
+     "hits": 9,
+     "false_positives": 4,
+     "unreviewed": 0
+    },
+    "railgun": {
+     "positives": 17,
+     "hits": 17,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "rainbow-wallet": {
+     "positives": 10,
+     "hits": 10,
+     "false_positives": 1,
+     "unreviewed": 0
+    },
+    "rocket-pool": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "safe": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 1,
+     "unreviewed": 0
+    },
+    "scroll": {
+     "positives": 28,
+     "hits": 28,
+     "false_positives": 2,
+     "unreviewed": 0
+    },
+    "solana": {
+     "positives": 18,
+     "hits": 18,
+     "false_positives": 4,
+     "unreviewed": 0
+    },
+    "ssv-network": {
+     "positives": 16,
+     "hits": 16,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "stargate": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 1,
+     "unreviewed": 0
+    },
+    "symbiotic": {
+     "positives": 18,
+     "hits": 18,
+     "false_positives": 2,
+     "unreviewed": 0
+    },
+    "taiko": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 0
+    },
+    "the-graph": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 3,
+     "unreviewed": 0
+    },
+    "tornado-cash": {
+     "positives": 6,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "umbra": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 1,
+     "unreviewed": 0
+    },
+    "unichain": {
+     "positives": 0,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "uniswap-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "uniswap-v4": {
+     "positives": 2,
+     "hits": 1,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "yearn-finance": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 0
+    },
+    "zcash": {
+     "positives": 28,
+     "hits": 27,
+     "false_positives": 3,
+     "unreviewed": 0
+    },
+    "zk-email": {
+     "positives": 10,
+     "hits": 10,
+     "false_positives": 3,
+     "unreviewed": 0
+    },
+    "zksync-era": {
+     "positives": 20,
+     "hits": 20,
+     "false_positives": 1,
+     "unreviewed": 0
+    }
+   },
+   "missed": {
+    "tornado-cash": [
+     "keccak-256"
+    ],
+    "uniswap-v4": [
+     "ecdsa-secp256k1"
+    ],
+    "zcash": [
+     "merkle-mountain-range"
+    ]
+   }
+  },
+  "combined: claims + production deps + code": {
+   "total": {
+    "positives": 561,
+    "hits": 560,
+    "false_positives": 173,
+    "unreviewed": 1363,
+    "recall": 0.9982,
+    "precision_reviewed": 0.764
+   },
+   "projects": {
+    "1inch": {
+     "positives": 25,
+     "hits": 25,
+     "false_positives": 1,
+     "unreviewed": 10
+    },
+    "aave-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 19,
+     "unreviewed": 8
+    },
+    "across": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 40
+    },
+    "ambire-wallet": {
+     "positives": 15,
+     "hits": 15,
+     "false_positives": 2,
+     "unreviewed": 41
+    },
+    "aptos": {
+     "positives": 26,
+     "hits": 26,
+     "false_positives": 3,
+     "unreviewed": 23
+    },
+    "arbitrum": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 1,
+     "unreviewed": 50
+    },
+    "axelar": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 25
+    },
+    "base": {
+     "positives": 18,
+     "hits": 18,
+     "false_positives": 1,
+     "unreviewed": 46
+    },
+    "ccip": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 37
+    },
+    "compound-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 9,
+     "unreviewed": 11
+    },
+    "cosmoshub": {
+     "positives": 20,
+     "hits": 20,
+     "false_positives": 1,
+     "unreviewed": 26
+    },
+    "daimo": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 3,
+     "unreviewed": 22
+    },
+    "eigencloud": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 40
+    },
+    "ethereum": {
+     "positives": 27,
+     "hits": 27,
+     "false_positives": 3,
+     "unreviewed": 16
+    },
+    "flashbots": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 36
+    },
+    "fluidkey": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 36
+    },
+    "foundry": {
+     "positives": 18,
+     "hits": 18,
+     "false_positives": 0,
+     "unreviewed": 23
+    },
+    "hardhat": {
+     "positives": 17,
+     "hits": 17,
+     "false_positives": 2,
+     "unreviewed": 26
+    },
+    "hyperlane": {
+     "positives": 7,
+     "hits": 7,
+     "false_positives": 3,
+     "unreviewed": 52
+    },
+    "layerzero-v2": {
+     "positives": 3,
+     "hits": 3,
+     "false_positives": 0,
+     "unreviewed": 42
+    },
+    "lido": {
+     "positives": 5,
+     "hits": 5,
+     "false_positives": 0,
+     "unreviewed": 35
+    },
+    "light-protocol": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 3,
+     "unreviewed": 45
+    },
+    "linea": {
+     "positives": 17,
+     "hits": 17,
+     "false_positives": 3,
+     "unreviewed": 23
+    },
+    "metamask": {
+     "positives": 13,
+     "hits": 13,
+     "false_positives": 1,
+     "unreviewed": 26
+    },
+    "morpho-blue": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 3,
+     "unreviewed": 3
+    },
+    "noir": {
+     "positives": 12,
+     "hits": 12,
+     "false_positives": 1,
+     "unreviewed": 26
+    },
+    "op-mainnet": {
+     "positives": 27,
+     "hits": 27,
+     "false_positives": 4,
+     "unreviewed": 26
+    },
+    "polygon-zkevm": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 0,
+     "unreviewed": 15
+    },
+    "privacy-pools-v1": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 0,
+     "unreviewed": 22
+    },
+    "pyth-network": {
+     "positives": 8,
+     "hits": 8,
+     "false_positives": 1,
+     "unreviewed": 58
+    },
+    "rabby-wallet": {
+     "positives": 9,
+     "hits": 9,
+     "false_positives": 4,
+     "unreviewed": 26
+    },
+    "railgun": {
+     "positives": 17,
+     "hits": 17,
+     "false_positives": 0,
+     "unreviewed": 26
+    },
+    "rainbow-wallet": {
+     "positives": 10,
+     "hits": 10,
+     "false_positives": 1,
+     "unreviewed": 29
+    },
+    "rocket-pool": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "safe": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 1,
+     "unreviewed": 29
+    },
+    "scroll": {
+     "positives": 28,
+     "hits": 28,
+     "false_positives": 2,
+     "unreviewed": 34
+    },
+    "solana": {
+     "positives": 18,
+     "hits": 18,
+     "false_positives": 4,
+     "unreviewed": 22
+    },
+    "ssv-network": {
+     "positives": 16,
+     "hits": 16,
+     "false_positives": 1,
+     "unreviewed": 30
+    },
+    "stargate": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 23,
+     "unreviewed": 13
+    },
+    "symbiotic": {
+     "positives": 18,
+     "hits": 18,
+     "false_positives": 2,
+     "unreviewed": 15
+    },
+    "taiko": {
+     "positives": 11,
+     "hits": 11,
+     "false_positives": 2,
+     "unreviewed": 48
+    },
+    "the-graph": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 3,
+     "unreviewed": 34
+    },
+    "tornado-cash": {
+     "positives": 6,
+     "hits": 6,
+     "false_positives": 19,
+     "unreviewed": 13
+    },
+    "umbra": {
+     "positives": 4,
+     "hits": 4,
+     "false_positives": 1,
+     "unreviewed": 35
+    },
+    "unichain": {
+     "positives": 0,
+     "hits": 0,
+     "false_positives": 0,
+     "unreviewed": 2
+    },
+    "uniswap-v3": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 22,
+     "unreviewed": 11
+    },
+    "uniswap-v4": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 0,
+     "unreviewed": 1
+    },
+    "yearn-finance": {
+     "positives": 2,
+     "hits": 2,
+     "false_positives": 15,
+     "unreviewed": 11
+    },
+    "zcash": {
+     "positives": 28,
+     "hits": 27,
+     "false_positives": 3,
+     "unreviewed": 20
+    },
+    "zk-email": {
+     "positives": 10,
+     "hits": 10,
+     "false_positives": 3,
+     "unreviewed": 32
+    },
+    "zksync-era": {
+     "positives": 20,
+     "hits": 20,
+     "false_positives": 1,
+     "unreviewed": 42
+    }
+   },
+   "missed": {
+    "zcash": [
+     "merkle-mountain-range"
+    ]
+   }
+  }
+ }
+}

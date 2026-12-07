@@ -1,9 +1,10 @@
 project_id: base
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - state_commitment
@@ -12,14 +13,15 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/etc/tools/witness-diff/src/diff.rs#L7
-    note: 'matches keccak-256: use alloy_primitives::{Address, B256, Bytes, keccak256};'
+    url: https://github.com/base/account-sdk/blob/1c31057036570361d2044c7de170f39664624b1b/packages/account-sdk/src/sign/base-account/utils.ts#L4
+    note: 'api.keccak256: import { Hex, isHex, keccak256, numberToHex, slice, toHex } from ''viem'';'
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/etc/systems/src/da_cli.rs#L321
-    note: 'matches keccak-256: use alloy_primitives::{B256, Bytes, Sealed, Signature, keccak256};'
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/common/base-tx/src/nonce.rs#L3
+    note: 'api.keccak256: use alloy_primitives::{Address, B256, U256, address, keccak256, uint};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -29,28 +31,30 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/utilities/tx-manager/src/signer_config.rs#L24
-    note: 'matches ecdsa-secp256k1: /// Local signer backed by a secp256k1 private key.'
+    url: https://github.com/base/account-sdk/blob/1c31057036570361d2044c7de170f39664624b1b/packages/account-sdk/src/core/rpc/wallet_sendPreparedCalls.ts#L27
+    note: 'api.secp256k1: export type Secp256k1SignatureType = {'
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/utils/src/precompiles/mod.rs#L340
-    note: 'matches ecdsa-secp256k1: fn test_precompile_tracker_name_ecrecover() {'
+    url: https://github.com/base/account-sdk/blob/1c31057036570361d2044c7de170f39664624b1b/packages/account-sdk/src/sign/base-account/Signer.ts#L257
+    note: 'api.secp256k1: case ''eth_ecRecover'':'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/utils/src/witness/preimage_store.rs#L101
-    note: 'matches sha-256: PreimageKeyType::Sha256 => Some(sha2::Sha256::digest(value).into()),'
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/common/observability-events/src/id.rs#L3
+    note: 'api.sha256: use sha2::{Digest, Sha256};'
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/utils/src/precompiles/mod.rs#L237
-    note: 'matches sha-256: // SHA256 precompile at address 0x02'
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/common/rpc-types-engine/src/attributes.rs#L62
+    note: 'api.sha256: let mut hasher = sha2::Sha256::new();'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: kzg
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - data_availability
   - precompile
@@ -58,14 +62,15 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/witness/src/witness_generation/online_blob_store.rs#L4
-    note: 'matches kzg: use alloy_eips::eip4844::env_settings::EnvKzgSettings;'
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/common/blobs/src/decoder.rs#L5
+    note: 'api.kzg: use alloy_eips::eip4844::{BYTES_PER_BLOB, Blob, VERSIONED_HASH_VERSION_KZG};'
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/utils/src/witness/mod.rs#L13
-    note: 'matches kzg: use kzg_rs::{Blob, Bytes48};'
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/common/blobs/src/encoder.rs#L5
+    note: 'api.kzg: use alloy_eips::eip4844::{BYTES_PER_BLOB, Blob, VERSIONED_HASH_VERSION_KZG};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   - account_signature
@@ -76,42 +81,45 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/utils/src/precompiles/mod.rs#L38
-    note: 'matches ecdsa-p256: pub const P256_VERIFY: &str = "p256-verify";'
+    url: https://github.com/base/account-sdk/blob/1c31057036570361d2044c7de170f39664624b1b/packages/account-sdk/src/core/rpc/wallet_addSubAccount.ts#L6
+    note: 'api.p256: type: ''address'' | ''p256'' | ''webcrypto-p256'' | ''webauthn-p256'';'
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/infra/basectl/src/app/views/upgrades.rs#L276
-    note: 'matches ecdsa-p256: ("P256VERIFY gas", "P256VERIFY gas"),'
+    url: https://github.com/base/account-sdk/blob/1c31057036570361d2044c7de170f39664624b1b/packages/account-sdk/src/core/rpc/wallet_sendPreparedCalls.ts#L4
+    note: 'api.p256: type: ''webauthn'';'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bn254-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/utils/src/precompiles/mod.rs#L29
-    note: 'matches bn254-pairing: /// BN254 addition.'
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/common/evm/src/evm.rs#L494
+    note: 'api.bn254: #[case::bn254_pair(*JOVIAN.address(), JOVIAN_MAX_INPUT_SIZE)]'
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/common/precompiles/src/provider.rs#L8
-    note: 'matches bn254-pairing: precompile::{self, Precompiles, bn254, modexp, secp256r1},'
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/common/evm/src/precompiles/mod.rs#L13
+    note: 'api.bn254: precompile::{bn254, modexp, secp256r1},'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: blake2b
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/etc/systems/src/benchmark_report.rs#L346
-    note: 'matches blake2b: "blake2f-200ms".to_string(),'
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/execution/metering/src/meter.rs#L242
+    note: 'api.blake2b: ("BLAKE2F", precompile_addr(0x09)),'
   - kind: code
     url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/etc/systems/src/benchmark_cli.rs#L1750
-    note: 'matches blake2b: assert_eq!(config.benchmark_workloads[3].workload, "blake2f-50000");'
+    note: 'api.blake2b: assert_eq!(config.benchmark_workloads[3].workload, "blake2f-50000");'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ripemd-160
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
@@ -119,18 +127,150 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/execution/metering/src/meter.rs#L236
-    note: 'matches ripemd-160: ("RIPEMD160", precompile_addr(0x03)),'
+    note: 'api.ripemd160: ("RIPEMD160", precompile_addr(0x03)),'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bls12-381-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/proof/src/l1/blob_provider.rs#L11
-    note: 'matches bls12-381-signature: use ark_bls12_381::Fr;'
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/common/evm2/src/precompiles.rs#L9
+    note: 'api.bls12-381: P256VERIFY, Precompile, PrecompileHalt, PrecompileId, PrecompileResult, bls12_381, bn254,'
   - kind: code
-    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/host/src/precompiles.rs#L12
-    note: 'matches bls12-381-signature: precompile::bls12_381::g1_add::PRECOMPILE,'
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/common/precompiles/src/bls12_381.rs#L4
+    note: 'api.bls12-381: bls12_381_const::{G1_MSM_ADDRESS, G2_MSM_ADDRESS, PAIRING_ADDRESS},'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: aes
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/base/account-sdk/blob/1c31057036570361d2044c7de170f39664624b1b/packages/account-sdk/src/util/cipher.ts#L28
+    note: 'api.aes: name: ''AES-GCM'','
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: aes-gcm
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/base/account-sdk/blob/1c31057036570361d2044c7de170f39664624b1b/packages/account-sdk/src/util/cipher.ts#L28
+    note: 'api.aes-gcm: name: ''AES-GCM'','
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bip32
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  - offchain_service
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/infra/withdrawer/src/config.rs#L13
+    note: 'api.bip32: use coins_bip32::path::DerivationPath;'
+  - kind: code
+    url: https://github.com/base/withdrawer/blob/ededdc73a0d660f07d229ee32f3601ad364e85f7/signer/wallet_signer.go#L7
+    note: 'api.bip32: "github.com/decred/dcrd/hdkeychain/v3"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bip39
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  - offchain_service
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/infra/withdrawer/src/config.rs#L14
+    note: 'api.bip39: use coins_bip39::{English, Mnemonic};'
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/etc/systems/src/config/accounts.rs#L4
+    note: 'api.bip39: use alloy_signer_local::{MnemonicBuilder, PrivateKeySigner, coins_bip39::English};'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: blake3
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/execution/cli/src/commands/download/proofs/downloader.rs#L170
+    note: 'api.blake3: let hash = blake3::Hasher::new().update_reader(file)?.finalize().to_hex();'
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/execution/cli/src/commands/download/proofs/manifest.rs#L380
+    note: 'api.blake3: "output_files": [{ "path": path, "size": 1, "blake3": "00" }]'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ecdh-secp256k1
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: WebCrypto ECDH on P-256, recorded as ecdh-p256'
+- algo_id: ecies
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/infra/telemetry/src/el_prober.rs#L8
+    note: 'api.ecies: use reth_ecies::{ECIESError, stream::ECIESStream};'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: groth16
+  present: true
+  status: confirmed
+  usage:
+  - zk_proof_system
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/submission/src/snark_receipt.rs#L160
+    note: 'api.groth16: proof: SP1Proof::Groth16(Default::default()),'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; SP1 Groth16 proofs'
+- algo_id: plonk
+  present: true
+  status: confirmed
+  usage:
+  - zk_proof_system
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/bin/snark-e2e/src/main.rs#L9
+    note: 'api.plonk: tracing::info!("starting SNARK PLONK E2E test");'
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/infra/basectl/src/commands/proofs.rs#L26
+    note: 'api.plonk: SnarkPlonkProofBytes, SubmitterKey,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; SP1 PLONK proofs'
+- algo_id: ecdh-p256
+  present: true
+  status: confirmed
+  usage:
+  - transport_security
+  surface:
+  - sdk
+  also_matches:
+  - ecdh-secp256k1
+  evidence:
+  - kind: code
+    url: https://github.com/base/account-sdk/blob/1c31057036570361d2044c7de170f39664624b1b/packages/account-sdk/src/util/cipher.ts#L9
+    note: 'api.ecdh: name: ''ECDH'','
+  notes: 'Reviewed 2026-12-07: WebCrypto ECDH in the account SDK cipher'

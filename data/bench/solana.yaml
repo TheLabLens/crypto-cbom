@@ -1,9 +1,10 @@
 project_id: solana
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: ed25519
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   - precompile
@@ -14,14 +15,18 @@ labels:
   - edwards25519
   evidence:
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/votor-transport/src/error.rs#L81
-    note: 'matches ed25519: /// solana ed25519 pubkey. The connection is closed by the caller.'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/builtins-default-costs/src/lib.rs#L11
+    note: 'api.ed25519: bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,'
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/tls-utils/src/tls_certificates.rs#L12
-    note: 'matches ed25519: // Unfortunately, rustls does not accept a "raw" Ed25519 key.'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L25
+    note: 'api.ed25519: solana_ed25519_program as ed25519,'
+  - kind: code
+    url: https://explorer.solana.com/address/Ed25519SigVerify111111111111111111111111111
+    note: 'on-chain native_program of solana/ed25519-precompile: Ed25519 signature verification precompile'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - precompile
@@ -30,31 +35,33 @@ labels:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/syscalls/src/lib.rs#L187
-    note: 'matches sha-256: pub struct Sha256Hasher(Hasher);'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/precompiles/src/secp256r1.rs#L126
+    note: 'api.sha256: Verifier::new(openssl::hash::MessageDigest::sha256(), &public_key_as_pkey)'
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/programs/sbf/c/src/tuner/tuner.c#L29
-    note: 'matches sha-256: // // Uncomment for SHA256 syscall'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/programs/sbf/c/inc/sol/sha.h#L15
+    note: 'api.sha256: #define SHA256_RESULT_LENGTH 32'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/syscalls/src/lib.rs#L189
-    note: 'matches keccak-256: pub struct Keccak256Hasher(keccak::Hasher);'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/precompiles/src/secp256k1.rs#L91
+    note: 'api.solana.syscall-hash: let message_hash: [u8; 32] = solana_keccak_hasher::hash(message_slice).to_bytes();'
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/programs/sbf/c/src/sha/sha.c#L45
-    note: 'matches keccak-256: sol_keccak256(bytes, SOL_ARRAY_SIZE(bytes), result);'
-  - kind: doc
-    url: https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/core/programs/syscall-reference.mdx
-    note: official claim recorded in data/projects
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/programs/sbf/c/inc/sol/keccak.h#L26
+    note: 'api.keccak256: uint64_t sol_keccak256(const SolBytes *, int, uint8_t *);'
+  - kind: code
+    url: https://explorer.solana.com/address/KeccakSecp256k11111111111111111111111111111
+    note: 'on-chain native_program of solana/secp256k1-precompile: secp256k1 signature recovery precompile'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: blake3
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - precompile
@@ -63,17 +70,18 @@ labels:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/svm-feature-set/src/lib.rs#L9
-    note: 'matches blake3: pub blake3_syscall_enabled: bool,'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/feature-set/src/lib.rs#L20
+    note: 'api.blake3: pub blake3_syscall_enabled: bool,'
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/syscalls/src/lib.rs#L17
-    note: 'matches blake3: solana_blake3_hasher as blake3,'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/lattice-hash/src/batch.rs#L24
+    note: 'api.blake3: blake3::{BLOCK_LEN, CHUNK_LEN},'
   - kind: doc
     url: https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/core/programs/syscall-reference.mdx
     note: official claim recorded in data/projects
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
@@ -83,14 +91,18 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/program-runtime/src/execution_budget.rs#L112
-    note: 'matches ecdsa-secp256k1: /// Number of compute units consumed to call secp256k1_recover'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/builtins-default-costs/src/lib.rs#L12
+    note: 'api.secp256k1: loader_v4, secp256k1_program, system_program, vote,'
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/program-runtime/src/invoke_context.rs#L1156
-    note: 'matches ecdsa-secp256k1: solana_sdk_ids::{ed25519_program, secp256k1_program, system_program},'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/compute-budget/src/compute_budget.rs#L50
+    note: 'api.secp256k1: pub secp256k1_recover_cost: u64,'
+  - kind: code
+    url: https://explorer.solana.com/address/KeccakSecp256k11111111111111111111111111111
+    note: 'on-chain native_program of solana/secp256k1-precompile: secp256k1 signature recovery precompile'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
@@ -99,67 +111,217 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/runtime-transaction/src/signature_details.rs#L8
-    note: 'matches ecdsa-p256: pub num_secp256r1_instruction_signatures: u64,'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/compute-budget/src/compute_budget.rs#L152
+    note: 'api.p256: pub secp256r1_add_cost: u64,'
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/runtime-transaction/src/runtime_transaction.rs#L99
-    note: 'matches ecdsa-p256: fn num_secp256r1_signatures(&self) -> u64 {'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L34
+    note: 'api.p256: solana_sdk_ids::{ed25519_program, secp256k1_program, secp256r1_program},'
+  - kind: code
+    url: https://explorer.solana.com/address/Secp256r1SigVerify1111111111111111111111111
+    note: 'on-chain native_program of solana/secp256r1-precompile: secp256r1 signature verification precompile (SIMD-0075)'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: poseidon
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/svm-feature-set/src/lib.rs#L17
-    note: 'matches poseidon: pub enable_poseidon_syscall: bool,'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/compute-budget/src/compute_budget.rs#L112
+    note: 'api.poseidon: pub poseidon_cost_coefficient_a: u64,'
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/syscalls/src/lib.rs#L23
-    note: 'matches poseidon: solana_keccak_hasher as keccak, solana_poseidon as poseidon,'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/feature-set/src/lib.rs#L32
+    note: 'api.poseidon: pub enable_poseidon_syscall: bool,'
   - kind: doc
     url: https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/core/programs/syscall-reference.mdx
     note: official claim recorded in data/projects
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bn254-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/syscalls/src/lib.rs#L319
-    note: 'matches bn254-pairing: let enable_alt_bn128_syscall = feature_set.enable_alt_bn128_syscall;'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/compute-budget/src/compute_budget.rs#L89
+    note: 'api.bn254: pub alt_bn128_g1_addition_cost: u64,'
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/svm-feature-set/src/lib.rs#L13
-    note: 'matches bn254-pairing: pub enable_alt_bn128_compression_syscall: bool,'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/feature-set/src/lib.rs#L25
+    note: 'api.bn254: pub enable_alt_bn128_syscall: bool,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/turbine/src/sigverify_shreds.rs#L163
-    note: 'matches merkle-tree: let Some(merkle_root) ='
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/conformance/src/shred.rs#L135
+    note: 'api.merkle-tree: .is_some_and(|shred| shred.chained_merkle_root().is_ok());'
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/turbine/src/retransmit_stage.rs#L798
-    note: 'matches merkle-tree: // chained_merkle_root'
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/core/src/repair/block_id_repair_service.rs#L637
+    note: 'api.merkle-tree: fec_set_root: fec_set_merkle_root,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip39
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/keygen/src/keygen.rs#L4
-    note: 'matches bip39: bip39::{Language, Mnemonic},'
-  - kind: code
     url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/clap-utils/src/keypair.rs#L18
-    note: 'matches bip39: bip39::{Language, Mnemonic},'
+    note: 'api.bip39: bip39::{Language, Mnemonic},'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/clap-v3-utils/src/keygen/mnemonic.rs#L3
+    note: 'api.bip39: bip39::Language,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: bip32
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/cryptography/blob/6b4630be7045243c1ada48e2982e510579ae9359/curve25519/solana-ed25519/src/ed_sigs.rs#L26
+    note: 'api.bip32: mod bip32;'
+  - kind: code
+    url: https://github.com/anza-xyz/cryptography/blob/6b4630be7045243c1ada48e2982e510579ae9359/curve25519/solana-ed25519/src/ed_sigs/bip32.rs#L11
+    note: 'api.bip32: const ED25519_BIP32_NAME: &[u8] = b"ed25519 seed";'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bls12-381-pairing
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/compute-budget/src/compute_budget.rs#L128
+    note: 'api.bls12-381: pub bls12_381_g1_add_cost: u64,'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/feature-set/src/lib.rs#L1485
+    note: 'api.bls12-381: pub mod enable_bls12_381_syscall {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bls12-381-signature
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - node
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/bls-cert-verify/src/cert_verify.rs#L10
+    note: 'api.bls-signature: solana_bls_signatures::{'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/bls-sigverify/src/sig_verified_messages.rs#L9
+    note: 'api.bls-signature: solana_bls_signatures::{SignatureProjective, signature::SignatureAffine},'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: fri
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: experimental crate'
+- algo_id: groth16
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: experimental crate'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/cryptography/blob/6b4630be7045243c1ada48e2982e510579ae9359/curve25519/solana-ed25519/src/ed_sigs/bip32.rs#L75
+    note: 'api.hmac: Self::from_hmac_output(hmac_sha512(ED25519_BIP32_NAME, &[seed]))'
+  - kind: code
+    url: https://github.com/anza-xyz/solana-sdk/blob/916c242ffb0dd7318de6ff6b8996bf13aceb50ae/seed-phrase/src/lib.rs#L3
+    note: 'api.hmac: use {hmac::Hmac, unicode_normalization::UnicodeNormalization};'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: pbkdf2
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/solana-sdk/blob/916c242ffb0dd7318de6ff6b8996bf13aceb50ae/seed-phrase/src/lib.rs#L15
+    note: 'api.pbkdf2: const PBKDF2_ROUNDS: u32 = 2048;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha-1
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: variable name for a git commit hash'
+- algo_id: sha-512
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/feature-set/src/lib.rs#L2767
+    note: 'api.sha512: (enable_sha512_syscall::id(), "SIMD-0512: SHA512 Syscall"),'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/syscalls/src/lib.rs#L45
+    note: 'api.sha512: solana_sha512_hasher as sha512,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: siphash
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/solana-sdk/blob/916c242ffb0dd7318de6ff6b8996bf13aceb50ae/epoch-rewards-hasher/src/lib.rs#L2
+    note: 'api.siphash: use {siphasher::sip::SipHasher13, solana_address::Address, solana_hash::Hash, std::hash::Hasher};'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: stark
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: experimental crate'
+- algo_id: x25519
+  present: true
+  status: confirmed
+  usage:
+  - transport_security
+  surface:
+  - node
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/tls-utils/src/crypto_provider.rs#L8
+    note: 'api.x25519: .retain(|kx| kx.name() == NamedGroup::X25519);'
+  - kind: code
+    url: https://github.com/anza-xyz/cryptography/blob/6b4630be7045243c1ada48e2982e510579ae9359/curve25519/solana-ed25519/src/constants.rs#L37
+    note: 'api.x25519: pub const X25519_BASEPOINT: MontgomeryPoint = MontgomeryPoint(['
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

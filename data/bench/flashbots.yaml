@@ -1,23 +1,25 @@
 project_id: flashbots
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/flashbots/rbuilder/blob/6037fa728b13bf1806e16fff2586414216f6b8fa/crates/sysperf/src/lib.rs#L1
-    note: 'matches keccak-256: use alloy_primitives::{keccak256, B256};'
+    url: https://github.com/flashbots/rblib/blob/4a8b6fbb8b738d399ff44054165f902b74109193/crates/core/src/platform/bundle/flashbots.rs#L6
+    note: 'api.keccak256: primitives::{B256, Keccak256, TxHash},'
   - kind: code
-    url: https://github.com/flashbots/rbuilder/blob/6037fa728b13bf1806e16fff2586414216f6b8fa/crates/eth-sparse-mpt/src/test_utils.rs#L1
-    note: 'matches keccak-256: use alloy_primitives::{keccak256, Bytes, B256};'
+    url: https://github.com/flashbots/rbuilder/blob/6037fa728b13bf1806e16fff2586414216f6b8fa/crates/eth-sparse-mpt/src/bin/cache-warm-compare-v-experimental.rs#L1
+    note: 'api.keccak256: use alloy_primitives::{keccak256, B256, U256};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - authorization_signature
   surface:
@@ -27,14 +29,15 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/flashbots/rbuilder/blob/6037fa728b13bf1806e16fff2586414216f6b8fa/crates/rbuilder/src/utils/tx_signer.rs#L4
-    note: 'matches ecdsa-secp256k1: use reth_primitives_traits::{crypto::secp256k1::public_key_to_address, Recovered};'
+    url: https://github.com/flashbots/rbuilder/blob/6037fa728b13bf1806e16fff2586414216f6b8fa/crates/rbuilder/src/building/mod.rs#L603
+    note: 'api.secp256k1: SignerError(#[from] secp256k1::Error),'
   - kind: code
-    url: https://github.com/flashbots/rbuilder/blob/6037fa728b13bf1806e16fff2586414216f6b8fa/crates/rbuilder/src/building/payout_tx.rs#L28
-    note: 'matches ecdsa-secp256k1: ) -> Result<Recovered<TransactionSigned>, secp256k1::Error> {'
+    url: https://github.com/flashbots/rbuilder/blob/6037fa728b13bf1806e16fff2586414216f6b8fa/crates/rbuilder/src/building/order_commit.rs#L297
+    note: 'api.secp256k1: PayoutTx(#[from] secp256k1::Error),'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: kzg
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - data_availability
   surface:
@@ -42,21 +45,38 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/flashbots/mev-boost/blob/612c190d00ebc35d316985aa3abb07a1f380da37/server/get_payload.go#L40
-    note: 'matches kzg: errInvalidKZGLength = errors.New("invalid KZG commitments length")'
+    note: 'api.kzg: errInvalidKZGLength = errors.New("invalid KZG commitments length")'
   - kind: code
-    url: https://github.com/flashbots/rbuilder/blob/6037fa728b13bf1806e16fff2586414216f6b8fa/crates/rbuilder-primitives/src/mev_boost/submit_header.rs#L85
-    note: 'matches kzg: /// Blob KZG commitments.'
+    url: https://github.com/flashbots/rbuilder/blob/6037fa728b13bf1806e16fff2586414216f6b8fa/crates/rbuilder/src/mev_boost/mod.rs#L507
+    note: 'api.kzg: #[error("Wrong KzgCommitment size")]'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/flashbots/rbuilder/blob/6037fa728b13bf1806e16fff2586414216f6b8fa/crates/rbuilder/src/live_builder/block_list_provider.rs#L7
-    note: 'matches sha-256: use sha2::{Digest, Sha256};'
-  - kind: code
     url: https://github.com/flashbots/rbuilder/blob/6037fa728b13bf1806e16fff2586414216f6b8fa/crates/rbuilder-primitives/src/lib.rs#L34
-    note: 'matches sha-256: use sha2::{Digest, Sha256};'
+    note: 'api.sha256: use sha2::{Digest, Sha256};'
+  - kind: code
+    url: https://github.com/flashbots/rbuilder/blob/6037fa728b13bf1806e16fff2586414216f6b8fa/crates/rbuilder-primitives/src/mev_boost/ssz_roots.rs#L4
+    note: 'api.sha256: use sha2::{Digest, Sha256};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: bls12-381-signature
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/flashbots/mev-boost/blob/612c190d00ebc35d316985aa3abb07a1f380da37/server/types/gloas/signing.go#L21
+    note: 'api.bls-signature: return bls.VerifySignatureBytes(root[:], signed.Signature[:], pubkey[:])'
+  - kind: code
+    url: https://github.com/flashbots/mev-boost/blob/612c190d00ebc35d316985aa3abb07a1f380da37/server/utils.go#L201
+    note: 'api.bls-signature: return bls.VerifySignatureBytes(msg[:], sig[:], pubKey[:])'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; builder bid signatures'

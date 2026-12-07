@@ -1,9 +1,10 @@
 project_id: ccip
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
@@ -11,14 +12,15 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/execute/tokendata/cctp/v2/source_token_data_payload.go#L16
-    note: 'matches keccak-256: // Preimage: keccak256("CCTP_V2")'
+    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/chains/evm/contracts/CREATE2Factory.sol#L110
+    note: 'api.keccak256: return Create2.computeAddress(salt, keccak256(creationCode), address(this));'
   - kind: code
-    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/execute/tokendata/cctp/v2/deposit_hash.go#L22
-    note: 'matches keccak-256: // The hash is: keccak256(abi.encode(sourceDomain, amount, destinationDomain, mintRecipient,'
+    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/chains/evm/contracts/Router.sol#L177
+    note: 'api.keccak256: emit MessageExecuted(message.messageId, message.sourceChainSelector, msg.sender, keccak256(data));'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   - proof_verification
@@ -27,14 +29,15 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/cmd/carpenter/internal/parse/parser.go#L80
-    note: 'matches merkle-tree: "processor", // merkleRoot, discovery, etc'
+    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/chains/evm/contracts/libraries/Internal.sol#L187
+    note: 'api.merkle-tree: struct MerkleRoot {'
   - kind: code
-    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/cmd/carpenter/internal/format/fancy/fancy.go#L25
-    note: 'matches merkle-tree: 2024-12-04T20:15:35Z | 1.1.1 | inf | Commit(MerkleRoot) | <processor details>'
+    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/chains/evm/gobindings/generated/v1_2_0/commit_store/commit_store.go#L36
+    note: 'api.merkle-tree: MerkleRoot   [32]byte'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
@@ -44,36 +47,39 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/chains/evm/deployment/utils/verification/raw_input.go#L328
-    note: 'matches ecdsa-secp256k1: solidityStandardJSONInput: "{\"version\":\"v0.8.19+commit.7dd6d404\",\"language\":\"Solidity\",\"sources\":{\"'
-  - kind: code
     url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/chains/evm/contracts/ccvs/components/SignatureQuorumValidator.sol#L88
-    note: 'matches ecdsa-secp256k1: address signer = ecrecover('
+    note: 'api.secp256k1: address signer = ecrecover('
+  - kind: code
+    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/chains/solana/contracts/programs/ccip-offramp/src/instructions/v1/ocr3base.rs#L3
+    note: 'api.secp256k1: use anchor_lang::solana_program::{keccak, secp256k1_recover::*};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ed25519
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/pkg/reader/rmn_home_poller.go#L5
-    note: 'matches ed25519: "crypto/ed25519"'
+    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/commit/merkleroot/rmn/controller.go#L115
+    note: 'api.ed25519: ed25519Verifier ED25519Verifier'
   - kind: code
-    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/devenv/common/home_chain.go#L6
-    note: 'matches ed25519: "crypto/ed25519"'
+    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/commit/merkleroot/rmn/crypto.go#L7
+    note: 'api.ed25519: "crypto/ed25519"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/pkg/peergroup/factory.go#L4
-    note: 'matches sha-256: "crypto/sha256"'
+    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/chains/solana/utils/common/common.go#L7
+    note: 'api.sha256: "crypto/sha256"'
   - kind: code
-    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/devenv/environment.go#L5
-    note: 'matches sha-256: "crypto/sha256"'
+    url: https://github.com/smartcontractkit/chainlink-ccip/blob/1e18ebe73a46623ce2f5a0b767a95a5f0a717bc7/commit/merkleroot/rmn/crypto.go#L8
+    note: 'api.sha256: "crypto/sha256"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'

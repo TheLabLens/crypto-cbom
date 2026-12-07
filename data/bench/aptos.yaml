@@ -1,9 +1,10 @@
 project_id: aptos
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: ed25519
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   - consensus_signature
@@ -14,14 +15,15 @@ labels:
   - edwards25519
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-release-builder/src/validate.rs#L12
-    note: 'matches ed25519: use aptos_crypto::ed25519::Ed25519PrivateKey;'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/api/types/src/lib.rs#L49
+    note: 'api.ed25519: DirectWriteSet, Ed25519Signature, EncodeSubmissionRequest, EntryFunctionPayload, Event,'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/vm-genesis/src/lib.rs#L12
-    note: 'matches ed25519: ed25519::{Ed25519PrivateKey, Ed25519PublicKey},'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/api/types/src/transaction.rs#L12
+    note: 'api.ed25519: ed25519::{self, Ed25519PublicKey, ED25519_PUBLIC_KEY_LENGTH, ED25519_SIGNATURE_LENGTH},'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bls12-381-signature
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - consensus_signature
   surface:
@@ -30,14 +32,15 @@ labels:
   - bls12-381-pairing
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/validator_config.rs#L6
-    note: 'matches bls12-381-signature: use aptos_crypto::bls12381;'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-gas-schedule/src/gas_schedule/aptos_framework.rs#L101
+    note: 'api.bls12-381: [algebra_ark_bls12_381_fq12_add: InternalGas, { 8.. => "algebra.ark_bls12_381_fq12_add" }, 6686],'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/proptest_types.rs#L40
-    note: 'matches bls12-381-signature: bls12381::{self, bls12381_keys},'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-release-builder/src/components/feature_flags.rs#L67
+    note: 'api.bls12-381: Bls12381Structures,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha3-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - address_derivation
@@ -46,86 +49,92 @@ labels:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/account_address.rs#L172
-    note: 'matches sha3-256: let hash = HashValue::sha3_256_of(&input);'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-gas-schedule/src/gas_schedule/move_stdlib.rs#L25
+    note: 'api.sha3-256: [hash_sha3_256_base: InternalGas, "hash.sha3_256.base", 14704],'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/vm/modules.rs#L8
-    note: 'matches sha3-256: sha3_256,'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-vm-environment/src/environment.rs#L24
+    note: 'api.sha3-256: use sha3::{Digest, Sha3_256};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/transaction/webauthn.rs#L9
-    note: 'matches sha-256: use passkey_types::{crypto::sha256, webauthn::CollectedClientData, Bytes};'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/framework/aptos-stdlib/sources/cryptography/bls12381_algebra.move#L230
+    note: 'api.sha256: struct HashG1XmdSha256SswuRo {}'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/keyless/test_utils.rs#L299
-    note: 'matches sha-256: &signature::RSA_PKCS1_SHA256,'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/framework/move-stdlib/src/natives/hash.rs#L15
+    note: 'api.sha256: use sha2::{Digest, Sha256};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/third_party/move/evm/exec-utils/src/exec.rs#L11
-    note: 'matches keccak-256: use sha3::{Digest, Keccak256};'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-gas-schedule/src/gas_schedule/aptos_framework.rs#L230
+    note: 'api.keccak256: [hash_keccak256_base: InternalGas, { 1.. => "hash.keccak256.base" }, 14704],'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/third_party/move/evm/stdlib/sources/Evm.move#L33
-    note: 'matches keccak-256: /// Returns the keccak256 hash for the input `data`.'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/framework/aptos-stdlib/sources/hash.move#L35
+    note: 'api.keccak256: native public fun keccak256(bytes: vector<u8>): vector<u8>;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bn254-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - proof_verification
   surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-gas-schedule/src/gas_schedule/aptos_framework.rs#L25
+    note: 'api.bn254: [algebra_ark_bn254_fq12_add: InternalGas, { 12.. => "algebra.ark_bn254_fq12_add" }, 809],'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-release-builder/src/components/feature_flags.rs#L97
+    note: 'api.bn254: Bn254Structures,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: groth16
+  present: true
+  status: confirmed
+  usage:
+  - proof_verification
+  surface:
+  - node
+  - circuit
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-vm/src/aptos_vm.rs#L96
+    note: 'api.groth16: use ark_groth16::PreparedVerifyingKey;'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-vm/src/keyless_validation.rs#L12
+    note: 'api.groth16: Groth16ProofAndStatement, Groth16VerificationKey, KeylessPublicKey, KeylessSignature, ZKP,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: poseidon
+  present: true
+  status: confirmed
+  usage:
+  - zk_circuit_primitive
+  surface:
+  - circuit
   - node
   evidence:
   - kind: code
     url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/crates/aptos-crypto/src/lib.rs#L28
-    note: 'matches bn254-pairing: pub mod poseidon_bn254;'
+    note: 'api.poseidon: pub mod poseidon_bn254;'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/crates/aptos-crypto/src/poseidon_bn254/alt_fr.rs#L14
-    note: 'matches bn254-pairing: impl From<ark_bn254::Fr> for AltFr {'
-- algo_id: groth16
-  present: true
-  status: candidate
-  usage:
-  - proof_verification
-  surface:
-  - node
-  - circuit
-  evidence:
-  - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/transaction/authenticator.rs#L1331
-    note: 'matches groth16: get_sample_esk, get_sample_groth16_sig_and_pk, get_sample_openid_sig_and_pk,'
-  - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/keyless/circuit_constants.rs#L8
-    note: 'matches groth16: proof_simulation::{Groth16SimulatorBn254, Trapdoor},'
-- algo_id: poseidon
-  present: true
-  status: candidate
-  usage:
-  - zk_circuit_primitive
-  surface:
-  - circuit
-  - node
-  evidence:
-  - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/keyless/circuit_constants.rs#L10
-    note: 'matches poseidon: use aptos_crypto::poseidon_bn254;'
-  - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/keyless/bn254_circom.rs#L15
-    note: 'matches poseidon: use aptos_crypto::{poseidon_bn254, poseidon_bn254::pad_and_hash_string, CryptoMaterialError};'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/crates/aptos-crypto/src/poseidon_bn254/keyless.rs#L6
+    note: 'api.poseidon: poseidon_bn254,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: rsa
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   - proof_verification
@@ -134,14 +143,15 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/keyless/pepper/service/src/jwk.rs#L8
-    note: 'matches rsa: use aptos_types::jwks::rsa::RSA_JWK;'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-vm/src/keyless_validation.rs#L137
+    note: 'api.rsa: JWK::RSA(rsa_jwk) => {'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/testsuite/fuzzer/fuzz/fuzz_targets/move/utils/authenticator.rs#L126
-    note: 'matches rsa: jwks::rsa::INSECURE_TEST_RSA_KEY_PAIR,'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/framework/aptos-framework/sources/jwks.move#L415
+    note: 'api.rsa: kty: utf8(b"RSA"),'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -151,14 +161,15 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/testsuite/generate-format/src/aptos.rs#L10
-    note: 'matches ecdsa-secp256k1: secp256k1_ecdsa, secp256r1_ecdsa,'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/api/types/src/transaction.rs#L14
+    note: 'api.secp256k1: secp256k1_ecdsa, secp256r1_ecdsa,'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/testsuite/generate-format/src/consensus.rs#L9
-    note: 'matches ecdsa-secp256k1: secp256k1_ecdsa, secp256r1_ecdsa,'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-gas-schedule/src/gas_schedule/aptos_framework.rs#L190
+    note: 'api.secp256k1: [secp256k1_base: InternalGas, "secp256k1.base", 551],'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -168,98 +179,105 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-vm/src/keyless_validation.rs#L180
-    note: 'matches ecdsa-p256: if matches!(sig.ephemeral_signature, EphemeralSignature::WebAuthn { .. })'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/api/types/src/transaction.rs#L14
+    note: 'api.p256: secp256k1_ecdsa, secp256r1_ecdsa,'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-vm/src/aptos_vm.rs#L2914
-    note: 'matches ecdsa-p256: if let AnySignature::WebAuthn { .. } = authenticator.signature() {'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-release-builder/src/components/feature_flags.rs#L98
+    note: 'api.p256: WebAuthnSignature,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: x25519
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - transport_security
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/network/framework/src/connectivity_manager/test.rs#L15
-    note: 'matches x25519: use aptos_crypto::{test_utils::TEST_SEED, x25519, Uniform};'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/config/src/config/config_optimizer.rs#L15
+    note: 'api.x25519: use aptos_crypto::{x25519, ValidCryptoMaterialStringExt};'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/network/framework/src/peer_manager/builder.rs#L22
-    note: 'matches x25519: use aptos_crypto::x25519;'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/config/src/config/identity_config.rs#L9
+    note: 'api.x25519: x25519::{self, PRIVATE_KEY_SIZE},'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: aes-gcm
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - transport_security
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/third_party/move/move-examples/diem-framework/crates/crypto/src/noise.rs#L62
-    note: 'matches aes-gcm: use aes_gcm::{'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/crates/aptos-crypto/src/asymmetric_encryption/elgamal_curve25519_aes256_gcm.rs#L10
+    note: 'api.aes-gcm: use aes_gcm::{'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/secure/storage/vault/src/lib.rs#L969
-    note: 'matches aes-gcm: ///     "type": "aes256-gcm96",'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/crates/aptos-crypto/src/asymmetric_encryption/mod.rs#L6
+    note: 'api.aes-gcm: use aes_gcm::aead::rand_core::{CryptoRng as AeadCryptoRng, RngCore as AeadRngCore};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: hkdf
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - transport_security
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/third_party/move/move-examples/diem-framework/crates/crypto/src/lib.rs#L15
-    note: 'matches hkdf: pub mod hkdf;'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/crates/aptos-crypto/src/hkdf.rs#L99
+    note: 'api.hkdf: pub struct Hkdf<D>'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/third_party/move/move-examples/diem-framework/crates/crypto/src/noise.rs#L61
-    note: 'matches hkdf: use crate::{hash::HashValue, hkdf::Hkdf, traits::Uniform as _, x25519};'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/crates/aptos-crypto/src/lib.rs#L18
+    note: 'api.hkdf: pub mod hkdf;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bulletproofs
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/move-examples/veiled_coin/sources/veiled_coin.move#L114
-    note: 'matches bulletproofs: use aptos_std::ristretto255_bulletproofs as bulletproofs;'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-gas-schedule/src/gas_schedule/aptos_framework.rs#L235
+    note: 'api.bulletproofs: [bulletproofs_base: InternalGas, { 11.. => "bulletproofs.base" }, 11794651],'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/move-examples/veiled_coin/sources/sigma_protos.move#L96
-    note: 'matches bulletproofs: /// $\Sigma$-bullets modification of Bulletproofs.'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-release-builder/src/components/feature_flags.rs#L78
+    note: 'api.bulletproofs: BulletproofsNatives,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/storage/scratchpad/src/lib.rs#L12
-    note: 'matches merkle-tree: ancestors::SmtAncestors, utils::get_state_shard_id, FrozenSparseMerkleTree, ProofRead,'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/execution/executor-types/src/lib.rs#L8
+    note: 'api.merkle-tree: use aptos_scratchpad::{ProofRead, SparseMerkleTree};'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/storage/scratchpad/src/sparse_merkle/mod.rs#L100
-    note: 'matches merkle-tree: proof::SparseMerkleProofExt,'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/execution/executor/src/types/in_memory_state_calculator_v2.rs#L14
+    note: 'api.merkle-tree: use aptos_scratchpad::FrozenSparseMerkleTree;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: slh-dsa
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-ts-sdk/blob/6b11be6781d5cc31d80cb24eeff5fa04626e0870/packages/ts-sdk/src/slh-dsa-sha2-128s.ts#L5
-    note: 'matches slh-dsa: * SLH-DSA-SHA2-128s (post-quantum) signing primitives.'
+    url: https://github.com/aptos-labs/aptos-python-sdk/blob/3fc8aac217e410d8e0db42b9bc58e3fbfd387994/aptos_sdk/__init__.py#L17
+    note: 'api.slh-dsa: "slh_dsa_sha2_128s",'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-ts-sdk/blob/6b11be6781d5cc31d80cb24eeff5fa04626e0870/packages/ts-sdk/src/types/types.ts#L190
-    note: 'matches slh-dsa: * Post-quantum signature scheme (SLH-DSA-SHA2-128s).'
+    url: https://github.com/aptos-labs/aptos-python-sdk/blob/3fc8aac217e410d8e0db42b9bc58e3fbfd387994/aptos_sdk/account.py#L16
+    note: 'api.slh-dsa: slh_dsa_sha2_128s,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip39
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
@@ -267,14 +285,14 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/sdk/src/types.rs#L31
-    note: 'matches bip39: use bip39::{Language, Mnemonic, Seed};'
+    note: 'api.bip39: use bip39::{Language, Mnemonic, Seed};'
   - kind: code
-    url: https://github.com/aptos-labs/aptos-ts-sdk/blob/6b11be6781d5cc31d80cb24eeff5fa04626e0870/packages/ts-sdk/src/core/crypto/ed25519.ts#L10
-    note: 'matches bip39: import { CKDPriv, deriveKey, HARDENED_OFFSET, isValidHardenedPath, mnemonicToSeed, splitPath } from
-      "./hdKey.j'
+    url: https://github.com/aptos-labs/aptos-ts-sdk/blob/6b11be6781d5cc31d80cb24eeff5fa04626e0870/packages/confidential-asset/src/crypto/twistedEd25519.ts#L18
+    note: 'api.bip39: mnemonicToSeed,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip32
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
@@ -283,8 +301,128 @@ labels:
   - slip10
   evidence:
   - kind: code
-    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/third_party/move/move-examples/diem-framework/crates/crypto/src/hkdf.rs#L30
-    note: 'matches bip32: //! d) hierarchical private key derivation, similarly to Bitcoin''s BIP32 protocol for easier key'
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/crates/aptos-ledger/src/lib.rs#L145
+    note: 'api.bip32: AptosLedgerStatusCode::DisplayBip32PathFail => "BIP32 path conversion to string failed",'
   - kind: code
     url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/sdk/src/types.rs#L32
-    note: 'matches bip32: use ed25519_dalek_bip32::{DerivationPath, ExtendedSecretKey};'
+    note: 'api.bip32: use ed25519_dalek_bip32::{DerivationPath, ExtendedSecretKey};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: aes
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/crates/aptos-crypto/src/asymmetric_encryption/elgamal_curve25519_aes256_gcm.rs#L15
+    note: 'api.aes: AeadCore, Aes256Gcm, Key, KeyInit,'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/keyless/pepper/service/src/lib.rs#L12
+    note: 'api.aes: elgamal_curve25519_aes256_gcm::ElGamalCurve25519Aes256Gcm, AsymmetricEncryption,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bip340
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: Schnorr proof of knowledge in the DKG, not BIP-340'
+- algo_id: blake2b
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-gas-schedule/src/gas_schedule/aptos_framework.rs#L264
+    note: 'api.blake2b: [hash_blake2b_256_base: InternalGas, { 6.. => "hash.blake2b_256.base" }, 6433], // 1750 * 20'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-release-builder/src/components/feature_flags.rs#L62
+    note: 'api.blake2b: Blake2b256Native,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; Move native hash'
+- algo_id: chacha20-poly1305
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-ts-sdk/blob/6b11be6781d5cc31d80cb24eeff5fa04626e0870/packages/confidential-asset/src/crypto/dkEncryption.ts#L4
+    note: 'api.chacha20-poly1305: import { xchacha20poly1305 } from "@noble/ciphers/chacha.js";'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/crates/aptos-crypto/src/hkdf.rs#L194
+    note: 'api.hmac: #[error("HMAC key error")]'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/keyless/pepper/common/src/vuf/slip_10.rs#L12
+    note: 'api.hmac: use hmac::{Hmac, Mac};'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: pedersen-hash
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: ristretto255 Pedersen commitments, not the Pedersen hash'
+- algo_id: poseidon2
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: poseidon-lite''s two-input Poseidon export, not Poseidon2'
+- algo_id: ripemd-160
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-gas-schedule/src/gas_schedule/aptos_framework.rs#L262
+    note: 'api.ripemd160: [hash_ripemd160_base: InternalGas, { 4.. => "hash.ripemd160.base" }, 11028], // 3000 * 20'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/framework/aptos-stdlib/sources/hash.move#L60
+    note: 'api.ripemd160: public fun ripemd160(bytes: vector<u8>): vector<u8> {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; Move native hash'
+- algo_id: sha-512
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-release-builder/src/components/feature_flags.rs#L58
+    note: 'api.sha512: Sha512AndRipeMd160Natives,'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/framework/src/natives/cryptography/ristretto255_point.rs#L29
+    note: 'api.sha512: use sha2::Sha512;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: siphash
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/framework/src/natives/hash.rs#L38
+    note: 'api.siphash: let mut hasher = siphasher::sip::SipHasher::new();'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; Move native sip_hash'

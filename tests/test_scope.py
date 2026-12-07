@@ -26,6 +26,10 @@ from cbom.scope import classify, is_vendored
         ("app/__mocks__/expo-file-system.ts", False, "test"),
         ("hardhat.config.ts", False, "build"),
         ("contracts/Testable.sol", False, "production"),
+        ("android/app/utils/TestKeyStore.kt", False, "test"),
+        ("litt/util/ssh_test_utils.go", False, "test"),
+        ("ibft/storage/testutils.go", False, "test"),
+        ("contracts/src/_testing/unit/OpcodeTester.sol", False, "test"),
         ("src/attestation.rs", False, "production"),
     ],
 )

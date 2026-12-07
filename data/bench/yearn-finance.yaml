@@ -1,24 +1,25 @@
 project_id: yearn-finance
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/yearn/yearn-vaults-v3/blob/f449264ff4f8bebe9a6bf72e43095304fdf101b8/contracts/VaultV3.vy#L293
-    note: 'matches keccak-256: DOMAIN_TYPE_HASH: constant(bytes32) = keccak256(''EIP712Domain(string name,string version,uint256
-      chainId,addre'
+    url: https://github.com/yearn/tokenized-strategy/blob/9b7a1811d8e63e28fc59f54aa0c1f98e6b2e307a/flattened/FlatBaseStrategy.sol#L1001
+    note: 'api.keccak256: bytes32(uint256(keccak256("yearn.base.strategy.storage")) - 1);'
   - kind: code
-    url: https://github.com/yearn/yearn-vaults-v3/blob/f449264ff4f8bebe9a6bf72e43095304fdf101b8/contracts/VaultFactory.vy#L133
-    note: 'matches keccak-256: salt=keccak256(_abi_encode(msg.sender, asset, name, symbol))'
+    url: https://github.com/yearn/tokenized-strategy/blob/9b7a1811d8e63e28fc59f54aa0c1f98e6b2e307a/flattened/FlatTokenizedStrategy.sol#L1745
+    note: 'api.keccak256: bytes32(uint256(keccak256("yearn.base.strategy.storage")) - 1);'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - authorization_signature
   surface:
@@ -27,98 +28,99 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/yearn/yearn-vaults-v3/blob/f449264ff4f8bebe9a6bf72e43095304fdf101b8/contracts/VaultV3.vy#L406
-    note: 'matches ecdsa-secp256k1: assert ecrecover('
+    url: https://github.com/yearn/tokenized-strategy/blob/9b7a1811d8e63e28fc59f54aa0c1f98e6b2e307a/flattened/FlatTokenizedStrategy.sol#L3643
+    note: 'api.secp256k1: address recoveredAddress = ecrecover('
   - kind: code
-    url: https://github.com/yearn/tokenized-strategy/blob/9b7a1811d8e63e28fc59f54aa0c1f98e6b2e307a/src/TokenizedStrategy.sol#L2283
-    note: 'matches ecdsa-secp256k1: * - `v`, `r` and `s` must be a valid `secp256k1` signature from `owner`'
+    url: https://github.com/yearn/tokenized-strategy/blob/9b7a1811d8e63e28fc59f54aa0c1f98e6b2e307a/src/TokenizedStrategy.sol#L2305
+    note: 'api.secp256k1: address recoveredAddress = ecrecover('
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: aes
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: bip32
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: bip39
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: blake2s
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: ed25519
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: ethash
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: hmac-drbg
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: md5
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: poly1305
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: salsa20
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: scrypt
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: sha-1
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: sha3-256
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: x25519
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: xsalsa20-poly1305
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'

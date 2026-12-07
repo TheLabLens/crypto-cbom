@@ -1,9 +1,10 @@
 project_id: the-graph
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
@@ -11,14 +12,15 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/chain/ethereum/src/protobuf/sf.ethereum.r%23type.v2.rs#L233
-    note: 'matches keccak-256: /// Keccak256(rlp(\['
+    url: https://github.com/graphprotocol/contracts/blob/f0bd90ae3726dbb013846a1791bcb669f0e22992/packages/contracts/contracts/discovery/GNS.sol#L801
+    note: 'api.keccak256: return uint256(keccak256(abi.encodePacked(_account, _seqID)));'
   - kind: code
-    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/chain/ethereum/src/data_source.rs#L24
-    note: 'matches keccak-256: use graph::prelude::alloy::primitives::keccak256;'
+    url: https://github.com/graphprotocol/contracts/blob/f0bd90ae3726dbb013846a1791bcb669f0e22992/packages/contracts/contracts/discovery/erc1056/EthereumDIDRegistry.sol#L127
+    note: 'api.keccak256: uint256 validity = delegates[identity][keccak256(abi.encode(delegateType))][delegate];'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
@@ -28,23 +30,88 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/chain/ethereum/src/protobuf/sf.ethereum.r%23type.v2.rs#L608
-    note: 'matches ecdsa-secp256k1: /// `authority = ecrecover(keccak(MAGIC || rlp(\[chain_id, address, nonce\])), y_parity,
-      r, s)`'
+    url: https://github.com/graphprotocol/contracts/blob/f0bd90ae3726dbb013846a1791bcb669f0e22992/packages/contracts/contracts/discovery/erc1056/EthereumDIDRegistry.sol#L113
+    note: 'api.secp256k1: address signer = ecrecover(hash, sigV, sigR, sigS);'
   - kind: code
-    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/chain/near/src/protobuf/sf.near.codec.v1.rs#L881
-    note: 'matches ecdsa-secp256k1: Secp256k1 = 1,'
+    url: https://github.com/graphprotocol/contracts/blob/f0bd90ae3726dbb013846a1791bcb669f0e22992/packages/contracts/contracts/disputes/DisputeManager.sol#L708
+    note: 'api.secp256k1: return ECDSA.recover(messageHash, abi.encodePacked(_attestation.r, _attestation.s, _attestation.v));'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: blake3
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/store/postgres/src/chain_store.rs#L1594
-    note: 'matches blake3: blake3_id: row.0,'
+    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/graph/src/components/store/mod.rs#L1236
+    note: 'api.blake3: pub blake3_id: Vec<u8>,'
   - kind: code
-    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/server/index-node/src/auth.rs#L33
-    note: 'matches blake3: // convoluted. Instead, we''ll compare the BLAKE3 hashes of the'
+    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/graph/src/components/subgraph/proof_of_indexing/online.rs#L15
+    note: 'api.blake3: use stable_hash_legacy::crypto::{Blake3SeqNo, SetHasher};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: bip32
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/graphprotocol/indexer/blob/1d80b447afa20871335be60214a784e9949d33cf/packages/indexer-common/src/allocations/keys.ts#L4
+    note: 'api.bip32: HDNodeWallet,'
+  - kind: code
+    url: https://github.com/graphprotocol/indexer/blob/1d80b447afa20871335be60214a784e9949d33cf/packages/indexer-common/src/allocations/tap-collector.ts#L32
+    note: 'api.bip32: import { HDNodeWallet, Wallet } from ''ethers'''
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ed25519
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: NEAR protobuf enum'
+- algo_id: md5
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/store/postgres/src/deployment.rs#L1215
+    note: 'api.md5: select md5($2 || e.message || coalesce(e.block_hash, ''nohash'') || coalesce(e.handler, ''nohandler'')
+      || e.determ'
+  - kind: code
+    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/store/postgres/src/sql/constants.rs#L95
+    note: 'api.md5: "md5", // Compute MD5 hash'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: merkle-tree
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: NEAR protobuf field'
+- algo_id: sha-256
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/graph/src/components/subgraph/proof_of_indexing/online.rs#L13
+    note: 'api.sha256: use sha2::{Digest, Sha256};'
+  - kind: code
+    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/store/postgres/src/sql/constants.rs#L129
+    note: 'api.sha256: "sha256", // Compute SHA-256 hash'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha-512
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: SQL function allow-list'

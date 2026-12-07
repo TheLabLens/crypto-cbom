@@ -14,7 +14,8 @@ TEST = re.compile(
         r"|fixtures?|mocks?|__mocks__|__fixtures__|e2e|cypress|playwright|integration"
     )
     + r"|_test\.go$|\.t\.sol$|\.(?:test|spec)\.[cm]?[jt]sx?$|(?:^|/)test_[^/]*\.py$|_test\.py$"
-    + r"|Tests?\.(?:swift|kt|java)$|(?:^|/)conftest\.py$",
+    + r"|Tests?\.(?:swift|kt|java)$|(?:^|/)Test[A-Z]\w*\.(?:swift|kt|java)$|(?:^|/)conftest\.py$"
+    + r"|(?:^|/)[\w-]*test[-_]?util(?:s|ities)?[\w-]*\.\w+$|(?:^|/)_testing/|(?:^|/)testutils?/",
     re.I,
 )
 DOCS = re.compile(

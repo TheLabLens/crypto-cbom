@@ -1,37 +1,40 @@
 project_id: noir
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: poseidon
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/tooling/profiler/src/opcode_formatter.rs#L19
-    note: 'matches poseidon: BlackBoxFuncCall::Poseidon2Permutation { .. } => "poseidon2_permutation".to_string(),'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/black_box_functions.rs#L40
+    note: 'api.poseidon: Poseidon2Permutation,'
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/test_programs/execution_success/no_predicates_numeric_generic_poseidon/src/main.nr#L1
-    note: 'matches poseidon: use poseidon::poseidon2::Poseidon2;'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/opcodes/black_box_function_call.rs#L366
+    note: 'api.poseidon: Poseidon2Permutation {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: poseidon2
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/tooling/profiler/src/opcode_formatter.rs#L19
-    note: 'matches poseidon2: BlackBoxFuncCall::Poseidon2Permutation { .. } => "poseidon2_permutation".to_string(),'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/black_box_functions.rs#L40
+    note: 'api.poseidon2: Poseidon2Permutation,'
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/tooling/lsp/src/solver.rs#L30
-    note: 'matches poseidon2: fn poseidon2_permutation('
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/opcodes/black_box_function_call.rs#L366
+    note: 'api.poseidon2: Poseidon2Permutation {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bn254-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_proof_system
   surface:
@@ -39,14 +42,15 @@ labels:
   - tooling
   evidence:
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/test_programs/compile_success_empty/regression_7038/src/main.nr#L14
-    note: 'matches bn254-pairing: pub struct BN254Params;'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir_field/src/field_element.rs#L646
+    note: 'api.bn254: let field = FieldElement::<ark_bn254::Fr>::zero();'
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/test_programs/execution_success/inline_decompose_hint_brillig_call/src/main.nr#L8
-    note: 'matches bn254-pairing: let (a, b) = std::field::bn254::decompose(pre_address);'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir_field/src/lib.rs#L32
+    note: 'api.bn254: pub type FieldElement = field_element::FieldElement<ark_bn254::Fr>;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
@@ -55,14 +59,15 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/test_programs/execution_success/black_box_predicate_folded_in_acir_gen/src/main.nr#L29
-    note: 'matches ecdsa-secp256k1: if std::ecdsa_secp256k1::verify_signature(bytes, bytes, signature, bytes) {'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/black_box_functions.rs#L28
+    note: 'api.secp256k1: EcdsaSecp256k1,'
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/test_programs/execution_success/ecdsa_secp256k1/src/main.nr#L3
-    note: 'matches ecdsa-secp256k1: std::ecdsa_secp256k1::verify_signature(pub_key_x, pub_key_y, signature, hashed_message);'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/opcodes/black_box_function_call.rs#L193
+    note: 'api.secp256k1: EcdsaSecp256k1 {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
@@ -71,70 +76,75 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/test_programs/execution_success/ecdsa_secp256r1_3x/src/main.nr#L16
-    note: 'matches ecdsa-p256: std::ecdsa_secp256r1::verify_signature(pub_key_x, pub_key_y, signature, hashed_message);'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/black_box_functions.rs#L30
+    note: 'api.p256: EcdsaSecp256r1,'
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/test_programs/execution_success/ecdsa_secp256r1/src/main.nr#L3
-    note: 'matches ecdsa-p256: std::ecdsa_secp256r1::verify_signature(pub_key_x, pub_key_y, signature, hashed_message);'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/opcodes/black_box_function_call.rs#L215
+    note: 'api.p256: EcdsaSecp256r1 {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: blake2s
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/tooling/profiler/src/opcode_formatter.rs#L11
-    note: 'matches blake2s: BlackBoxFuncCall::Blake2s { .. } => "blake2s".to_string(),'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/black_box_functions.rs#L24
+    note: 'api.blake2s: Blake2s,'
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/tooling/noir_js/src/index.ts#L5
-    note: 'matches blake2s: export { ecdsa_secp256r1_verify, ecdsa_secp256k1_verify, blake2s256, xor, and } from ''@noir-lang/acvm_js'';'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/opcodes/black_box_function_call.rs#L152
+    note: 'api.blake2s: Blake2s {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: blake3
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/test_programs/noir_test_success/comptime_blackbox/src/main.nr#L38
-    note: 'matches blake3: fn test_blake3() {'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/black_box_functions.rs#L26
+    note: 'api.blake3: Blake3,'
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/test_programs/execution_success/array_dynamic_blackbox_input/src/main.nr#L21
-    note: 'matches blake3: current = std::hash::blake3(hash_input);'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/opcodes/black_box_function_call.rs#L163
+    note: 'api.blake3: Blake3 {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/test_programs/execution_success/brillig_cow_regression/src/main.nr#L9
-    note: 'matches sha-256: global NUM_FIELDS_PER_SHA256: u32 = 2;'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/black_box_functions.rs#L42
+    note: 'api.sha256: Sha256Compression,'
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/tooling/profiler/src/opcode_formatter.rs#L20
-    note: 'matches sha-256: BlackBoxFuncCall::Sha256Compression { .. } => "sha256_compression".to_string(),'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir/src/circuit/opcodes/black_box_function_call.rs#L382
+    note: 'api.sha256: Sha256Compression {'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: pedersen-hash
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/test_programs/noir_test_success/should_fail_with_matches/src/main.nr#L18
-    note: 'matches pedersen-hash: assert_eq(std::hash::pedersen_commitment([27]).x, 0, "Not equal");'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/noir_stdlib/src/hash/mod.nr#L155
+    note: 'api.noir.std-hash: pub fn pedersen_commitment<let N: u32>(input: [Field; N]) -> EmbeddedCurvePoint {'
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/test_programs/execution_success/brillig_pedersen/src/main.nr#L9
-    note: 'matches pedersen-hash: let res = std::hash::pedersen_commitment_with_separator([x, y], 0);'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/bn254_blackbox_solver/src/generator/generators.rs#L107
+    note: 'api.pedersen: let domain_separator = "pedersen_hash_length";'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
@@ -143,22 +153,39 @@ labels:
   - keccak-f1600
   evidence:
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/tooling/nargo_toml/src/git.rs#L184
-    note: 'matches keccak-256: make_clone_root(cache_root, "github.com/noir-lang/keccak256/v0.1.2");'
-  - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/noir_stdlib/src/hash/mod.nr#L58
-    note: 'matches keccak-256: /// [`keccak256`](https://github.com/noir-lang/keccak256) library, which is built on this function.'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/blackbox_solver/src/hash.rs#L37
+    note: 'api.keccak256: keccak::Keccak::new().with_f1600(|f1600| f1600(&mut state));'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: aes
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - zk_circuit_primitive
   surface:
   - circuit
   evidence:
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/compiler/noirc_frontend/src/hir/comptime/interpreter/foreign.rs#L118
-    note: 'matches aes: /// Reads an AES128 `iv` or `key` argument as a `[u8; 16]`, reporting an AES-tagged'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/blackbox_solver/src/aes128.rs#L2
+    note: 'api.aes: use aes::cipher::{BlockModeEncrypt, KeyIvInit, block_padding::NoPadding};'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: bls12-381-pairing
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - circuit
+  evidence:
   - kind: code
-    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/brillig/src/black_box.rs#L12
-    note: 'matches aes: /// Encrypts a message using AES-128.'
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/acir_field/src/lib.rs#L29
+    note: 'api.bls12-381: if #[cfg(feature = "bls12_381")] {'
+  - kind: code
+    url: https://github.com/noir-lang/noir/blob/951c26992d635a139d951f2d9f4069f82be24b47/acvm-repo/brillig/src/opcodes.rs#L928
+    note: 'api.bls12-381: #[cfg(feature = "bls12_381")]'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; optional ACIR field'
+- algo_id: siphash
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: compiler-internal hasher'

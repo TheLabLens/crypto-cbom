@@ -1,9 +1,10 @@
 project_id: axelar
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
@@ -11,14 +12,18 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/axelarnetwork/axelar-core/blob/707eee78e1071a8208acc539261ed4f4b4aed251/x/evm/types/types.go#L64
-    note: 'matches keccak-256: burnerCodeHash := crypto.Keccak256Hash(burnerCode).Hex()'
+    url: https://github.com/axelarnetwork/axelar-cgp-solidity/blob/a4367a0006ab5852fe705e7e4cd15ee6d6ea6bef/contracts/AxelarGateway.sol#L68
+    note: 'api.keccak256: bytes32 internal constant KEY_PAUSER = bytes32(uint256(keccak256(''AxelarGateway.pauser'')) - 1);'
   - kind: code
-    url: https://github.com/axelarnetwork/axelar-core/blob/707eee78e1071a8208acc539261ed4f4b4aed251/x/evm/keeper/chainKeeper.go#L104
-    note: 'matches keccak-256: copy(saltToken[:], crypto.Keccak256Hash([]byte(details.Symbol)).Bytes())'
+    url: https://github.com/axelarnetwork/axelar-cgp-solidity/blob/a4367a0006ab5852fe705e7e4cd15ee6d6ea6bef/contracts/BrickedAxelarGateway.sol#L33
+    note: 'api.keccak256: return keccak256(''axelar-gateway'');'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0x4F4495243837681061C4743b74B3eEdf548D56A5
+    note: 'on-chain bytecode of axelar/gateway: 8 KECCAK256 opcodes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
@@ -29,36 +34,55 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/axelarnetwork/tofn/blob/3e9b0a0b9bb8ba5fbed640e9aaebdbf3a554c49b/src/lib.rs#L9
-    note: 'matches ecdsa-secp256k1: #[cfg(feature = "secp256k1")]'
+    url: https://github.com/axelarnetwork/axelar-cgp-solidity/blob/a4367a0006ab5852fe705e7e4cd15ee6d6ea6bef/contracts/ECDSA.sol#L63
+    note: 'api.secp256k1: if ((signer = ecrecover(hash, v, r, s)) == address(0)) revert InvalidSignature();'
   - kind: code
-    url: https://github.com/axelarnetwork/tofn/blob/3e9b0a0b9bb8ba5fbed640e9aaebdbf3a554c49b/src/constants.rs#L2
-    note: 'matches ecdsa-secp256k1: #[cfg(feature = "secp256k1")]'
+    url: https://github.com/axelarnetwork/axelar-cgp-solidity/blob/a4367a0006ab5852fe705e7e4cd15ee6d6ea6bef/contracts/ERC20Permit.sol#L57
+    note: 'api.secp256k1: address recoveredAddress = ecrecover(digest, v, r, s);'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0x4F4495243837681061C4743b74B3eEdf548D56A5
+    note: 'on-chain verified_source of axelar/gateway: AxelarGatewayMultisig.sol:146 require((signer = ecrecover(hash, v,
+      r, s)) != address(0), ''INV_SIG'');'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/axelarnetwork/axelar-core/blob/707eee78e1071a8208acc539261ed4f4b4aed251/x/reward/keeper/keeper.go#L4
-    note: 'matches sha-256: "crypto/sha256"'
+    url: https://github.com/axelarnetwork/axelar-core/blob/707eee78e1071a8208acc539261ed4f4b4aed251/utils/proto.go#L4
+    note: 'api.sha256: "crypto/sha256"'
   - kind: code
-    url: https://github.com/axelarnetwork/axelar-core/blob/707eee78e1071a8208acc539261ed4f4b4aed251/x/nexus/exported/types.go#L4
-    note: 'matches sha-256: "crypto/sha256"'
+    url: https://github.com/axelarnetwork/axelar-core/blob/707eee78e1071a8208acc539261ed4f4b4aed251/utils/slice.go#L4
+    note: 'api.sha256: "crypto/sha256"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ed25519
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - consensus_signature
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/axelarnetwork/tofn/blob/3e9b0a0b9bb8ba5fbed640e9aaebdbf3a554c49b/src/lib.rs#L12
-    note: 'matches ed25519: #[cfg(feature = "ed25519")]'
+    url: https://github.com/axelarnetwork/tofn/blob/3e9b0a0b9bb8ba5fbed640e9aaebdbf3a554c49b/src/constants.rs#L5
+    note: 'api.ed25519: #[cfg(feature = "ed25519")]'
   - kind: code
-    url: https://github.com/axelarnetwork/tofn/blob/3e9b0a0b9bb8ba5fbed640e9aaebdbf3a554c49b/src/ed25519/mod.rs#L2
-    note: 'matches ed25519: constants::ED25519_TAG,'
+    url: https://github.com/axelarnetwork/tofn/blob/3e9b0a0b9bb8ba5fbed640e9aaebdbf3a554c49b/src/crypto_tools/mod.rs#L6
+    note: 'api.ed25519: #[cfg(any(feature = "secp256k1", feature = "ed25519"))]'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/axelarnetwork/tofn/blob/3e9b0a0b9bb8ba5fbed640e9aaebdbf3a554c49b/src/crypto_tools/rng.rs#L1
+    note: 'api.hmac: use hmac::{Mac, SimpleHmac};'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

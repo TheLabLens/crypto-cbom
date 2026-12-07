@@ -164,7 +164,7 @@
   algo_ids: [baby-jubjub]
   confidence: high
 - id: api.eddsa-poseidon
-  pattern: 'EdDSAPoseidon|eddsa_poseidon|eddsaPoseidon|verifyPoseidon|signPoseidon'
+  pattern: 'EdDSAPoseidon|eddsa_poseidon|eddsaPoseidon|\bverifyPoseidon|\bsignPoseidon'
   algo_ids: [eddsa-poseidon]
   confidence: high
 - id: api.jubjub

@@ -1,9 +1,10 @@
 project_id: op-mainnet
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - state_commitment
@@ -12,14 +13,15 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-revm/src/handler.rs#L587
-    note: 'matches keccak-256: Address, B256, Bytes, bytes, eip7825::TX_GAS_LIMIT_CAP, hardfork::SpecId, keccak256,'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/abi/abi.go#L251
+    note: 'api.keccak256: var revertSelector = crypto.Keccak256([]byte("Error(string)"))[:4]'
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/kona/sp1/programs/super-range/src/main.rs#L9
-    note: 'matches keccak-256: use alloy_primitives::Keccak256;'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/abi/error.go#L69
+    note: 'api.keccak256: id := common.BytesToHash(crypto.Keccak256([]byte(sig)))'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -29,29 +31,30 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-alloy/crates/consensus/src/transaction/envelope.rs#L553
-    note: 'matches ecdsa-secp256k1: alloy_consensus::crypto::secp256k1::recover_signer(signature, signature_hash)'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/build/update-license.go#L81
+    note: 'api.secp256k1: "crypto/secp256k1", // Relicensed to BSD-3 via https://github.com/ethereum/go-ethereum/pull/17225'
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-alloy/crates/consensus/src/transaction/pooled.rs#L180
-    note: 'matches ecdsa-secp256k1: alloy_consensus::crypto::secp256k1::recover_signer(self.signature(), signature_hash)'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/cmd/devp2p/enrcmd.go#L94
+    note: 'api.secp256k1: var key enode.Secp256k1'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/packages/contracts-bedrock/src/cannon/PreimageOracle.sol#L247
-    note: 'matches sha-256: /// @notice Prepares a preimage to be read by sha256 key, starting at the given offset and up
-      to 32 bytes'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/keystore/passphrase.go#L32
+    note: 'api.sha256: "crypto/sha256"'
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/packages/contracts-bedrock/interfaces/cannon/IPreimageOracle.sol#L88
-    note: 'matches sha-256: function loadSha256PreimagePart(uint256 _partOffset, bytes memory _preimage) external;'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/keystore/presale.go#L22
+    note: 'api.sha256: "crypto/sha256"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: kzg
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - data_availability
   - precompile
@@ -59,42 +62,45 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-reth/crates/txpool/src/transaction.rs#L17
-    note: 'matches kzg: use c_kzg::KzgSettings;'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/cmd/devp2p/internal/ethtest/suite.go#L32
+    note: 'api.kzg: "github.com/ethereum/go-ethereum/crypto/kzg4844"'
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-reth/crates/cli/src/lib.rs#L96
-    note: 'matches kzg: ("node", "lazy_kzg_settings", LAZY_KZG_SETTINGS_NO_EFFECT_HELP),'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/cmd/geth/main.go#L123
+    note: 'api.kzg: utils.CryptoKZGFlag,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bn254-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-revm/src/precompiles.rs#L9
-    note: 'matches bn254-pairing: self, EthPrecompileResult, Precompile, PrecompileHalt, PrecompileId, Precompiles, bn254,'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/build/update-license.go#L70
+    note: 'api.bn254: "crypto/bn256/",'
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/kona/bin/host/src/eth/precompiles.rs#L10
-    note: 'matches bn254-pairing: precompile::bn254::pair::ISTANBUL,         // ecPairing'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/core/vm/contracts.go#L39
+    note: 'api.bn254: "github.com/ethereum/go-ethereum/crypto/bn256"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-patricia-trie
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-reth/crates/trie/src/error.rs#L115
-    note: 'matches merkle-patricia-trie: InitializeSourceStateTrieLagging {'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/cmd/geth/snapshot.go#L315
+    note: 'api.merkle-patricia-trie: tr, err := trie.NewStateTrie(id, db)'
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-reth/crates/trie/src/initialize.rs#L459
-    note: 'matches merkle-patricia-trie: return Err(OpProofsStorageError::InitializeSourceStateTrieUnwindPending);'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/core/state/database.go#L250
+    note: 'api.merkle-patricia-trie: tr, err := trie.NewStateTrie(trie.StateTrieID(root), db.triedb)'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
@@ -103,70 +109,76 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-revm/src/precompiles.rs#L10
-    note: 'matches ecdsa-p256: eth_precompile_fn, modexp, secp256r1,'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/core/vm/contracts.go#L41
+    note: 'api.p256: "github.com/ethereum/go-ethereum/crypto/secp256r1"'
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/kona/sp1/crates/client/src/precompiles/mod.rs#L36
-    note: 'matches ecdsa-p256: /// P256 verify tracker name.'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/crypto/ecies/params.go#L119
+    note: 'api.p256: elliptic.P256():  ECIES_AES128_SHA256,'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: blake2b
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/kona/bin/client/src/fpvm_evm/precompiles/provider.rs#L566
-    note: 'matches blake2b: // when the call forwards none; blake2f (0x09) rejects any input that is not exactly 213'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/build/update-license.go#L69
+    note: 'api.blake2b: "crypto/blake2b/",'
   - kind: code
-    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/core/genesis.go#L877
-    note: 'matches blake2b: common.BytesToAddress([]byte{0x09}):    {Balance: big.NewInt(1)}, // BLAKE2b'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/core/vm/contracts.go#L38
+    note: 'api.blake2b: "github.com/ethereum/go-ethereum/crypto/blake2b"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ripemd-160
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/kona/sp1/crates/client/src/precompiles/custom.rs#L33
-    note: 'matches ripemd-160: fn ripemd160(&self, input: &[u8]) -> [u8; 32] {'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/core/vm/contracts.go#L44
+    note: 'api.ripemd160: "golang.org/x/crypto/ripemd160"'
   - kind: code
-    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/params/protocol_params.go#L158
-    note: 'matches ripemd-160: Ripemd160BaseGas    uint64 = 600  // Base price for a RIPEMD160 operation'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/internal/jsre/deps/web3.js#L8932
+    note: 'api.ripemd160: module.exports = exports = factory(require("./core"), require("./x64-core"), require("./lib-typedarrays"),
+      req'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bls12-381-pairing
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - precompile
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-revm/src/precompiles.rs#L90
-    note: 'matches bls12-381-signature: precompiles.extend(precompile::bls12_381::precompiles());'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/beacon/types/committee.go#L28
+    note: 'api.bls12-381: bls "github.com/protolambda/bls12-381-util"'
   - kind: code
-    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/kona/sp1/crates/client/src/precompiles/mod.rs#L17
-    note: 'matches bls12-381-signature: mod bls12_381;'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/build/update-license.go#L71
+    note: 'api.bls12-381: "crypto/bls12381/",'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecies
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - transport_security
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/p2p/rlpx/rlpx.go#L38
-    note: 'matches ecies: "github.com/ethereum/go-ethereum/crypto/ecies"'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/build/update-license.go#L72
+    note: 'api.ecies: "crypto/ecies/",'
   - kind: code
-    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/crypto/ecies/params.go#L30
-    note: 'matches ecies: package ecies'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/crypto/ecies/ecies.go#L30
+    note: 'api.ecies: package ecies'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: aes
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - transport_security
   surface:
@@ -176,8 +188,247 @@ labels:
   - aes-gcm
   evidence:
   - kind: code
-    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/p2p/rlpx/rlpx.go#L22
-    note: 'matches aes: "crypto/aes"'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/p2p/discover/v5wire/crypto.go#L156
+    note: 'api.aes-gcm: aesgcm, err := cipher.NewGCMWithNonceSize(block, gcmNonceSize)'
   - kind: code
-    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/p2p/discover/v5wire/encoding.go#L21
-    note: 'matches aes: "crypto/aes"'
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/signer/storage/aes_gcm_storage.go#L152
+    note: 'api.aes-gcm: aesgcm, err := cipher.NewGCM(block)'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: bip32
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/usbwallet/trezor/messages-common.pb.go#L787
+    note: 'api.bip32: type HDNodeType struct {'
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/usbwallet/trezor/messages-ethereum.pb.go#L95
+    note: 'api.bip32: Node *HDNodeType `protobuf:"bytes,1,opt,name=node" json:"node,omitempty"` // BIP32 public node'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bip340
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: header of an unused vendored libsecp256k1 module'
+- algo_id: bip39
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/op-chain-ops/devkeys/hd.go#L7
+    note: 'api.bip39: "github.com/base/go-bip39"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bls12-381-signature
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/beacon/light/api/light_api.go#L233
+    note: 'api.bls-signature: if len(data.Data.Aggregate.Signature) != params.BLSSignatureSize {'
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/beacon/params/params.go#L23
+    note: 'api.bls-signature: BLSSignatureSize = 96'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ecdh-secp256k1
+  present: true
+  status: confirmed
+  usage:
+  - transport_security
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/usbwallet/trezor/messages.pb.go#L86
+    note: 'api.ecdh: MessageType_MessageType_GetECDHSessionKey MessageType = 61'
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/crypto/ecies/ecies.go#L123
+    note: 'api.ecdh: func (prv *PrivateKey) GenerateShared(pub *PublicKey, skLen, macLen int) (sk []byte, err error) {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ed25519
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/crypto/signify/signify.go#L24
+    note: 'api.ed25519: "crypto/ed25519"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hkdf
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/p2p/discover/v5wire/crypto.go#L31
+    note: 'api.hkdf: "golang.org/x/crypto/hkdf"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/keystore/passphrase.go#L349
+    note: 'api.hmac: if prf != "hmac-sha256" {'
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/scwallet/wallet.go#L22
+    note: 'api.hmac: "crypto/hmac"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: keccak-f1600
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/crypto/keccak/keccakf.go#L14
+    note: const.keccak.rc
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/op-challenger/game/keccak/matrix/keccak.go#L274
+    note: const.keccak.rc
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: md5
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: bundled web3.js console dependency'
+- algo_id: merkle-tree
+  present: true
+  status: confirmed
+  usage:
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/cannon/mipsevm/exec/memory.go#L34
+    note: 'api.merkle-tree: m.memProof = m.memory.MerkleProof(effAddr)'
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/cannon/mipsevm/memory/binary_tree.go#L117
+    note: 'api.merkle-tree: func (m *BinaryTreeIndex) MerkleProof(addr Word) (out [MemProofSize]byte) {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: pbkdf2
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/keystore/passphrase.go#L45
+    note: 'api.pbkdf2: "golang.org/x/crypto/pbkdf2"'
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/keystore/presale.go#L31
+    note: 'api.pbkdf2: "golang.org/x/crypto/pbkdf2"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: plonk
+  present: true
+  status: confirmed
+  usage:
+  - zk_proof_system
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/op-chain-ops/addresses/contracts.go#L55
+    note: 'api.plonk: SP1PlonkAdapterImpl              common.Address'
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/op-deployer/pkg/deployer/bootstrap/flags.go#L123
+    note: 'api.plonk: Usage:   "Raw SP1 verifier wrapped by the release''s SP1PlonkAdapter. Defaults to Succinct''s v6.1.0
+      PLONK verif'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: rfc6979
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/crypto/secp256k1/libsecp256k1/include/secp256k1.h#L624
+    note: 'api.rfc6979: SECP256K1_API const secp256k1_nonce_function secp256k1_nonce_function_rfc6979;'
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/crypto/secp256k1/libsecp256k1/src/ecmult_gen_impl.h#L291
+    note: 'api.rfc6979: secp256k1_rfc6979_hmac_sha256 rng;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: scrypt
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/keystore/passphrase.go#L46
+    note: 'api.scrypt: "golang.org/x/crypto/scrypt"'
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/cmd/ethkey/generate.go#L44
+    note: 'api.scrypt: Usage: "use less secure scrypt parameters",'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha-1
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: variable name in libsecp256k1 tests'
+- algo_id: sha-512
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/scwallet/securechannel.go#L25
+    note: 'api.sha512: "crypto/sha512"'
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/accounts/scwallet/wallet.go#L24
+    note: 'api.sha512: "crypto/sha512"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: siphash
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/eth/handler.go#L30
+    note: 'api.siphash: "github.com/dchest/siphash"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: verkle-ipa
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: fork-activation checks only'

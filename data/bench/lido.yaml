@@ -1,23 +1,28 @@
 project_id: lido
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/constants.ts#L7
-    note: 'matches keccak-256: // bytes4(keccak256(''supportsInterface(bytes4)''))'
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.4.24/StETHPermit.sol#L104
+    note: 'api.keccak256: bytes32 structHash = keccak256('
   - kind: code
-    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/keccak.ts#L1
-    note: 'matches keccak-256: import { keccak256, toUtf8Bytes } from "ethers";'
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.4.24/lib/SigningKeys.sol#L25
+    note: 'api.keccak256: return uint256(keccak256(abi.encodePacked(_position, _nodeOperatorId, _keyIndex)));'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84
+    note: 'on-chain bytecode of lido/steth: 1 KECCAK256 opcodes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   - proof_verification
@@ -25,28 +30,30 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/deposit.ts#L2
-    note: 'matches sha-256: import { BytesLike, getBytes, sha256, zeroPadBytes } from "ethers";'
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.6.11/deposit_contract.sol#L77
+    note: 'api.sha256: zero_hashes[height + 1] = sha256(abi.encodePacked(zero_hashes[height], zero_hashes[height]));'
   - kind: code
-    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/common/lib/SSZ.sol#L53
-    note: 'matches sha-256: // Call sha256 precompile'
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/lib/BeaconChainDepositor.sol#L126
+    note: 'api.sha256: bytes32 publicKeyRoot = sha256(abi.encodePacked(_publicKey, bytes16(0)));'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - proof_verification
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/pdg.ts#L6
-    note: 'matches merkle-tree: import { IStakingVault, SSZBLSHelpers, SSZMerkleTree } from "typechain-types";'
-  - kind: code
     url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/vaults/LazyOracle.sol#L7
-    note: 'matches merkle-tree: import {MerkleProof} from "@openzeppelin/contracts-v5.2/utils/cryptography/MerkleProof.sol";'
+    note: 'api.merkle-tree: import {MerkleProof} from "@openzeppelin/contracts-v5.2/utils/cryptography/MerkleProof.sol";'
+  - kind: code
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/pdg.ts#L6
+    note: 'api.merkle-tree: import { IStakingVault, SSZBLSHelpers, SSZMerkleTree } from "typechain-types";'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bls12-381-signature
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - proof_verification
   surface:
@@ -55,14 +62,15 @@ labels:
   - bls12-381-pairing
   evidence:
   - kind: code
-    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/pdg.ts#L4
-    note: 'matches bls12-381-signature: import { PublicKey, SecretKey, Signature, verify } from "@chainsafe/blst";'
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/CLValidatorVerifier.sol#L8
+    note: 'api.bls12-381: import {BLS12_381} from "contracts/common/lib/BLS.sol";'
   - kind: code
-    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/protocol/helpers/vaults.ts#L23
-    note: 'matches bls12-381-signature: import { BLS12_381 } from "typechain-types/contracts/0.8.25/vaults/predeposit_guarantee/PredepositGuarantee";'
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/vaults/predeposit_guarantee/CLProofVerifier.sol#L9
+    note: 'api.bls12-381: import {BLS12_381} from "contracts/common/lib/BLS.sol";'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - authorization_signature
   surface:
@@ -71,8 +79,9 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/common/lib/ECDSA.sol#L18
-    note: 'matches ecdsa-secp256k1: * The `ecrecover` EVM opcode allows for malleable (non-unique) signatures:'
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/common/lib/ECDSA.sol#L40
+    note: 'api.secp256k1: address signer = ecrecover(hash, v, r, s);'
   - kind: code
     url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/common/lib/SignatureUtils.sol#L55
-    note: 'matches ecdsa-secp256k1: return ECDSA.recover(msgHash, v, r, s) == signer;'
+    note: 'api.secp256k1: return ECDSA.recover(msgHash, v, r, s) == signer;'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'

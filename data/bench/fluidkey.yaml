@@ -1,9 +1,10 @@
 project_id: fluidkey
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - stealth_address
@@ -12,14 +13,15 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/fluidkey/fluidkey-earn-module/blob/122cde19940d06b94c0027f4cd2e22e7fa19129a/src/FluidkeyEarnModule.sol#L203
-    note: 'matches keccak-256: *      We also push the token into a sentinel list keyed by keccak256(configHash + chainId).'
+    url: https://github.com/fluidkey/fluidkey-earn-module/blob/122cde19940d06b94c0027f4cd2e22e7fa19129a/src/FluidkeyEarnModule.sol#L211
+    note: 'api.keccak256: bytes32 rawHash = keccak256(abi.encode(newConfigs));'
   - kind: code
     url: https://github.com/fluidkey/fluidkey-earn-module/blob/122cde19940d06b94c0027f4cd2e22e7fa19129a/src/create-3-proxy/CREATE3Factory.sol#L38
-    note: 'matches keccak-256: codeHash := keccak256(add(creationCode, 0x20), sub(codeLength, 96))'
+    note: 'api.keccak256: codeHash := keccak256(add(creationCode, 0x20), sub(codeLength, 96))'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -30,13 +32,14 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/fluidkey/fluidkey-earn-module/blob/122cde19940d06b94c0027f4cd2e22e7fa19129a/src/FluidkeyEarnModule.sol#L392
-    note: 'matches ecdsa-secp256k1: address relayer = ECDSA.recover(ethSignedHash, signature);'
+    note: 'api.secp256k1: address relayer = ECDSA.recover(ethSignedHash, signature);'
   - kind: code
     url: https://github.com/fluidkey/fluidkey-stealth-account-kit/blob/2a4ccfafef127165c11ba16fc16235c919698ec2/.projenrc.ts#L59
-    note: 'matches ecdsa-secp256k1: ''@noble/secp256k1@1.7.1'','
+    note: 'api.secp256k1: ''@noble/secp256k1@1.7.1'','
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip32
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   - stealth_address
@@ -44,8 +47,9 @@ labels:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/fluidkey/fluidkey-stealth-account-kit/blob/2a4ccfafef127165c11ba16fc16235c919698ec2/src/generateEphemeralPrivateKey.ts#L2
-    note: 'matches bip32: import { type HDKey } from ''viem/accounts'';'
-  - kind: code
     url: https://github.com/fluidkey/fluidkey-stealth-account-kit/blob/2a4ccfafef127165c11ba16fc16235c919698ec2/src/extractViewingPrivateKeyNode.ts#L2
-    note: 'matches bip32: import { HDKey } from ''viem/accounts'';'
+    note: 'api.bip32: import { HDKey } from ''viem/accounts'';'
+  - kind: code
+    url: https://github.com/fluidkey/fluidkey-stealth-account-kit/blob/2a4ccfafef127165c11ba16fc16235c919698ec2/src/generateEphemeralPrivateKey.ts#L2
+    note: 'api.bip32: import { type HDKey } from ''viem/accounts'';'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'

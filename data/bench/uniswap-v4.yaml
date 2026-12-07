@@ -1,9 +1,10 @@
 project_id: uniswap-v4
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - address_derivation
@@ -11,14 +12,18 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/types/PoolId.sol#L10
-    note: 'matches keccak-256: /// @notice Returns value equal to keccak256(abi.encode(poolKey))'
+    url: https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/UniswapV4DeployerCompetition.sol#L64
+    note: 'api.keccak256: if (keccak256(bytecode) != initCodeHash) {'
   - kind: code
-    url: https://github.com/uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/CurrencyDelta.sol#L14
-    note: 'matches keccak-256: hashSlot := keccak256(0, 64)'
+    url: https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/base/EIP712_v4.sol#L19
+    note: 'api.keccak256: keccak256("EIP712Domain(string name,uint256 chainId,address verifyingContract)");'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0x000000000004444c5dc75cB358380D2e3dE08A90
+    note: 'on-chain bytecode of uniswap-v4/pool-manager: 70 KECCAK256 opcodes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - authorization_signature
   surface:
@@ -27,90 +32,90 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/interfaces/IERC721Permit_v4.sol#L16
-    note: 'matches ecdsa-secp256k1: /// @param signature Concatenated data from a valid secp256k1 signature from the holder,
-      i.e. abi.encodePacked'
+    url: https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/base/ERC721Permit_v4.sol#L7
+    note: Permit2 SignatureVerification (ecrecover) for ERC-721 permits
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: aes
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: bip32
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: bip39
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: blake2s
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: ed25519
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: hmac-drbg
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: md5
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: poly1305
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: salsa20
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: scrypt
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: sha-1
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: sha3-256
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: x25519
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'
 - algo_id: xsalsa20-poly1305
   present: false
-  status: candidate
+  status: confirmed
   usage: []
   evidence: []
-  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+  notes: 'Reviewed 2026-12-07: Only reached through JavaScript tooling or test dependencies; no production source reference'

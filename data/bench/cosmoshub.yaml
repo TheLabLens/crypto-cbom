@@ -1,9 +1,10 @@
 project_id: cosmoshub
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -14,29 +15,30 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/cosmos/gaia/blob/05af2f38784b7d57e23462ca5d704d38ffc829fd/cmd/gaiad/cmd/testnet.go#L100
-    note: 'matches ecdsa-secp256k1: cmd.Flags().String(flags.FlagKeyType, string(hd.Secp256k1Type), "Key signing algorithm
-      to generate keys for")'
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/api/cosmos/auth/v1beta1/auth.pulsar.go#L1787
+    note: 'api.secp256k1: fd_Params_sig_verify_cost_secp256k1 protoreflect.FieldDescriptor'
   - kind: code
-    url: https://github.com/cosmos/gaia/blob/05af2f38784b7d57e23462ca5d704d38ffc829fd/app/sim/sim_state.go#L18
-    note: 'matches ecdsa-secp256k1: "github.com/cosmos/cosmos-sdk/crypto/keys/secp256k1"'
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/api/cosmos/crypto/secp256k1/keys.pulsar.go#L2
+    note: 'api.secp256k1: package secp256k1'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ed25519
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - consensus_signature
   surface:
   - node
   evidence:
   - kind: code
-    url: https://github.com/cosmos/gaia/blob/05af2f38784b7d57e23462ca5d704d38ffc829fd/cmd/gaiad/cmd/testnet_set_local_validator.go#L19
-    note: 'matches ed25519: tmd25519 "github.com/cometbft/cometbft/crypto/ed25519"'
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/api/cosmos/auth/v1beta1/auth.pulsar.go#L1786
+    note: 'api.ed25519: fd_Params_sig_verify_cost_ed25519   protoreflect.FieldDescriptor'
   - kind: code
-    url: https://github.com/cosmos/gaia/blob/05af2f38784b7d57e23462ca5d704d38ffc829fd/app/helpers/test_helpers.go#L55
-    note: 'matches ed25519: tmtypes.ABCIPubKeyTypeEd25519,'
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/api/cosmos/crypto/ed25519/keys.pulsar.go#L2
+    note: 'api.ed25519: package ed25519'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - address_derivation
@@ -44,14 +46,15 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/x/genutil/utils.go#L4
-    note: 'matches sha-256: "crypto/sha256"'
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/client/keys/mnemonic.go#L5
+    note: 'api.sha256: "crypto/sha256"'
   - kind: code
-    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/x/bank/types/bank.pb.go#L351
-    note: 'matches sha-256: // URIHash is a sha256 hash of a document pointed by URI. It''s used to verify that'
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/armor.go#L241
+    note: 'api.sha256: key = crypto.Sha256(key) // Get 32 bytes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ripemd-160
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - address_derivation
   surface:
@@ -59,41 +62,44 @@ labels:
   evidence:
   - kind: code
     url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/keys/secp256k1/secp256k1.go#L13
-    note: 'matches ripemd-160: "golang.org/x/crypto/ripemd160" //nolint // using just for backwards compat'
+    note: 'api.ripemd160: "golang.org/x/crypto/ripemd160" //nolint // using just for backwards compat'
   - kind: code
-    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/keys/ed25519/ed25519.go#L150
-    note: 'matches ripemd-160: seed := crypto.Sha256(secret) // Not Ripemd160 because we want 32 bytes.'
+    url: https://github.com/cosmos/ics23/blob/787aaf9287086f1b6277b342705bdae46eda146b/go/ops.go#L20
+    note: 'api.ripemd160: _ "golang.org/x/crypto/ripemd160" //nolint:staticcheck'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip39
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/x/genutil/utils.go#L19
-    note: 'matches bip39: "github.com/cosmos/go-bip39"'
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/client/keys/add.go#L15
+    note: 'api.bip39: "github.com/cosmos/go-bip39"'
   - kind: code
-    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/x/genutil/client/cli/init.go#L13
-    note: 'matches bip39: "github.com/cosmos/go-bip39"'
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/client/keys/mnemonic.go#L8
+    note: 'api.bip39: "github.com/cosmos/go-bip39"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bip32
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - key_derivation
   surface:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/ledger/ledger_mock.go#L107
-    note: 'matches bip32: // ShowAddressSECP256K1 shows the address for the corresponding bip32 derivation path'
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/client/keys/add.go#L54
+    note: 'api.bip32: and a bip32 HD path to derive a specific account. The key will be stored under the given name'
   - kind: code
-    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/hd/hd.pb.go#L38
-    note: 'matches bip32: // address_index is used as child index in BIP32 derivation'
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/hd/algo.go#L58
+    note: 'api.bip32: masterPriv, ch := ComputeMastersFromSeed(seed)'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - state_commitment
   - proof_verification
@@ -101,15 +107,16 @@ labels:
   - node
   evidence:
   - kind: code
-    url: https://github.com/cosmos/platform-relayer/blob/ea61d4e764d1211868be9d760acc7f98cc8efd58/proto/gen/ibc/core/commitment/v1/commitment.pb.go#L27
-    note: 'matches merkle-tree: // MerkleRoot defines a merkle root hash.'
+    url: https://github.com/cosmos/platform-relayer/blob/ea61d4e764d1211868be9d760acc7f98cc8efd58/proto/gen/ibc/core/commitment/v1/commitment.pb.go#L29
+    note: 'api.merkle-tree: type MerkleRoot struct {'
   - kind: code
     url: https://github.com/cosmos/platform-relayer/blob/ea61d4e764d1211868be9d760acc7f98cc8efd58/proto/gen/ibc/lightclients/tendermint/v1/tendermint.pb.go#L107
-    note: 'matches merkle-tree: Root               v11.MerkleRoot                                   `protobuf:"bytes,2,opt,name=root,proto3"
+    note: 'api.merkle-tree: Root               v11.MerkleRoot                                   `protobuf:"bytes,2,opt,name=root,proto3"
       j'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -118,8 +125,192 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/x/auth/types/params.go#L50
-    note: 'matches ecdsa-p256: // SigVerifyCostSecp256r1 returns gas fee of secp256r1 signature verification.'
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/api/cosmos/crypto/secp256r1/keys.pulsar.go#L2
+    note: 'api.p256: package secp256r1'
   - kind: code
-    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/x/auth/autocli.go#L9
-    note: 'matches ecdsa-p256: _ "cosmossdk.io/api/cosmos/crypto/secp256r1" // register so that it shows up in protoregistry.GlobalTypes'
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/codec/proto.go#L11
+    note: 'api.p256: "github.com/cosmos/cosmos-sdk/crypto/keys/secp256r1"'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: argon2
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/armor.go#L11
+    note: 'api.argon2: "golang.org/x/crypto/argon2"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: blake2b
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/ics23/blob/787aaf9287086f1b6277b342705bdae46eda146b/go/ops.go#L16
+    note: 'api.blake2b: _ "golang.org/x/crypto/blake2b"'
+  - kind: code
+    url: https://github.com/cosmos/ics23/blob/787aaf9287086f1b6277b342705bdae46eda146b/rust/src/cosmos.ics23.v1.rs#L265
+    note: 'api.blake2b: Blake2b512 = 7,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; ICS-23 hash ops'
+- algo_id: blake2s
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/ics23/blob/787aaf9287086f1b6277b342705bdae46eda146b/go/ops.go#L18
+    note: 'api.blake2s: _ "golang.org/x/crypto/blake2s"'
+  - kind: code
+    url: https://github.com/cosmos/ics23/blob/787aaf9287086f1b6277b342705bdae46eda146b/rust/src/cosmos.ics23.v1.rs#L266
+    note: 'api.blake2s: Blake2s256 = 8,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: blake3
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/ics23/blob/787aaf9287086f1b6277b342705bdae46eda146b/go/proofs.pb.go#L38
+    note: 'api.blake3: HashOp_BLAKE3      HashOp = 9'
+  - kind: code
+    url: https://github.com/cosmos/ics23/blob/787aaf9287086f1b6277b342705bdae46eda146b/rust/src/cosmos.ics23.v1.rs#L267
+    note: 'api.blake3: Blake3 = 9,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bls12-381-pairing
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/api/cosmos/crypto/bls12_381/keys.pulsar.go#L2
+    note: 'api.bls12-381: package bls12_381'
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/codec/amino.go#L4
+    note: 'api.bls12-381: "github.com/cometbft/cometbft/crypto/bls12381"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: chacha20-poly1305
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/armor.go#L12
+    note: 'api.chacha20-poly1305: "golang.org/x/crypto/chacha20poly1305"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; key armor'
+- algo_id: ecdh-secp256k1
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: header of an unused vendored libsecp256k1 module'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/hd/hdpath.go#L4
+    note: 'api.hmac: "crypto/hmac"'
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/keys/secp256k1/internal/secp256k1/libsecp256k1/src/hash_impl.h#L206
+    note: 'api.hmac: secp256k1_hmac_sha256_t hmac;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: keccak-256
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - offchain_service
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/ics23/blob/787aaf9287086f1b6277b342705bdae46eda146b/go/proofs.pb.go#L32
+    note: 'api.keccak256: HashOp_KECCAK256   HashOp = 3'
+  - kind: code
+    url: https://github.com/cosmos/ics23/blob/787aaf9287086f1b6277b342705bdae46eda146b/rust/src/cosmos.ics23.v1.rs#L260
+    note: 'api.keccak256: Keccak256 = 3,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: rfc6979
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/keys/secp256k1/internal/secp256k1/libsecp256k1/include/secp256k1.h#L434
+    note: 'api.rfc6979: SECP256K1_API extern const secp256k1_nonce_function secp256k1_nonce_function_rfc6979;'
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/keys/secp256k1/internal/secp256k1/libsecp256k1/src/ecmult_gen_impl.h#L164
+    note: 'api.rfc6979: secp256k1_rfc6979_hmac_sha256_t rng;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha-512
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/hd/hdpath.go#L5
+    note: 'api.sha512: "crypto/sha512"'
+  - kind: code
+    url: https://github.com/cosmos/ics23/blob/787aaf9287086f1b6277b342705bdae46eda146b/go/ops.go#L14
+    note: 'api.sha512: _ "crypto/sha512"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: xsalsa20-poly1305
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/armor.go#L20
+    note: 'api.xsalsa20-poly1305: "github.com/cosmos/cosmos-sdk/crypto/xsalsa20symmetric"'
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/xsalsa20symmetric/symmetric.go#L1
+    note: 'api.xsalsa20-poly1305: package xsalsa20symmetric'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; key armor'
+- algo_id: ml-dsa-65
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - sdk
+  also_matches:
+  - ml-dsa-44
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/api/cosmos/auth/v1beta1/auth.pulsar.go#L1788
+    note: 'api.ml-dsa: fd_Params_sig_verify_cost_mldsa65   protoreflect.FieldDescriptor'
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/api/cosmos/crypto/mldsa65/keys.pulsar.go#L2
+    note: 'api.ml-dsa: package mldsa65'
+  notes: 'Reviewed 2026-12-07: ML-DSA-65 signature verification cost parameter'

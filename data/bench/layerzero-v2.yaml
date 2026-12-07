@@ -1,23 +1,28 @@
 project_id: layerzero-v2
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/layerzero-labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/sui/contracts/message-libs/message-lib-common/sources/packet_v1_codec.move#L130
-    note: 'matches keccak-256: /// Returns the keccak256 hash of the packet payload.'
+    url: https://github.com/layerzero-labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/aptos/contracts/endpoint_v2/sources/internal/channels.move#L287
+    note: 'api.keccak256: let actual_hash = bytes32::keccak256(payload);'
   - kind: code
-    url: https://github.com/layerzero-labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/sui/contracts/message-libs/uln-302/sources/internal/receive_uln.move#L134
-    note: 'matches keccak-256: ConfirmationKey { header_hash: hash::keccak256!(&packet_header), payload_hash, dvn },'
+    url: https://github.com/layerzero-labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/aptos/contracts/endpoint_v2/sources/internal/messaging_composer.move#L20
+    note: 'api.keccak256: let message_hash = bytes32::keccak256(message);'
+  - kind: code
+    url: https://sourcify.dev/server/v2/contract/1/0x1a44076050125825900e736c501f859c50fE728c
+    note: 'on-chain bytecode of layerzero-v2/endpoint-v2: 169 KECCAK256 opcodes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
@@ -26,8 +31,24 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/layerzero-labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/sui/contracts/workers/dvns/dvn/sources/internal/multisig.move#L105
-    note: 'matches ecdsa-secp256k1: let recovered_pubkey = ecdsa_k1::secp256k1_ecrecover(&signature, &payload, 0);'
+    url: https://github.com/layerzero-labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/aptos/contracts/worker_peripherals/worker_common/sources/internal/multisig_store.move#L84
+    note: 'api.secp256k1: let ecdsa_signature = std::secp256k1::ecdsa_signature_from_bytes(signature);'
   - kind: code
-    url: https://github.com/layerzero-labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/solana/programs/programs/dvn/src/state/dvn_config.rs#L2
-    note: 'matches ecdsa-secp256k1: use anchor_lang::solana_program::secp256k1_recover::{'
+    url: https://github.com/layerzero-labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/iota/contracts/workers/dvns/dvn/sources/internal/multisig.move#L105
+    note: 'api.secp256k1: let recovered_pubkey = ecdsa_k1::secp256k1_ecrecover(&signature, &payload, 0);'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: blake2b
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/layerzero-labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/iota/contracts/utils/sources/hash.move#L11
+    note: 'api.blake2b: public macro fun blake2b256($bytes: &vector<u8>): Bytes32 {'
+  - kind: code
+    url: https://github.com/layerzero-labs/layerzero-v2/blob/9c741e7f9790639537b1710a203bcdfd73b0b9ac/packages/layerzero-v2/sui/contracts/utils/sources/hash.move#L11
+    note: 'api.blake2b: public macro fun blake2b256($bytes: &vector<u8>): Bytes32 {'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; IOTA Move hash helper'

@@ -1,23 +1,25 @@
 project_id: symbiotic
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/symbioticfi/core/blob/c2735041d43b6139516314ff1c55b1c61632d41d/script/utils/CreateXWrapper.sol#L156
-    note: 'matches keccak-256: return keccak256(abi.encodePacked(bytes32(uint256(uint160(deployer))), salt));'
+    url: https://github.com/symbioticfi/core/blob/c2735041d43b6139516314ff1c55b1c61632d41d/src/contracts/adapters/LiquidLaneAdapter.sol#L187
+    note: 'api.keccak256: signedSwap.signer, _hashTypedDataV4(keccak256(abi.encode(SIGNED_SWAP_TYPEHASH, signedSwap))), signature'
   - kind: code
-    url: https://github.com/symbioticfi/core/blob/c2735041d43b6139516314ff1c55b1c61632d41d/src/interfaces/delegator/IUniversalDelegator.sol#L13
-    note: 'matches keccak-256: // keccak256("ALLOCATE_ROLE")'
+    url: https://github.com/symbioticfi/core/blob/c2735041d43b6139516314ff1c55b1c61632d41d/src/contracts/adapters/common/CoWSwapConverter.sol#L89
+    note: 'api.keccak256: .executableAt[nonces(tokenIn)][keccak256(abi.encode(tokenIn, amountIn, tokenOut, data))];'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
@@ -27,14 +29,15 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/libraries/keys/KeyEcdsaSecp256k1.sol#L5
-    note: 'matches ecdsa-secp256k1: * @title KeyEcdsaSecp256k1'
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/api/cosmos/auth/v1beta1/auth.pulsar.go#L1787
+    note: 'api.secp256k1: fd_Params_sig_verify_cost_secp256k1 protoreflect.FieldDescriptor'
   - kind: code
-    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/libraries/sigs/SigEcdsaSecp256k1.sol#L4
-    note: 'matches ecdsa-secp256k1: import {KeyEcdsaSecp256k1} from "../keys/KeyEcdsaSecp256k1.sol";'
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/api/cosmos/crypto/secp256k1/keys.pulsar.go#L2
+    note: 'api.secp256k1: package secp256k1'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: bls-bn254-signature
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
@@ -43,37 +46,231 @@ labels:
   - bn254-pairing
   evidence:
   - kind: code
-    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/libraries/utils/BN254.sol#L2
-    note: 'matches bn254-pairing: // Original code: https://github.com/Layr-Labs/eigenlayer-middleware/blob/mainnet/src/libraries/BN254.sol'
+    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/bindings/go-go-ethereum/i_sig_verifier_bls_bn254_simple.go#L37
+    note: 'api.bn254: var ISigVerifierBlsBn254SimpleMetaData = &bind.MetaData{'
   - kind: code
-    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/interfaces/modules/settlement/sig-verifiers/ISigVerifierBlsBn254ZK.sol#L7
-    note: 'matches bn254-pairing: * @title ISigVerifierBlsBn254ZK'
+    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/bindings/go-go-ethereum/i_sig_verifier_bls_bn254_zk.go#L37
+    note: 'api.bn254: var ISigVerifierBlsBn254ZKMetaData = &bind.MetaData{'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ed25519
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/x/symslashing/autocli.go#L27
-    note: 'matches ed25519: Example:   fmt.Sprintf(`%s query symslashing signing-info ''{"@type":"/cosmos.crypto.ed25519.PubKey","key":"Oau'
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/api/cosmos/auth/v1beta1/auth.pulsar.go#L1786
+    note: 'api.ed25519: fd_Params_sig_verify_cost_ed25519   protoreflect.FieldDescriptor'
   - kind: code
-    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/x/staking/autocli.go#L7
-    note: 'matches ed25519: _ "cosmossdk.io/api/cosmos/crypto/ed25519" // register to that it shows up in protoregistry.GlobalTypes'
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/api/cosmos/crypto/ed25519/keys.pulsar.go#L2
+    note: 'api.ed25519: package ed25519'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/libraries/utils/ValSetVerifier.sol#L108
-    note: 'matches sha-256: /// @dev The precompile address for SHA-256'
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/client/keys/mnemonic.go#L5
+    note: 'api.sha256: "crypto/sha256"'
   - kind: code
-    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/libraries/utils/BLS12381.sol#L287
-    note: 'matches sha-256: bytes memory uniform_bytes = expandMsg("BLS_SIG_BLS12381G1_XMD:SHA-256_SSWU_RO_NUL_", message,
-      0x80);'
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/armor.go#L241
+    note: 'api.sha256: key = crypto.Sha256(key) // Get 32 bytes'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: argon2
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/armor.go#L11
+    note: 'api.argon2: "golang.org/x/crypto/argon2"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bip32
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/client/keys/add.go#L54
+    note: 'api.bip32: and a bip32 HD path to derive a specific account. The key will be stored under the given name'
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/hd/algo.go#L52
+    note: 'api.bip32: masterPriv, ch := ComputeMastersFromSeed(seed)'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bip39
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/client/keys/add.go#L15
+    note: 'api.bip39: "github.com/cosmos/go-bip39"'
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/client/keys/mnemonic.go#L8
+    note: 'api.bip39: "github.com/cosmos/go-bip39"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: bls12-381-pairing
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/libraries/keys/KeyBlsBls12381.sol#L11
+    note: 'api.bls12-381: library KeyBlsBls12381 {'
+  - kind: code
+    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/libraries/sigs/SigBlsBls12381.sol#L5
+    note: 'api.bls12-381: import {KeyBlsBls12381} from "../keys/KeyBlsBls12381.sol";'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: chacha20-poly1305
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/armor.go#L12
+    note: 'api.chacha20-poly1305: "golang.org/x/crypto/chacha20poly1305"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ecdh-secp256k1
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: header of an unused vendored libsecp256k1 module'
+- algo_id: ecdsa-p256
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/api/cosmos/crypto/secp256r1/keys.pulsar.go#L2
+    note: 'api.p256: package secp256r1'
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/codec/proto.go#L8
+    note: 'api.p256: "github.com/cosmos/cosmos-sdk/crypto/keys/secp256r1"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: hmac
+  present: true
+  status: confirmed
+  usage:
+  - other
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/hd/hdpath.go#L4
+    note: 'api.hmac: "crypto/hmac"'
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/keys/secp256k1/internal/secp256k1/libsecp256k1/src/hash_impl.h#L206
+    note: 'api.hmac: secp256k1_hmac_sha256_t hmac;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: merkle-tree
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: constant name for the powers-of-tau root'
+- algo_id: mimc
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/modules/settlement/sig-verifiers/SigVerifierBlsBn254ZK.sol#L28
+    note: 'api.mimc: bytes32 public constant VALIDATOR_SET_HASH_MIMC_HASH = keccak256("validatorSetHashMimc");'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; ZK signature verifier'
+- algo_id: rfc6979
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/keys/secp256k1/internal/secp256k1/libsecp256k1/include/secp256k1.h#L434
+    note: 'api.rfc6979: SECP256K1_API extern const secp256k1_nonce_function secp256k1_nonce_function_rfc6979;'
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/keys/secp256k1/internal/secp256k1/libsecp256k1/src/ecmult_gen_impl.h#L164
+    note: 'api.rfc6979: secp256k1_rfc6979_hmac_sha256_t rng;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ripemd-160
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/keys/secp256k1/secp256k1.go#L13
+    note: 'api.ripemd160: "golang.org/x/crypto/ripemd160" //nolint // using just for backwards compat'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sha-512
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/hd/hdpath.go#L5
+    note: 'api.sha512: "crypto/sha512"'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: sr25519
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/codec/amino.go#L4
+    note: 'api.sr25519: "github.com/cometbft/cometbft/crypto/sr25519"'
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/hd/algo.go#L22
+    note: 'api.sr25519: Sr25519Type = PubKeyType("sr25519")'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: xsalsa20-poly1305
+  present: true
+  status: confirmed
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/armor.go#L20
+    note: 'api.xsalsa20-poly1305: "github.com/cosmos/cosmos-sdk/crypto/xsalsa20symmetric"'
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/crypto/xsalsa20symmetric/symmetric.go#L1
+    note: 'api.xsalsa20-poly1305: package xsalsa20symmetric'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

@@ -96,7 +96,7 @@ def load_rules():
 
 def kb_hash() -> str:
     h = hashlib.sha256(__version__.encode())
-    for path in (API_FILE, CONST_FILE, Path(__file__)):
+    for path in (API_FILE, CONST_FILE, Path(__file__), Path(__file__).with_name("scope.py")):
         h.update(path.read_bytes())
     return h.hexdigest()[:16]
 

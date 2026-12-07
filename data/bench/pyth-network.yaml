@@ -1,9 +1,10 @@
 project_id: pyth-network
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
@@ -11,14 +12,18 @@ labels:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/contracts/sources/merkle_tree.move#L5
-    note: 'matches keccak-256: use sui::hash::{keccak256};'
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/apps/fortuna/src/chain/ethereum.rs#L29
+    note: 'api.keccak256: sha3::{Digest, Keccak256},'
   - kind: code
-    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/vendor/wormhole_simple_majority/wormhole/sources/vaa.move#L26
-    note: 'matches keccak-256: use sui::hash::{keccak256};'
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/apps/fortuna/src/history.rs#L9
+    note: 'api.keccak256: utils::keccak256,'
+  - kind: code
+    url: https://explorer.solana.com/address/rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ
+    note: 'on-chain syscall of pyth-network/solana-receiver: imports sol_keccak256'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
@@ -29,14 +34,18 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/vendor/wormhole_movement_m2_devnet/wormhole/sources/resources/guardian.move#L37
-    note: 'matches ecdsa-secp256k1: /// Verify that the recovered public key (using `ecrecover`) equals the one'
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/apps/hermes/server/src/state/wormhole.rs#L13
+    note: 'api.secp256k1: secp256k1::{'
   - kind: code
-    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/vendor/wormhole_simple_majority/wormhole/sources/resources/guardian.move#L37
-    note: 'matches ecdsa-secp256k1: /// Verify that the recovered public key (using `ecrecover`) equals the one'
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/apps/hip-3-pusher/src/pusher/kms_signer.py#L10
+    note: 'api.secp256k1: N as SECP256K1_N,'
+  - kind: code
+    url: https://explorer.solana.com/address/rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ
+    note: 'on-chain syscall of pyth-network/solana-receiver: imports sol_secp256k1_recover'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ed25519
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - attestation_signature
   surface:
@@ -44,14 +53,15 @@ labels:
   - sdk
   evidence:
   - kind: code
-    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/cli/src/pyth_deploy.ts#L7
-    note: 'matches ed25519: import type { Ed25519Keypair } from "@mysten/sui/keypairs/ed25519";'
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/apps/price_pusher/src/sui/command.ts#L5
+    note: 'api.ed25519: import { Ed25519Keypair } from "@mysten/sui/keypairs/ed25519";'
   - kind: code
-    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/cli-iota/src/pyth_deploy.ts#L4
-    note: 'matches ed25519: import type { Ed25519Keypair } from "@iota/iota-sdk/keypairs/ed25519";'
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/apps/price_pusher/src/sui/sui.ts#L11
+    note: 'api.ed25519: import type { Ed25519Keypair } from "@mysten/sui/keypairs/ed25519";'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: merkle-tree
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - proof_verification
   surface:
@@ -59,22 +69,75 @@ labels:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/contracts/sources/merkle_tree.move#L240
-    note: 'matches merkle-tree: fun testMerkleTreeDepth1(){'
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/apps/hermes/server/src/state/aggregate.rs#L630
+    note: 'api.merkle-tree: merkle::{MerkleRoot, MerkleTree},'
   - kind: code
-    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/stylus/contracts/pyth-receiver/src/lib.rs#L36
-    note: 'matches merkle-tree: accumulators::merkle::{MerklePath, MerkleRoot},'
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/apps/hermes/server/src/state/aggregate/wormhole_merkle.rs#L10
+    note: 'api.merkle-tree: merkle::{MerklePath, MerkleTree},'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
   - onchain_program
   evidence:
   - kind: code
-    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/cosmwasm/deploy-scripts/src/instantiate-pyth.ts#L1
-    note: 'matches sha-256: import { sha256 } from "@cosmjs/crypto";'
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/contract_manager/src/core/chains.ts#L2646
+    note: 'api.sha256: return createHash("sha256").update(wasm).digest("hex");'
   - kind: code
-    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/solana/sdk/js/pyth_solana_receiver/src/vaa.ts#L5
-    note: 'matches sha-256: import { sha256 } from "@noble/hashes/sha256";'
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/governance/pyth_staking_sdk/src/types/staking.ts#L2448
+    note: 'api.sha256: ''VoterWeightRecord discriminator sha256("account:VoterWeightRecord")[..8]'','
+  - kind: code
+    url: https://explorer.solana.com/address/pythWSnswVUd12oZpeFP8e9CVaEqJg25g1Vtc2biRsT
+    note: 'on-chain syscall of pyth-network/solana-push-oracle: imports sol_sha256'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: bip32
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/governance/pyth_governance_voter/src/ledger.ts#L87
+    note: 'api.bip32: const BIP32_HARDENED_BIT = (1 << 31) >>> 0;'
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/governance/xc_admin/packages/xc_admin_cli/src/ledger.ts#L84
+    note: 'api.bip32: const BIP32_HARDENED_BIT = (1 << 31) >>> 0;'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: pasta
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: the Cardano "pallas" library'
+- algo_id: pedersen-hash
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/contract_manager/src/core/chains.ts#L96
+    note: 'api.pedersen: hash = ec.starkCurve.pedersen(hash, item);'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; Starknet contract tooling'
+- algo_id: sha3-256
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/pythnet/pythnet_sdk/src/hashers/prime.rs#L21
+    note: 'api.sha3-256: let mut hasher = sha3::Sha3_256::new();'
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/aptos/cli/src/commands/aptos.ts#L424
+    note: 'api.sha3-256: return sha3.sha3_256('
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

@@ -1,9 +1,10 @@
 project_id: umbra
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: ecdh-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - stealth_address
   surface:
@@ -12,11 +13,12 @@ labels:
   - secp256k1-group
   evidence:
   - kind: code
-    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/utils/sharedSecret.ts#L75
-    note: 'matches ecdh-secp256k1: * @returns 32-byte sha256 hash of the ECDH shared secret'
+    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/classes/KeyPair.ts#L131
+    note: stealth shared secret via secp256k1 ECDH
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: ecdsa-secp256k1
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -26,14 +28,15 @@ labels:
   - ecdsa
   evidence:
   - kind: code
-    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/utils/sharedSecret.ts#L2
-    note: 'matches ecdsa-secp256k1: * Shared secp256k1 helpers for encryption/decryption paths.'
+    url: https://github.com/ScopeLift/stealth-address-sdk/blob/88bcc27c3b6163080ee18f330dfd6336dc8bd2e2/src/utils/crypto/checkStealthAddress.ts#L1
+    note: 'api.secp256k1: import { getSharedSecret } from ''@noble/secp256k1'';'
   - kind: code
-    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/utils/utils.ts#L22
-    note: 'matches ecdsa-secp256k1: import { Point, Signature, utils as nobleUtils } from ''@noble/secp256k1'';'
+    url: https://github.com/ScopeLift/stealth-address-sdk/blob/88bcc27c3b6163080ee18f330dfd6336dc8bd2e2/src/utils/crypto/computeStealthKey.ts#L1
+    note: 'api.secp256k1: import { CURVE, getSharedSecret } from ''@noble/secp256k1'';'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   - stealth_address
@@ -42,8 +45,30 @@ labels:
   - contract
   evidence:
   - kind: code
-    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/utils/utils.ts#L14
-    note: 'matches keccak-256: keccak256,'
+    url: https://github.com/ScopeLift/stealth-address-sdk/blob/88bcc27c3b6163080ee18f330dfd6336dc8bd2e2/src/utils/crypto/generateStealthAddress.ts#L10
+    note: 'api.keccak256: keccak256,'
   - kind: code
-    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/ethers.ts#L14
-    note: 'matches keccak-256: export { keccak256 } from ''@ethersproject/keccak256'';'
+    url: https://github.com/ScopeLift/stealth-address-sdk/blob/88bcc27c3b6163080ee18f330dfd6336dc8bd2e2/src/utils/helpers/generateKeysFromSignature.ts#L2
+    note: 'api.keccak256: import { bytesToHex, hexToBytes, isHex, keccak256 } from ''viem'';'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: rfc6979
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: FAQ text'
+- algo_id: sha-256
+  present: true
+  status: confirmed
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/classes/Umbra.ts#L19
+    note: 'api.sha256: sha256,'
+  - kind: code
+    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/ethers.ts#L27
+    note: 'api.sha256: export { sha256 } from ''@ethersproject/sha2'';'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'

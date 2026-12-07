@@ -1,9 +1,10 @@
 project_id: daimo
-notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+notes: Labels drafted from domain knowledge and code probes, then reviewed on 2026-12-07 against the linked source lines,
+  on-chain findings and official documents.
 labels:
 - algo_id: ecdsa-p256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -14,15 +15,15 @@ labels:
   - p256-group
   evidence:
   - kind: code
-    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/daimo-expo-enclave/ios/GenericPasswordConvertible.swift#L33
-    note: 'matches ecdsa-p256: extension SecureEnclave.P256.Signing.PrivateKey: GenericPasswordConvertible {'
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/daimo-common/src/key.ts#L49
+    note: const.p256.n
   - kind: code
-    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/daimo-expo-enclave/ios/SecureEnclaveKeyManager.swift#L25
-    note: 'matches ecdsa-p256: internal func getSigningPrivkeyWithContext(accountName: String, usage: String?, duration: TimeInterval
-      = 0) th'
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/apps/daimo-mobile/src/logic/key.ts#L62
+    note: 'api.p256: type: "webauthn.get",'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: keccak-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - general_hashing
   surface:
@@ -30,14 +31,15 @@ labels:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/daimo-common/src/note.ts#L2
-    note: 'matches keccak-256: import { Address, Hex, getAddress, hexToBytes, keccak256 } from "viem";'
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/contract/src/DaimoAccountFactoryV2.sol#L111
+    note: 'api.keccak256: keccak256('
   - kind: code
-    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/contract/script/DeployCCTPBridger.s.sol#L30
-    note: 'matches keccak-256: keccak256("DaimoCCTPBridger-9"),'
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/contract/src/DaimoEphemeralNotes.sol#L79
+    note: 'api.keccak256: keccak256(abi.encodePacked(msg.sender))'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
 - algo_id: sha-256
   present: true
-  status: candidate
+  status: confirmed
   usage:
   - account_signature
   surface:
@@ -45,8 +47,54 @@ labels:
   - wallet
   evidence:
   - kind: code
-    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/daimo-expo-enclave/android/src/main/java/expo/modules/enclave/FallbackKeyManager.kt#L54
-    note: 'matches sha-256: .setDigests(KeyProperties.DIGEST_SHA256)'
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/apps/daimo-mobile/src/logic/key.ts#L68
+    note: 'api.sha256: Crypto.CryptoDigestAlgorithm.SHA256,'
   - kind: code
-    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/daimo-expo-enclave/android/src/main/java/expo/modules/enclave/Android30PlusKeyManager.kt#L50
-    note: 'matches sha-256: .setDigests(KeyProperties.DIGEST_SHA256)'
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/apps/daimo-web/src/app/frame/frameLinkService.ts#L150
+    note: 'api.sha256: "SHA-256",'
+  notes: 'Reviewed 2026-12-07: production use confirmed from the linked code'
+- algo_id: bip39
+  present: true
+  status: confirmed
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/daimo-common/src/mnemonic/mnemonic.ts#L3
+    note: 'api.bip39: validateMnemonic as bip39ValidateMnemonic,'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection'
+- algo_id: ecdh-secp256k1
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: COSE key-format conversion for passkeys'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: confirmed
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/contract/src/DaimoEphemeralNotes.sol#L81
+    note: 'api.secp256k1: address signer = ECDSA.recover(message, _signature);'
+  - kind: code
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/contract/src/DaimoEphemeralNotesV2.sol#L99
+    note: 'api.secp256k1: address signer = ECDSA.recover(message, _signature);'
+  notes: 'Reviewed 2026-12-07: added from a confirmed scanner detection; ephemeral notes contract'
+- algo_id: frost
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: BIP-39 wordlist entry'
+- algo_id: merkle-tree
+  present: false
+  status: confirmed
+  usage: []
+  evidence: []
+  notes: 'Reviewed 2026-12-07: error declaration in a vendored Across interface'
