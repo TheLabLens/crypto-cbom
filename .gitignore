@@ -21,6 +21,10 @@ raw_cache/
 !/dist/README.md
 !/dist/graph.json
 
+# Local design notes and planning documents
+/docs/
+/PRODUCT.md
+/DESIGN.md
 # Local editors and assistant sessions
 .codex/
 .claude/
