@@ -115,7 +115,7 @@ const zh = {
   'kind.repo': '仓库', 'kind.target': '链上目标', 'kind.component': '组件',
   'kind.api': 'API 调用', 'kind.constant': '算法常量', 'kind.path': '路径特征', 'kind.precompile': 'EVM 预编译', 'kind.opcode': 'EVM 操作码',
   'kind.bytecode': '字节码常量', 'kind.syscall': 'Solana 系统调用', 'kind.verified': '已验证源码', 'kind.native': '原生程序',
-  'footer.note': '数据以 Apache-2.0 许可发布。依赖映射说明库具备的能力；实际调用需结合版本、功能开关与调用路径判断。',
+  'footer.note': '代码采用 Apache-2.0、数据采用 CC BY-SA 4.0 许可发布。依赖映射说明库具备的能力；实际调用需结合版本、功能开关与调用路径判断。',
 }
 
 const en: typeof zh = {
@@ -214,7 +214,7 @@ const en: typeof zh = {
   'kind.repo': 'Repository', 'kind.target': 'On-chain target', 'kind.component': 'Component',
   'kind.api': 'API call', 'kind.constant': 'Constant', 'kind.path': 'Path rule', 'kind.precompile': 'EVM precompile', 'kind.opcode': 'EVM opcode',
   'kind.bytecode': 'Bytecode constant', 'kind.syscall': 'Solana syscall', 'kind.verified': 'Verified source', 'kind.native': 'Native program',
-  'footer.note': 'Data released under Apache-2.0. Dependency mappings show what a library can do; whether code calls it depends on versions, features and call paths.',
+  'footer.note': 'Code licensed under Apache-2.0; data licensed under CC BY-SA 4.0. Dependency mappings show what a library can do; whether code calls it depends on versions, features and call paths.',
 }
 
 export type Key = keyof typeof zh

@@ -71,6 +71,7 @@ export function App() {
             <div className="inner">
               <span>{t('footer.note')}</span>
               <span className="footer-links">
+                <a href={`${REPO}/blob/main/NOTICE`}>NOTICE</a>
                 <a href={REPO}>{t('common.github')}</a>
                 <a href={`${REPO}/releases`}>{t('common.download')}</a>
               </span>

@@ -8,7 +8,8 @@
 <p>
 <a href="https://github.com/TheLabLens/crypto-cbom/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/TheLabLens/crypto-cbom/validate.yml?label=Validate%20CBOM" alt="Validate CBOM"></a>
 <a href="https://github.com/TheLabLens/crypto-cbom/actions/workflows/deploy-pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/TheLabLens/crypto-cbom/deploy-pages.yml?label=Deploy%20CBOM%20explorer" alt="Deploy CBOM explorer"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-172c43" alt="Apache-2.0"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/Code-Apache--2.0-172c43" alt="Code: Apache-2.0"></a>
+<a href="LICENSE-DATA"><img src="https://img.shields.io/badge/Data-CC%20BY--SA%204.0-087e78" alt="Data: CC BY-SA 4.0"></a>
 <a href="https://github.com/TheLabLens/crypto-cbom/stargazers"><img src="https://img.shields.io/github/stars/TheLabLens/crypto-cbom" alt="GitHub stars"></a>
 <a href="https://thelablens.github.io/crypto-cbom/"><img src="https://img.shields.io/badge/Live-Explorer-087e78" alt="Live Explorer"></a>
 </p>
@@ -190,4 +191,12 @@ Start with a [project record](data/projects/solana.yaml), a [library mapping](da
 
 ## License
 
-Released under the [Apache License 2.0](LICENSE).
+The [Apache-2.0 license](LICENSE) covers the Python CLI, pipelines, frontend source, schemas, SQL queries and engineering scripts and configuration.
+
+The project dataset, analyses and snapshots use [CC BY-SA 4.0](LICENSE-DATA). These include `data/`, database snapshots, exported graph JSON, `reports/` and generated SVG data previews. Upstream materials retain their own terms. See [NOTICE](NOTICE) for paths, source credits and republication restrictions.
+
+**Suggested citation** (supply the version or commit used and identify any changes)
+
+> TheLabLens / Crypto-cbom contributors (2026). Crypto-cbom dataset, version or commit [identifier]. CC BY-SA 4.0. https://github.com/TheLabLens/crypto-cbom
+
+<a href="https://github.com/electric-capital/crypto-ecosystems"><img src="https://raw.githubusercontent.com/electric-capital/open-dev-data/1.2.1/static/electric_capital_logo_transparent.png" width="80" alt="Electric Capital"> Electric Capital Crypto Ecosystems Mapping</a>
