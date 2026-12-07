@@ -11,10 +11,11 @@ import build_db
 import validate
 
 
-def export_graph():
+def export_graph(db_path=None):
     nodes, edges = [], []
-    with closing(sqlite3.connect(":memory:")) as db:
-        validate.compile_catalogue(db)
+    with closing(sqlite3.connect(db_path or ":memory:")) as db:
+        if db_path is None:
+            validate.compile_catalogue(db)
         db.row_factory = sqlite3.Row
         for table, kind, key in (
             ("projects", "project", "project_id"), ("repositories", "repository", "repo_id"),

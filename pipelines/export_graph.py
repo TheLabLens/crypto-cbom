@@ -130,7 +130,10 @@ def export(db_path, lens_dir, output):
 
 
 if __name__ == "__main__":
+    from export_layers import export_graph as export_flat_graph
+
     try:
         export(ROOT / "dist/crypto_cbom.duckdb", ROOT / "queries/lenses", ROOT / "dist/legacy")
+        export_flat_graph(ROOT / "dist/crypto_cbom.sqlite")
     except (OSError, ValueError, duckdb.Error) as exc:
         sys.exit(str(exc))

@@ -29,7 +29,12 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
   const canvas = useRef<GraphHandle>(null)
   const [kinds, setKinds] = useState<EvidenceKey[]>(KINDS)
   const [cat, setCat] = useState('all')
+  const requestedLens = route.query.get('lens')
   const [lens, setLens] = useState('none')
+  useEffect(() => {
+    setLens(idx.summary.lenses.find((l) => l.id === requestedLens)?.id ?? 'none')
+    setSelected(null)
+  }, [requestedLens, idx])
   const [selected, setSelected] = useState<number | null>(null)
   const [hover, setHover] = useState<Hit | null>(null)
   const [progress, setProgress] = useState(0)
@@ -82,7 +87,7 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
       for (const i of [...set]) for (const li of graph.linkIndex[i]) if (visible(li) && graph.linkKind[li] >= 3) { set.add(graph.links[li].s === i ? graph.links[li].t : graph.links[li].s); links.push(li) }
     }
     r.highlight(set, links)
-  }, [selected, lens, cat, graph, visible, idx, byKey])
+  }, [selected, lens, cat, graph, visible, idx, byKey, progress >= 1])
 
   // Deep link: #/zh/atlas?focus=project:ethereum
   const focusParam = route.query.get('focus')

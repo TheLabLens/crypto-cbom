@@ -60,6 +60,10 @@ def main():
                 params = ", ".join("?" for _ in cursor.description)
                 while batch := cursor.fetchmany(2048):
                     target.executemany(f"INSERT INTO {table} ({columns}) VALUES ({params})", batch)
+            # Check the catalogue metadata used by both graph exporters before publishing.
+            fields = "SELECT algo_id, ai_math_status, risk_tags FROM algorithms ORDER BY algo_id"
+            if source.execute(fields).fetchall() != target.execute(fields).fetchall():
+                raise ValueError("SQLite and DuckDB algorithm metadata differ")
             target.execute("COMMIT")
         for artifact in (sqlite_path, duck_path):
             artifact.replace(dist / artifact.name)

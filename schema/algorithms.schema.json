@@ -87,6 +87,15 @@
             }
           }
         ]
+      },
+      "ai_math_status": {
+        "enum": [
+          "parameter_sensitive",
+          "exploratory_watch",
+          "conservative_baseline",
+          "unassessed"
+        ],
+        "default": "unassessed"
       }
     },
     "additionalProperties": false

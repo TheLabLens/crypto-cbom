@@ -191,7 +191,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
             generated_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             counts=counts,
             algorithms=[dict(id=a["algo_id"], name=a["name"], family=a["family"], primitive=a["primitive"],
-                             params=a["curve_or_params"], quantum=a["quantum_status"], assumption=a["math_assumption"],
+                             params=a["curve_or_params"], quantum=a["quantum_status"], ai_math_status=a["ai_math_status"], assumption=a["math_assumption"],
                              risk=[t for t in (a["risk_tags"] or "").split(",") if t], ref=a["standard_ref"],
                              projects=algo_projects.get(a["algo_id"], 0)) for a in algos],
             projects=[dict(id=p["project_id"], name=p["name"], category=p["category"],

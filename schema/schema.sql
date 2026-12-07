@@ -32,6 +32,8 @@ CREATE TABLE IF NOT EXISTS algorithms (
     primitive TEXT NOT NULL,              -- Signature / Hash / ZK-Proof / Commitment / KDF / Encryption / VRF / MPC-TSS
     curve_or_params TEXT,                 -- 如 'secp256k1', 'BLS12-381', 'BN254', 'Goldilocks', '256-bit'
     quantum_status TEXT NOT NULL,         -- vulnerable_shor / vulnerable_grover / quantum_safe / unknown
+    ai_math_status TEXT NOT NULL DEFAULT 'unassessed' CHECK (
+        ai_math_status IN ('parameter_sensitive', 'exploratory_watch', 'conservative_baseline', 'unassessed')),
     math_assumption TEXT,
     risk_tags TEXT,
     standard_ref TEXT                     -- 如 'SEC2', 'NIST FIPS 204', 'IETF RFC 8032'
@@ -247,3 +249,17 @@ CREATE TABLE onchain_findings (
 );
 CREATE VIEW v_onchain_detected_algos AS
 SELECT DISTINCT project_id, algo_id, method FROM onchain_findings;
+
+-- One production project/primitive pair across the same evidence tracks as the explorer.
+CREATE VIEW v_ai_math_exposure AS
+WITH pairs AS (
+    SELECT r.project_id, m.algo_id FROM repo_lib_deps d
+    JOIN repositories r USING (repo_id) JOIN lib_algorithm_map m ON m.lib_id = d.package_purl
+    WHERE d.scope = 'production' AND COALESCE(d.is_dev_dep, 0) = 0
+    UNION
+    SELECT project_id, algo_id FROM v_code_detected_algos WHERE tier IN ('T0', 'T3')
+    UNION
+    SELECT project_id, algo_id FROM v_onchain_detected_algos
+)
+SELECT p.project_id, a.algo_id, a.family, a.ai_math_status
+FROM pairs p JOIN algorithms a USING (algo_id);

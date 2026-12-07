@@ -41,6 +41,7 @@ export function Home() {
       libraries: num(c.libraries),
       ecosystems: num(idx.data.categories.length),
       quantum: `${num(shor)} / ${num(c.projects)}`,
+      'ai-math': num(lensHits('ai_math_watch')),
       shared: num(lensHits('single_point_libs')),
       gaps: num(lensHits('claim_vs_code_gap')),
       lenses: num(summary.lenses.length),

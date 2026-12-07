@@ -22,6 +22,7 @@ const pages = {
   library: lazy(() => import('./pages/Library')),
   ecosystems: lazy(() => import('./pages/Ecosystems')),
   ecosystem: lazy(() => import('./pages/Ecosystem')),
+  'ai-math': lazy(() => import('./pages/AiMath')),
   quantum: lazy(() => import('./pages/Quantum')),
   lenses: lazy(() => import('./pages/Lenses')),
   lens: lazy(() => import('./pages/Lens')),

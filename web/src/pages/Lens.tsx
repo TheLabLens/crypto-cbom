@@ -32,7 +32,7 @@ export default function LensPage({ id }: { id: string }) {
   return (
     <div className="page">
       <PageHead kicker={t('page.lenses')} title={lens.title[lang]} lede={lens.description[lang]}>
-        <div className="head-actions"><a className="btn primary" href={href(lang, 'atlas')}>{t('lens.open')} <span className="arrow">→</span></a></div>
+        <div className="head-actions">{id === 'ai_math_watch' && <a className="btn" href={href(lang, 'ai-math')}>{t('page.ai-math')}</a>}<a className="btn primary" href={href(lang, 'atlas')}>{t('lens.open')} <span className="arrow">→</span></a></div>
       </PageHead>
       <StatStrip items={[[count('project'), t('stat.projects')], [count('library'), t('stat.libraries')], [count('primitive'), t('stat.primitives')]]} />
       <h2 className="sub-h">{t('lens.nodes')} · <span className="num">{num(hits.length)}</span></h2>

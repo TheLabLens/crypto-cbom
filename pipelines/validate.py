@@ -130,8 +130,10 @@ def compile_catalogue(db, data_dir=DATA):
     algorithms, marks = read_yaml(path)
     check(checks["algorithms"], algorithms, marks, path)
     for i, row in enumerate(algorithms):
-        if isinstance(row.get("risk_tags"), list):
-            row["risk_tags"] = json.dumps(row["risk_tags"], ensure_ascii=False)
+        tags = row["risk_tags"]
+        if isinstance(tags, str):
+            tags = tags.split(",")
+        row["risk_tags"] = ",".join(dict.fromkeys(tag.strip() for tag in tags if tag.strip()))
         insert(db, "algorithms", row, path, marks, (i,))
 
     for path in sorted((data_dir / "libs").glob("*.yaml")):

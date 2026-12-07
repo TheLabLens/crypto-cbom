@@ -4,7 +4,10 @@ export const EV = { claim: 1, dep: 2, depNonprod: 4, path: 8, source: 16, onchai
 export type EvidenceKey = keyof typeof EV
 export const EV_ORDER: EvidenceKey[] = ['onchain', 'source', 'dep', 'path', 'claim', 'depNonprod']
 
+export type AiMathStatus = 'parameter_sensitive' | 'exploratory_watch' | 'conservative_baseline' | 'unassessed'
+
 export interface Algorithm {
+  ai_math_status?: AiMathStatus // Older site exports predate this field.
   id: string; name: string; family: string; primitive: string; params: string | null
   quantum: 'vulnerable_shor' | 'vulnerable_grover' | 'quantum_safe' | 'unknown'
   assumption: string; risk: string[]; ref: string | null; projects: number
@@ -134,3 +137,9 @@ export interface OnchainRow {
 }
 export const loadAtlas = () => load<import('./graph/atlas').Atlas>('atlas.json')
 export const loadOnchain = () => load<OnchainRow[]>('onchain.json')
+
+export function watchedMathPrimitives(summary: Summary) {
+  const hits = summary.lenses.find((lens) => lens.id === 'ai_math_watch')?.nodes.algorithm ?? []
+  const ids = new Set(hits.map(([id]) => id))
+  return summary.algorithms.filter((algorithm) => ids.has(algorithm.id))
+}

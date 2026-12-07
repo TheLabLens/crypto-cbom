@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react'
 import { Chart } from '../components/Chart'
 import { DataTable, type Column } from '../components/DataTable'
 import { Bars, CountUp, Loading, PageHead, Section, useAsync } from '../components/ui'
-import { EV, loadIndexed } from '../data'
+import { EV, loadIndexed, watchedMathPrimitives } from '../data'
 import { useT } from '../i18n'
 import { href, navigate } from '../router'
 import { useStore } from '../store'
@@ -50,6 +50,7 @@ export default function QuantumPage() {
     })),
   }), [view, category, t])
   if (!data || !view) return <Loading error={error} />
+  const watched = watchedMathPrimitives(data.summary)
   const pal = palette(theme)
   const cols: Column<(typeof view.rows)[number]>[] = [
     { key: 'name', header: t('tbl.name'), width: 'minmax(160px, 1.5fr)', render: (r) => <span className="cell-strong">{r.p.name}</span>, sort: (r) => r.p.name },
@@ -80,6 +81,9 @@ export default function QuantumPage() {
           ) : <p className="faint">{t('q.pqNone')}</p>}
         </div>
       </div>
+      <Section title={t('ai.overlap')} aside={<a className="btn" href={href(lang, 'ai-math')}>{t('page.ai-math')}</a>}>
+        <p>{t('ai.shor', { total: num(watched.length), shor: num(watched.filter((a) => a.quantum === 'vulnerable_shor').length) })}</p>
+      </Section>
       <Section title={t('q.ranking')}>
         <DataTable rows={view.rows.filter((r) => r.shor.length)} columns={cols} rowKey={(r) => r.p.id} onRow={(r) => navigate(href(lang, 'project', r.p.id))} initialSort={{ key: 'shor', desc: true }} height={560} />
       </Section>
