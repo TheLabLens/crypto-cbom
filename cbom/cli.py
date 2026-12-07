@@ -31,7 +31,7 @@ def main(argv=None):
     layers = scan.add_subparsers(dest="layer", required=True)
     code = layers.add_parser("code", help="code-layer tiers over pinned snapshots")
     _selection(code)
-    code.add_argument("--tiers", default="t0", help="comma-separated tiers to run (implemented: t0)")
+    code.add_argument("--tiers", default="t0", help="comma-separated tiers to run (implemented: t0, t2; t2 includes the t3 confirmation pass)")
     code.add_argument("--fetch", action="store_true", help="download missing snapshots first")
 
     args = parser.parse_args(argv)

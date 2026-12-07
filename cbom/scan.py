@@ -1,7 +1,10 @@
 """`cbom fetch` and `cbom scan code`: run code-layer tiers over pinned snapshots."""
-from concurrent.futures import ThreadPoolExecutor
+import time
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
-from cbom import fetch, findings, t0, targets
+from cbom import fetch, findings, t0, t2, targets
+
+IMPLEMENTED = {"T0", "T2"}  # T2 always runs the T3 confirmation pass on its own matches
 
 
 def select(args):
@@ -20,33 +23,46 @@ def run_fetch(args):
     return 1 if failed else 0
 
 
+def _t2_job(job):
+    repo, snapshot, digest = job
+    return repo.repo_id, t2.scan_cached(repo, snapshot, t2.load_rules(), digest)
+
+
 def run_scan(args):
     repos = select(args)
-    tiers = [t.upper() for t in args.tiers.split(",")]
-    unknown = set(tiers) - {"T0"}
+    tiers = {t.strip().upper() for t in args.tiers.split(",")}
+    unknown = tiers - IMPLEMENTED - {"T3"}
     if unknown:
         raise ValueError(f"tiers not implemented yet: {', '.join(sorted(unknown))}")
+    if "T3" in tiers:
+        tiers.add("T2")
     snapshots = fetch.fetch_all(repos, workers=args.workers) if args.fetch else {
         (r.slug, r.commit): fetch.snapshot_dir(r.slug, r.commit) for r in repos
     }
-    rules = t0.load_rules()
+    ready = [(r, snapshots.get((r.slug, r.commit))) for r in repos]
+    missing = [r.repo_id for r, s in ready if s is None or not s.exists()]
+    ready = [(r, s) for r, s in ready if s is not None and s.exists()]
+    rows, stored_tiers = [], set()
 
-    def one(repo):
-        snap = snapshots.get((repo.slug, repo.commit))
-        if snap is None or not snap.exists():
-            return repo, None
-        return repo, list(t0.scan_paths(repo, fetch.tracked_files(snap), rules))
+    if "T0" in tiers:
+        started = time.time()
+        rules = t0.load_rules()
+        with ThreadPoolExecutor(args.workers) as pool:
+            for found in pool.map(lambda rs: list(t0.scan_paths(rs[0], fetch.tracked_files(rs[1]), rules)), ready):
+                rows.extend(found)
+        stored_tiers.add("T0")
+        print(f"T0: {len(ready)} snapshots in {time.time() - started:.0f}s")
+    if "T2" in tiers:
+        started = time.time()
+        digest = t2.kb_hash()
+        with ProcessPoolExecutor(args.workers) as pool:
+            for _, found in pool.map(_t2_job, [(r, s, digest) for r, s in ready]):
+                rows.extend(found)
+        stored_tiers |= {"T2", "T3"}
+        print(f"T2/T3: {len(ready)} snapshots in {time.time() - started:.0f}s (rules {digest})")
 
-    rows, scanned, missing = [], [], []
-    with ThreadPoolExecutor(args.workers) as pool:
-        for repo, found in pool.map(one, repos):
-            if found is None:
-                missing.append(repo.repo_id)
-                continue
-            scanned.append(repo.repo_id)
-            rows.extend(found)
-    total = findings.merge(rows, scanned, tiers)
-    print(f"scan: {len(scanned)} repositories, {len(rows)} new findings, {total} stored")
+    total = findings.merge(rows, [r.repo_id for r, _ in ready], stored_tiers)
+    print(f"scan: {len(ready)} repositories, {len(rows)} findings from this run, {total} stored")
     if missing:
         print(f"scan: no snapshot for {len(missing)} repositories (run `cbom fetch` first): {', '.join(missing[:10])}")
     return 0

@@ -1,0 +1,96 @@
+# T2 constant rules: recognise implementations by the numbers they must contain.
+# - value: a big integer in hex. Matches its full hex form (optional 0x, optional _ separators),
+#   its decimal form, or at least `min_limbs` distinctive 64-bit limbs in one file.
+#   Montgomery-form limbs are not generated, so arkworks-style field definitions are missed.
+# - hex_words: short hex constants; a file matches when it contains at least `min_hits` of them.
+# - tokens: raw regexes; a file matches when it contains at least `min_hits` of them.
+
+- id: const.sha256.k
+  algo_ids: [sha-256]
+  hex_words: [428a2f98, 71374491, b5c0fbcf, e9b5dba5, 3956c25b, 59f111f1]
+  min_hits: 3
+  confidence: high
+- id: const.sha512.k
+  algo_ids: [sha-512]
+  hex_words: [428a2f98d728ae22, 7137449123ef65cd, b5c0fbcfec4d3b2f, e9b5dba58189dbbc]
+  min_hits: 2
+  confidence: high
+- id: const.keccak.rc
+  algo_ids: [keccak-f1600]
+  hex_words: ['0000000000008082', 800000000000808a, '8000000080008000', 000000000000808b, '0000000080000001', '8000000080008081']
+  min_hits: 3
+  confidence: high
+- id: const.ripemd160.k
+  algo_ids: [ripemd-160]
+  hex_words: [50a28be6, 5c4dd124, 6d703ef3, 7a6d76e9, a953fd4e]
+  min_hits: 2
+  confidence: high
+- id: const.sha1.k
+  algo_ids: [sha-1]
+  hex_words: [5a827999, 6ed9eba1, 8f1bbcdc, ca62c1d6]
+  min_hits: 4
+  confidence: high
+- id: const.md5.t
+  algo_ids: [md5]
+  hex_words: [d76aa478, e8c7b756, 242070db, c1bdceee]
+  min_hits: 2
+  confidence: high
+- id: const.aes.sbox
+  algo_ids: [aes]
+  tokens: ['\b(0x)?63,\s*(0x)?7c,\s*(0x)?77,\s*(0x)?7b,\s*(0x)?f2,\s*(0x)?6b', '\b(0x)?c66363a5\b', '\b(0x)?f87c7c84\b']
+  min_hits: 1
+  confidence: high
+- id: const.secp256k1.p
+  algo_ids: [ecdsa-secp256k1]
+  value: fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f
+  confidence: high
+- id: const.secp256k1.n
+  algo_ids: [ecdsa-secp256k1]
+  value: fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141
+  confidence: high
+- id: const.p256.p
+  algo_ids: [ecdsa-p256]
+  value: ffffffff00000001000000000000000000000000ffffffffffffffffffffffff
+  confidence: high
+- id: const.p256.n
+  algo_ids: [ecdsa-p256]
+  value: ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551
+  confidence: high
+- id: const.bn254.p
+  algo_ids: [bn254-pairing]
+  value: 30644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd47
+  confidence: high
+- id: const.bn254.r
+  algo_ids: [bn254-pairing]
+  value: 30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001
+  confidence: medium
+  notes: The BN254 scalar field is also the native field of circom and many SNARK circuits.
+- id: const.bls12-381.p
+  algo_ids: [bls12-381-pairing]
+  value: 1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab
+  confidence: high
+- id: const.bls12-381.r
+  algo_ids: [bls12-381-pairing]
+  value: 73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001
+  confidence: high
+- id: const.curve25519.p
+  algo_ids: [edwards25519]
+  value: 7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed
+  confidence: high
+- id: const.ed25519.l
+  algo_ids: [ed25519]
+  value: 1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3ed
+  confidence: high
+- id: const.pallas.p
+  algo_ids: [pasta]
+  value: 40000000000000000000000000000000224698fc094cf91b992d30ed00000001
+  confidence: high
+- id: const.vesta.p
+  algo_ids: [pasta]
+  value: 40000000000000000000000000000000224698fc0994a8dd8c46eb2100000001
+  confidence: high
+- id: const.babyjubjub.ad
+  algo_ids: [baby-jubjub]
+  tokens: ['\b168700\b', '\b168696\b']
+  min_hits: 2
+  confidence: high

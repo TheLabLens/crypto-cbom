@@ -11,7 +11,7 @@ _DIR = r"(?:^|/)(?:{})(?:/|$)"
 TEST = re.compile(
     _DIR.format(
         r"tests?|__tests__|[\w.-]+[-_]tests?|tests?[-_][\w.-]+|spec|specs|testdata|test-data|testing"
-        r"|fixtures?|mocks?|e2e|cypress|playwright|integration"
+        r"|fixtures?|mocks?|__mocks__|__fixtures__|e2e|cypress|playwright|integration"
     )
     + r"|_test\.go$|\.t\.sol$|\.(?:test|spec)\.[cm]?[jt]sx?$|(?:^|/)test_[^/]*\.py$|_test\.py$"
     + r"|Tests?\.(?:swift|kt|java)$|(?:^|/)conftest\.py$",
@@ -24,7 +24,7 @@ DOCS = re.compile(
 )
 BUILD = re.compile(
     _DIR.format(r"scripts?|tools?|tooling|benches|benchmarks?|xtask|ci|\.github|\.circleci|deploy|deployments?")
-    + r"|(?:^|/)build\.rs$|(?:^|/)(?:hardhat|foundry|truffle)[\w.-]*\.(?:config\.)?[cm]?[jt]s$",
+    + r"|(?:^|/)build\.rs$|(?:^|/)bench[_-][^/]*\.(?:c|cc|cpp|rs|go)$|(?:^|/)(?:hardhat|foundry|truffle)[\w.-]*\.(?:config\.)?[cm]?[jt]s$",
     re.I,
 )
 VENDORED = re.compile(

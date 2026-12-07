@@ -22,6 +22,8 @@ from cbom.scope import classify, is_vendored
         ("scripts/deploy/package.json", False, "build"),
         ("benches/Cargo.toml", False, "build"),
         ("build.rs", False, "build"),
+        ("src/bench_schnorr_verify.c", False, "build"),
+        ("app/__mocks__/expo-file-system.ts", False, "test"),
         ("hardhat.config.ts", False, "build"),
         ("contracts/Testable.sol", False, "production"),
         ("src/attestation.rs", False, "production"),

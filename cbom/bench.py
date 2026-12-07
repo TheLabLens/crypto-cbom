@@ -29,11 +29,12 @@ TRACKS = {
         WHERE COALESCE(d.is_dev_dep, 0) = 0"""),
     "v1 deps (production scope)": ("repo_lib_deps", "SELECT project_id, algo_id FROM v_project_detected_algos_prod"),
     "T0 paths": ("code_findings", "SELECT DISTINCT project_id, algo_id FROM v_code_detected_algos WHERE tier = 'T0'"),
+    "T2+T3 source (confirmed)": ("code_findings", "SELECT DISTINCT project_id, algo_id FROM v_code_detected_algos WHERE tier = 'T3'"),
 }
 
 
 # The combined track is what the v2 pipeline reports by default: no dev, test, docs or build scope.
-COMBINED = {"L0 claims", "v1 deps (production scope)", "T0 paths"}
+COMBINED = {"L0 claims", "v1 deps (production scope)", "T0 paths", "T2+T3 source (confirmed)"}
 
 
 def table_exists(db, name):
