@@ -27,7 +27,13 @@ TRACKS = {
         FROM repo_lib_deps d JOIN repositories r USING (repo_id)
         JOIN lib_algorithm_map m ON m.lib_id = d.package_purl
         WHERE COALESCE(d.is_dev_dep, 0) = 0"""),
+    "v1 deps (production scope)": ("repo_lib_deps", "SELECT project_id, algo_id FROM v_project_detected_algos_prod"),
+    "T0 paths": ("code_findings", "SELECT DISTINCT project_id, algo_id FROM v_code_detected_algos WHERE tier = 'T0'"),
 }
+
+
+# The combined track is what the v2 pipeline reports by default: no dev, test, docs or build scope.
+COMBINED = {"L0 claims", "v1 deps (production scope)", "T0 paths"}
 
 
 def table_exists(db, name):
@@ -127,9 +133,10 @@ def run(args):
         for name, (needs, sql) in TRACKS.items():
             if table_exists(db, needs):
                 pairs = set(db.execute(sql).fetchall())
-                union |= pairs
+                if name in COMBINED:
+                    union |= pairs
                 tracks[name] = score(labels, pairs)
-        tracks["union of tracks"] = score(labels, union)
+        tracks["combined: claims + production deps + code"] = score(labels, union)
     flags = [present for rows in labels.values() for present, _ in rows.values()]
     report = dict(
         tag=args.tag,

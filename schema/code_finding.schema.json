@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One code-layer finding (data/scans/code_findings.jsonl)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["finding_id", "repo_id", "commit_sha", "path", "tier", "rule_id", "algo_id", "scope", "is_vendored", "confidence", "scanner_version"],
+  "properties": {
+    "finding_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "repo_id": {"type": "string", "minLength": 1},
+    "commit_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "path": {"type": "string", "minLength": 1},
+    "line": {"type": "integer", "minimum": 1},
+    "tier": {"enum": ["T0", "T1", "T2", "T3"]},
+    "rule_id": {"type": "string", "minLength": 1},
+    "algo_id": {"type": "string", "minLength": 1},
+    "scope": {"enum": ["production", "dev", "test", "docs", "build"]},
+    "is_vendored": {"type": "integer", "enum": [0, 1]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "snippet": {"type": "string"},
+    "scanner_version": {"type": "string", "minLength": 1}
+  }
+}

@@ -68,7 +68,9 @@ CREATE TABLE IF NOT EXISTS repo_lib_deps (
     is_dev_dep INTEGER CHECK (is_dev_dep IN (0, 1)),         -- 1 表示测试/开发依赖
     manifest_path TEXT,                   -- 如 'Cargo.lock', 'go.mod'
     scanned_commit_sha TEXT,
-    scanned_at TEXT
+    scanned_at TEXT,
+    scope TEXT CHECK (scope IN ('production', 'dev', 'test', 'docs', 'build')),  -- derived from manifest_path and is_dev_dep
+    is_vendored INTEGER CHECK (is_vendored IN (0, 1))                            -- manifest sits in vendored or submodule code
 );
 
 -- 7. 项目官网/文档宣称算法表（文档证据轨，用于与代码扫描交叉验证）
@@ -190,3 +192,30 @@ CREATE TABLE bench_labels (
     notes TEXT,
     PRIMARY KEY (project_id, algo_id)
 );
+-- Production view of the dependency track: drops test, docs, build and dev-only manifests.
+CREATE VIEW v_project_detected_algos_prod AS
+SELECT DISTINCT r.project_id, m.algo_id
+FROM repo_lib_deps d
+JOIN repositories r ON r.repo_id = d.repo_id
+JOIN lib_algorithm_map m ON m.lib_id = d.package_purl
+WHERE d.scope = 'production';
+-- Code-layer findings (L3): path rules (T0), remote search (T1), local matching (T2), AST checks (T3).
+CREATE TABLE code_findings (
+    finding_id TEXT NOT NULL PRIMARY KEY,   -- sha256 of repo, commit, path, line, tier, rule and algorithm
+    repo_id TEXT NOT NULL REFERENCES repositories(repo_id),
+    commit_sha TEXT NOT NULL,
+    path TEXT NOT NULL,
+    line INTEGER,
+    tier TEXT NOT NULL CHECK (tier IN ('T0', 'T1', 'T2', 'T3')),
+    rule_id TEXT NOT NULL,
+    algo_id TEXT NOT NULL REFERENCES algorithms(algo_id),
+    scope TEXT NOT NULL CHECK (scope IN ('production', 'dev', 'test', 'docs', 'build')),
+    is_vendored INTEGER NOT NULL CHECK (is_vendored IN (0, 1)),
+    confidence TEXT NOT NULL CHECK (confidence IN ('high', 'medium', 'low')),
+    snippet TEXT,
+    scanner_version TEXT NOT NULL
+);
+CREATE VIEW v_code_detected_algos AS
+SELECT DISTINCT r.project_id, f.algo_id, f.tier, f.confidence
+FROM code_findings f JOIN repositories r ON r.repo_id = f.repo_id
+WHERE f.scope = 'production';
