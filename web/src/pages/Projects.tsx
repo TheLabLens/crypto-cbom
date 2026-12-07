@@ -8,7 +8,7 @@ import { href, navigate } from '../router'
 import { palette } from '../theme'
 import { useStore } from '../store'
 
-const PROD = EV.claim | EV.dep | EV.path | EV.source | EV.onchain
+const PROD = EV.claim | EV.dep | EV.path | EV.source | EV.onchain | EV.search
 
 export function quantumMix(idx: Indexed, p: ProjectSummary) {
   const mix = { vulnerable_shor: 0, vulnerable_grover: 0, quantum_safe: 0, unknown: 0 } as Record<string, number>

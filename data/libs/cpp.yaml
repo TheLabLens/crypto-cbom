@@ -115,3 +115,90 @@
     evidence_url: https://raw.githubusercontent.com/supranational/blst/HEAD/README.md
     module_or_feature: pairing
   is_multi_algo: 1
+- lib_id: pkg:github/cheatfate/nimcrypto
+  name: cheatfate/nimcrypto
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/cheatfate/nimcrypto
+  is_multi_algo: 1
+  mappings:
+  - algo_id: sha-256
+    confidence: medium
+    evidence_url: https://github.com/cheatfate/nimcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: sha-512
+    confidence: medium
+    evidence_url: https://github.com/cheatfate/nimcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: keccak-256
+    confidence: medium
+    evidence_url: https://github.com/cheatfate/nimcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: sha3-256
+    confidence: medium
+    evidence_url: https://github.com/cheatfate/nimcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: ripemd-160
+    confidence: medium
+    evidence_url: https://github.com/cheatfate/nimcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: blake2b
+    confidence: medium
+    evidence_url: https://github.com/cheatfate/nimcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: hmac
+    confidence: medium
+    evidence_url: https://github.com/cheatfate/nimcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: pbkdf2
+    confidence: medium
+    evidence_url: https://github.com/cheatfate/nimcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: scrypt
+    confidence: medium
+    evidence_url: https://github.com/cheatfate/nimcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: aes
+    confidence: medium
+    evidence_url: https://github.com/cheatfate/nimcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/status-im/nim-blscurve
+  name: status-im/nim-blscurve
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/status-im/nim-blscurve
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: medium
+    evidence_url: https://github.com/status-im/nim-blscurve
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: bls12-381-pairing
+    confidence: medium
+    evidence_url: https://github.com/status-im/nim-blscurve
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/status-im/nim-bncurve
+  name: status-im/nim-bncurve
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/status-im/nim-bncurve
+  mappings:
+  - algo_id: bn254-pairing
+    confidence: medium
+    evidence_url: https://github.com/status-im/nim-bncurve
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/status-im/nim-kzg4844
+  name: status-im/nim-kzg4844
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/status-im/nim-kzg4844
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://github.com/status-im/nim-kzg4844
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/status-im/nim-secp256k1
+  name: status-im/nim-secp256k1
+  pkg_ecosystem: cpp
+  repo_url: https://github.com/status-im/nim-secp256k1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://github.com/status-im/nim-secp256k1
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'

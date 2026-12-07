@@ -29,6 +29,8 @@ TRACKS = {
         WHERE COALESCE(d.is_dev_dep, 0) = 0"""),
     "v1 deps (production scope)": ("repo_lib_deps", "SELECT project_id, algo_id FROM v_project_detected_algos_prod"),
     "T0 paths": ("code_findings", "SELECT DISTINCT project_id, algo_id FROM v_code_detected_algos WHERE tier = 'T0'"),
+    "T3 minus L4-unreachable": ("reach_findings", "SELECT project_id, algo_id FROM v_code_reachable_algos"),
+    "T1 remote search": ("code_findings", "SELECT DISTINCT project_id, algo_id FROM v_code_detected_algos WHERE tier = 'T1'"),
     "on-chain": ("onchain_findings", "SELECT DISTINCT project_id, algo_id FROM v_onchain_detected_algos"),
     "T2+T3 source (confirmed)": ("code_findings", "SELECT DISTINCT project_id, algo_id FROM v_code_detected_algos WHERE tier = 'T3'"),
 }

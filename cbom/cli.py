@@ -31,7 +31,7 @@ def main(argv=None):
     layers = scan.add_subparsers(dest="layer", required=True)
     code = layers.add_parser("code", help="code-layer tiers over pinned snapshots")
     _selection(code)
-    code.add_argument("--tiers", default="t0", help="comma-separated tiers to run (implemented: t0, t2; t2 includes the t3 confirmation pass)")
+    code.add_argument("--tiers", default="t0", help="comma-separated tiers: t0 paths, t1 remote search (repos without snapshots), t2 local match with t3 confirmation")
     code.add_argument("--fetch", action="store_true", help="download missing snapshots first")
 
     onchain = layers.add_parser("onchain", help="EVM bytecode and Solana programs registered under `onchain:`")
@@ -44,6 +44,17 @@ def main(argv=None):
     targets = export.add_subparsers(dest="target", required=True)
     site = targets.add_parser("site", help="sharded JSON for the explorer (default: web/public/data)")
     site.add_argument("--out", help="output directory")
+    cdx = targets.add_parser("cyclonedx", help="CycloneDX 1.6 CBOM per project, validated against the official schema")
+    cdx.add_argument("--project", action="append", metavar="ID", help="a project id (repeatable; default all)")
+    cdx.add_argument("--out", help="output directory (default: dist/cyclonedx)")
+
+    reach = layers.add_parser("reach", help="L4: crate / package reachability of confirmed findings (Rust, Go)")
+    _selection(reach)
+
+    kb = commands.add_parser("kb", help="long-tail library mapping: propose, review, promote")
+    kb_cmd = kb.add_subparsers(dest="kb_command", required=True)
+    kb_cmd.add_parser("candidates", help="propose primitives for unmapped crypto packages from registry metadata")
+    kb_cmd.add_parser("promote", help="write accepted rows of data/reviewed/kb_decisions.tsv into data/libs/")
 
     args = parser.parse_args(argv)
     try:
@@ -55,9 +66,18 @@ def main(argv=None):
             return module.run_fetch(args)
         if args.command == "scan" and args.layer == "code":
             return module.run_scan(args)
+        if args.command == "kb":
+            from cbom import kb as module
+            return module.candidates(args) if args.kb_command == "candidates" else module.promote(args)
+        if args.command == "export" and args.target == "cyclonedx":
+            from cbom import cyclonedx
+            return cyclonedx.run(args)
         if args.command == "export" and args.target == "site":
             from cbom import site
             return site.run(args)
+        if args.command == "scan" and args.layer == "reach":
+            from cbom import reach as module
+            return module.run(args)
         if args.command == "scan" and args.layer == "onchain":
             from cbom import onchain
             return onchain.run(args)

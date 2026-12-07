@@ -1,8 +1,8 @@
 // Types and loaders for the sharded JSON written by `cbom export site`.
 
-export const EV = { claim: 1, dep: 2, depNonprod: 4, path: 8, source: 16, onchain: 32 } as const
+export const EV = { claim: 1, dep: 2, depNonprod: 4, path: 8, source: 16, onchain: 32, search: 64 } as const
 export type EvidenceKey = keyof typeof EV
-export const EV_ORDER: EvidenceKey[] = ['onchain', 'source', 'dep', 'path', 'claim', 'depNonprod']
+export const EV_ORDER: EvidenceKey[] = ['onchain', 'source', 'search', 'dep', 'path', 'claim', 'depNonprod']
 
 export type AiMathStatus = 'parameter_sensitive' | 'exploratory_watch' | 'conservative_baseline' | 'unassessed'
 
@@ -44,6 +44,7 @@ export interface ProjectDetail {
   repos: { id: string; url: string; role: string; lang: string | null; stars: number | null; commit: string | null; status: string | null }[]
   onchain: { target_id: string; chain: string; address: string; role: string; source_url: string }[]
   code_scanned: boolean
+  reach: [number, number]
   primitives: Record<string, number>
   components: Component[]
   claims: { algo_id: string; usage_context: string; source_type: string; evidence_url: string; confidence: string
@@ -127,7 +128,7 @@ export function componentLabel(c: Component): { kind: string; name: string } {
 export function componentEvidence(c: Component): EvidenceKey {
   if (c.kind === 'library') return c.production ? 'dep' : 'depNonprod'
   if (c.kind === 'onchain') return 'onchain'
-  return c.tiers.includes('T3') ? 'source' : 'path'
+  return c.tiers.includes('T3') ? 'source' : c.tiers.includes('T1') ? 'search' : 'path'
 }
 
 export interface OnchainRow {

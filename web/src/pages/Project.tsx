@@ -44,9 +44,11 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
           {p.docs_url && <a href={p.docs_url}>docs</a>}
           {p.github_org && <a href={`https://github.com/${p.github_org}`}>github.com/{p.github_org}</a>}
           <span className={d.code_scanned ? 'accent' : 'faint'}>{d.code_scanned ? t('p.scanned') : t('p.notScanned')}</span>
+          {d.reach[0] + d.reach[1] > 0 && <span className="faint mono small">{t('p.reach', { a: d.reach[0], b: d.reach[1] })}</span>}
         </div>
         <div className="head-actions">
           <a className="btn primary" href={href(lang, 'atlas', '', { focus: `project:${p.project_id}` })}>{t('p.inAtlas')} <span className="arrow">→</span></a>
+          <a className="btn" href={`./data/cyclonedx/${encodeURIComponent(p.project_id)}.cdx.json`} download>{t('p.cdx')}</a>
         </div>
       </PageHead>
       <StatStrip items={[[d.repos.length, t('p.repos')], [d.onchain.length, t('p.onchain')], [Object.keys(d.primitives).length, t('p.primitives')],

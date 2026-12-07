@@ -110,3 +110,17 @@
     module_or_feature: contracts/src/v5.0.0/PlonkVerifier.sol
     confidence: high
     evidence_url: https://github.com/succinctlabs/sp1-contracts/blob/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/src/v5.0.0/PlonkVerifier.sol
+- lib_id: pkg:github/get-smooth/crypto-lib
+  name: get-smooth/crypto-lib
+  pkg_ecosystem: solidity
+  repo_url: https://github.com/get-smooth/crypto-lib
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-p256
+    confidence: medium
+    evidence_url: https://github.com/get-smooth/crypto-lib
+    notes: 'Promoted from the long-tail review: Solidity P-256/WebAuthn and Ed25519 verification'
+  - algo_id: ed25519
+    confidence: medium
+    evidence_url: https://github.com/get-smooth/crypto-lib
+    notes: 'Promoted from the long-tail review: Solidity P-256/WebAuthn and Ed25519 verification'

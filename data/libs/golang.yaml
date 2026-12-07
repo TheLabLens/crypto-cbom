@@ -892,3 +892,144 @@
     evidence_url: https://pkg.go.dev/github.com/ingonyama-zk/icicle-gnark/v3/wrappers/golang/curves/bn254/msm
     module_or_feature: wrappers/golang/curves/bn254/msm.Msm
   is_multi_algo: 1
+- lib_id: pkg:golang/github.com/decred/dcrd/crypto/rand
+  name: github.com/decred/dcrd/crypto/rand
+  pkg_ecosystem: golang
+  repo_url: https://github.com/decred/dcrd
+  mappings:
+  - algo_id: csprng-sampling
+    confidence: medium
+    evidence_url: https://github.com/decred/dcrd
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1
+  name: github.com/dymensionxyz/kaspa-go-secp256k1
+  pkg_ecosystem: golang
+  repo_url: https://github.com/dymensionxyz/kaspa-go-secp256k1
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://github.com/dymensionxyz/kaspa-go-secp256k1
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: bip340
+    confidence: medium
+    evidence_url: https://github.com/dymensionxyz/kaspa-go-secp256k1
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:golang/github.com/ethereum/c-kzg-4844/bindings/go
+  name: github.com/ethereum/c-kzg-4844/bindings/go
+  pkg_ecosystem: golang
+  repo_url: https://github.com/ethereum/c-kzg-4844
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://github.com/ethereum/c-kzg-4844
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:golang/github.com/ingonyama-zk/iciclegnark
+  name: github.com/ingonyama-zk/iciclegnark
+  pkg_ecosystem: golang
+  repo_url: https://github.com/ingonyama-zk/iciclegnark
+  mappings:
+  - algo_id: ecc-msm
+    confidence: medium
+    evidence_url: https://github.com/ingonyama-zk/iciclegnark
+    notes: 'Promoted from the long-tail review: GPU MSM backend for gnark'
+- lib_id: pkg:golang/github.com/iotaledger/hive.go/crypto
+  name: github.com/iotaledger/hive.go/crypto
+  pkg_ecosystem: golang
+  repo_url: https://github.com/iotaledger/hive.go
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ed25519
+    confidence: medium
+    evidence_url: https://github.com/iotaledger/hive.go
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: blake2b
+    confidence: medium
+    evidence_url: https://github.com/iotaledger/hive.go
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:golang/github.com/kape1395/kyber/v3
+  name: github.com/kape1395/kyber/v3
+  pkg_ecosystem: golang
+  repo_url: https://github.com/kape1395/kyber
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bn254-pairing
+    confidence: medium
+    evidence_url: https://github.com/kape1395/kyber
+    notes: 'Promoted from the long-tail review: DEDIS Kyber suite (BN256 pairing, Ed25519 group), not ML-KEM'
+  - algo_id: edwards25519
+    confidence: medium
+    evidence_url: https://github.com/kape1395/kyber
+    notes: 'Promoted from the long-tail review: DEDIS Kyber suite (BN256 pairing, Ed25519 group), not ML-KEM'
+- lib_id: pkg:golang/github.com/lestrrat-go/dsig-secp256k1
+  name: github.com/lestrrat-go/dsig-secp256k1
+  pkg_ecosystem: golang
+  repo_url: https://github.com/lestrrat-go/dsig-secp256k1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://github.com/lestrrat-go/dsig-secp256k1
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:golang/github.com/onflow/flow-go/crypto
+  name: github.com/onflow/flow-go/crypto
+  pkg_ecosystem: golang
+  repo_url: https://github.com/onflow/flow-go
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-p256
+    confidence: medium
+    evidence_url: https://github.com/onflow/flow-go
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://github.com/onflow/flow-go
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: bls12-381-signature
+    confidence: medium
+    evidence_url: https://github.com/onflow/flow-go
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:golang/github.com/risc0/gnark
+  name: github.com/risc0/gnark
+  pkg_ecosystem: golang
+  repo_url: https://github.com/risc0/gnark
+  is_multi_algo: 1
+  mappings:
+  - algo_id: groth16
+    confidence: medium
+    evidence_url: https://github.com/risc0/gnark
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: plonk
+    confidence: medium
+    evidence_url: https://github.com/risc0/gnark
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: bn254-pairing
+    confidence: medium
+    evidence_url: https://github.com/risc0/gnark
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:golang/github.com/vocdoni/circom2gnark
+  name: github.com/vocdoni/circom2gnark
+  pkg_ecosystem: golang
+  repo_url: https://github.com/vocdoni/circom2gnark
+  mappings:
+  - algo_id: groth16
+    confidence: medium
+    evidence_url: https://github.com/vocdoni/circom2gnark
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:golang/github.com/vocdoni/gnark-crypto-primitives
+  name: github.com/vocdoni/gnark-crypto-primitives
+  pkg_ecosystem: golang
+  repo_url: https://github.com/vocdoni/gnark-crypto-primitives
+  is_multi_algo: 1
+  mappings:
+  - algo_id: poseidon
+    confidence: medium
+    evidence_url: https://github.com/vocdoni/gnark-crypto-primitives
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: baby-jubjub
+    confidence: medium
+    evidence_url: https://github.com/vocdoni/gnark-crypto-primitives
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: elgamal
+    confidence: medium
+    evidence_url: https://github.com/vocdoni/gnark-crypto-primitives
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'

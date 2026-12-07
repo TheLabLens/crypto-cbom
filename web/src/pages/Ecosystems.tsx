@@ -6,7 +6,7 @@ import { href } from '../router'
 import { useStore } from '../store'
 import { palette } from '../theme'
 
-const PROD = EV.claim | EV.dep | EV.path | EV.source | EV.onchain
+const PROD = EV.claim | EV.dep | EV.path | EV.source | EV.onchain | EV.search
 
 export function categoryStats(idx: Indexed, cat: string) {
   const projects = idx.summary.projects.filter((p) => p.category === cat)

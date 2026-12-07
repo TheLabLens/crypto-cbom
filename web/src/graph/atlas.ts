@@ -6,8 +6,8 @@ import { SHAPE } from './renderer'
 
 export interface Atlas { nodes: [number, string, string, number, string, string | null][]; links: number[] }
 // atlas.json link kinds: 0 library->primitive, 1 project->library, 2 non-production project->library,
-// 3 claim, 4 source, 5 on-chain, 6 path rule (project->primitive), 7 primitive->family.
-export const LINK_EV: EvidenceKey[] = ['dep', 'dep', 'depNonprod', 'claim', 'source', 'onchain', 'path', 'source']
+// 3 claim, 4 source, 5 on-chain, 6 path rule (project->primitive), 7 primitive->family, 8 remote search.
+export const LINK_EV: EvidenceKey[] = ['dep', 'dep', 'depNonprod', 'claim', 'source', 'onchain', 'path', 'source', 'search']
 export const NODE_TYPE = ['family', 'primitive', 'library', 'project'] as const
 export type AtlasType = (typeof NODE_TYPE)[number]
 type GNode = CanvasGraph['nodes'][number]
@@ -116,7 +116,7 @@ export function projectGraph(idx: Indexed, d: ProjectDetail, pal: Palette, label
     for (const a of c.algos) if (idx.algoById.has(a)) { used.add(a); link(ci, prim(a), ev, 0.35) }
   }
   for (const [a, m] of Object.entries(d.primitives)) {
-    if (used.has(a) || !idx.algoById.has(a) || !(m & (EV.claim | EV.source | EV.onchain | EV.path | EV.dep))) continue
+    if (used.has(a) || !idx.algoById.has(a) || !(m & (EV.claim | EV.source | EV.onchain | EV.path | EV.dep | EV.search))) continue
     used.add(a)
     link(root, prim(a), m & EV.claim ? 'claim' : 'source', 0.5)
   }

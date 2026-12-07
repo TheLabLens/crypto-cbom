@@ -13,7 +13,7 @@ from validate import ROOT, SCHEMA, compile_catalogue
 
 TABLES = ("projects", "repositories", "algorithms", "crypto_libs", "lib_algorithm_map",
           "repo_lib_deps", "project_algo_claims", "scan_snapshots", "scan_candidates",
-          "project_catalog", "repo_relations", "dep_chain_edges", "bench_labels", "code_findings", "onchain_targets", "onchain_findings")
+          "project_catalog", "repo_relations", "dep_chain_edges", "bench_labels", "code_findings", "onchain_targets", "onchain_findings", "reach_findings")
 
 
 def load_project_catalog(source):
@@ -44,7 +44,7 @@ def main():
                 cursor = source.execute(f"SELECT * FROM {table}")
                 fields = [field[0] for field in cursor.description]
                 columns = ", ".join(fields)
-                if table in {"repo_lib_deps","scan_candidates","dep_chain_edges","code_findings"}:
+                if table in {"repo_lib_deps","scan_candidates","dep_chain_edges","code_findings","reach_findings"}:
                     # Bulk-load the already-validated SQLite rows with explicit types.
                     bulk = Path(directory) / f"{table}.jsonl"
                     with bulk.open("w", encoding="utf-8") as out:

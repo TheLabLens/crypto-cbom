@@ -8,7 +8,7 @@ import { href } from '../router'
 import { useStore } from '../store'
 
 const HeroAtlas = lazy(() => import('./HeroAtlas'))
-const PRODUCTION = EV.claim | EV.dep | EV.path | EV.source | EV.onchain
+const PRODUCTION = EV.claim | EV.dep | EV.path | EV.source | EV.onchain | EV.search
 
 export function Home() {
   const idx = useAsync(loadIndexed, [])

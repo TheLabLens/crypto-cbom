@@ -8,7 +8,7 @@ Layout under the output directory (default web/public/data):
 
 Evidence masks are bit sets per (project, primitive):
   1 official claim, 2 production dependency, 4 non-production dependency only,
-  8 T0 path rule, 16 confirmed source match (T3), 32 on-chain finding.
+  8 T0 path rule, 16 confirmed source match (T3), 32 on-chain finding, 64 remote search match (T1).
 """
 import json
 import re
@@ -22,7 +22,7 @@ from urllib.parse import quote
 
 from cbom.paths import DIST, REPORTS, ROOT, SQLITE_DB
 
-CLAIM, DEP, DEP_NONPROD, PATH, SOURCE, ONCHAIN = 1, 2, 4, 8, 16, 32
+CLAIM, DEP, DEP_NONPROD, PATH, SOURCE, ONCHAIN, SEARCH = 1, 2, 4, 8, 16, 32, 64
 LENS_DIR = ROOT / "queries" / "lenses"
 MAX_EXAMPLES = 3
 
@@ -67,6 +67,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
     if not db_path.exists():
         raise ValueError(f"{db_path} not found; run `make build-db` first")
     shutil.rmtree(out / "project", ignore_errors=True)
+    shutil.rmtree(out / "cyclonedx", ignore_errors=True)
     with closing(sqlite3.connect(db_path)) as db:
         algos = _rows(db, "SELECT * FROM algorithms ORDER BY family, algo_id")
         projects = _rows(db, "SELECT * FROM projects ORDER BY project_id")
@@ -89,6 +90,8 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                 masks[p][a] |= PATH
             elif tier == "T3":
                 masks[p][a] |= SOURCE
+            elif tier == "T1":
+                masks[p][a] |= SEARCH
         for p, a in db.execute("SELECT DISTINCT project_id, algo_id FROM onchain_findings"):
             masks[p][a] |= ONCHAIN
         for p in masks:
@@ -97,7 +100,10 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                     masks[p][a] &= ~DEP_NONPROD
 
         code_scanned = {p for (p,) in db.execute(
-            "SELECT DISTINCT r.project_id FROM code_findings f JOIN repositories r USING (repo_id)")}
+            "SELECT DISTINCT r.project_id FROM code_findings f JOIN repositories r USING (repo_id) WHERE f.tier != 'T1'")}
+        reach = defaultdict(lambda: [0, 0])  # project -> [reachable, unreachable]
+        for p, ok in db.execute("""SELECT r.project_id, x.reachable FROM reach_findings x JOIN repositories r USING (repo_id)"""):
+            reach[p][0 if ok else 1] += 1
         onchain_targets = defaultdict(list)
         for t in _rows(db, "SELECT * FROM onchain_targets ORDER BY target_id"):
             onchain_targets[t["project_id"]].append(t)
@@ -137,7 +143,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                     versions=sorted(u["versions"])[:6]))
             code = defaultdict(lambda: dict(files=0, examples=[], repos=set(), tiers=set()))
             for f in _rows(db, """SELECT f.* FROM code_findings f JOIN repositories r USING (repo_id)
-                                   WHERE r.project_id = ? AND f.scope = 'production' AND f.tier IN ('T0','T3')
+                                   WHERE r.project_id = ? AND f.scope = 'production' AND f.tier IN ('T0','T1','T3')
                                    ORDER BY f.confidence, f.path""", pid):
                 c = code[(f["rule_id"], f["algo_id"])]
                 c["files"] += 1
@@ -172,6 +178,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                             commit=r["commit_sha"], status=r["scan_status"]) for r in prepos],
                 onchain=[{k: t[k] for k in ("target_id", "chain", "address", "role", "source_url")} for t in onchain_targets[pid]],
                 code_scanned=pid in code_scanned,
+                reach=reach.get(pid, [0, 0]),
                 primitives={a: m for a, m in sorted(masks[pid].items())},
                 components=components,
                 claims=claims,
@@ -213,6 +220,8 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                    f.method, f.rule_id, f.algo_id, f.address AS code_address, f.address_role, f.block, f.detail
             FROM onchain_targets t LEFT JOIN onchain_findings f USING (target_id)
             ORDER BY t.project_id, t.target_id, f.method, f.rule_id"""))
+        from cbom import cyclonedx
+        cyclonedx.export(out / "cyclonedx", db_path=db_path)
         bench = REPORTS / "bench" / "reviewed.json"
         _write(out / "methodology.json", dict(
             bench=json.loads(bench.read_text()) if bench.exists() else None,
@@ -224,7 +233,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
 
 
 # Link kinds in atlas.json
-L_MAP, L_DEP, L_DEP_NONPROD, L_CLAIM, L_SOURCE, L_ONCHAIN, L_PATH, L_FAMILY = range(8)
+L_MAP, L_DEP, L_DEP_NONPROD, L_CLAIM, L_SOURCE, L_ONCHAIN, L_PATH, L_FAMILY, L_SEARCH = range(9)
 
 
 def _atlas(algos, projects, libs, lib_algos, lib_use, masks):
@@ -277,7 +286,7 @@ def _atlas(algos, projects, libs, lib_algos, lib_use, masks):
             if ("l", lib) in index:
                 links += [i, index[("l", lib)], L_DEP if u["scopes"].get("production") else L_DEP_NONPROD]
         for a, mask in sorted(masks[pid].items()):
-            for bit, kind in ((ONCHAIN, L_ONCHAIN), (SOURCE, L_SOURCE), (PATH, L_PATH), (CLAIM, L_CLAIM)):
+            for bit, kind in ((ONCHAIN, L_ONCHAIN), (SOURCE, L_SOURCE), (SEARCH, L_SEARCH), (PATH, L_PATH), (CLAIM, L_CLAIM)):
                 if mask & bit and ("a", a) in index:
                     links += [i, index[("a", a)], kind]
                     break

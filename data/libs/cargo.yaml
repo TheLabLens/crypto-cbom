@@ -3412,3 +3412,549 @@
     notes: Applies to the implementation in 0.3.0.
   repo_url: https://github.com/RustCrypto/block-ciphers/tree/master/aes
   is_multi_algo: 1
+- lib_id: pkg:cargo/agave-bls12-381
+  name: agave-bls12-381
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/anza-xyz/agave
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bls12-381-pairing
+    confidence: medium
+    evidence_url: https://crates.io/crates/agave-bls12-381
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: bls12-381-signature
+    confidence: medium
+    evidence_url: https://crates.io/crates/agave-bls12-381
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/bip322
+  name: bip322
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/rust-bitcoin/bip322
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://crates.io/crates/bip322
+    notes: 'Promoted from the long-tail review: BIP-322 message signing with ECDSA and Schnorr; not BIP-32'
+  - algo_id: bip340
+    confidence: medium
+    evidence_url: https://crates.io/crates/bip322
+    notes: 'Promoted from the long-tail review: BIP-322 message signing with ECDSA and Schnorr; not BIP-32'
+- lib_id: pkg:cargo/bip324
+  name: bip324
+  pkg_ecosystem: cargo
+  repo_url: https://git.rust-bitcoin.org/rust-bitcoin/bip324
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdh-secp256k1
+    confidence: medium
+    evidence_url: https://crates.io/crates/bip324
+    notes: 'Promoted from the long-tail review: BIP-324 transport: ElligatorSwift ECDH, ChaCha20-Poly1305, HKDF'
+  - algo_id: chacha20-poly1305
+    confidence: medium
+    evidence_url: https://crates.io/crates/bip324
+    notes: 'Promoted from the long-tail review: BIP-324 transport: ElligatorSwift ECDH, ChaCha20-Poly1305, HKDF'
+  - algo_id: hkdf
+    confidence: medium
+    evidence_url: https://crates.io/crates/bip324
+    notes: 'Promoted from the long-tail review: BIP-324 transport: ElligatorSwift ECDH, ChaCha20-Poly1305, HKDF'
+- lib_id: pkg:cargo/forest_crypto
+  name: forest_crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/ChainSafe/forest
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: medium
+    evidence_url: https://crates.io/crates/forest_crypto
+    notes: 'Promoted from the long-tail review: Filecoin BLS and secp256k1 signature types'
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://crates.io/crates/forest_crypto
+    notes: 'Promoted from the long-tail review: Filecoin BLS and secp256k1 signature types'
+- lib_id: pkg:cargo/ic-certificate-verification
+  name: ic-certificate-verification
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/dfinity/response-verification
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: medium
+    evidence_url: https://crates.io/crates/ic-certificate-verification
+    notes: 'Promoted from the long-tail review: IC certificates carry BLS12-381 signatures'
+- lib_id: pkg:cargo/ic-secp256k1
+  name: ic-secp256k1
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/dfinity/ic
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://crates.io/crates/ic-secp256k1
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: bip340
+    confidence: medium
+    evidence_url: https://crates.io/crates/ic-secp256k1
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/kes-summed-ed25519
+  name: kes-summed-ed25519
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/input-output-hk/kes
+  mappings:
+  - algo_id: ed25519
+    confidence: medium
+    evidence_url: https://crates.io/crates/kes-summed-ed25519
+    notes: 'Promoted from the long-tail review: Key-evolving signatures built from Ed25519'
+- lib_id: pkg:cargo/midnight-curves
+  name: midnight-curves
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/midnightntwrk/midnight-zk/
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bls12-381-pairing
+    confidence: medium
+    evidence_url: https://crates.io/crates/midnight-curves
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: jubjub
+    confidence: medium
+    evidence_url: https://crates.io/crates/midnight-curves
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/milhouse
+  name: milhouse
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/sigp/milhouse
+  mappings:
+  - algo_id: merkle-tree
+    confidence: medium
+    evidence_url: https://crates.io/crates/milhouse
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/miracl_core_bls12381
+  name: miracl_core_bls12381
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/dfinity/miracl_core_bls12381
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bls12-381-pairing
+    confidence: medium
+    evidence_url: https://crates.io/crates/miracl_core_bls12381
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: bls12-381-signature
+    confidence: medium
+    evidence_url: https://crates.io/crates/miracl_core_bls12381
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/nacl
+  name: nacl
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/3nsoft/rust-nacl
+  is_multi_algo: 1
+  mappings:
+  - algo_id: xsalsa20-poly1305
+    confidence: medium
+    evidence_url: https://crates.io/crates/nacl
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: scrypt
+    confidence: medium
+    evidence_url: https://crates.io/crates/nacl
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/risc0-circuit-keccak-sys
+  name: risc0-circuit-keccak-sys
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/risc0/risc0/
+  mappings:
+  - algo_id: keccak-256
+    confidence: medium
+    evidence_url: https://crates.io/crates/risc0-circuit-keccak-sys
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/risc0-crypto-evm
+  name: risc0-crypto-evm
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/boundless-xyz/risc0-crypto
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bn254-pairing
+    confidence: medium
+    evidence_url: https://crates.io/crates/risc0-crypto-evm
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: ecdsa-p256
+    confidence: medium
+    evidence_url: https://crates.io/crates/risc0-crypto-evm
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://crates.io/crates/risc0-crypto-evm
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/risc0-groth16-sys
+  name: risc0-groth16-sys
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/risc0/risc0/
+  mappings:
+  - algo_id: groth16
+    confidence: medium
+    evidence_url: https://crates.io/crates/risc0-groth16-sys
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/sapling-crypto_ce
+  name: sapling-crypto_ce
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/matter-labs/sapling-crypto
+  is_multi_algo: 1
+  mappings:
+  - algo_id: jubjub
+    confidence: medium
+    evidence_url: https://crates.io/crates/sapling-crypto_ce
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: redjubjub
+    confidence: medium
+    evidence_url: https://crates.io/crates/sapling-crypto_ce
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: pedersen-hash
+    confidence: medium
+    evidence_url: https://crates.io/crates/sapling-crypto_ce
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/sha2ni
+  name: sha2ni
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/filecoin-project/rust-sha2ni
+  is_multi_algo: 1
+  mappings:
+  - algo_id: sha-256
+    confidence: medium
+    evidence_url: https://crates.io/crates/sha2ni
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: sha-512
+    confidence: medium
+    evidence_url: https://crates.io/crates/sha2ni
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/sha3-circuit
+  name: sha3-circuit
+  pkg_ecosystem: cargo
+  is_multi_algo: 1
+  mappings:
+  - algo_id: keccak-256
+    confidence: medium
+    evidence_url: https://crates.io/crates/sha3-circuit
+    notes: 'Promoted from the long-tail review: halo2 circuits for Keccak and SHA-3'
+  - algo_id: sha3-256
+    confidence: medium
+    evidence_url: https://crates.io/crates/sha3-circuit
+    notes: 'Promoted from the long-tail review: halo2 circuits for Keccak and SHA-3'
+- lib_id: pkg:cargo/sodiumbox
+  name: sodiumbox
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/Dstack-TEE/dstack
+  is_multi_algo: 1
+  mappings:
+  - algo_id: xsalsa20-poly1305
+    confidence: medium
+    evidence_url: https://crates.io/crates/sodiumbox
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: x25519
+    confidence: medium
+    evidence_url: https://crates.io/crates/sodiumbox
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/solana-nostd-keccak
+  name: solana-nostd-keccak
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/blueshift-gg/solana-nostd-keccak
+  mappings:
+  - algo_id: keccak-256
+    confidence: medium
+    evidence_url: https://crates.io/crates/solana-nostd-keccak
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/sp-consensus-vrf
+  name: sp-consensus-vrf
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/paritytech/substrate/
+  mappings:
+  - algo_id: sr25519
+    confidence: medium
+    evidence_url: https://crates.io/crates/sp-consensus-vrf
+    notes: 'Promoted from the long-tail review: Substrate VRF over schnorrkel/sr25519, not ECVRF'
+- lib_id: pkg:cargo/zakura-pairing
+  name: zakura-pairing
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zakura-core/common
+  mappings:
+  - algo_id: bls12-381-pairing
+    confidence: medium
+    evidence_url: https://crates.io/crates/zakura-pairing
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/zakura-sapling-crypto
+  name: zakura-sapling-crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zakura-core/common
+  is_multi_algo: 1
+  mappings:
+  - algo_id: jubjub
+    confidence: medium
+    evidence_url: https://crates.io/crates/zakura-sapling-crypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: redjubjub
+    confidence: medium
+    evidence_url: https://crates.io/crates/zakura-sapling-crypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: pedersen-hash
+    confidence: medium
+    evidence_url: https://crates.io/crates/zakura-sapling-crypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/zakura-tor-hscrypto
+  name: zakura-tor-hscrypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zakura-core/arti
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ed25519
+    confidence: medium
+    evidence_url: https://crates.io/crates/zakura-tor-hscrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: x25519
+    confidence: medium
+    evidence_url: https://crates.io/crates/zakura-tor-hscrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/zakura-tor-llcrypto
+  name: zakura-tor-llcrypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/zakura-core/arti
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ed25519
+    confidence: medium
+    evidence_url: https://crates.io/crates/zakura-tor-llcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: x25519
+    confidence: medium
+    evidence_url: https://crates.io/crates/zakura-tor-llcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: aes
+    confidence: medium
+    evidence_url: https://crates.io/crates/zakura-tor-llcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: sha-256
+    confidence: medium
+    evidence_url: https://crates.io/crates/zakura-tor-llcrypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:cargo/zksync_kzg
+  name: zksync_kzg
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/matter-labs/zksync-protocol/
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://crates.io/crates/zksync_kzg
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/arkworks-rs/crypto-primitives
+  name: arkworks-rs/crypto-primitives
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/arkworks-rs/crypto-primitives
+  is_multi_algo: 1
+  mappings:
+  - algo_id: merkle-tree
+    confidence: medium
+    evidence_url: https://github.com/arkworks-rs/crypto-primitives
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: pedersen-hash
+    confidence: medium
+    evidence_url: https://github.com/arkworks-rs/crypto-primitives
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: poseidon
+    confidence: medium
+    evidence_url: https://github.com/arkworks-rs/crypto-primitives
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/arkworks-rs/groth16
+  name: arkworks-rs/groth16
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/arkworks-rs/groth16
+  mappings:
+  - algo_id: groth16
+    confidence: medium
+    evidence_url: https://github.com/arkworks-rs/groth16
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/blake3-team/blake3
+  name: blake3-team/blake3
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/blake3-team/blake3
+  mappings:
+  - algo_id: blake3
+    confidence: medium
+    evidence_url: https://github.com/blake3-team/blake3
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/layr-labs/rust-kzg-bn254
+  name: layr-labs/rust-kzg-bn254
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/layr-labs/rust-kzg-bn254
+  is_multi_algo: 1
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://github.com/layr-labs/rust-kzg-bn254
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: bn254-pairing
+    confidence: medium
+    evidence_url: https://github.com/layr-labs/rust-kzg-bn254
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/matter-labs/franklin-crypto
+  name: matter-labs/franklin-crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/matter-labs/franklin-crypto
+  is_multi_algo: 1
+  mappings:
+  - algo_id: poseidon
+    confidence: medium
+    evidence_url: https://github.com/matter-labs/franklin-crypto
+    notes: 'Promoted from the long-tail review: Circuit gadgets for these hashes'
+  - algo_id: blake2s
+    confidence: medium
+    evidence_url: https://github.com/matter-labs/franklin-crypto
+    notes: 'Promoted from the long-tail review: Circuit gadgets for these hashes'
+  - algo_id: sha-256
+    confidence: medium
+    evidence_url: https://github.com/matter-labs/franklin-crypto
+    notes: 'Promoted from the long-tail review: Circuit gadgets for these hashes'
+  - algo_id: keccak-256
+    confidence: medium
+    evidence_url: https://github.com/matter-labs/franklin-crypto
+    notes: 'Promoted from the long-tail review: Circuit gadgets for these hashes'
+- lib_id: pkg:github/piratenetwork/sapling-crypto
+  name: piratenetwork/sapling-crypto
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/piratenetwork/sapling-crypto
+  is_multi_algo: 1
+  mappings:
+  - algo_id: jubjub
+    confidence: medium
+    evidence_url: https://github.com/piratenetwork/sapling-crypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: redjubjub
+    confidence: medium
+    evidence_url: https://github.com/piratenetwork/sapling-crypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: pedersen-hash
+    confidence: medium
+    evidence_url: https://github.com/piratenetwork/sapling-crypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/powdr-labs/elliptic-curves-k256
+  name: powdr-labs/elliptic-curves-k256
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/powdr-labs/elliptic-curves-k256
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://github.com/powdr-labs/elliptic-curves-k256
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/risc0/c-kzg-4844
+  name: risc0/c-kzg-4844
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/risc0/c-kzg-4844
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://github.com/risc0/c-kzg-4844
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/risc0/rustcrypto-elliptic-curves
+  name: risc0/rustcrypto-elliptic-curves
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/risc0/rustcrypto-elliptic-curves
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-p256
+    confidence: medium
+    evidence_url: https://github.com/risc0/rustcrypto-elliptic-curves
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://github.com/risc0/rustcrypto-elliptic-curves
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: ecdsa-p384
+    confidence: medium
+    evidence_url: https://github.com/risc0/rustcrypto-elliptic-curves
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/scroll-tech/elliptic-curves
+  name: scroll-tech/elliptic-curves
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/scroll-tech/elliptic-curves
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-p256
+    confidence: medium
+    evidence_url: https://github.com/scroll-tech/elliptic-curves
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://github.com/scroll-tech/elliptic-curves
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/solana-program/groth16-verifier-program
+  name: solana-program/groth16-verifier-program
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/solana-program/groth16-verifier-program
+  is_multi_algo: 1
+  mappings:
+  - algo_id: groth16
+    confidence: medium
+    evidence_url: https://github.com/solana-program/groth16-verifier-program
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: bn254-pairing
+    confidence: medium
+    evidence_url: https://github.com/solana-program/groth16-verifier-program
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/sp1-patches/bls12_381
+  name: sp1-patches/bls12_381
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/sp1-patches/bls12_381
+  mappings:
+  - algo_id: bls12-381-pairing
+    confidence: medium
+    evidence_url: https://github.com/sp1-patches/bls12_381
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/sp1-patches/elliptic-curves
+  name: sp1-patches/elliptic-curves
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/sp1-patches/elliptic-curves
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-p256
+    confidence: medium
+    evidence_url: https://github.com/sp1-patches/elliptic-curves
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://github.com/sp1-patches/elliptic-curves
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/sp1-patches/rustcrypto-hashes
+  name: sp1-patches/rustcrypto-hashes
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/sp1-patches/rustcrypto-hashes
+  is_multi_algo: 1
+  mappings:
+  - algo_id: sha-256
+    confidence: medium
+    evidence_url: https://github.com/sp1-patches/rustcrypto-hashes
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: sha3-256
+    confidence: medium
+    evidence_url: https://github.com/sp1-patches/rustcrypto-hashes
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: keccak-256
+    confidence: medium
+    evidence_url: https://github.com/sp1-patches/rustcrypto-hashes
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/taikoxyz/kzg-rs
+  name: taikoxyz/kzg-rs
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/taikoxyz/kzg-rs
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://github.com/taikoxyz/kzg-rs
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:github/valida-xyz/plonky3
+  name: valida-xyz/plonky3
+  pkg_ecosystem: cargo
+  repo_url: https://github.com/valida-xyz/plonky3
+  is_multi_algo: 1
+  mappings:
+  - algo_id: fri
+    confidence: medium
+    evidence_url: https://github.com/valida-xyz/plonky3
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: stark
+    confidence: medium
+    evidence_url: https://github.com/valida-xyz/plonky3
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'

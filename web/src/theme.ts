@@ -24,6 +24,7 @@ export function palette(theme: ThemeName) {
     ev: {
       claim: dark ? '#e9b949' : '#b07f00', dep: dark ? '#5f9cff' : '#2563d4', depNonprod: dark ? '#56627a' : '#9aa3b3',
       path: dark ? '#a3aec2' : '#66738a', source: dark ? '#2fe0c4' : '#04897a', onchain: dark ? '#a6ee5c' : '#4f8f12',
+      search: dark ? '#c792ff' : '#7b3fd1',
     },
     q: {
       vulnerable_shor: dark ? '#ff8f45' : '#d4580d', vulnerable_grover: dark ? '#e9d25a' : '#a68a00',

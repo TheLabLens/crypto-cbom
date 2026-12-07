@@ -112,7 +112,7 @@ def compile_catalogue(db, data_dir=DATA):
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript((SCHEMA / "schema.sql").read_text())
     checks = {}
-    for kind in ("algorithms", "libs", "project", "scan", "bench", "kb_paths", "code_finding", "onchain_finding"):
+    for kind in ("algorithms", "libs", "project", "scan", "bench", "kb_paths", "code_finding", "onchain_finding", "reach_finding"):
         schema = json.loads((SCHEMA / f"{kind}.schema.json").read_text())
         Draft202012Validator.check_schema(schema)
         checks[kind] = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -198,7 +198,7 @@ def compile_catalogue(db, data_dir=DATA):
     load_repo_relations(db, data_dir / "scans")
     for path in sorted((data_dir / "scans").glob("*.jsonl")):
         if path.name in {"repo_relations.jsonl", "repository_evidence.jsonl", "dep_chain_edges.jsonl",
-                         "code_findings.jsonl", "onchain_findings.jsonl"}:
+                         "code_findings.jsonl", "onchain_findings.jsonl", "reach_findings.jsonl"}:
             continue
         with path.open(encoding="utf-8") as lines:
             for number, line in enumerate(lines, 1):
@@ -249,6 +249,15 @@ def compile_catalogue(db, data_dir=DATA):
                 reference("repositories", "repo_id", "repo_id", row)
                 reference("algorithms", "algo_id", "algo_id", row)
                 insert(db, "code_findings", row, path, marks, parts)
+    path = data_dir / "scans" / "reach_findings.jsonl"
+    if path.exists():
+        with path.open(encoding="utf-8") as lines:
+            for number, line in enumerate(lines, 1):
+                parts, marks = (), {(): number}
+                row = json.loads(line)
+                check(checks["reach_finding"], row, marks, path)
+                reference("code_findings", "finding_id", "code_finding_id", row)
+                insert(db, "reach_findings", row, path, marks, parts)
     scope = data_dir / "scans/scope.json"
     scanned_paths = {}
     if scope.exists():

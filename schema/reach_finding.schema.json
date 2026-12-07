@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One L4 reachability result (data/scans/reach_findings.jsonl)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "finding_id",
+    "code_finding_id",
+    "repo_id",
+    "commit_sha",
+    "method",
+    "unit",
+    "reachable",
+    "entry_kind",
+    "scanner_version"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "code_finding_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "repo_id": {
+      "type": "string"
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "method": {
+      "enum": [
+        "cargo-crate-graph",
+        "go-import-graph"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reachable": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "entry_kind": {
+      "enum": [
+        "binary",
+        "library"
+      ]
+    },
+    "entry_unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scanner_version": {
+      "type": "string"
+    }
+  }
+}

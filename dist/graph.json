@@ -10754,6 +10754,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:cargo/agave-bls12-381",
+      "name": "agave-bls12-381",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/anza-xyz/agave",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/agave-bls12-381",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:cargo/alloy-primitives",
       "name": "alloy-primitives",
       "pkg_ecosystem": "cargo",
@@ -11011,6 +11021,26 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:cargo/bip32",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/bip322",
+      "name": "bip322",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/rust-bitcoin/bip322",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/bip322",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/bip324",
+      "name": "bip324",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://git.rust-bitcoin.org/rust-bitcoin/bip324",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/bip324",
       "type": "library"
     },
     {
@@ -11764,6 +11794,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:cargo/forest_crypto",
+      "name": "forest_crypto",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/ChainSafe/forest",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/forest_crypto",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:cargo/franklin-crypto",
       "name": "franklin-crypto",
       "pkg_ecosystem": "cargo",
@@ -12014,6 +12054,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:cargo/ic-certificate-verification",
+      "name": "ic-certificate-verification",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/dfinity/response-verification",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:cargo/ic-certificate-verification",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:cargo/ic-certification",
       "name": "ic-certification",
       "pkg_ecosystem": "cargo",
@@ -12051,6 +12101,16 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:cargo/ic-representation-independent-hash",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/ic-secp256k1",
+      "name": "ic-secp256k1",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/dfinity/ic",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/ic-secp256k1",
       "type": "library"
     },
     {
@@ -12181,6 +12241,16 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:cargo/keccak-hasher",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/kes-summed-ed25519",
+      "name": "kes-summed-ed25519",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/input-output-hk/kes",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:cargo/kes-summed-ed25519",
       "type": "library"
     },
     {
@@ -12364,6 +12434,26 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:cargo/midnight-curves",
+      "name": "midnight-curves",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/midnightntwrk/midnight-zk/",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/midnight-curves",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/milhouse",
+      "name": "milhouse",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/sigp/milhouse",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:cargo/milhouse",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:cargo/minisign-verify",
       "name": "minisign-verify",
       "pkg_ecosystem": "cargo",
@@ -12371,6 +12461,16 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:cargo/minisign-verify",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/miracl_core_bls12381",
+      "name": "miracl_core_bls12381",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/dfinity/miracl_core_bls12381",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/miracl_core_bls12381",
       "type": "library"
     },
     {
@@ -12401,6 +12501,16 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:cargo/multihash-codetable",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/nacl",
+      "name": "nacl",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/3nsoft/rust-nacl",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/nacl",
       "type": "library"
     },
     {
@@ -12924,6 +13034,26 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:cargo/risc0-circuit-keccak-sys",
+      "name": "risc0-circuit-keccak-sys",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/risc0/risc0/",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:cargo/risc0-circuit-keccak-sys",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/risc0-crypto-evm",
+      "name": "risc0-crypto-evm",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/boundless-xyz/risc0-crypto",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/risc0-crypto-evm",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:cargo/risc0-groth16",
       "name": "risc0-groth16",
       "pkg_ecosystem": "cargo",
@@ -12931,6 +13061,16 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:cargo/risc0-groth16",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/risc0-groth16-sys",
+      "name": "risc0-groth16-sys",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/risc0/risc0/",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:cargo/risc0-groth16-sys",
       "type": "library"
     },
     {
@@ -13041,6 +13181,16 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:cargo/sapling-crypto",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/sapling-crypto_ce",
+      "name": "sapling-crypto_ce",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/matter-labs/sapling-crypto",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/sapling-crypto_ce",
       "type": "library"
     },
     {
@@ -13214,6 +13364,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:cargo/sha2ni",
+      "name": "sha2ni",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/filecoin-project/rust-sha2ni",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/sha2ni",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:cargo/sha3",
       "name": "sha3",
       "pkg_ecosystem": "cargo",
@@ -13231,6 +13391,16 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:cargo/sha3-asm",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/sha3-circuit",
+      "name": "sha3-circuit",
+      "pkg_ecosystem": "cargo",
+      "repo_url": null,
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/sha3-circuit",
       "type": "library"
     },
     {
@@ -13444,6 +13614,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:cargo/sodiumbox",
+      "name": "sodiumbox",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/Dstack-TEE/dstack",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/sodiumbox",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:cargo/solana-blake3-hasher",
       "name": "solana-blake3-hasher",
       "pkg_ecosystem": "cargo",
@@ -13531,6 +13711,16 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:cargo/solana-lattice-hash",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/solana-nostd-keccak",
+      "name": "solana-nostd-keccak",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/blueshift-gg/solana-nostd-keccak",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:cargo/solana-nostd-keccak",
       "type": "library"
     },
     {
@@ -13651,6 +13841,16 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:cargo/sp-application-crypto",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/sp-consensus-vrf",
+      "name": "sp-consensus-vrf",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/paritytech/substrate/",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:cargo/sp-consensus-vrf",
       "type": "library"
     },
     {
@@ -14054,6 +14254,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:cargo/zakura-pairing",
+      "name": "zakura-pairing",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/zakura-core/common",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:cargo/zakura-pairing",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:cargo/zakura-pasta-curves",
       "name": "zakura-pasta-curves",
       "pkg_ecosystem": "cargo",
@@ -14071,6 +14281,36 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:cargo/zakura-redjubjub",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/zakura-sapling-crypto",
+      "name": "zakura-sapling-crypto",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/zakura-core/common",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/zakura-sapling-crypto",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/zakura-tor-hscrypto",
+      "name": "zakura-tor-hscrypto",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/zakura-core/arti",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/zakura-tor-hscrypto",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:cargo/zakura-tor-llcrypto",
+      "name": "zakura-tor-llcrypto",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/zakura-core/arti",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:cargo/zakura-tor-llcrypto",
       "type": "library"
     },
     {
@@ -14134,6 +14374,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:cargo/zksync_kzg",
+      "name": "zksync_kzg",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/matter-labs/zksync-protocol/",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:cargo/zksync_kzg",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:cargo/zksync_pairing",
       "name": "zksync_pairing",
       "pkg_ecosystem": "cargo",
@@ -14141,6 +14391,26 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:cargo/zksync_pairing",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/arkworks-rs/crypto-primitives",
+      "name": "arkworks-rs/crypto-primitives",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/arkworks-rs/crypto-primitives",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/arkworks-rs/crypto-primitives",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/arkworks-rs/groth16",
+      "name": "arkworks-rs/groth16",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/arkworks-rs/groth16",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:github/arkworks-rs/groth16",
       "type": "library"
     },
     {
@@ -14174,6 +14444,26 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:github/blake3-team/blake3",
+      "name": "blake3-team/blake3",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/blake3-team/blake3",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:github/blake3-team/blake3",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/cheatfate/nimcrypto",
+      "name": "cheatfate/nimcrypto",
+      "pkg_ecosystem": "cpp",
+      "repo_url": "https://github.com/cheatfate/nimcrypto",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/cheatfate/nimcrypto",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:github/dmfxyz/murky",
       "name": "dmfxyz/murky",
       "pkg_ecosystem": "solidity",
@@ -14204,6 +14494,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:github/get-smooth/crypto-lib",
+      "name": "get-smooth/crypto-lib",
+      "pkg_ecosystem": "solidity",
+      "repo_url": "https://github.com/get-smooth/crypto-lib",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/get-smooth/crypto-lib",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:github/jedisct1/libsodium",
       "name": "jedisct1/libsodium",
       "pkg_ecosystem": "cpp",
@@ -14221,6 +14521,26 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:github/layr-labs/eigenlayer-middleware",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/layr-labs/rust-kzg-bn254",
+      "name": "layr-labs/rust-kzg-bn254",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/layr-labs/rust-kzg-bn254",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/layr-labs/rust-kzg-bn254",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/matter-labs/franklin-crypto",
+      "name": "matter-labs/franklin-crypto",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/matter-labs/franklin-crypto",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/matter-labs/franklin-crypto",
       "type": "library"
     },
     {
@@ -14284,6 +14604,26 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:github/piratenetwork/sapling-crypto",
+      "name": "piratenetwork/sapling-crypto",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/piratenetwork/sapling-crypto",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/piratenetwork/sapling-crypto",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/powdr-labs/elliptic-curves-k256",
+      "name": "powdr-labs/elliptic-curves-k256",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/powdr-labs/elliptic-curves-k256",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:github/powdr-labs/elliptic-curves-k256",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:github/rdubois-crypto/freshcryptolib",
       "name": "rdubois-crypto/freshcryptolib",
       "pkg_ecosystem": "solidity",
@@ -14294,6 +14634,26 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:github/risc0/c-kzg-4844",
+      "name": "risc0/c-kzg-4844",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/risc0/c-kzg-4844",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:github/risc0/c-kzg-4844",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/risc0/rustcrypto-elliptic-curves",
+      "name": "risc0/rustcrypto-elliptic-curves",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/risc0/rustcrypto-elliptic-curves",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/risc0/rustcrypto-elliptic-curves",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:github/risc0/rustcrypto-hashes",
       "name": "risc0/rustcrypto-hashes",
       "pkg_ecosystem": "cargo",
@@ -14301,6 +14661,96 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:github/risc0/rustcrypto-hashes",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/scroll-tech/elliptic-curves",
+      "name": "scroll-tech/elliptic-curves",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/scroll-tech/elliptic-curves",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/scroll-tech/elliptic-curves",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/solana-program/groth16-verifier-program",
+      "name": "solana-program/groth16-verifier-program",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/solana-program/groth16-verifier-program",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/solana-program/groth16-verifier-program",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/sp1-patches/bls12_381",
+      "name": "sp1-patches/bls12_381",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/sp1-patches/bls12_381",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:github/sp1-patches/bls12_381",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/sp1-patches/elliptic-curves",
+      "name": "sp1-patches/elliptic-curves",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/sp1-patches/elliptic-curves",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/sp1-patches/elliptic-curves",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/sp1-patches/rustcrypto-hashes",
+      "name": "sp1-patches/rustcrypto-hashes",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/sp1-patches/rustcrypto-hashes",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/sp1-patches/rustcrypto-hashes",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/status-im/nim-blscurve",
+      "name": "status-im/nim-blscurve",
+      "pkg_ecosystem": "cpp",
+      "repo_url": "https://github.com/status-im/nim-blscurve",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/status-im/nim-blscurve",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/status-im/nim-bncurve",
+      "name": "status-im/nim-bncurve",
+      "pkg_ecosystem": "cpp",
+      "repo_url": "https://github.com/status-im/nim-bncurve",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:github/status-im/nim-bncurve",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/status-im/nim-kzg4844",
+      "name": "status-im/nim-kzg4844",
+      "pkg_ecosystem": "cpp",
+      "repo_url": "https://github.com/status-im/nim-kzg4844",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:github/status-im/nim-kzg4844",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/status-im/nim-secp256k1",
+      "name": "status-im/nim-secp256k1",
+      "pkg_ecosystem": "cpp",
+      "repo_url": "https://github.com/status-im/nim-secp256k1",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:github/status-im/nim-secp256k1",
       "type": "library"
     },
     {
@@ -14344,6 +14794,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:github/taikoxyz/kzg-rs",
+      "name": "taikoxyz/kzg-rs",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/taikoxyz/kzg-rs",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:github/taikoxyz/kzg-rs",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:github/transmissions11/solmate",
       "name": "transmissions11/solmate",
       "pkg_ecosystem": "solidity",
@@ -14351,6 +14811,16 @@
       "is_multi_algo": 0,
       "description": null,
       "id": "library:pkg:github/transmissions11/solmate",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:github/valida-xyz/plonky3",
+      "name": "valida-xyz/plonky3",
+      "pkg_ecosystem": "cargo",
+      "repo_url": "https://github.com/valida-xyz/plonky3",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:github/valida-xyz/plonky3",
       "type": "library"
     },
     {
@@ -14654,6 +15124,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:golang/github.com/decred/dcrd/crypto/rand",
+      "name": "github.com/decred/dcrd/crypto/rand",
+      "pkg_ecosystem": "golang",
+      "repo_url": "https://github.com/decred/dcrd",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:golang/github.com/decred/dcrd/crypto/rand",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:golang/github.com/decred/dcrd/crypto/ripemd160",
       "name": "github.com/decred/dcrd/crypto/ripemd160",
       "pkg_ecosystem": "golang",
@@ -14734,6 +15214,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1",
+      "name": "github.com/dymensionxyz/kaspa-go-secp256k1",
+      "pkg_ecosystem": "golang",
+      "repo_url": "https://github.com/dymensionxyz/kaspa-go-secp256k1",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:golang/github.com/echovl/ed25519",
       "name": "github.com/echovl/ed25519",
       "pkg_ecosystem": "golang",
@@ -14761,6 +15251,16 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:golang/github.com/ethereum/c-kzg-4844",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/ethereum/c-kzg-4844/bindings/go",
+      "name": "github.com/ethereum/c-kzg-4844/bindings/go",
+      "pkg_ecosystem": "golang",
+      "repo_url": "https://github.com/ethereum/c-kzg-4844",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:golang/github.com/ethereum/c-kzg-4844/bindings/go",
       "type": "library"
     },
     {
@@ -14924,6 +15424,26 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:golang/github.com/ingonyama-zk/iciclegnark",
+      "name": "github.com/ingonyama-zk/iciclegnark",
+      "pkg_ecosystem": "golang",
+      "repo_url": "https://github.com/ingonyama-zk/iciclegnark",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:golang/github.com/ingonyama-zk/iciclegnark",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "name": "github.com/iotaledger/hive.go/crypto",
+      "pkg_ecosystem": "golang",
+      "repo_url": "https://github.com/iotaledger/hive.go",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:golang/github.com/ipsn/go-secp256k1",
       "name": "github.com/ipsn/go-secp256k1",
       "pkg_ecosystem": "golang",
@@ -14931,6 +15451,16 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:golang/github.com/ipsn/go-secp256k1",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/kape1395/kyber/v3",
+      "name": "github.com/kape1395/kyber/v3",
+      "pkg_ecosystem": "golang",
+      "repo_url": "https://github.com/kape1395/kyber",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:golang/github.com/kape1395/kyber/v3",
       "type": "library"
     },
     {
@@ -14951,6 +15481,16 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:golang/github.com/kilic/bls12-381",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/lestrrat-go/dsig-secp256k1",
+      "name": "github.com/lestrrat-go/dsig-secp256k1",
+      "pkg_ecosystem": "golang",
+      "repo_url": "https://github.com/lestrrat-go/dsig-secp256k1",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:golang/github.com/lestrrat-go/dsig-secp256k1",
       "type": "library"
     },
     {
@@ -15084,6 +15624,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:golang/github.com/onflow/flow-go/crypto",
+      "name": "github.com/onflow/flow-go/crypto",
+      "pkg_ecosystem": "golang",
+      "repo_url": "https://github.com/onflow/flow-go",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:golang/github.com/onflow/flow-go/crypto",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:golang/github.com/pjbgf/sha1cd",
       "name": "github.com/pjbgf/sha1cd",
       "pkg_ecosystem": "golang",
@@ -15141,6 +15691,16 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:golang/github.com/prysmaticlabs/gohashtree",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/risc0/gnark",
+      "name": "github.com/risc0/gnark",
+      "pkg_ecosystem": "golang",
+      "repo_url": "https://github.com/risc0/gnark",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:golang/github.com/risc0/gnark",
       "type": "library"
     },
     {
@@ -15231,6 +15791,26 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:golang/github.com/vechain/go-ecvrf",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/vocdoni/circom2gnark",
+      "name": "github.com/vocdoni/circom2gnark",
+      "pkg_ecosystem": "golang",
+      "repo_url": "https://github.com/vocdoni/circom2gnark",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:golang/github.com/vocdoni/circom2gnark",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/vocdoni/gnark-crypto-primitives",
+      "name": "github.com/vocdoni/gnark-crypto-primitives",
+      "pkg_ecosystem": "golang",
+      "repo_url": "https://github.com/vocdoni/gnark-crypto-primitives",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:golang/github.com/vocdoni/gnark-crypto-primitives",
       "type": "library"
     },
     {
@@ -15354,6 +15934,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/%40ambire/react-native-crypto",
+      "name": "@ambire/react-native-crypto",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/AmbireTech/react-native-crypto",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40ambire/react-native-crypto",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/%40aws-crypto/sha1-browser",
       "name": "@aws-crypto/sha1-browser",
       "pkg_ecosystem": "npm",
@@ -15421,6 +16011,36 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:npm/%40bitcoinerlab/secp256k1",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40borislav.itskov/schnorrkel.js",
+      "name": "@borislav.itskov/schnorrkel.js",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/borislav-itskov/schnorrkel.js",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40borislav.itskov/schnorrkel.js",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40celo/bls12377js",
+      "name": "@celo/bls12377js",
+      "pkg_ecosystem": "npm",
+      "repo_url": null,
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40celo/bls12377js",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40celo/cryptographic-utils",
+      "name": "@celo/cryptographic-utils",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/celo-org/developer-tooling",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:npm/%40celo/cryptographic-utils",
       "type": "library"
     },
     {
@@ -15614,6 +16234,76 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg",
+      "name": "@crate-crypto/node-eth-kzg",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/crate-crypto/rust-eth-kzg",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40crate-crypto/node-eth-kzg",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg-darwin-arm64",
+      "name": "@crate-crypto/node-eth-kzg-darwin-arm64",
+      "pkg_ecosystem": "npm",
+      "repo_url": null,
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40crate-crypto/node-eth-kzg-darwin-arm64",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg-darwin-x64",
+      "name": "@crate-crypto/node-eth-kzg-darwin-x64",
+      "pkg_ecosystem": "npm",
+      "repo_url": null,
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40crate-crypto/node-eth-kzg-darwin-x64",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg-linux-arm64-gnu",
+      "name": "@crate-crypto/node-eth-kzg-linux-arm64-gnu",
+      "pkg_ecosystem": "npm",
+      "repo_url": null,
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40crate-crypto/node-eth-kzg-linux-arm64-gnu",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg-linux-x64-gnu",
+      "name": "@crate-crypto/node-eth-kzg-linux-x64-gnu",
+      "pkg_ecosystem": "npm",
+      "repo_url": null,
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40crate-crypto/node-eth-kzg-linux-x64-gnu",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg-win32-arm64-msvc",
+      "name": "@crate-crypto/node-eth-kzg-win32-arm64-msvc",
+      "pkg_ecosystem": "npm",
+      "repo_url": null,
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40crate-crypto/node-eth-kzg-win32-arm64-msvc",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg-win32-x64-msvc",
+      "name": "@crate-crypto/node-eth-kzg-win32-x64-msvc",
+      "pkg_ecosystem": "npm",
+      "repo_url": null,
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40crate-crypto/node-eth-kzg-win32-x64-msvc",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/%40dfinity/identity-secp256k1",
       "name": "@dfinity/identity-secp256k1",
       "pkg_ecosystem": "npm",
@@ -15621,6 +16311,16 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:npm/%40dfinity/identity-secp256k1",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40didtools/key-webcrypto",
+      "name": "@didtools/key-webcrypto",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/ceramicnetwork/js-did",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40didtools/key-webcrypto",
       "type": "library"
     },
     {
@@ -15894,6 +16594,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/%40keep-network/ecdsa",
+      "name": "@keep-network/ecdsa",
+      "pkg_ecosystem": "npm",
+      "repo_url": null,
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40keep-network/ecdsa",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/%40keplr-wallet/cosmos",
       "name": "@keplr-wallet/cosmos",
       "pkg_ecosystem": "npm",
@@ -15914,6 +16624,26 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/%40kohaku-eth/poseidon",
+      "name": "@kohaku-eth/poseidon",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/ethereum/kohaku",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40kohaku-eth/poseidon",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40kohaku-eth/poseidon-lean-imt",
+      "name": "@kohaku-eth/poseidon-lean-imt",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/ethereum/kohaku",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:npm/%40kohaku-eth/poseidon-lean-imt",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/%40libp2p/crypto",
       "name": "@libp2p/crypto",
       "pkg_ecosystem": "npm",
@@ -15921,6 +16651,46 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:npm/%40libp2p/crypto",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40lit-protocol/crypto",
+      "name": "@lit-protocol/crypto",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/LIT-Protocol/js-sdk",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40lit-protocol/crypto",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40lit-protocol/ecdsa-sdk",
+      "name": "@lit-protocol/ecdsa-sdk",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/LIT-Protocol/js-sdk",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40lit-protocol/ecdsa-sdk",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40lit-protocol/nacl",
+      "name": "@lit-protocol/nacl",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/LIT-Protocol/js-sdk",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40lit-protocol/nacl",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40mapped/elliptic",
+      "name": "@mapped/elliptic",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/mapped/elliptic",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:npm/%40mapped/elliptic",
       "type": "library"
     },
     {
@@ -16114,6 +16884,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/%40otplib/plugin-crypto",
+      "name": "@otplib/plugin-crypto",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/yeojz/otplib/tree/master/packages/otplib-plugin-crypto",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40otplib/plugin-crypto",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/%40panva/hkdf",
       "name": "@panva/hkdf",
       "pkg_ecosystem": "npm",
@@ -16234,6 +17014,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
+      "name": "@reclaimprotocol/zk-symmetric-crypto",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/reclaimprotocol/zk-symmetric-crypto",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/%40scure/bip32",
       "name": "@scure/bip32",
       "pkg_ecosystem": "npm",
@@ -16281,6 +17071,26 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:npm/%40scure/starknet",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40sentio/fuel-ts-crypto",
+      "name": "@sentio/fuel-ts-crypto",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/FuelLabs/fuels-ts",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40sentio/fuel-ts-crypto",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/%40serenity-kit/noble-sodium",
+      "name": "@serenity-kit/noble-sodium",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/serenity-kit/noble-sodium",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:npm/%40serenity-kit/noble-sodium",
       "type": "library"
     },
     {
@@ -16574,6 +17384,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/%40toruslabs/openlogin-ed25519",
+      "name": "@toruslabs/openlogin-ed25519",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/torusresearch/OpenLoginSdk",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/%40toruslabs/openlogin-ed25519",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/%40toruslabs/tweetnacl-js",
       "name": "@toruslabs/tweetnacl-js",
       "pkg_ecosystem": "npm",
@@ -16864,6 +17684,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/bitauth",
+      "name": "bitauth",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/bitpay/bitauth",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/bitauth",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/bitcoinjs-lib",
       "name": "bitcoinjs-lib",
       "pkg_ecosystem": "npm",
@@ -17114,6 +17944,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/crypto-wallet-core",
+      "name": "crypto-wallet-core",
+      "pkg_ecosystem": "npm",
+      "repo_url": null,
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:npm/crypto-wallet-core",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/curve25519-js",
       "name": "curve25519-js",
       "pkg_ecosystem": "npm",
@@ -17334,6 +18174,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/forge-light",
+      "name": "forge-light",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/kintaB/custom-forge",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:npm/forge-light",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/futoin-hkdf",
       "name": "futoin-hkdf",
       "pkg_ecosystem": "npm",
@@ -17494,6 +18344,26 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/js-crypto-random",
+      "name": "js-crypto-random",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/junkurihara/jscu",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/js-crypto-random",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/js-scrypt",
+      "name": "js-scrypt",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/tracker1/node-js-scrypt",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/js-scrypt",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/js-sha1",
       "name": "js-sha1",
       "pkg_ecosystem": "npm",
@@ -17631,6 +18501,16 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:npm/libp2p-crypto",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/libp2p-crypto-secp256k1",
+      "name": "libp2p-crypto-secp256k1",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/libp2p/js-libp2p-crypto-secp256k1",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/libp2p-crypto-secp256k1",
       "type": "library"
     },
     {
@@ -17934,6 +18814,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/react-native-device-crypto",
+      "name": "react-native-device-crypto",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/arifaydogmus/react-native-device-crypto",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/react-native-device-crypto",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/react-native-quick-crypto",
       "name": "react-native-quick-crypto",
       "pkg_ecosystem": "npm",
@@ -17941,6 +18831,16 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:npm/react-native-quick-crypto",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/react-native-scrypt",
+      "name": "react-native-scrypt",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/crypho/react-native-scrypt",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/react-native-scrypt",
       "type": "library"
     },
     {
@@ -17974,6 +18874,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/scrypt",
+      "name": "scrypt",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/barrysteyn/node-scrypt",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/scrypt",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/scrypt-async",
       "name": "scrypt-async",
       "pkg_ecosystem": "npm",
@@ -17991,6 +18901,16 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:npm/scrypt-js",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/scrypt.js",
+      "name": "scrypt.js",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/axic/scrypt.js",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/scrypt.js",
       "type": "library"
     },
     {
@@ -18084,6 +19004,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/simple-crypto-js",
+      "name": "simple-crypto-js",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/danang-id/simple-crypto-js",
+      "is_multi_algo": null,
+      "description": null,
+      "id": "library:pkg:npm/simple-crypto-js",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/sjcl",
       "name": "sjcl",
       "pkg_ecosystem": "npm",
@@ -18111,6 +19041,16 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:npm/sodium-native",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/sodium-universal",
+      "name": "sodium-universal",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/holepunchto/sodium-universal",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:npm/sodium-universal",
       "type": "library"
     },
     {
@@ -18221,6 +19161,16 @@
       "is_multi_algo": 1,
       "description": null,
       "id": "library:pkg:npm/wasmcurves",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/webcrypto-shim",
+      "name": "webcrypto-shim",
+      "pkg_ecosystem": "npm",
+      "repo_url": "https://github.com/vibornoff/webcrypto-shim",
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:npm/webcrypto-shim",
       "type": "library"
     },
     {
@@ -830909,6 +831859,28 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:cargo/agave-bls12-381",
+      "algo_id": "bls12-381-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/agave-bls12-381",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/agave-bls12-381",
+      "to": "algorithm:bls12-381-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/agave-bls12-381",
+      "algo_id": "bls12-381-signature",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/agave-bls12-381",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/agave-bls12-381",
+      "to": "algorithm:bls12-381-signature",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:cargo/alloy-primitives",
       "algo_id": "keccak-256",
       "module_or_feature": "",
@@ -831203,6 +832175,61 @@
       "notes": null,
       "from": "library:pkg:cargo/bip32",
       "to": "algorithm:bip32",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/bip322",
+      "algo_id": "bip340",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/bip322",
+      "notes": "Promoted from the long-tail review: BIP-322 message signing with ECDSA and Schnorr; not BIP-32",
+      "from": "library:pkg:cargo/bip322",
+      "to": "algorithm:bip340",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/bip322",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/bip322",
+      "notes": "Promoted from the long-tail review: BIP-322 message signing with ECDSA and Schnorr; not BIP-32",
+      "from": "library:pkg:cargo/bip322",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/bip324",
+      "algo_id": "chacha20-poly1305",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/bip324",
+      "notes": "Promoted from the long-tail review: BIP-324 transport: ElligatorSwift ECDH, ChaCha20-Poly1305, HKDF",
+      "from": "library:pkg:cargo/bip324",
+      "to": "algorithm:chacha20-poly1305",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/bip324",
+      "algo_id": "ecdh-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/bip324",
+      "notes": "Promoted from the long-tail review: BIP-324 transport: ElligatorSwift ECDH, ChaCha20-Poly1305, HKDF",
+      "from": "library:pkg:cargo/bip324",
+      "to": "algorithm:ecdh-secp256k1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/bip324",
+      "algo_id": "hkdf",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/bip324",
+      "notes": "Promoted from the long-tail review: BIP-324 transport: ElligatorSwift ECDH, ChaCha20-Poly1305, HKDF",
+      "from": "library:pkg:cargo/bip324",
+      "to": "algorithm:hkdf",
       "type": "provides"
     },
     {
@@ -832262,6 +833289,28 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:cargo/forest_crypto",
+      "algo_id": "bls12-381-signature",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/forest_crypto",
+      "notes": "Promoted from the long-tail review: Filecoin BLS and secp256k1 signature types",
+      "from": "library:pkg:cargo/forest_crypto",
+      "to": "algorithm:bls12-381-signature",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/forest_crypto",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/forest_crypto",
+      "notes": "Promoted from the long-tail review: Filecoin BLS and secp256k1 signature types",
+      "from": "library:pkg:cargo/forest_crypto",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:cargo/franklin-crypto",
       "algo_id": "jubjub",
       "module_or_feature": "src/jubjub/mod.rs",
@@ -832625,6 +833674,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:cargo/ic-certificate-verification",
+      "algo_id": "bls12-381-signature",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/ic-certificate-verification",
+      "notes": "Promoted from the long-tail review: IC certificates carry BLS12-381 signatures",
+      "from": "library:pkg:cargo/ic-certificate-verification",
+      "to": "algorithm:bls12-381-signature",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:cargo/ic-certification",
       "algo_id": "sha-256",
       "module_or_feature": "src/hash_tree/mod.rs",
@@ -832666,6 +833726,28 @@
       "notes": null,
       "from": "library:pkg:cargo/ic-representation-independent-hash",
       "to": "algorithm:sha-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/ic-secp256k1",
+      "algo_id": "bip340",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/ic-secp256k1",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/ic-secp256k1",
+      "to": "algorithm:bip340",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/ic-secp256k1",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/ic-secp256k1",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/ic-secp256k1",
+      "to": "algorithm:ecdsa-secp256k1",
       "type": "provides"
     },
     {
@@ -832809,6 +833891,17 @@
       "notes": null,
       "from": "library:pkg:cargo/keccak-hasher",
       "to": "algorithm:keccak-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/kes-summed-ed25519",
+      "algo_id": "ed25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/kes-summed-ed25519",
+      "notes": "Promoted from the long-tail review: Key-evolving signatures built from Ed25519",
+      "from": "library:pkg:cargo/kes-summed-ed25519",
+      "to": "algorithm:ed25519",
       "type": "provides"
     },
     {
@@ -833076,6 +834169,39 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:cargo/midnight-curves",
+      "algo_id": "bls12-381-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/midnight-curves",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/midnight-curves",
+      "to": "algorithm:bls12-381-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/midnight-curves",
+      "algo_id": "jubjub",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/midnight-curves",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/midnight-curves",
+      "to": "algorithm:jubjub",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/milhouse",
+      "algo_id": "merkle-tree",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/milhouse",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/milhouse",
+      "to": "algorithm:merkle-tree",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:cargo/minisign-verify",
       "algo_id": "ed25519",
       "module_or_feature": "",
@@ -833084,6 +834210,28 @@
       "notes": null,
       "from": "library:pkg:cargo/minisign-verify",
       "to": "algorithm:ed25519",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/miracl_core_bls12381",
+      "algo_id": "bls12-381-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/miracl_core_bls12381",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/miracl_core_bls12381",
+      "to": "algorithm:bls12-381-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/miracl_core_bls12381",
+      "algo_id": "bls12-381-signature",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/miracl_core_bls12381",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/miracl_core_bls12381",
+      "to": "algorithm:bls12-381-signature",
       "type": "provides"
     },
     {
@@ -833194,6 +834342,28 @@
       "notes": null,
       "from": "library:pkg:cargo/multihash-codetable",
       "to": "algorithm:sha3-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/nacl",
+      "algo_id": "scrypt",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/nacl",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/nacl",
+      "to": "algorithm:scrypt",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/nacl",
+      "algo_id": "xsalsa20-poly1305",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/nacl",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/nacl",
+      "to": "algorithm:xsalsa20-poly1305",
       "type": "provides"
     },
     {
@@ -833901,6 +835071,50 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:cargo/risc0-circuit-keccak-sys",
+      "algo_id": "keccak-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/risc0-circuit-keccak-sys",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/risc0-circuit-keccak-sys",
+      "to": "algorithm:keccak-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/risc0-crypto-evm",
+      "algo_id": "bn254-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/risc0-crypto-evm",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/risc0-crypto-evm",
+      "to": "algorithm:bn254-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/risc0-crypto-evm",
+      "algo_id": "ecdsa-p256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/risc0-crypto-evm",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/risc0-crypto-evm",
+      "to": "algorithm:ecdsa-p256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/risc0-crypto-evm",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/risc0-crypto-evm",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/risc0-crypto-evm",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:cargo/risc0-groth16",
       "algo_id": "groth16",
       "module_or_feature": "",
@@ -833908,6 +835122,17 @@
       "evidence_url": "https://docs.rs/risc0-groth16",
       "notes": null,
       "from": "library:pkg:cargo/risc0-groth16",
+      "to": "algorithm:groth16",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/risc0-groth16-sys",
+      "algo_id": "groth16",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/risc0-groth16-sys",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/risc0-groth16-sys",
       "to": "algorithm:groth16",
       "type": "provides"
     },
@@ -834074,6 +835299,39 @@
       "notes": null,
       "from": "library:pkg:cargo/sapling-crypto",
       "to": "algorithm:jubjub",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/sapling-crypto_ce",
+      "algo_id": "jubjub",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/sapling-crypto_ce",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/sapling-crypto_ce",
+      "to": "algorithm:jubjub",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/sapling-crypto_ce",
+      "algo_id": "pedersen-hash",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/sapling-crypto_ce",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/sapling-crypto_ce",
+      "to": "algorithm:pedersen-hash",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/sapling-crypto_ce",
+      "algo_id": "redjubjub",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/sapling-crypto_ce",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/sapling-crypto_ce",
+      "to": "algorithm:redjubjub",
       "type": "provides"
     },
     {
@@ -834330,6 +835588,28 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:cargo/sha2ni",
+      "algo_id": "sha-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/sha2ni",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/sha2ni",
+      "to": "algorithm:sha-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/sha2ni",
+      "algo_id": "sha-512",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/sha2ni",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/sha2ni",
+      "to": "algorithm:sha-512",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:cargo/sha3",
       "algo_id": "keccak-256",
       "module_or_feature": "",
@@ -834360,6 +835640,28 @@
       "notes": null,
       "from": "library:pkg:cargo/sha3-asm",
       "to": "algorithm:keccak-f1600",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/sha3-circuit",
+      "algo_id": "keccak-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/sha3-circuit",
+      "notes": "Promoted from the long-tail review: halo2 circuits for Keccak and SHA-3",
+      "from": "library:pkg:cargo/sha3-circuit",
+      "to": "algorithm:keccak-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/sha3-circuit",
+      "algo_id": "sha3-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/sha3-circuit",
+      "notes": "Promoted from the long-tail review: halo2 circuits for Keccak and SHA-3",
+      "from": "library:pkg:cargo/sha3-circuit",
+      "to": "algorithm:sha3-256",
       "type": "provides"
     },
     {
@@ -834616,6 +835918,28 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:cargo/sodiumbox",
+      "algo_id": "x25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/sodiumbox",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/sodiumbox",
+      "to": "algorithm:x25519",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/sodiumbox",
+      "algo_id": "xsalsa20-poly1305",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/sodiumbox",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/sodiumbox",
+      "to": "algorithm:xsalsa20-poly1305",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:cargo/solana-blake3-hasher",
       "algo_id": "blake3",
       "module_or_feature": "",
@@ -834723,6 +836047,17 @@
       "notes": null,
       "from": "library:pkg:cargo/solana-lattice-hash",
       "to": "algorithm:blake3",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/solana-nostd-keccak",
+      "algo_id": "keccak-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/solana-nostd-keccak",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/solana-nostd-keccak",
+      "to": "algorithm:keccak-256",
       "type": "provides"
     },
     {
@@ -834931,6 +836266,17 @@
       "evidence_url": "https://docs.rs/sp-application-crypto/latest/sp_application_crypto/",
       "notes": null,
       "from": "library:pkg:cargo/sp-application-crypto",
+      "to": "algorithm:sr25519",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/sp-consensus-vrf",
+      "algo_id": "sr25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/sp-consensus-vrf",
+      "notes": "Promoted from the long-tail review: Substrate VRF over schnorrkel/sr25519, not ECVRF",
+      "from": "library:pkg:cargo/sp-consensus-vrf",
       "to": "algorithm:sr25519",
       "type": "provides"
     },
@@ -835639,6 +836985,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:cargo/zakura-pairing",
+      "algo_id": "bls12-381-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/zakura-pairing",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/zakura-pairing",
+      "to": "algorithm:bls12-381-pairing",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:cargo/zakura-pasta-curves",
       "algo_id": "pasta",
       "module_or_feature": "Pallas",
@@ -835658,6 +837015,105 @@
       "notes": null,
       "from": "library:pkg:cargo/zakura-redjubjub",
       "to": "algorithm:redjubjub",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/zakura-sapling-crypto",
+      "algo_id": "jubjub",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/zakura-sapling-crypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/zakura-sapling-crypto",
+      "to": "algorithm:jubjub",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/zakura-sapling-crypto",
+      "algo_id": "pedersen-hash",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/zakura-sapling-crypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/zakura-sapling-crypto",
+      "to": "algorithm:pedersen-hash",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/zakura-sapling-crypto",
+      "algo_id": "redjubjub",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/zakura-sapling-crypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/zakura-sapling-crypto",
+      "to": "algorithm:redjubjub",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/zakura-tor-hscrypto",
+      "algo_id": "ed25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/zakura-tor-hscrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/zakura-tor-hscrypto",
+      "to": "algorithm:ed25519",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/zakura-tor-hscrypto",
+      "algo_id": "x25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/zakura-tor-hscrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/zakura-tor-hscrypto",
+      "to": "algorithm:x25519",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/zakura-tor-llcrypto",
+      "algo_id": "aes",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/zakura-tor-llcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/zakura-tor-llcrypto",
+      "to": "algorithm:aes",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/zakura-tor-llcrypto",
+      "algo_id": "ed25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/zakura-tor-llcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/zakura-tor-llcrypto",
+      "to": "algorithm:ed25519",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/zakura-tor-llcrypto",
+      "algo_id": "sha-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/zakura-tor-llcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/zakura-tor-llcrypto",
+      "to": "algorithm:sha-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:cargo/zakura-tor-llcrypto",
+      "algo_id": "x25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/zakura-tor-llcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/zakura-tor-llcrypto",
+      "to": "algorithm:x25519",
       "type": "provides"
     },
     {
@@ -835771,6 +837227,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:cargo/zksync_kzg",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://crates.io/crates/zksync_kzg",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:cargo/zksync_kzg",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:cargo/zksync_pairing",
       "algo_id": "bls12-381-pairing",
       "module_or_feature": "bls12_381",
@@ -835790,6 +837257,50 @@
       "notes": null,
       "from": "library:pkg:cargo/zksync_pairing",
       "to": "algorithm:bn254-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/arkworks-rs/crypto-primitives",
+      "algo_id": "merkle-tree",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/arkworks-rs/crypto-primitives",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/arkworks-rs/crypto-primitives",
+      "to": "algorithm:merkle-tree",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/arkworks-rs/crypto-primitives",
+      "algo_id": "pedersen-hash",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/arkworks-rs/crypto-primitives",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/arkworks-rs/crypto-primitives",
+      "to": "algorithm:pedersen-hash",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/arkworks-rs/crypto-primitives",
+      "algo_id": "poseidon",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/arkworks-rs/crypto-primitives",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/arkworks-rs/crypto-primitives",
+      "to": "algorithm:poseidon",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/arkworks-rs/groth16",
+      "algo_id": "groth16",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/arkworks-rs/groth16",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/arkworks-rs/groth16",
+      "to": "algorithm:groth16",
       "type": "provides"
     },
     {
@@ -835837,6 +837348,127 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:github/blake3-team/blake3",
+      "algo_id": "blake3",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/blake3-team/blake3",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/blake3-team/blake3",
+      "to": "algorithm:blake3",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/cheatfate/nimcrypto",
+      "algo_id": "aes",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/cheatfate/nimcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/cheatfate/nimcrypto",
+      "to": "algorithm:aes",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/cheatfate/nimcrypto",
+      "algo_id": "blake2b",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/cheatfate/nimcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/cheatfate/nimcrypto",
+      "to": "algorithm:blake2b",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/cheatfate/nimcrypto",
+      "algo_id": "hmac",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/cheatfate/nimcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/cheatfate/nimcrypto",
+      "to": "algorithm:hmac",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/cheatfate/nimcrypto",
+      "algo_id": "keccak-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/cheatfate/nimcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/cheatfate/nimcrypto",
+      "to": "algorithm:keccak-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/cheatfate/nimcrypto",
+      "algo_id": "pbkdf2",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/cheatfate/nimcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/cheatfate/nimcrypto",
+      "to": "algorithm:pbkdf2",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/cheatfate/nimcrypto",
+      "algo_id": "ripemd-160",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/cheatfate/nimcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/cheatfate/nimcrypto",
+      "to": "algorithm:ripemd-160",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/cheatfate/nimcrypto",
+      "algo_id": "scrypt",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/cheatfate/nimcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/cheatfate/nimcrypto",
+      "to": "algorithm:scrypt",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/cheatfate/nimcrypto",
+      "algo_id": "sha-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/cheatfate/nimcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/cheatfate/nimcrypto",
+      "to": "algorithm:sha-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/cheatfate/nimcrypto",
+      "algo_id": "sha-512",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/cheatfate/nimcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/cheatfate/nimcrypto",
+      "to": "algorithm:sha-512",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/cheatfate/nimcrypto",
+      "algo_id": "sha3-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/cheatfate/nimcrypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/cheatfate/nimcrypto",
+      "to": "algorithm:sha3-256",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:github/dmfxyz/murky",
       "algo_id": "keccak-256",
       "module_or_feature": "src/Merkle.sol",
@@ -835878,6 +837510,28 @@
       "notes": null,
       "from": "library:pkg:github/ethereum/c-kzg-4844",
       "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/get-smooth/crypto-lib",
+      "algo_id": "ecdsa-p256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/get-smooth/crypto-lib",
+      "notes": "Promoted from the long-tail review: Solidity P-256/WebAuthn and Ed25519 verification",
+      "from": "library:pkg:github/get-smooth/crypto-lib",
+      "to": "algorithm:ecdsa-p256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/get-smooth/crypto-lib",
+      "algo_id": "ed25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/get-smooth/crypto-lib",
+      "notes": "Promoted from the long-tail review: Solidity P-256/WebAuthn and Ed25519 verification",
+      "from": "library:pkg:github/get-smooth/crypto-lib",
+      "to": "algorithm:ed25519",
       "type": "provides"
     },
     {
@@ -835933,6 +837587,72 @@
       "notes": null,
       "from": "library:pkg:github/layr-labs/eigenlayer-middleware",
       "to": "algorithm:bn254-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/layr-labs/rust-kzg-bn254",
+      "algo_id": "bn254-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/layr-labs/rust-kzg-bn254",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/layr-labs/rust-kzg-bn254",
+      "to": "algorithm:bn254-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/layr-labs/rust-kzg-bn254",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/layr-labs/rust-kzg-bn254",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/layr-labs/rust-kzg-bn254",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/matter-labs/franklin-crypto",
+      "algo_id": "blake2s",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/matter-labs/franklin-crypto",
+      "notes": "Promoted from the long-tail review: Circuit gadgets for these hashes",
+      "from": "library:pkg:github/matter-labs/franklin-crypto",
+      "to": "algorithm:blake2s",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/matter-labs/franklin-crypto",
+      "algo_id": "keccak-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/matter-labs/franklin-crypto",
+      "notes": "Promoted from the long-tail review: Circuit gadgets for these hashes",
+      "from": "library:pkg:github/matter-labs/franklin-crypto",
+      "to": "algorithm:keccak-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/matter-labs/franklin-crypto",
+      "algo_id": "poseidon",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/matter-labs/franklin-crypto",
+      "notes": "Promoted from the long-tail review: Circuit gadgets for these hashes",
+      "from": "library:pkg:github/matter-labs/franklin-crypto",
+      "to": "algorithm:poseidon",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/matter-labs/franklin-crypto",
+      "algo_id": "sha-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/matter-labs/franklin-crypto",
+      "notes": "Promoted from the long-tail review: Circuit gadgets for these hashes",
+      "from": "library:pkg:github/matter-labs/franklin-crypto",
+      "to": "algorithm:sha-256",
       "type": "provides"
     },
     {
@@ -836079,6 +837799,50 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:github/piratenetwork/sapling-crypto",
+      "algo_id": "jubjub",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/piratenetwork/sapling-crypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/piratenetwork/sapling-crypto",
+      "to": "algorithm:jubjub",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/piratenetwork/sapling-crypto",
+      "algo_id": "pedersen-hash",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/piratenetwork/sapling-crypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/piratenetwork/sapling-crypto",
+      "to": "algorithm:pedersen-hash",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/piratenetwork/sapling-crypto",
+      "algo_id": "redjubjub",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/piratenetwork/sapling-crypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/piratenetwork/sapling-crypto",
+      "to": "algorithm:redjubjub",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/powdr-labs/elliptic-curves-k256",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/powdr-labs/elliptic-curves-k256",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/powdr-labs/elliptic-curves-k256",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:github/rdubois-crypto/freshcryptolib",
       "algo_id": "ecdsa-p256",
       "module_or_feature": "FCL_ecdsa.ecdsa_verify",
@@ -836087,6 +837851,50 @@
       "notes": null,
       "from": "library:pkg:github/rdubois-crypto/freshcryptolib",
       "to": "algorithm:ecdsa-p256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/risc0/c-kzg-4844",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/risc0/c-kzg-4844",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/risc0/c-kzg-4844",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/risc0/rustcrypto-elliptic-curves",
+      "algo_id": "ecdsa-p256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/risc0/rustcrypto-elliptic-curves",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/risc0/rustcrypto-elliptic-curves",
+      "to": "algorithm:ecdsa-p256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/risc0/rustcrypto-elliptic-curves",
+      "algo_id": "ecdsa-p384",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/risc0/rustcrypto-elliptic-curves",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/risc0/rustcrypto-elliptic-curves",
+      "to": "algorithm:ecdsa-p384",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/risc0/rustcrypto-elliptic-curves",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/risc0/rustcrypto-elliptic-curves",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/risc0/rustcrypto-elliptic-curves",
+      "to": "algorithm:ecdsa-secp256k1",
       "type": "provides"
     },
     {
@@ -836109,6 +837917,171 @@
       "notes": null,
       "from": "library:pkg:github/risc0/rustcrypto-hashes",
       "to": "algorithm:sha-512",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/scroll-tech/elliptic-curves",
+      "algo_id": "ecdsa-p256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/scroll-tech/elliptic-curves",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/scroll-tech/elliptic-curves",
+      "to": "algorithm:ecdsa-p256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/scroll-tech/elliptic-curves",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/scroll-tech/elliptic-curves",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/scroll-tech/elliptic-curves",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/solana-program/groth16-verifier-program",
+      "algo_id": "bn254-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/solana-program/groth16-verifier-program",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/solana-program/groth16-verifier-program",
+      "to": "algorithm:bn254-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/solana-program/groth16-verifier-program",
+      "algo_id": "groth16",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/solana-program/groth16-verifier-program",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/solana-program/groth16-verifier-program",
+      "to": "algorithm:groth16",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/sp1-patches/bls12_381",
+      "algo_id": "bls12-381-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/sp1-patches/bls12_381",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/sp1-patches/bls12_381",
+      "to": "algorithm:bls12-381-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/sp1-patches/elliptic-curves",
+      "algo_id": "ecdsa-p256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/sp1-patches/elliptic-curves",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/sp1-patches/elliptic-curves",
+      "to": "algorithm:ecdsa-p256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/sp1-patches/elliptic-curves",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/sp1-patches/elliptic-curves",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/sp1-patches/elliptic-curves",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/sp1-patches/rustcrypto-hashes",
+      "algo_id": "keccak-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/sp1-patches/rustcrypto-hashes",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/sp1-patches/rustcrypto-hashes",
+      "to": "algorithm:keccak-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/sp1-patches/rustcrypto-hashes",
+      "algo_id": "sha-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/sp1-patches/rustcrypto-hashes",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/sp1-patches/rustcrypto-hashes",
+      "to": "algorithm:sha-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/sp1-patches/rustcrypto-hashes",
+      "algo_id": "sha3-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/sp1-patches/rustcrypto-hashes",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/sp1-patches/rustcrypto-hashes",
+      "to": "algorithm:sha3-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/status-im/nim-blscurve",
+      "algo_id": "bls12-381-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/status-im/nim-blscurve",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/status-im/nim-blscurve",
+      "to": "algorithm:bls12-381-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/status-im/nim-blscurve",
+      "algo_id": "bls12-381-signature",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/status-im/nim-blscurve",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/status-im/nim-blscurve",
+      "to": "algorithm:bls12-381-signature",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/status-im/nim-bncurve",
+      "algo_id": "bn254-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/status-im/nim-bncurve",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/status-im/nim-bncurve",
+      "to": "algorithm:bn254-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/status-im/nim-kzg4844",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/status-im/nim-kzg4844",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/status-im/nim-kzg4844",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/status-im/nim-secp256k1",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/status-im/nim-secp256k1",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/status-im/nim-secp256k1",
+      "to": "algorithm:ecdsa-secp256k1",
       "type": "provides"
     },
     {
@@ -836200,6 +838173,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:github/taikoxyz/kzg-rs",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/taikoxyz/kzg-rs",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/taikoxyz/kzg-rs",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:github/transmissions11/solmate",
       "algo_id": "merkle-tree",
       "module_or_feature": "src/utils/MerkleProofLib.sol",
@@ -836208,6 +838192,28 @@
       "notes": null,
       "from": "library:pkg:github/transmissions11/solmate",
       "to": "algorithm:merkle-tree",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/valida-xyz/plonky3",
+      "algo_id": "fri",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/valida-xyz/plonky3",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/valida-xyz/plonky3",
+      "to": "algorithm:fri",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:github/valida-xyz/plonky3",
+      "algo_id": "stark",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/valida-xyz/plonky3",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:github/valida-xyz/plonky3",
+      "to": "algorithm:stark",
       "type": "provides"
     },
     {
@@ -836607,6 +838613,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:golang/github.com/decred/dcrd/crypto/rand",
+      "algo_id": "csprng-sampling",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/decred/dcrd",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/decred/dcrd/crypto/rand",
+      "to": "algorithm:csprng-sampling",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:golang/github.com/decred/dcrd/crypto/ripemd160",
       "algo_id": "ripemd-160",
       "module_or_feature": "",
@@ -836717,6 +838734,28 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1",
+      "algo_id": "bip340",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/dymensionxyz/kaspa-go-secp256k1",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1",
+      "to": "algorithm:bip340",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/dymensionxyz/kaspa-go-secp256k1",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:golang/github.com/echovl/ed25519",
       "algo_id": "ed25519",
       "module_or_feature": "",
@@ -836768,6 +838807,17 @@
       "evidence_url": "https://pkg.go.dev/github.com/ethereum/c-kzg-4844",
       "notes": null,
       "from": "library:pkg:golang/github.com/ethereum/c-kzg-4844",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/ethereum/c-kzg-4844/bindings/go",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/ethereum/c-kzg-4844",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/ethereum/c-kzg-4844/bindings/go",
       "to": "algorithm:kzg",
       "type": "provides"
     },
@@ -836981,6 +839031,39 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:golang/github.com/ingonyama-zk/iciclegnark",
+      "algo_id": "ecc-msm",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/ingonyama-zk/iciclegnark",
+      "notes": "Promoted from the long-tail review: GPU MSM backend for gnark",
+      "from": "library:pkg:golang/github.com/ingonyama-zk/iciclegnark",
+      "to": "algorithm:ecc-msm",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "algo_id": "blake2b",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/iotaledger/hive.go",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "to": "algorithm:blake2b",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "algo_id": "ed25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/iotaledger/hive.go",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "to": "algorithm:ed25519",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:golang/github.com/ipsn/go-secp256k1",
       "algo_id": "ecdsa-secp256k1",
       "module_or_feature": "",
@@ -836989,6 +839072,28 @@
       "notes": null,
       "from": "library:pkg:golang/github.com/ipsn/go-secp256k1",
       "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/kape1395/kyber/v3",
+      "algo_id": "bn254-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/kape1395/kyber",
+      "notes": "Promoted from the long-tail review: DEDIS Kyber suite (BN256 pairing, Ed25519 group), not ML-KEM",
+      "from": "library:pkg:golang/github.com/kape1395/kyber/v3",
+      "to": "algorithm:bn254-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/kape1395/kyber/v3",
+      "algo_id": "edwards25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/kape1395/kyber",
+      "notes": "Promoted from the long-tail review: DEDIS Kyber suite (BN256 pairing, Ed25519 group), not ML-KEM",
+      "from": "library:pkg:golang/github.com/kape1395/kyber/v3",
+      "to": "algorithm:edwards25519",
       "type": "provides"
     },
     {
@@ -837011,6 +839116,17 @@
       "notes": null,
       "from": "library:pkg:golang/github.com/kilic/bls12-381",
       "to": "algorithm:bls12-381-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/lestrrat-go/dsig-secp256k1",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/lestrrat-go/dsig-secp256k1",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/lestrrat-go/dsig-secp256k1",
+      "to": "algorithm:ecdsa-secp256k1",
       "type": "provides"
     },
     {
@@ -837190,6 +839306,39 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:golang/github.com/onflow/flow-go/crypto",
+      "algo_id": "bls12-381-signature",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/onflow/flow-go",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/onflow/flow-go/crypto",
+      "to": "algorithm:bls12-381-signature",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/onflow/flow-go/crypto",
+      "algo_id": "ecdsa-p256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/onflow/flow-go",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/onflow/flow-go/crypto",
+      "to": "algorithm:ecdsa-p256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/onflow/flow-go/crypto",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/onflow/flow-go",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/onflow/flow-go/crypto",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:golang/github.com/pjbgf/sha1cd",
       "algo_id": "sha-1",
       "module_or_feature": "",
@@ -837264,6 +839413,39 @@
       "notes": null,
       "from": "library:pkg:golang/github.com/prysmaticlabs/gohashtree",
       "to": "algorithm:sha-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/risc0/gnark",
+      "algo_id": "bn254-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/risc0/gnark",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/risc0/gnark",
+      "to": "algorithm:bn254-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/risc0/gnark",
+      "algo_id": "groth16",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/risc0/gnark",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/risc0/gnark",
+      "to": "algorithm:groth16",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/risc0/gnark",
+      "algo_id": "plonk",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/risc0/gnark",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/risc0/gnark",
+      "to": "algorithm:plonk",
       "type": "provides"
     },
     {
@@ -837429,6 +839611,50 @@
       "notes": null,
       "from": "library:pkg:golang/github.com/vechain/go-ecvrf",
       "to": "algorithm:ecvrf",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/vocdoni/circom2gnark",
+      "algo_id": "groth16",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/vocdoni/circom2gnark",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/vocdoni/circom2gnark",
+      "to": "algorithm:groth16",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/vocdoni/gnark-crypto-primitives",
+      "algo_id": "baby-jubjub",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/vocdoni/gnark-crypto-primitives",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/vocdoni/gnark-crypto-primitives",
+      "to": "algorithm:baby-jubjub",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/vocdoni/gnark-crypto-primitives",
+      "algo_id": "elgamal",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/vocdoni/gnark-crypto-primitives",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/vocdoni/gnark-crypto-primitives",
+      "to": "algorithm:elgamal",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:golang/github.com/vocdoni/gnark-crypto-primitives",
+      "algo_id": "poseidon",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/vocdoni/gnark-crypto-primitives",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:golang/github.com/vocdoni/gnark-crypto-primitives",
+      "to": "algorithm:poseidon",
       "type": "provides"
     },
     {
@@ -837674,6 +839900,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/%40ambire/react-native-crypto",
+      "algo_id": "keccak-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@ambire/react-native-crypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40ambire/react-native-crypto",
+      "to": "algorithm:keccak-256",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/%40aws-crypto/sha1-browser",
       "algo_id": "sha-1",
       "module_or_feature": "",
@@ -837770,6 +840007,50 @@
       "notes": null,
       "from": "library:pkg:npm/%40bitcoinerlab/secp256k1",
       "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40borislav.itskov/schnorrkel.js",
+      "algo_id": "bip340",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@borislav.itskov/schnorrkel.js",
+      "notes": "Promoted from the long-tail review: Schnorr multisignatures over secp256k1, not sr25519",
+      "from": "library:pkg:npm/%40borislav.itskov/schnorrkel.js",
+      "to": "algorithm:bip340",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40celo/bls12377js",
+      "algo_id": "bls12-377-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@celo/bls12377js",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40celo/bls12377js",
+      "to": "algorithm:bls12-377-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40celo/cryptographic-utils",
+      "algo_id": "bip39",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@celo/cryptographic-utils",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40celo/cryptographic-utils",
+      "to": "algorithm:bip39",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40celo/cryptographic-utils",
+      "algo_id": "bls12-377-pairing",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@celo/cryptographic-utils",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40celo/cryptographic-utils",
+      "to": "algorithm:bls12-377-pairing",
       "type": "provides"
     },
     {
@@ -838103,6 +840384,83 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@crate-crypto/node-eth-kzg",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40crate-crypto/node-eth-kzg",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg-darwin-arm64",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-darwin-arm64",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40crate-crypto/node-eth-kzg-darwin-arm64",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg-darwin-x64",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-darwin-x64",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40crate-crypto/node-eth-kzg-darwin-x64",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg-linux-arm64-gnu",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-linux-arm64-gnu",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40crate-crypto/node-eth-kzg-linux-arm64-gnu",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg-linux-x64-gnu",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-linux-x64-gnu",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40crate-crypto/node-eth-kzg-linux-x64-gnu",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg-win32-arm64-msvc",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-win32-arm64-msvc",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40crate-crypto/node-eth-kzg-win32-arm64-msvc",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40crate-crypto/node-eth-kzg-win32-x64-msvc",
+      "algo_id": "kzg",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-win32-x64-msvc",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40crate-crypto/node-eth-kzg-win32-x64-msvc",
+      "to": "algorithm:kzg",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/%40dfinity/identity-secp256k1",
       "algo_id": "bip32",
       "module_or_feature": "src/secp256k1.ts",
@@ -838133,6 +840491,17 @@
       "notes": null,
       "from": "library:pkg:npm/%40dfinity/identity-secp256k1",
       "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40didtools/key-webcrypto",
+      "algo_id": "ecdsa-p256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@didtools/key-webcrypto",
+      "notes": "Promoted from the long-tail review: did:key over WebCrypto P-256; bcrypt match was spurious",
+      "from": "library:pkg:npm/%40didtools/key-webcrypto",
+      "to": "algorithm:ecdsa-p256",
       "type": "provides"
     },
     {
@@ -838906,6 +841275,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/%40keep-network/ecdsa",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@keep-network/ecdsa",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40keep-network/ecdsa",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/%40keplr-wallet/cosmos",
       "algo_id": "ecdsa-secp256k1",
       "module_or_feature": "src/adr-36/amino.ts",
@@ -838972,6 +841352,39 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/%40kohaku-eth/poseidon",
+      "algo_id": "poseidon",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@kohaku-eth/poseidon",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40kohaku-eth/poseidon",
+      "to": "algorithm:poseidon",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40kohaku-eth/poseidon-lean-imt",
+      "algo_id": "merkle-tree",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@kohaku-eth/poseidon-lean-imt",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40kohaku-eth/poseidon-lean-imt",
+      "to": "algorithm:merkle-tree",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40kohaku-eth/poseidon-lean-imt",
+      "algo_id": "poseidon",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@kohaku-eth/poseidon-lean-imt",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40kohaku-eth/poseidon-lean-imt",
+      "to": "algorithm:poseidon",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/%40libp2p/crypto",
       "algo_id": "ecdsa-secp256k1",
       "module_or_feature": "src/keys/secp256k1/index.ts",
@@ -839002,6 +841415,72 @@
       "notes": null,
       "from": "library:pkg:npm/%40libp2p/crypto",
       "to": "algorithm:sha-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40lit-protocol/crypto",
+      "algo_id": "bls12-381-signature",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@lit-protocol/crypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40lit-protocol/crypto",
+      "to": "algorithm:bls12-381-signature",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40lit-protocol/ecdsa-sdk",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@lit-protocol/ecdsa-sdk",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40lit-protocol/ecdsa-sdk",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40lit-protocol/nacl",
+      "algo_id": "xsalsa20-poly1305",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@lit-protocol/nacl",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40lit-protocol/nacl",
+      "to": "algorithm:xsalsa20-poly1305",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40mapped/elliptic",
+      "algo_id": "ecdsa-p256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@mapped/elliptic",
+      "notes": "Promoted from the long-tail review: Fork of elliptic",
+      "from": "library:pkg:npm/%40mapped/elliptic",
+      "to": "algorithm:ecdsa-p256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40mapped/elliptic",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@mapped/elliptic",
+      "notes": "Promoted from the long-tail review: Fork of elliptic",
+      "from": "library:pkg:npm/%40mapped/elliptic",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40mapped/elliptic",
+      "algo_id": "ed25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@mapped/elliptic",
+      "notes": "Promoted from the long-tail review: Fork of elliptic",
+      "from": "library:pkg:npm/%40mapped/elliptic",
+      "to": "algorithm:ed25519",
       "type": "provides"
     },
     {
@@ -839456,6 +841935,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/%40otplib/plugin-crypto",
+      "algo_id": "hmac",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@otplib/plugin-crypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40otplib/plugin-crypto",
+      "to": "algorithm:hmac",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/%40panva/hkdf",
       "algo_id": "hkdf",
       "module_or_feature": "",
@@ -839786,6 +842276,28 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
+      "algo_id": "aes",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@reclaimprotocol/zk-symmetric-crypto",
+      "notes": "Promoted from the long-tail review: ZK circuits for ChaCha20 and AES",
+      "from": "library:pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
+      "to": "algorithm:aes",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
+      "algo_id": "chacha20",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@reclaimprotocol/zk-symmetric-crypto",
+      "notes": "Promoted from the long-tail review: ZK circuits for ChaCha20 and AES",
+      "from": "library:pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
+      "to": "algorithm:chacha20",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/%40scure/bip32",
       "algo_id": "bip32",
       "module_or_feature": "",
@@ -839893,6 +842405,50 @@
       "notes": null,
       "from": "library:pkg:npm/%40scure/starknet",
       "to": "algorithm:stark-pedersen",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40sentio/fuel-ts-crypto",
+      "algo_id": "aes",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@sentio/fuel-ts-crypto",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40sentio/fuel-ts-crypto",
+      "to": "algorithm:aes",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40serenity-kit/noble-sodium",
+      "algo_id": "ed25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@serenity-kit/noble-sodium",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40serenity-kit/noble-sodium",
+      "to": "algorithm:ed25519",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40serenity-kit/noble-sodium",
+      "algo_id": "x25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@serenity-kit/noble-sodium",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40serenity-kit/noble-sodium",
+      "to": "algorithm:x25519",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40serenity-kit/noble-sodium",
+      "algo_id": "xsalsa20-poly1305",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@serenity-kit/noble-sodium",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40serenity-kit/noble-sodium",
+      "to": "algorithm:xsalsa20-poly1305",
       "type": "provides"
     },
     {
@@ -840388,6 +842944,17 @@
       "notes": null,
       "from": "library:pkg:npm/%40toruslabs/eccrypto",
       "to": "algorithm:hmac",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/%40toruslabs/openlogin-ed25519",
+      "algo_id": "ed25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/@toruslabs/openlogin-ed25519",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/%40toruslabs/openlogin-ed25519",
+      "to": "algorithm:ed25519",
       "type": "provides"
     },
     {
@@ -841040,6 +843607,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/bitauth",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/bitauth",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/bitauth",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/bitcoinjs-lib",
       "algo_id": "ripemd-160",
       "module_or_feature": "src/esm/crypto.js",
@@ -841543,6 +844121,39 @@
       "notes": null,
       "from": "library:pkg:npm/crypto-random-string",
       "to": "algorithm:csprng-sampling",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/crypto-wallet-core",
+      "algo_id": "bip32",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/crypto-wallet-core",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/crypto-wallet-core",
+      "to": "algorithm:bip32",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/crypto-wallet-core",
+      "algo_id": "bip39",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/crypto-wallet-core",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/crypto-wallet-core",
+      "to": "algorithm:bip39",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/crypto-wallet-core",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/crypto-wallet-core",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/crypto-wallet-core",
+      "to": "algorithm:ecdsa-secp256k1",
       "type": "provides"
     },
     {
@@ -842184,6 +844795,83 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/forge-light",
+      "algo_id": "aes",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/forge-light",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/forge-light",
+      "to": "algorithm:aes",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/forge-light",
+      "algo_id": "hmac",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/forge-light",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/forge-light",
+      "to": "algorithm:hmac",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/forge-light",
+      "algo_id": "md5",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/forge-light",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/forge-light",
+      "to": "algorithm:md5",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/forge-light",
+      "algo_id": "rsa",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/forge-light",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/forge-light",
+      "to": "algorithm:rsa",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/forge-light",
+      "algo_id": "sha-1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/forge-light",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/forge-light",
+      "to": "algorithm:sha-1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/forge-light",
+      "algo_id": "sha-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/forge-light",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/forge-light",
+      "to": "algorithm:sha-256",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/forge-light",
+      "algo_id": "sha-512",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/forge-light",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/forge-light",
+      "to": "algorithm:sha-512",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/futoin-hkdf",
       "algo_id": "hkdf",
       "module_or_feature": "",
@@ -842734,6 +845422,28 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/js-crypto-random",
+      "algo_id": "csprng-sampling",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/js-crypto-random",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/js-crypto-random",
+      "to": "algorithm:csprng-sampling",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/js-scrypt",
+      "algo_id": "scrypt",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/js-scrypt",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/js-scrypt",
+      "to": "algorithm:scrypt",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/js-sha1",
       "algo_id": "sha-1",
       "module_or_feature": "src/sha1.js",
@@ -843094,6 +845804,17 @@
       "notes": null,
       "from": "library:pkg:npm/libp2p-crypto",
       "to": "algorithm:pbkdf2",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/libp2p-crypto-secp256k1",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/libp2p-crypto-secp256k1",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/libp2p-crypto-secp256k1",
+      "to": "algorithm:ecdsa-secp256k1",
       "type": "provides"
     },
     {
@@ -843834,6 +846555,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/react-native-device-crypto",
+      "algo_id": "ecdsa-p256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/react-native-device-crypto",
+      "notes": "Promoted from the long-tail review: Keys in the device secure enclave",
+      "from": "library:pkg:npm/react-native-device-crypto",
+      "to": "algorithm:ecdsa-p256",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/react-native-quick-crypto",
       "algo_id": "hkdf",
       "module_or_feature": "src/index.ts",
@@ -843878,6 +846610,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/react-native-scrypt",
+      "algo_id": "scrypt",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/react-native-scrypt",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/react-native-scrypt",
+      "to": "algorithm:scrypt",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/ripemd160",
       "algo_id": "ripemd-160",
       "module_or_feature": "",
@@ -843911,6 +846654,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/scrypt",
+      "algo_id": "scrypt",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/scrypt",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/scrypt",
+      "to": "algorithm:scrypt",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/scrypt-async",
       "algo_id": "scrypt",
       "module_or_feature": "",
@@ -843929,6 +846683,17 @@
       "evidence_url": "https://www.npmjs.com/package/scrypt-js",
       "notes": null,
       "from": "library:pkg:npm/scrypt-js",
+      "to": "algorithm:scrypt",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/scrypt.js",
+      "algo_id": "scrypt",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/scrypt.js",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/scrypt.js",
       "to": "algorithm:scrypt",
       "type": "provides"
     },
@@ -844065,6 +846830,17 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/simple-crypto-js",
+      "algo_id": "aes",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/simple-crypto-js",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/simple-crypto-js",
+      "to": "algorithm:aes",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/sjcl",
       "algo_id": "aes",
       "module_or_feature": "core/aes.js",
@@ -844139,6 +846915,50 @@
       "notes": null,
       "from": "library:pkg:npm/sodium-native",
       "to": "algorithm:sha-512",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/sodium-universal",
+      "algo_id": "blake2b",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/sodium-universal",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/sodium-universal",
+      "to": "algorithm:blake2b",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/sodium-universal",
+      "algo_id": "ed25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/sodium-universal",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/sodium-universal",
+      "to": "algorithm:ed25519",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/sodium-universal",
+      "algo_id": "x25519",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/sodium-universal",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/sodium-universal",
+      "to": "algorithm:x25519",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/sodium-universal",
+      "algo_id": "xsalsa20-poly1305",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/sodium-universal",
+      "notes": "Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README",
+      "from": "library:pkg:npm/sodium-universal",
+      "to": "algorithm:xsalsa20-poly1305",
       "type": "provides"
     },
     {
@@ -844447,6 +847267,50 @@
       "notes": null,
       "from": "library:pkg:npm/wasmcurves",
       "to": "algorithm:bn254-pairing",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/webcrypto-shim",
+      "algo_id": "aes",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/webcrypto-shim",
+      "notes": "Promoted from the long-tail review: WebCrypto shim: AES, HMAC, RSA and SHA",
+      "from": "library:pkg:npm/webcrypto-shim",
+      "to": "algorithm:aes",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/webcrypto-shim",
+      "algo_id": "hmac",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/webcrypto-shim",
+      "notes": "Promoted from the long-tail review: WebCrypto shim: AES, HMAC, RSA and SHA",
+      "from": "library:pkg:npm/webcrypto-shim",
+      "to": "algorithm:hmac",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/webcrypto-shim",
+      "algo_id": "rsa",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/webcrypto-shim",
+      "notes": "Promoted from the long-tail review: WebCrypto shim: AES, HMAC, RSA and SHA",
+      "from": "library:pkg:npm/webcrypto-shim",
+      "to": "algorithm:rsa",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/webcrypto-shim",
+      "algo_id": "sha-256",
+      "module_or_feature": "",
+      "confidence": "medium",
+      "evidence_url": "https://www.npmjs.com/package/webcrypto-shim",
+      "notes": "Promoted from the long-tail review: WebCrypto shim: AES, HMAC, RSA and SHA",
+      "from": "library:pkg:npm/webcrypto-shim",
+      "to": "algorithm:sha-256",
       "type": "provides"
     },
     {

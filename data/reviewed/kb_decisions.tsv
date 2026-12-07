@@ -1,0 +1,150 @@
+lib_id	decision	algo_ids	ecosystem	confidence	evidence_url	repo_url	reason
+pkg:npm/scrypt.js	accept	scrypt		medium	https://www.npmjs.com/package/scrypt.js	https://github.com/axic/scrypt.js	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/sodium-universal	accept	xsalsa20-poly1305,ed25519,x25519,blake2b		medium	https://www.npmjs.com/package/sodium-universal	https://github.com/holepunchto/sodium-universal	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/webcrypto-shim	accept	aes,hmac,rsa,sha-256		medium	https://www.npmjs.com/package/webcrypto-shim	https://github.com/vibornoff/webcrypto-shim	WebCrypto shim: AES, HMAC, RSA and SHA
+pkg:cargo/agave-bls12-381	accept	bls12-381-pairing,bls12-381-signature		medium	https://crates.io/crates/agave-bls12-381	https://github.com/anza-xyz/agave	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/bip322	accept	ecdsa-secp256k1,bip340		medium	https://crates.io/crates/bip322	https://github.com/rust-bitcoin/bip322	BIP-322 message signing with ECDSA and Schnorr; not BIP-32
+pkg:cargo/bip324	accept	ecdh-secp256k1,chacha20-poly1305,hkdf		medium	https://crates.io/crates/bip324	https://git.rust-bitcoin.org/rust-bitcoin/bip324	BIP-324 transport: ElligatorSwift ECDH, ChaCha20-Poly1305, HKDF
+pkg:cargo/did-ethr	reject				https://crates.io/crates/did-ethr		DID method wrapper; crypto comes from the ssi crate
+pkg:cargo/did-jwk	reject				https://crates.io/crates/did-jwk		DID method wrapper
+pkg:cargo/fastcrypto-vdf	reject				https://crates.io/crates/fastcrypto-vdf		Class-group VDF has no entry in the algorithm dictionary yet
+pkg:cargo/forest_crypto	accept	bls12-381-signature,ecdsa-secp256k1		medium	https://crates.io/crates/forest_crypto	https://github.com/ChainSafe/forest	Filecoin BLS and secp256k1 signature types
+pkg:cargo/ic-certificate-verification	accept	bls12-381-signature		medium	https://crates.io/crates/ic-certificate-verification	https://github.com/dfinity/response-verification	IC certificates carry BLS12-381 signatures
+pkg:cargo/ic-ledger-types	reject				https://crates.io/crates/ic-ledger-types		Ledger types, no crypto
+pkg:cargo/ic-secp256k1	accept	ecdsa-secp256k1,bip340		medium	https://crates.io/crates/ic-secp256k1	https://github.com/dfinity/ic	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/kes-summed-ed25519	accept	ed25519		medium	https://crates.io/crates/kes-summed-ed25519	https://github.com/input-output-hk/kes	Key-evolving signatures built from Ed25519
+pkg:cargo/libcryptsetup-rs	reject				https://crates.io/crates/libcryptsetup-rs		LUKS disk-encryption bindings, not chain cryptography
+pkg:cargo/libcryptsetup-rs-sys	reject				https://crates.io/crates/libcryptsetup-rs-sys		LUKS disk-encryption bindings
+pkg:cargo/midnight-curves	accept	bls12-381-pairing,jubjub		medium	https://crates.io/crates/midnight-curves	https://github.com/midnightntwrk/midnight-zk/	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/milhouse	accept	merkle-tree		medium	https://crates.io/crates/milhouse	https://github.com/sigp/milhouse	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/miracl_core_bls12381	accept	bls12-381-pairing,bls12-381-signature		medium	https://crates.io/crates/miracl_core_bls12381	https://github.com/dfinity/miracl_core_bls12381	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/mongocrypt	reject				https://crates.io/crates/mongocrypt		Database field-encryption client
+pkg:cargo/mongocrypt-sys	reject				https://crates.io/crates/mongocrypt-sys		Database field-encryption client
+pkg:cargo/multiversx-sc	reject				https://crates.io/crates/multiversx-sc		Smart-contract framework; crypto comes from the VM API
+pkg:cargo/multiversx-sc-codec	reject				https://crates.io/crates/multiversx-sc-codec		Smart-contract framework; crypto comes from the VM API
+pkg:cargo/multiversx-sc-codec-derive	reject				https://crates.io/crates/multiversx-sc-codec-derive		Smart-contract framework; crypto comes from the VM API
+pkg:cargo/multiversx-sc-derive	reject				https://crates.io/crates/multiversx-sc-derive		Smart-contract framework; crypto comes from the VM API
+pkg:cargo/multiversx-sc-scenario	reject				https://crates.io/crates/multiversx-sc-scenario		Smart-contract framework; crypto comes from the VM API
+pkg:cargo/nacl	accept	xsalsa20-poly1305,scrypt		medium	https://crates.io/crates/nacl	https://github.com/3nsoft/rust-nacl	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/plonky2_maybe_rayon	reject				https://crates.io/crates/plonky2_maybe_rayon		Rayon wrapper, no crypto
+pkg:cargo/risc0-circuit-keccak-sys	accept	keccak-256		medium	https://crates.io/crates/risc0-circuit-keccak-sys	https://github.com/risc0/risc0/	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/risc0-crypto	reject				https://crates.io/crates/risc0-crypto		Description does not name the primitives
+pkg:cargo/risc0-crypto-evm	accept	bn254-pairing,ecdsa-p256,ecdsa-secp256k1		medium	https://crates.io/crates/risc0-crypto-evm	https://github.com/boundless-xyz/risc0-crypto	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/risc0-groth16-sys	accept	groth16		medium	https://crates.io/crates/risc0-groth16-sys	https://github.com/risc0/risc0/	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/sapling-crypto_ce	accept	jubjub,redjubjub,pedersen-hash		medium	https://crates.io/crates/sapling-crypto_ce	https://github.com/matter-labs/sapling-crypto	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/sha2ni	accept	sha-256,sha-512		medium	https://crates.io/crates/sha2ni	https://github.com/filecoin-project/rust-sha2ni	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/sha3-circuit	accept	keccak-256,sha3-256		medium	https://crates.io/crates/sha3-circuit		halo2 circuits for Keccak and SHA-3
+pkg:cargo/sodiumbox	accept	xsalsa20-poly1305,x25519		medium	https://crates.io/crates/sodiumbox	https://github.com/Dstack-TEE/dstack	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/solana-nostd-keccak	accept	keccak-256		medium	https://crates.io/crates/solana-nostd-keccak	https://github.com/blueshift-gg/solana-nostd-keccak	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/sp-consensus-vrf	accept	sr25519		medium	https://crates.io/crates/sp-consensus-vrf	https://github.com/paritytech/substrate/	Substrate VRF over schnorrkel/sr25519, not ECVRF
+pkg:cargo/tycho-crypto	reject				https://crates.io/crates/tycho-crypto		Description does not name the primitives
+pkg:cargo/voting-crypto-deps	reject				https://crates.io/crates/voting-crypto-deps		Dependency facade
+pkg:cargo/zakura-pairing	accept	bls12-381-pairing		medium	https://crates.io/crates/zakura-pairing	https://github.com/zakura-core/common	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/zakura-sapling-crypto	accept	jubjub,redjubjub,pedersen-hash		medium	https://crates.io/crates/zakura-sapling-crypto	https://github.com/zakura-core/common	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/zakura-tor-hscrypto	accept	ed25519,x25519		medium	https://crates.io/crates/zakura-tor-hscrypto	https://github.com/zakura-core/arti	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/zakura-tor-llcrypto	accept	ed25519,x25519,aes,sha-256		medium	https://crates.io/crates/zakura-tor-llcrypto	https://github.com/zakura-core/arti	Reviewed 2026-12-08 from the registry description and project README
+pkg:cargo/zcash_client_backend	reject				https://crates.io/crates/zcash_client_backend		Application crate; crypto comes from other crates
+pkg:cargo/zcash_keys	reject				https://crates.io/crates/zcash_keys		Application crate
+pkg:cargo/zip321	reject				https://crates.io/crates/zip321		Payment URI parser
+pkg:cargo/zksync_kzg	accept	kzg		medium	https://crates.io/crates/zksync_kzg	https://github.com/matter-labs/zksync-protocol/	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/arkworks-rs/crypto-primitives	accept	merkle-tree,pedersen-hash,poseidon	cargo	medium	https://github.com/arkworks-rs/crypto-primitives	https://github.com/arkworks-rs/crypto-primitives	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/arkworks-rs/groth16	accept	groth16	cargo	medium	https://github.com/arkworks-rs/groth16	https://github.com/arkworks-rs/groth16	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/blake3-team/blake3	accept	blake3	cargo	medium	https://github.com/blake3-team/blake3	https://github.com/blake3-team/blake3	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/cheatfate/nimcrypto	accept	sha-256,sha-512,keccak-256,sha3-256,ripemd-160,blake2b,hmac,pbkdf2,scrypt,aes	cpp	medium	https://github.com/cheatfate/nimcrypto	https://github.com/cheatfate/nimcrypto	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/entropy-foundation/crypto	reject				https://github.com/entropy-foundation/crypto		No description or README
+pkg:github/get-smooth/crypto-lib	accept	ecdsa-p256,ed25519	solidity	medium	https://github.com/get-smooth/crypto-lib	https://github.com/get-smooth/crypto-lib	Solidity P-256/WebAuthn and Ed25519 verification
+pkg:github/hyperlane-xyz/radixdlt-scrypto	reject				https://github.com/hyperlane-xyz/radixdlt-scrypto		Scrypto is a smart-contract language, not scrypt
+pkg:github/layr-labs/rust-kzg-bn254	accept	kzg,bn254-pairing	cargo	medium	https://github.com/layr-labs/rust-kzg-bn254	https://github.com/layr-labs/rust-kzg-bn254	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/matter-labs/franklin-crypto	accept	poseidon,blake2s,sha-256,keccak-256	cargo	medium	https://github.com/matter-labs/franklin-crypto	https://github.com/matter-labs/franklin-crypto	Circuit gadgets for these hashes
+pkg:github/piratenetwork/sapling-crypto	accept	jubjub,redjubjub,pedersen-hash	cargo	medium	https://github.com/piratenetwork/sapling-crypto	https://github.com/piratenetwork/sapling-crypto	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/powdr-labs/elliptic-curves-k256	accept	ecdsa-secp256k1	cargo	medium	https://github.com/powdr-labs/elliptic-curves-k256	https://github.com/powdr-labs/elliptic-curves-k256	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/risc0/c-kzg-4844	accept	kzg	cargo	medium	https://github.com/risc0/c-kzg-4844	https://github.com/risc0/c-kzg-4844	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/risc0/rustcrypto-elliptic-curves	accept	ecdsa-p256,ecdsa-secp256k1,ecdsa-p384	cargo	medium	https://github.com/risc0/rustcrypto-elliptic-curves	https://github.com/risc0/rustcrypto-elliptic-curves	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/scroll-tech/elliptic-curves	accept	ecdsa-p256,ecdsa-secp256k1	cargo	medium	https://github.com/scroll-tech/elliptic-curves	https://github.com/scroll-tech/elliptic-curves	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/solana-program/groth16-verifier-program	accept	groth16,bn254-pairing	cargo	medium	https://github.com/solana-program/groth16-verifier-program	https://github.com/solana-program/groth16-verifier-program	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/sp1-patches/bls12_381	accept	bls12-381-pairing	cargo	medium	https://github.com/sp1-patches/bls12_381	https://github.com/sp1-patches/bls12_381	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/sp1-patches/elliptic-curves	accept	ecdsa-p256,ecdsa-secp256k1	cargo	medium	https://github.com/sp1-patches/elliptic-curves	https://github.com/sp1-patches/elliptic-curves	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/sp1-patches/rustcrypto-hashes	accept	sha-256,sha3-256,keccak-256	cargo	medium	https://github.com/sp1-patches/rustcrypto-hashes	https://github.com/sp1-patches/rustcrypto-hashes	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/status-im/nim-blscurve	accept	bls12-381-signature,bls12-381-pairing	cpp	medium	https://github.com/status-im/nim-blscurve	https://github.com/status-im/nim-blscurve	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/status-im/nim-bncurve	accept	bn254-pairing	cpp	medium	https://github.com/status-im/nim-bncurve	https://github.com/status-im/nim-bncurve	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/status-im/nim-kzg4844	accept	kzg	cpp	medium	https://github.com/status-im/nim-kzg4844	https://github.com/status-im/nim-kzg4844	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/status-im/nim-secp256k1	accept	ecdsa-secp256k1	cpp	medium	https://github.com/status-im/nim-secp256k1	https://github.com/status-im/nim-secp256k1	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/taikoxyz/kzg-rs	accept	kzg	cargo	medium	https://github.com/taikoxyz/kzg-rs	https://github.com/taikoxyz/kzg-rs	Reviewed 2026-12-08 from the registry description and project README
+pkg:github/valida-xyz/plonky3	accept	fri,stark	cargo	medium	https://github.com/valida-xyz/plonky3	https://github.com/valida-xyz/plonky3	Reviewed 2026-12-08 from the registry description and project README
+pkg:golang/github.com/Lightprotocol/gnark-lean-extractor/v3	reject				https://github.com/Lightprotocol/gnark-lean-extractor		Formal-verification tool
+pkg:golang/github.com/btcsuite/golangcrypto	reject				https://github.com/btcsuite/golangcrypto		Mirror of golang.org/x/crypto; map its sub-packages instead
+pkg:golang/github.com/crypto-org-chain/cometbft	reject				https://github.com/crypto-org-chain/cometbft		Framework fork matched on the org name
+pkg:golang/github.com/crypto-org-chain/cosmos-sdk	reject				https://github.com/crypto-org-chain/cosmos-sdk		Framework fork matched on the org name
+pkg:golang/github.com/crypto-org-chain/cronos-store/memiavl	reject				https://github.com/crypto-org-chain/cronos-store		Storage engine matched on the org name
+pkg:golang/github.com/crypto-org-chain/cronos-store/store	reject				https://github.com/crypto-org-chain/cronos-store		Storage engine matched on the org name
+pkg:golang/github.com/crypto-org-chain/cronos-store/versiondb	reject				https://github.com/crypto-org-chain/cronos-store		Storage engine matched on the org name
+pkg:golang/github.com/crypto-org-chain/ethermint	reject				https://github.com/crypto-org-chain/ethermint		Framework fork matched on the org name
+pkg:golang/github.com/crypto-org-chain/go-ethereum	reject				https://github.com/crypto-org-chain/go-ethereum		Client fork matched on the org name
+pkg:golang/github.com/decred/dcrd/crypto/rand	accept	csprng-sampling		medium	https://github.com/decred/dcrd	https://github.com/decred/dcrd	Reviewed 2026-12-08 from the registry description and project README
+pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1	accept	ecdsa-secp256k1,bip340		medium	https://github.com/dymensionxyz/kaspa-go-secp256k1	https://github.com/dymensionxyz/kaspa-go-secp256k1	Reviewed 2026-12-08 from the registry description and project README
+pkg:golang/github.com/ethereum/c-kzg-4844/bindings/go	accept	kzg		medium	https://github.com/ethereum/c-kzg-4844	https://github.com/ethereum/c-kzg-4844	Reviewed 2026-12-08 from the registry description and project README
+pkg:golang/github.com/ingonyama-zk/iciclegnark	accept	ecc-msm		medium	https://github.com/ingonyama-zk/iciclegnark	https://github.com/ingonyama-zk/iciclegnark	GPU MSM backend for gnark
+pkg:golang/github.com/iotaledger/hive.go/crypto	accept	ed25519,blake2b		medium	https://github.com/iotaledger/hive.go	https://github.com/iotaledger/hive.go	Reviewed 2026-12-08 from the registry description and project README
+pkg:golang/github.com/kape1395/kyber/v3	accept	bn254-pairing,edwards25519		medium	https://github.com/kape1395/kyber	https://github.com/kape1395/kyber	DEDIS Kyber suite (BN256 pairing, Ed25519 group), not ML-KEM
+pkg:golang/github.com/lestrrat-go/dsig-secp256k1	accept	ecdsa-secp256k1		medium	https://github.com/lestrrat-go/dsig-secp256k1	https://github.com/lestrrat-go/dsig-secp256k1	Reviewed 2026-12-08 from the registry description and project README
+pkg:golang/github.com/onflow/flow-go/crypto	accept	ecdsa-p256,ecdsa-secp256k1,bls12-381-signature		medium	https://github.com/onflow/flow-go	https://github.com/onflow/flow-go	Reviewed 2026-12-08 from the registry description and project README
+pkg:golang/github.com/risc0/gnark	accept	groth16,plonk,bn254-pairing		medium	https://github.com/risc0/gnark	https://github.com/risc0/gnark	Reviewed 2026-12-08 from the registry description and project README
+pkg:golang/github.com/vocdoni/circom2gnark	accept	groth16		medium	https://github.com/vocdoni/circom2gnark	https://github.com/vocdoni/circom2gnark	Reviewed 2026-12-08 from the registry description and project README
+pkg:golang/github.com/vocdoni/gnark-crypto-primitives	accept	poseidon,baby-jubjub,elgamal		medium	https://github.com/vocdoni/gnark-crypto-primitives	https://github.com/vocdoni/gnark-crypto-primitives	Reviewed 2026-12-08 from the registry description and project README
+pkg:golang/github.com/wollac/iota-crypto-demo	reject				https://github.com/wollac/iota-crypto-demo		Demo code
+pkg:npm/%40ambire/react-native-crypto	accept	keccak-256		medium	https://www.npmjs.com/package/@ambire/react-native-crypto	https://github.com/AmbireTech/react-native-crypto	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40borislav.itskov/schnorrkel.js	accept	bip340		medium	https://www.npmjs.com/package/@borislav.itskov/schnorrkel.js	https://github.com/borislav-itskov/schnorrkel.js	Schnorr multisignatures over secp256k1, not sr25519
+pkg:npm/%40celo/bls12377js	accept	bls12-377-pairing		medium	https://www.npmjs.com/package/@celo/bls12377js		Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40celo/cryptographic-utils	accept	bip39,bls12-377-pairing		medium	https://www.npmjs.com/package/@celo/cryptographic-utils	https://github.com/celo-org/developer-tooling	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40ceramicnetwork/ipfs-daemon	reject				https://www.npmjs.com/package/@ceramicnetwork/ipfs-daemon		IPFS daemon
+pkg:npm/%40crate-crypto/node-eth-kzg	accept	kzg		medium	https://www.npmjs.com/package/@crate-crypto/node-eth-kzg	https://github.com/crate-crypto/rust-eth-kzg	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40crate-crypto/node-eth-kzg-darwin-arm64	accept	kzg		medium	https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-darwin-arm64		Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40crate-crypto/node-eth-kzg-darwin-x64	accept	kzg		medium	https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-darwin-x64		Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40crate-crypto/node-eth-kzg-linux-arm64-gnu	accept	kzg		medium	https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-linux-arm64-gnu		Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40crate-crypto/node-eth-kzg-linux-x64-gnu	accept	kzg		medium	https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-linux-x64-gnu		Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40crate-crypto/node-eth-kzg-win32-arm64-msvc	accept	kzg		medium	https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-win32-arm64-msvc		Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40crate-crypto/node-eth-kzg-win32-x64-msvc	accept	kzg		medium	https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-win32-x64-msvc		Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40didtools/key-webcrypto	accept	ecdsa-p256		medium	https://www.npmjs.com/package/@didtools/key-webcrypto	https://github.com/ceramicnetwork/js-did	did:key over WebCrypto P-256; bcrypt match was spurious
+pkg:npm/%40keep-network/ecdsa	accept	ecdsa-secp256k1		medium	https://www.npmjs.com/package/@keep-network/ecdsa		Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40kohaku-eth/poseidon	accept	poseidon		medium	https://www.npmjs.com/package/@kohaku-eth/poseidon	https://github.com/ethereum/kohaku	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40kohaku-eth/poseidon-lean-imt	accept	poseidon,merkle-tree		medium	https://www.npmjs.com/package/@kohaku-eth/poseidon-lean-imt	https://github.com/ethereum/kohaku	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40ledgerhq/types-cryptoassets	reject				https://www.npmjs.com/package/@ledgerhq/types-cryptoassets		Token type definitions
+pkg:npm/%40lit-protocol/crypto	accept	bls12-381-signature		medium	https://www.npmjs.com/package/@lit-protocol/crypto	https://github.com/LIT-Protocol/js-sdk	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40lit-protocol/ecdsa-sdk	accept	ecdsa-secp256k1		medium	https://www.npmjs.com/package/@lit-protocol/ecdsa-sdk	https://github.com/LIT-Protocol/js-sdk	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40lit-protocol/nacl	accept	xsalsa20-poly1305		medium	https://www.npmjs.com/package/@lit-protocol/nacl	https://github.com/LIT-Protocol/js-sdk	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40mapped/elliptic	accept	ecdsa-secp256k1,ed25519,ecdsa-p256		medium	https://www.npmjs.com/package/@mapped/elliptic	https://github.com/mapped/elliptic	Fork of elliptic
+pkg:npm/%40otplib/plugin-crypto	accept	hmac		medium	https://www.npmjs.com/package/@otplib/plugin-crypto	https://github.com/yeojz/otplib/tree/master/packages/otplib-plugin-crypto	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40reclaimprotocol/zk-symmetric-crypto	accept	chacha20,aes		medium	https://www.npmjs.com/package/@reclaimprotocol/zk-symmetric-crypto	https://github.com/reclaimprotocol/zk-symmetric-crypto	ZK circuits for ChaCha20 and AES
+pkg:npm/%40sentio/fuel-ts-crypto	accept	aes		medium	https://www.npmjs.com/package/@sentio/fuel-ts-crypto	https://github.com/FuelLabs/fuels-ts	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40serenity-kit/noble-sodium	accept	xsalsa20-poly1305,ed25519,x25519		medium	https://www.npmjs.com/package/@serenity-kit/noble-sodium	https://github.com/serenity-kit/noble-sodium	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40toruslabs/openlogin-ed25519	accept	ed25519		medium	https://www.npmjs.com/package/@toruslabs/openlogin-ed25519	https://github.com/torusresearch/OpenLoginSdk	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/%40types/bcryptjs	reject				https://www.npmjs.com/package/@types/bcryptjs		Type definitions only
+pkg:npm/%40types/bip39	reject				https://www.npmjs.com/package/@types/bip39		Type definitions only
+pkg:npm/%40types/create-hmac	reject				https://www.npmjs.com/package/@types/create-hmac		Type definitions only
+pkg:npm/%40types/libsodium-wrappers	reject				https://www.npmjs.com/package/@types/libsodium-wrappers		Type definitions only
+pkg:npm/%40types/ripemd160	reject				https://www.npmjs.com/package/@types/ripemd160		Type definitions only
+pkg:npm/%40types/tiny-secp256k1	reject				https://www.npmjs.com/package/@types/tiny-secp256k1		Type definitions only
+pkg:npm/bitauth	accept	ecdsa-secp256k1		medium	https://www.npmjs.com/package/bitauth	https://github.com/bitpay/bitauth	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/credential-status	reject				https://www.npmjs.com/package/credential-status		Credential status aggregator
+pkg:npm/crypto-balances	reject				https://www.npmjs.com/package/crypto-balances		Balance checker
+pkg:npm/crypto-randomuuid	reject				https://www.npmjs.com/package/crypto-randomuuid		UUID polyfill
+pkg:npm/crypto-wallet-core	accept	bip32,bip39,ecdsa-secp256k1		medium	https://www.npmjs.com/package/crypto-wallet-core		Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/dag-jose-utils	reject				https://www.npmjs.com/package/dag-jose-utils		Codec utilities
+pkg:npm/did-jwt-vc	reject				https://www.npmjs.com/package/did-jwt-vc		Credential wrapper over did-jwt
+pkg:npm/ed25519-signature-2018-context	reject				https://www.npmjs.com/package/ed25519-signature-2018-context		JSON-LD context document only
+pkg:npm/forge-light	accept	aes,hmac,md5,rsa,sha-1,sha-256,sha-512		medium	https://www.npmjs.com/package/forge-light	https://github.com/kintaB/custom-forge	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/js-crypto-env	reject				https://www.npmjs.com/package/js-crypto-env		Environment shim
+pkg:npm/js-crypto-random	accept	csprng-sampling		medium	https://www.npmjs.com/package/js-crypto-random	https://github.com/junkurihara/jscu	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/js-scrypt	accept	scrypt		medium	https://www.npmjs.com/package/js-scrypt	https://github.com/tracker1/node-js-scrypt	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/just-curves	reject				https://www.npmjs.com/package/just-curves		Animation easing curves
+pkg:npm/libp2p-crypto-secp256k1	accept	ecdsa-secp256k1		medium	https://www.npmjs.com/package/libp2p-crypto-secp256k1	https://github.com/libp2p/js-libp2p-crypto-secp256k1	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/polyfill-crypto.getrandomvalues	reject				https://www.npmjs.com/package/polyfill-crypto.getrandomvalues		Falls back to a non-cryptographic generator
+pkg:npm/react-native-device-crypto	accept	ecdsa-p256		medium	https://www.npmjs.com/package/react-native-device-crypto	https://github.com/arifaydogmus/react-native-device-crypto	Keys in the device secure enclave
+pkg:npm/react-native-scrypt	accept	scrypt		medium	https://www.npmjs.com/package/react-native-scrypt	https://github.com/crypho/react-native-scrypt	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/rsa-key	reject				https://www.npmjs.com/package/rsa-key		Key-format converter, no RSA operations
+pkg:npm/rsa-pem-to-jwk	reject				https://www.npmjs.com/package/rsa-pem-to-jwk		Key-format converter
+pkg:npm/rsa-unpack	reject				https://www.npmjs.com/package/rsa-unpack		Key-format converter
+pkg:npm/scrypt	accept	scrypt		medium	https://www.npmjs.com/package/scrypt	https://github.com/barrysteyn/node-scrypt	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/scrypt-shim	reject				https://www.npmjs.com/package/scrypt-shim		npm security holding package (the original was removed as malicious)
+pkg:npm/simple-crypto-js	accept	aes		medium	https://www.npmjs.com/package/simple-crypto-js	https://github.com/danang-id/simple-crypto-js	Reviewed 2026-12-08 from the registry description and project README
+pkg:npm/zksync-crypto	reject				https://www.npmjs.com/package/zksync-crypto		No description; contents unclear

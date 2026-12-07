@@ -8,7 +8,7 @@ import { href, navigate } from '../router'
 import { useStore } from '../store'
 import { palette, type Palette } from '../theme'
 
-const PROD = EV.claim | EV.dep | EV.path | EV.source | EV.onchain
+const PROD = EV.claim | EV.dep | EV.path | EV.source | EV.onchain | EV.search
 const Q = ['vulnerable_shor', 'vulnerable_grover', 'quantum_safe', 'unknown'] as const
 const PQ = new Set(['ml-dsa-44', 'ml-dsa-65', 'ml-dsa-87', 'ml-kem', 'slh-dsa', 'falcon', 'dilithium', 'kyber', 'sphincs-plus'])
 

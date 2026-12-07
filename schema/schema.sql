@@ -263,3 +263,23 @@ WITH pairs AS (
 )
 SELECT p.project_id, a.algo_id, a.family, a.ai_math_status
 FROM pairs p JOIN algorithms a USING (algo_id);
+-- L4 (lightweight): whether the crate or Go package holding a confirmed finding is reachable
+-- from an entry point through the workspace crate graph or the package import graph.
+CREATE TABLE reach_findings (
+    finding_id TEXT NOT NULL PRIMARY KEY,
+    code_finding_id TEXT NOT NULL REFERENCES code_findings(finding_id),
+    repo_id TEXT NOT NULL REFERENCES repositories(repo_id),
+    commit_sha TEXT NOT NULL,
+    method TEXT NOT NULL CHECK (method IN ('cargo-crate-graph', 'go-import-graph')),
+    unit TEXT NOT NULL,                  -- crate or package directory
+    reachable INTEGER NOT NULL CHECK (reachable IN (0, 1)),
+    entry_kind TEXT NOT NULL CHECK (entry_kind IN ('binary', 'library')),
+    entry_unit TEXT,                     -- one entry point that reaches the unit
+    scanner_version TEXT NOT NULL
+);
+-- Confirmed source findings, minus those that L4 analysed and found unreachable.
+CREATE VIEW v_code_reachable_algos AS
+SELECT DISTINCT r.project_id, f.algo_id
+FROM code_findings f JOIN repositories r ON r.repo_id = f.repo_id
+WHERE f.tier = 'T3' AND f.scope = 'production'
+  AND NOT EXISTS (SELECT 1 FROM reach_findings x WHERE x.code_finding_id = f.finding_id AND x.reachable = 0);

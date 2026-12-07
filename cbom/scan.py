@@ -2,9 +2,9 @@
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
-from cbom import fetch, findings, t0, t2, targets
+from cbom import fetch, findings, t0, t1, t2, targets
 
-IMPLEMENTED = {"T0", "T2"}  # T2 always runs the T3 confirmation pass on its own matches
+IMPLEMENTED = {"T0", "T1", "T2"}  # T2 always runs the T3 confirmation pass on its own matches
 
 
 def select(args):
@@ -61,7 +61,16 @@ def run_scan(args):
         stored_tiers |= {"T2", "T3"}
         print(f"T2/T3: {len(ready)} snapshots in {time.time() - started:.0f}s (rules {digest})")
 
-    total = findings.merge(rows, [r.repo_id for r, _ in ready], stored_tiers)
+    total = findings.merge(rows, [r.repo_id for r, _ in ready], stored_tiers) if stored_tiers else len(findings.read())
+    if "T1" in tiers:
+        # Remote search covers the repositories that have no local snapshot.
+        remote = [r for r in repos if r.repo_id in set(missing)]
+        started = time.time()
+        found, searched, stats = t1.scan(remote, workers=min(args.workers, 3))
+        rows.extend(found)
+        total = findings.merge(found, sorted(searched), {"T1"})
+        print(f"T1: {len(remote)} repositories in {time.time() - started:.0f}s, {stats}")
+        missing = []
     print(f"scan: {len(ready)} repositories, {len(rows)} findings from this run, {total} stored")
     if missing:
         print(f"scan: no snapshot for {len(missing)} repositories (run `cbom fetch` first): {', '.join(missing[:10])}")

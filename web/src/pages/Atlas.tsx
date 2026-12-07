@@ -11,7 +11,7 @@ import { href, navigate, useRoute } from '../router'
 import { useStore } from '../store'
 import { palette } from '../theme'
 
-const KINDS: EvidenceKey[] = ['source', 'onchain', 'dep', 'path', 'claim']
+const KINDS: EvidenceKey[] = ['source', 'onchain', 'search', 'dep', 'path', 'claim']
 
 export default function AtlasPage() {
   const atlas = useAsync(loadAtlas, [])

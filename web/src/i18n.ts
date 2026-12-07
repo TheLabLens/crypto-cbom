@@ -55,6 +55,7 @@ const zh = {
   'layer.family': '算法族', 'layer.primitive': '原语', 'layer.library': '实现库', 'layer.project': '项目',
   'layer.source': '代码来源', 'layer.component': '组件',
   // evidence
+  'ev.search': '远程搜索', 'ev.search.d': '在默认分支上远程代码搜索命中相关 API（T1，未固定提交、未排除注释）',
   'ev.claim': '官方声明', 'ev.dep': '生产依赖', 'ev.depNonprod': '非生产依赖', 'ev.path': '路径特征', 'ev.source': '源码确认', 'ev.onchain': '链上证据',
   'ev.claim.d': '官方文档或规范写明使用', 'ev.dep.d': '生产代码的依赖清单引入了实现该原语的库',
   'ev.depNonprod.d': '只在测试、文档、构建或开发依赖中出现', 'ev.path.d': '文件路径表明存在相关实现（T0）',
@@ -76,7 +77,7 @@ const zh = {
   'p.components': '{n} 个组件', 'p.role': '角色', 'p.lang': '语言', 'p.commit': '扫描提交', 'p.status': '清单状态',
   'p.address': '地址', 'p.chain': '链', 'p.source': '来源', 'p.quantumMix': '量子状态分布', 'p.versions': '版本',
   'p.files': '{n} 个文件', 'p.inAtlas': '在星图中定位', 'p.tabs.primitives': '原语与证据', 'p.tabs.sources': '仓库与部署', 'p.tabs.claims': '官方声明',
-  'p.noClaims': '暂无收录的官方声明。',
+  'p.noClaims': '暂无收录的官方声明。', 'p.cdx': '下载 CycloneDX CBOM', 'p.reach': 'L4 可达性：{a} 条源码发现可从入口到达，{b} 条不可达',
   // primitive / library
   'a.family': '算法族', 'a.primitive': '类型', 'a.params': '参数', 'a.quantum': '量子状态', 'a.assumption': '安全假设', 'a.ref': '标准',
   'a.projects': '使用它的项目', 'a.libs': '实现它的库', 'a.none': '暂无项目证据。', 'a.byFamily': '按算法族',
@@ -165,6 +166,7 @@ const en: typeof zh = {
   'stat.links': 'links', 'stat.scanned': 'code-scanned',
   'layer.family': 'Family', 'layer.primitive': 'Primitive', 'layer.library': 'Library', 'layer.project': 'Project',
   'layer.source': 'Source', 'layer.component': 'Component',
+  'ev.search': 'Remote search', 'ev.search.d': 'A remote code search on the default branch matched a related API (T1; not pinned, comments not excluded)',
   'ev.claim': 'Official claim', 'ev.dep': 'Production dependency', 'ev.depNonprod': 'Non-production dependency', 'ev.path': 'Path rule', 'ev.source': 'Confirmed source', 'ev.onchain': 'On-chain',
   'ev.claim.d': 'Official documentation or a specification states it', 'ev.dep.d': 'A production manifest pulls in a library that implements it',
   'ev.depNonprod.d': 'Only in test, docs, build or dev dependencies', 'ev.path.d': 'File paths show a related implementation (T0)',
@@ -183,7 +185,7 @@ const en: typeof zh = {
   'p.components': '{n} components', 'p.role': 'Role', 'p.lang': 'Language', 'p.commit': 'Scanned commit', 'p.status': 'Manifest status',
   'p.address': 'Address', 'p.chain': 'Chain', 'p.source': 'Source', 'p.quantumMix': 'Quantum status mix', 'p.versions': 'Versions',
   'p.files': '{n} files', 'p.inAtlas': 'Locate in atlas', 'p.tabs.primitives': 'Primitives & evidence', 'p.tabs.sources': 'Repos & deployments', 'p.tabs.claims': 'Official claims',
-  'p.noClaims': 'No official claims recorded yet.',
+  'p.noClaims': 'No official claims recorded yet.', 'p.cdx': 'Download CycloneDX CBOM', 'p.reach': 'L4 reachability: {a} source findings reachable from an entry point, {b} unreachable',
   'a.family': 'Family', 'a.primitive': 'Type', 'a.params': 'Parameters', 'a.quantum': 'Quantum status', 'a.assumption': 'Assumption', 'a.ref': 'Standard',
   'a.projects': 'Projects using it', 'a.libs': 'Libraries implementing it', 'a.none': 'No project evidence yet.', 'a.byFamily': 'By family',
   'l.eco': 'Ecosystem', 'l.repo': 'Source repository', 'l.algos': 'Primitives provided', 'l.projects': 'Projects depending on it in production', 'l.nonprod': 'Only in non-production code',

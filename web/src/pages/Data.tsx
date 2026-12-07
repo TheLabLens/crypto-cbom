@@ -8,6 +8,10 @@ make validate build-db
 cbom fetch --bench                     # pinned source snapshots into $CBOM_CACHE
 cbom scan code --bench --tiers t0,t2   # path rules, source matches, T3 confirmation
 cbom scan onchain --bench              # EVM bytecode and Solana programs
+cbom scan code --all --tiers t1        # Sourcegraph search for repos without snapshots
+cbom scan reach --bench                # L4 crate / package reachability (Rust, Go)
+cbom kb candidates && cbom kb promote  # long-tail library mapping with review
+cbom export cyclonedx                  # CycloneDX 1.6 CBOM per project
 cbom bench --confirmed-only            # score every evidence track
 cbom export site                       # sharded JSON for this website`
 
@@ -17,7 +21,7 @@ const TABLES = [
   ['onchain_targets · onchain_findings', 'target_id, chain, address, method'], ['project_algo_claims', 'project_id, algo_id, evidence_url'],
   ['bench_labels', 'project_id, algo_id, present, status'],
 ]
-const FILES = ['summary.json', 'atlas.json', 'libs.json', 'onchain.json', 'methodology.json', 'project/<id>.json']
+const FILES = ['summary.json', 'atlas.json', 'libs.json', 'onchain.json', 'methodology.json', 'project/<id>.json', 'cyclonedx/<id>.cdx.json']
 
 export default function DataPage() {
   const { data, error } = useAsync(loadSummary, [])

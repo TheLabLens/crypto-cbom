@@ -3481,3 +3481,420 @@
     module_or_feature: src/eddsa.js
     confidence: high
     evidence_url: https://unpkg.com/circomlibjs@0.1.7/src/eddsa.js
+- lib_id: pkg:npm/scrypt.js
+  name: scrypt.js
+  pkg_ecosystem: npm
+  repo_url: https://github.com/axic/scrypt.js
+  mappings:
+  - algo_id: scrypt
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/scrypt.js
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/sodium-universal
+  name: sodium-universal
+  pkg_ecosystem: npm
+  repo_url: https://github.com/holepunchto/sodium-universal
+  is_multi_algo: 1
+  mappings:
+  - algo_id: xsalsa20-poly1305
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/sodium-universal
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: ed25519
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/sodium-universal
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: x25519
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/sodium-universal
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: blake2b
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/sodium-universal
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/webcrypto-shim
+  name: webcrypto-shim
+  pkg_ecosystem: npm
+  repo_url: https://github.com/vibornoff/webcrypto-shim
+  is_multi_algo: 1
+  mappings:
+  - algo_id: aes
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/webcrypto-shim
+    notes: 'Promoted from the long-tail review: WebCrypto shim: AES, HMAC, RSA and SHA'
+  - algo_id: hmac
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/webcrypto-shim
+    notes: 'Promoted from the long-tail review: WebCrypto shim: AES, HMAC, RSA and SHA'
+  - algo_id: rsa
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/webcrypto-shim
+    notes: 'Promoted from the long-tail review: WebCrypto shim: AES, HMAC, RSA and SHA'
+  - algo_id: sha-256
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/webcrypto-shim
+    notes: 'Promoted from the long-tail review: WebCrypto shim: AES, HMAC, RSA and SHA'
+- lib_id: pkg:npm/%40ambire/react-native-crypto
+  name: '@ambire/react-native-crypto'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/AmbireTech/react-native-crypto
+  mappings:
+  - algo_id: keccak-256
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@ambire/react-native-crypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40borislav.itskov/schnorrkel.js
+  name: '@borislav.itskov/schnorrkel.js'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/borislav-itskov/schnorrkel.js
+  mappings:
+  - algo_id: bip340
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@borislav.itskov/schnorrkel.js
+    notes: 'Promoted from the long-tail review: Schnorr multisignatures over secp256k1, not sr25519'
+- lib_id: pkg:npm/%40celo/bls12377js
+  name: '@celo/bls12377js'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: bls12-377-pairing
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@celo/bls12377js
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40celo/cryptographic-utils
+  name: '@celo/cryptographic-utils'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/celo-org/developer-tooling
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bip39
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@celo/cryptographic-utils
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: bls12-377-pairing
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@celo/cryptographic-utils
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg
+  name: '@crate-crypto/node-eth-kzg'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/crate-crypto/rust-eth-kzg
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg-darwin-arm64
+  name: '@crate-crypto/node-eth-kzg-darwin-arm64'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-darwin-arm64
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg-darwin-x64
+  name: '@crate-crypto/node-eth-kzg-darwin-x64'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-darwin-x64
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg-linux-arm64-gnu
+  name: '@crate-crypto/node-eth-kzg-linux-arm64-gnu'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-linux-arm64-gnu
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg-linux-x64-gnu
+  name: '@crate-crypto/node-eth-kzg-linux-x64-gnu'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-linux-x64-gnu
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg-win32-arm64-msvc
+  name: '@crate-crypto/node-eth-kzg-win32-arm64-msvc'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-win32-arm64-msvc
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg-win32-x64-msvc
+  name: '@crate-crypto/node-eth-kzg-win32-x64-msvc'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: kzg
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-win32-x64-msvc
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40didtools/key-webcrypto
+  name: '@didtools/key-webcrypto'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/ceramicnetwork/js-did
+  mappings:
+  - algo_id: ecdsa-p256
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@didtools/key-webcrypto
+    notes: 'Promoted from the long-tail review: did:key over WebCrypto P-256; bcrypt match was spurious'
+- lib_id: pkg:npm/%40keep-network/ecdsa
+  name: '@keep-network/ecdsa'
+  pkg_ecosystem: npm
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@keep-network/ecdsa
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40kohaku-eth/poseidon
+  name: '@kohaku-eth/poseidon'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/ethereum/kohaku
+  mappings:
+  - algo_id: poseidon
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@kohaku-eth/poseidon
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40kohaku-eth/poseidon-lean-imt
+  name: '@kohaku-eth/poseidon-lean-imt'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/ethereum/kohaku
+  is_multi_algo: 1
+  mappings:
+  - algo_id: poseidon
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@kohaku-eth/poseidon-lean-imt
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: merkle-tree
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@kohaku-eth/poseidon-lean-imt
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40lit-protocol/crypto
+  name: '@lit-protocol/crypto'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/LIT-Protocol/js-sdk
+  mappings:
+  - algo_id: bls12-381-signature
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@lit-protocol/crypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40lit-protocol/ecdsa-sdk
+  name: '@lit-protocol/ecdsa-sdk'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/LIT-Protocol/js-sdk
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@lit-protocol/ecdsa-sdk
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40lit-protocol/nacl
+  name: '@lit-protocol/nacl'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/LIT-Protocol/js-sdk
+  mappings:
+  - algo_id: xsalsa20-poly1305
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@lit-protocol/nacl
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40mapped/elliptic
+  name: '@mapped/elliptic'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/mapped/elliptic
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@mapped/elliptic
+    notes: 'Promoted from the long-tail review: Fork of elliptic'
+  - algo_id: ed25519
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@mapped/elliptic
+    notes: 'Promoted from the long-tail review: Fork of elliptic'
+  - algo_id: ecdsa-p256
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@mapped/elliptic
+    notes: 'Promoted from the long-tail review: Fork of elliptic'
+- lib_id: pkg:npm/%40otplib/plugin-crypto
+  name: '@otplib/plugin-crypto'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/yeojz/otplib/tree/master/packages/otplib-plugin-crypto
+  mappings:
+  - algo_id: hmac
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@otplib/plugin-crypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40reclaimprotocol/zk-symmetric-crypto
+  name: '@reclaimprotocol/zk-symmetric-crypto'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/reclaimprotocol/zk-symmetric-crypto
+  is_multi_algo: 1
+  mappings:
+  - algo_id: chacha20
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@reclaimprotocol/zk-symmetric-crypto
+    notes: 'Promoted from the long-tail review: ZK circuits for ChaCha20 and AES'
+  - algo_id: aes
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@reclaimprotocol/zk-symmetric-crypto
+    notes: 'Promoted from the long-tail review: ZK circuits for ChaCha20 and AES'
+- lib_id: pkg:npm/%40sentio/fuel-ts-crypto
+  name: '@sentio/fuel-ts-crypto'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/FuelLabs/fuels-ts
+  mappings:
+  - algo_id: aes
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@sentio/fuel-ts-crypto
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40serenity-kit/noble-sodium
+  name: '@serenity-kit/noble-sodium'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/serenity-kit/noble-sodium
+  is_multi_algo: 1
+  mappings:
+  - algo_id: xsalsa20-poly1305
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@serenity-kit/noble-sodium
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: ed25519
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@serenity-kit/noble-sodium
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: x25519
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@serenity-kit/noble-sodium
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/%40toruslabs/openlogin-ed25519
+  name: '@toruslabs/openlogin-ed25519'
+  pkg_ecosystem: npm
+  repo_url: https://github.com/torusresearch/OpenLoginSdk
+  mappings:
+  - algo_id: ed25519
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/@toruslabs/openlogin-ed25519
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/bitauth
+  name: bitauth
+  pkg_ecosystem: npm
+  repo_url: https://github.com/bitpay/bitauth
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/bitauth
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/crypto-wallet-core
+  name: crypto-wallet-core
+  pkg_ecosystem: npm
+  is_multi_algo: 1
+  mappings:
+  - algo_id: bip32
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/crypto-wallet-core
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: bip39
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/crypto-wallet-core
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/crypto-wallet-core
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/forge-light
+  name: forge-light
+  pkg_ecosystem: npm
+  repo_url: https://github.com/kintaB/custom-forge
+  is_multi_algo: 1
+  mappings:
+  - algo_id: aes
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/forge-light
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: hmac
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/forge-light
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: md5
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/forge-light
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: rsa
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/forge-light
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: sha-1
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/forge-light
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: sha-256
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/forge-light
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+  - algo_id: sha-512
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/forge-light
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/js-crypto-random
+  name: js-crypto-random
+  pkg_ecosystem: npm
+  repo_url: https://github.com/junkurihara/jscu
+  mappings:
+  - algo_id: csprng-sampling
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/js-crypto-random
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/js-scrypt
+  name: js-scrypt
+  pkg_ecosystem: npm
+  repo_url: https://github.com/tracker1/node-js-scrypt
+  mappings:
+  - algo_id: scrypt
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/js-scrypt
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/libp2p-crypto-secp256k1
+  name: libp2p-crypto-secp256k1
+  pkg_ecosystem: npm
+  repo_url: https://github.com/libp2p/js-libp2p-crypto-secp256k1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/libp2p-crypto-secp256k1
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/react-native-device-crypto
+  name: react-native-device-crypto
+  pkg_ecosystem: npm
+  repo_url: https://github.com/arifaydogmus/react-native-device-crypto
+  mappings:
+  - algo_id: ecdsa-p256
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/react-native-device-crypto
+    notes: 'Promoted from the long-tail review: Keys in the device secure enclave'
+- lib_id: pkg:npm/react-native-scrypt
+  name: react-native-scrypt
+  pkg_ecosystem: npm
+  repo_url: https://github.com/crypho/react-native-scrypt
+  mappings:
+  - algo_id: scrypt
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/react-native-scrypt
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/scrypt
+  name: scrypt
+  pkg_ecosystem: npm
+  repo_url: https://github.com/barrysteyn/node-scrypt
+  mappings:
+  - algo_id: scrypt
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/scrypt
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/simple-crypto-js
+  name: simple-crypto-js
+  pkg_ecosystem: npm
+  repo_url: https://github.com/danang-id/simple-crypto-js
+  mappings:
+  - algo_id: aes
+    confidence: medium
+    evidence_url: https://www.npmjs.com/package/simple-crypto-js
+    notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'

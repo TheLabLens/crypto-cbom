@@ -1,0 +1,1668 @@
+note: Machine proposals from registry metadata. Review each one and record the decision in data/reviewed/kb_decisions.tsv.
+count: 149
+with_proposals: 81
+candidates:
+- lib_id: pkg:npm/scrypt.js
+  projects:
+  - compound-v2
+  - wbtc
+  registry_url: https://www.npmjs.com/package/scrypt.js
+  repo_url: git+https://github.com/axic/scrypt.js.git
+  description: Scrypt in Node.js and in the browser. Fast & simple.
+  keywords:
+  - crypto
+  - scrypt
+  - hash
+  - kdf
+  proposed:
+    scrypt: scrypt.js scrypt in node.js and in the browser
+- lib_id: pkg:npm/sodium-universal
+  projects:
+  - symbiosis
+  - zerion-wallet
+  registry_url: https://www.npmjs.com/package/sodium-universal
+  repo_url: git+https://github.com/holepunchto/sodium-universal.git
+  description: Universal wrapper for sodium-javascript and sodium-native working in Node.js and the Browser
+  keywords:
+  - libsodium
+  - sodium
+  - sodium-native
+  - sodium-javascript
+  - browserify
+  proposed:
+    xsalsa20-poly1305: sodium-universal universal wrapper for sodium-
+- lib_id: pkg:npm/webcrypto-shim
+  projects:
+  - ton
+  - xp-network
+  registry_url: https://www.npmjs.com/package/webcrypto-shim
+  repo_url: git://github.com/vibornoff/webcrypto-shim.git
+  description: Web Cryptography API shim for legacy browsers
+  keywords:
+  - webcrypto
+  - shim
+  - crypto
+  - mscrypto
+  - webkitcrypto
+  - mozcrypto
+  - subtle
+  - webkitsubtle
+  - sha
+  - hmac
+  - pbkdf
+  - aes
+  proposed:
+    aes: ypto subtle webkitsubtle sha hmac pbkdf aes cbc gcm rsa oaep pkcs1
+    bcrypt: webcrypto-shim web cryptography api shim for leg
+    hmac: rypto mozcrypto subtle webkitsubtle sha hmac pbkdf aes cbc gcm rsa oaep pkcs1
+    rsa: webkitsubtle sha hmac pbkdf aes cbc gcm rsa oaep pkcs1
+- lib_id: pkg:cargo/agave-bls12-381
+  projects:
+  - solana
+  registry_url: https://crates.io/crates/agave-bls12-381
+  repo_url: https://github.com/anza-xyz/agave
+  description: Agave BLS12-381
+  keywords: []
+  proposed:
+    bls12-381-pairing: agave-bls12-381 agave bls12-381
+- lib_id: pkg:cargo/bip322
+  projects:
+  - babylon-protocol
+  registry_url: https://crates.io/crates/bip322
+  repo_url: https://github.com/rust-bitcoin/bip322
+  description: Implements BIP322 generic message signing and verification
+  keywords: []
+  proposed:
+    bip32: bip322 implements bip322 generic message sign
+- lib_id: pkg:cargo/bip324
+  projects:
+  - dash
+  registry_url: https://crates.io/crates/bip324
+  repo_url: https://git.rust-bitcoin.org/rust-bitcoin/bip324
+  description: Encrypted transport for the bitcoin P2P protocol as specified by BIP 324
+  keywords: []
+  proposed:
+    bip32: bip324 encrypted transport for the bitcoin p2
+- lib_id: pkg:cargo/did-ethr
+  projects:
+  - spruce
+  registry_url: https://crates.io/crates/did-ethr
+  repo_url: https://github.com/spruceid/ssi/
+  description: did:ethr DID method, using the ssi crate
+  keywords:
+  - did
+  - ethereum
+  - ssi
+  - cryptography::cryptocurrencies
+  proposed: {}
+- lib_id: pkg:cargo/did-jwk
+  projects:
+  - spruce
+  registry_url: https://crates.io/crates/did-jwk
+  repo_url: https://github.com/spruceid/ssi/
+  description: did:jwk DID method, using the ssi crate
+  keywords:
+  - did
+  - ssi
+  - cryptography::cryptocurrencies
+  proposed: {}
+- lib_id: pkg:cargo/fastcrypto-vdf
+  projects:
+  - iota
+  registry_url: https://crates.io/crates/fastcrypto-vdf
+  repo_url: https://github.com/MystenLabs/fastcrypto
+  description: Verifiable delay functions
+  keywords: []
+  proposed: {}
+- lib_id: pkg:cargo/forest_crypto
+  projects:
+  - imtoken
+  registry_url: https://crates.io/crates/forest_crypto
+  repo_url: https://github.com/ChainSafe/forest
+  description: Filecoin crypto utilities for use in Forest
+  keywords: []
+  proposed: {}
+- lib_id: pkg:cargo/ic-certificate-verification
+  projects:
+  - internet-computer
+  registry_url: https://crates.io/crates/ic-certificate-verification
+  repo_url: https://github.com/dfinity/response-verification
+  description: Certificate verification for the Internet Computer
+  keywords:
+  - certificate
+  - dfinity
+  - icp
+  - internet-computer
+  - verification
+  - algorithms
+  - api-bindings
+  - cryptography::cryptocurrencies
+  proposed: {}
+- lib_id: pkg:cargo/ic-ledger-types
+  projects:
+  - internet-computer
+  registry_url: https://crates.io/crates/ic-ledger-types
+  repo_url: https://github.com/dfinity/cdk-rs
+  description: Types for interacting with the ICP ledger canister.
+  keywords:
+  - internet-computer
+  - ledger
+  - cryptography::cryptocurrencies
+  - data-structures
+  proposed: {}
+- lib_id: pkg:cargo/ic-secp256k1
+  projects:
+  - internet-computer
+  registry_url: https://crates.io/crates/ic-secp256k1
+  repo_url: https://github.com/dfinity/ic
+  description: A package created for the Internet Computer Protocol for the handling of ECDSA and Schnorr keys over the secp256k1
+    curve.
+  keywords: []
+  proposed:
+    bip340: protocol for the handling of ecdsa and schnorr keys over the secp256k1 curve.
+    ecdsa-secp256k1: ic-secp256k1 a package created for the internet comp
+- lib_id: pkg:cargo/kes-summed-ed25519
+  projects:
+  - cardano
+  registry_url: https://crates.io/crates/kes-summed-ed25519
+  repo_url: https://github.com/input-output-hk/kes
+  description: Key Evolving Signature
+  keywords:
+  - ed25519
+  - sum
+  - crypto
+  - kes
+  - mmm
+  - cryptography
+  proposed:
+    ed25519: kes-summed-ed25519 key evolving signature ed25519 sum cryp
+- lib_id: pkg:cargo/libcryptsetup-rs
+  projects:
+  - internet-computer
+  registry_url: https://crates.io/crates/libcryptsetup-rs
+  repo_url: https://github.com/stratis-storage/libcryptsetup-rs
+  description: High level Rust bindings for libcryptsetup
+  keywords:
+  - encryption
+  - linux
+  - storage
+  - os::linux-apis
+  - api-bindings
+  - cryptography
+  proposed:
+    bcrypt: libcryptsetup-rs high level rust bindings for li
+- lib_id: pkg:cargo/libcryptsetup-rs-sys
+  projects:
+  - internet-computer
+  registry_url: https://crates.io/crates/libcryptsetup-rs-sys
+  repo_url: https://github.com/stratis-storage/libcryptsetup-rs
+  description: Low level bindings for libcryptsetup
+  keywords:
+  - cryptsetup
+  - storage
+  - external-ffi-bindings
+  - os::linux-apis
+  proposed:
+    bcrypt: libcryptsetup-rs-sys low level bindings for libc
+- lib_id: pkg:cargo/midnight-curves
+  projects:
+  - cardano
+  registry_url: https://crates.io/crates/midnight-curves
+  repo_url: https://github.com/midnightntwrk/midnight-zk/
+  description: Implementation of BLS12 381 and Jubjub curves.
+  keywords:
+  - algorithms
+  - cryptography
+  proposed:
+    bls12-381-pairing: midnight-curves implementation of bls12 381 and jubjub curves. algorithms cryptogra
+    jubjub: -curves implementation of bls12 381 and jubjub curves. algorithms cryptography
+- lib_id: pkg:cargo/milhouse
+  projects:
+  - ethereum
+  registry_url: https://crates.io/crates/milhouse
+  repo_url: https://github.com/sigp/milhouse
+  description: Persistent binary merkle tree
+  keywords:
+  - ethereum
+  - functional
+  - cryptography::cryptocurrencies
+  - data-structures
+  proposed:
+    merkle-tree: 'milhouse persistent binary merkle tree ethereum functional cryptography::'
+- lib_id: pkg:cargo/miracl_core_bls12381
+  projects:
+  - supra
+  registry_url: https://crates.io/crates/miracl_core_bls12381
+  repo_url: https://github.com/dfinity/miracl_core_bls12381
+  description: Rust code of https://github.com/miracl/core (miracl_core) for curve BLS 12-381
+  keywords: []
+  proposed:
+    bls12-381-pairing: miracl_core_bls12381 rust code of https://github.com/miracl/
+    bls12-381-signature: com/miracl/core (miracl_core) for curve bls 12-381
+- lib_id: pkg:cargo/mongocrypt
+  projects:
+  - monad
+  registry_url: https://crates.io/crates/mongocrypt
+  repo_url: https://github.com/mongodb/libmongocrypt-rust
+  description: Rust-idiomatic wrapper around mongocrypt-sys
+  keywords:
+  - database
+  - libmongocrypt
+  - mongo
+  - mongocrypt
+  - mongodb
+  - cryptography
+  - api-bindings
+  - database
+  proposed: {}
+- lib_id: pkg:cargo/mongocrypt-sys
+  projects:
+  - monad
+  registry_url: https://crates.io/crates/mongocrypt-sys
+  repo_url: https://github.com/mongodb/libmongocrypt-rust
+  description: FFI bindings to libmongocrypt
+  keywords:
+  - database
+  - libmongocrypt
+  - mongo
+  - mongocrypt
+  - mongodb
+  - cryptography
+  - external-ffi-bindings
+  - database
+  proposed: {}
+- lib_id: pkg:cargo/multiversx-sc
+  projects:
+  - multiversx
+  registry_url: https://crates.io/crates/multiversx-sc
+  repo_url: https://github.com/multiversx/mx-sdk-rs
+  description: MultiversX smart contract API
+  keywords:
+  - blockchain
+  - contract
+  - multiversx
+  - wasm
+  - webassembly
+  - cryptography::cryptocurrencies
+  - no-std
+  - development-tools
+  - wasm
+  proposed: {}
+- lib_id: pkg:cargo/multiversx-sc-codec
+  projects:
+  - multiversx
+  registry_url: https://crates.io/crates/multiversx-sc-codec
+  repo_url: https://github.com/multiversx/mx-sdk-rs
+  description: Lightweight binary serializer/deserializer, written especially for MultiversX smart contracts
+  keywords:
+  - blockchain
+  - contract
+  - multiversx
+  - wasm
+  - webassembly
+  - cryptography::cryptocurrencies
+  - development-tools
+  - wasm
+  - no-std
+  proposed: {}
+- lib_id: pkg:cargo/multiversx-sc-codec-derive
+  projects:
+  - multiversx
+  registry_url: https://crates.io/crates/multiversx-sc-codec-derive
+  repo_url: https://github.com/multiversx/mx-sdk-rs
+  description: 'Macro implementations of multiversx-sc-codec #[derive(NestedEncode, NestedDecode, TopEncode, TopDecode)]'
+  keywords:
+  - blockchain
+  - contract
+  - multiversx
+  - wasm
+  - webassembly
+  - cryptography::cryptocurrencies
+  - development-tools
+  - wasm
+  - no-std
+  proposed: {}
+- lib_id: pkg:cargo/multiversx-sc-derive
+  projects:
+  - multiversx
+  registry_url: https://crates.io/crates/multiversx-sc-derive
+  repo_url: https://github.com/multiversx/mx-sdk-rs
+  description: MultiversX smart contract API procedural macros
+  keywords:
+  - blockchain
+  - contract
+  - multiversx
+  - cryptography::cryptocurrencies
+  - development-tools::procedural-macro-helpers
+  proposed: {}
+- lib_id: pkg:cargo/multiversx-sc-scenario
+  projects:
+  - multiversx
+  registry_url: https://crates.io/crates/multiversx-sc-scenario
+  repo_url: https://github.com/multiversx/mx-sdk-rs
+  description: MultiversX tools for writing and executing scenarios
+  keywords:
+  - blockchain
+  - contract
+  - debug
+  - multiversx
+  - cryptography::cryptocurrencies
+  - development-tools::debugging
+  proposed: {}
+- lib_id: pkg:cargo/nacl
+  projects:
+  - imtoken
+  registry_url: https://crates.io/crates/nacl
+  repo_url: https://github.com/3nsoft/rust-nacl
+  description: Rust version of NaCl Cryptographic library with Scrypt added
+  keywords: []
+  proposed:
+    scrypt: sion of nacl cryptographic library with scrypt added
+    xsalsa20-poly1305: nacl rust version of nacl cryptographic libr
+- lib_id: pkg:cargo/plonky2_maybe_rayon
+  projects:
+  - hedera
+  registry_url: https://crates.io/crates/plonky2_maybe_rayon
+  repo_url: https://github.com/0xPolygonZero/plonky2
+  description: Feature-gated wrapper around rayon
+  keywords:
+  - cryptography
+  - fri
+  - plonk
+  - plonky2
+  - snark
+  - cryptography
+  proposed:
+    fri: plonky2_maybe_rayon feature-gated wrapper arou
+    plonk: plonky2_maybe_rayon feature-gated wrapper aro
+- lib_id: pkg:cargo/risc0-circuit-keccak-sys
+  projects:
+  - taiko
+  registry_url: https://crates.io/crates/risc0-circuit-keccak-sys
+  repo_url: https://github.com/risc0/risc0/
+  description: Generated HAL code for keccak cicuit
+  keywords: []
+  proposed:
+    keccak-256: risc0-circuit-keccak-sys generated hal code for keccak cicui
+- lib_id: pkg:cargo/risc0-crypto
+  projects:
+  - taiko
+  registry_url: https://crates.io/crates/risc0-crypto
+  repo_url: https://github.com/boundless-xyz/risc0-crypto
+  description: 'zkVM-only: cryptographic primitives built on risc0-bigint2'
+  keywords: []
+  proposed: {}
+- lib_id: pkg:cargo/risc0-crypto-evm
+  projects:
+  - taiko
+  registry_url: https://crates.io/crates/risc0-crypto-evm
+  repo_url: https://github.com/boundless-xyz/risc0-crypto
+  description: 'zkVM-only: EVM precompile primitives backed by risc0-crypto - BN254 G1, P-256 verify, ecrecover, modexp, SHA-256'
+  keywords: []
+  proposed:
+    bn254-pairing: ile primitives backed by risc0-crypto - bn254 g1, p-256 verify, ecrecover, modexp, sh
+    ecdsa-p256: ives backed by risc0-crypto - bn254 g1, p-256 verify, ecrecover, modexp, sha-256
+    sha-256: 54 g1, p-256 verify, ecrecover, modexp, sha-256
+- lib_id: pkg:cargo/risc0-groth16-sys
+  projects:
+  - taiko
+  registry_url: https://crates.io/crates/risc0-groth16-sys
+  repo_url: https://github.com/risc0/risc0/
+  description: C++ code for groth16 proof generation
+  keywords: []
+  proposed:
+    groth16: risc0-groth16-sys c++ code for groth16 proof generati
+- lib_id: pkg:cargo/sapling-crypto_ce
+  projects:
+  - zokrates
+  registry_url: https://crates.io/crates/sapling-crypto_ce
+  repo_url: https://github.com/matter-labs/sapling-crypto
+  description: Cryptographic library for Zcash Sapling with more content
+  keywords: []
+  proposed: {}
+- lib_id: pkg:cargo/sha2ni
+  projects:
+  - imtoken
+  registry_url: https://crates.io/crates/sha2ni
+  repo_url: https://github.com/filecoin-project/rust-sha2ni
+  description: SHA-2 hash functions
+  keywords:
+  - hash
+  - digest
+  - sha2
+  - crypto
+  - cryptography
+  - no-std
+  proposed:
+    sha-256: sha2ni sha-2 hash functions hash digest sha2 crypto
+- lib_id: pkg:cargo/sha3-circuit
+  projects:
+  - cardano
+  registry_url: https://crates.io/crates/sha3-circuit
+  repo_url: null
+  description: Lookup based midnight-proofs (halo2 fork) implementation of keccak-f[1600] permutation and gadgets for the
+    sha3-256 and keccak-256 hash functions.
+  keywords:
+  - keccak
+  - proofs
+  - sha3
+  - zkp
+  - zksnarks
+  - cryptography
+  proposed:
+    keccak-256: t-proofs (halo2 fork) implementation of keccak-f[1600] permutation and gadgets for the
+    plonk: 3-circuit lookup based midnight-proofs (halo2 fork) implementation of keccak-f[1600]
+    sha3-256: sha3-circuit lookup based midnight-proofs (h
+- lib_id: pkg:cargo/sodiumbox
+  projects:
+  - hyperlane
+  registry_url: https://crates.io/crates/sodiumbox
+  repo_url: https://github.com/Dstack-TEE/dstack
+  description: Pure Rust implementation of libsodium's sealed box encryption
+  keywords: []
+  proposed:
+    xsalsa20-poly1305: sodiumbox pure rust implementation of libsodiu
+- lib_id: pkg:cargo/solana-nostd-keccak
+  projects:
+  - light-protocol
+  registry_url: https://crates.io/crates/solana-nostd-keccak
+  repo_url: https://github.com/blueshift-gg/solana-nostd-keccak
+  description: A more efficient, no_std implementation of Keccak-256 for the Solana SVM
+  keywords:
+  - crypto
+  - keccak
+  - no-std
+  - sbpf
+  - solana
+  - cryptography
+  - no-std
+  proposed:
+    keccak-256: solana-nostd-keccak a more efficient, no_std implementation
+- lib_id: pkg:cargo/sp-consensus-vrf
+  projects:
+  - supra
+  registry_url: https://crates.io/crates/sp-consensus-vrf
+  repo_url: https://github.com/paritytech/substrate/
+  description: Primitives for VRF based consensus
+  keywords: []
+  proposed:
+    ecvrf: sp-consensus-vrf primitives for vrf based consensus
+- lib_id: pkg:cargo/tycho-crypto
+  projects:
+  - ton
+  registry_url: https://crates.io/crates/tycho-crypto
+  repo_url: https://github.com/broxus/tycho-crypto
+  description: Cryptography primitives for Tycho node
+  keywords: []
+  proposed: {}
+- lib_id: pkg:cargo/voting-crypto-deps
+  projects:
+  - zcash-via-near-intents
+  registry_url: https://crates.io/crates/voting-crypto-deps
+  repo_url: https://github.com/valargroup/voting-circuits
+  description: Selectable Zakura and LRZ cryptography dependency facade for shielded voting
+  keywords: []
+  proposed: {}
+- lib_id: pkg:cargo/zakura-pairing
+  projects:
+  - zcash-via-near-intents
+  registry_url: https://crates.io/crates/zakura-pairing
+  repo_url: https://github.com/zakura-core/common
+  description: Pairing-friendly elliptic curve library
+  keywords:
+  - cryptography
+  - elliptic-curve
+  - pairing
+  - zcash
+  - cryptography
+  proposed: {}
+- lib_id: pkg:cargo/zakura-sapling-crypto
+  projects:
+  - zcash-via-near-intents
+  registry_url: https://crates.io/crates/zakura-sapling-crypto
+  repo_url: https://github.com/zakura-core/common
+  description: Cryptographic library for Zcash Sapling
+  keywords:
+  - cryptography
+  - sapling
+  - zcash
+  - zero-knowledge
+  - cryptography::cryptocurrencies
+  proposed: {}
+- lib_id: pkg:cargo/zakura-tor-hscrypto
+  projects:
+  - zcash-via-near-intents
+  registry_url: https://crates.io/crates/zakura-tor-hscrypto
+  repo_url: https://github.com/zakura-core/arti
+  description: Basic onion service cryptography types used by Aerti
+  keywords:
+  - arti
+  - cryptography
+  - tor
+  - cryptography
+  proposed: {}
+- lib_id: pkg:cargo/zakura-tor-llcrypto
+  projects:
+  - zcash-via-near-intents
+  registry_url: https://crates.io/crates/zakura-tor-llcrypto
+  repo_url: https://github.com/zakura-core/arti
+  description: Low level cryptography wrappers used by Tor
+  keywords:
+  - arti
+  - cryptography
+  - tor
+  - cryptography
+  proposed: {}
+- lib_id: pkg:cargo/zcash_client_backend
+  projects:
+  - zcash
+  registry_url: https://crates.io/crates/zcash_client_backend
+  repo_url: https://github.com/zcash/librustzcash
+  description: APIs for creating shielded Zcash light clients
+  keywords:
+  - cryptography::cryptocurrencies
+  proposed: {}
+- lib_id: pkg:cargo/zcash_keys
+  projects:
+  - zcash
+  registry_url: https://crates.io/crates/zcash_keys
+  repo_url: https://github.com/zcash/librustzcash
+  description: Zcash key and address management
+  keywords:
+  - cryptography::cryptocurrencies
+  proposed: {}
+- lib_id: pkg:cargo/zip321
+  projects:
+  - zcash
+  registry_url: https://crates.io/crates/zip321
+  repo_url: https://github.com/zcash/librustzcash
+  description: Parsing functions and data types for Zcash ZIP 321 Payment Request URIs
+  keywords:
+  - cryptography::cryptocurrencies
+  proposed: {}
+- lib_id: pkg:cargo/zksync_kzg
+  projects:
+  - cronos-zkevm
+  registry_url: https://crates.io/crates/zksync_kzg
+  repo_url: https://github.com/matter-labs/zksync-protocol/
+  description: ZKsync Era KZG implementation
+  keywords:
+  - blockchain
+  - zksync
+  - cryptography
+  proposed:
+    kzg: zksync_kzg zksync era kzg implementation blockchain zksync crypto
+- lib_id: pkg:github/arkworks-rs/crypto-primitives
+  projects:
+  - arkworks
+  registry_url: https://github.com/arkworks-rs/crypto-primitives
+  repo_url: https://github.com/arkworks-rs/crypto-primitives
+  description: 'Interfaces and implementations of cryptographic primitives, along with R1CS constraints for them '
+  keywords:
+  - cryptography
+  - hash-functions
+  - r1cs
+  - rust
+  - signatures
+  - snark
+  proposed: {}
+- lib_id: pkg:github/arkworks-rs/groth16
+  projects:
+  - arkworks
+  registry_url: https://github.com/arkworks-rs/groth16
+  repo_url: https://github.com/arkworks-rs/groth16
+  description: A Rust implementation of the Groth16 zkSNARK
+  keywords:
+  - cryptography
+  - groth16
+  - rust
+  - snark
+  - zksnark
+  proposed:
+    groth16: arkworks-rs/groth16 a rust implementation of the groth16 zk
+- lib_id: pkg:github/blake3-team/blake3
+  projects:
+  - monad
+  registry_url: https://github.com/blake3-team/blake3
+  repo_url: https://github.com/blake3-team/blake3
+  description: the official Rust and C implementations of the BLAKE3 cryptographic hash function
+  keywords: []
+  proposed:
+    blake3: blake3-team/blake3 the official rust and c imp
+- lib_id: pkg:github/cheatfate/nimcrypto
+  projects:
+  - status
+  registry_url: https://github.com/cheatfate/nimcrypto
+  repo_url: https://github.com/cheatfate/nimcrypto
+  description: Nim cryptographic library
+  keywords:
+  - crypto-library
+  - nim
+  - nim-language
+  proposed: {}
+- lib_id: pkg:github/entropy-foundation/crypto
+  projects:
+  - supra
+  registry_url: https://github.com/entropy-foundation/crypto
+  repo_url: https://github.com/entropy-foundation/crypto
+  description: ''
+  keywords: []
+  proposed: {}
+- lib_id: pkg:github/get-smooth/crypto-lib
+  projects:
+  - metamask
+  registry_url: https://github.com/get-smooth/crypto-lib
+  repo_url: https://github.com/get-smooth/crypto-lib
+  description: A Cryptographic Library for Smooth Blockchain uses
+  keywords: []
+  proposed: {}
+- lib_id: pkg:github/hyperlane-xyz/radixdlt-scrypto
+  projects:
+  - hyperlane
+  registry_url: https://github.com/hyperlane-xyz/radixdlt-scrypto
+  repo_url: https://github.com/hyperlane-xyz/radixdlt-scrypto
+  description: Scrypto is the asset-oriented smart contract programming language of the Radix network. It allows you to quickly
+    build secure and composable dApps.
+  keywords: []
+  proposed: {}
+- lib_id: pkg:github/layr-labs/rust-kzg-bn254
+  projects:
+  - eigencloud
+  registry_url: https://github.com/layr-labs/rust-kzg-bn254
+  repo_url: https://github.com/layr-labs/rust-kzg-bn254
+  description: ''
+  keywords: []
+  proposed:
+    bn254-pairing: layr-labs/rust-kzg-bn254
+    kzg: layr-labs/rust-kzg-bn254
+- lib_id: pkg:github/matter-labs/franklin-crypto
+  projects:
+  - eigen-network
+  registry_url: https://github.com/matter-labs/franklin-crypto
+  repo_url: https://github.com/matter-labs/franklin-crypto
+  description: ''
+  keywords:
+  - team-crypto
+  proposed: {}
+- lib_id: pkg:github/piratenetwork/sapling-crypto
+  projects:
+  - pirate-chain
+  registry_url: https://github.com/piratenetwork/sapling-crypto
+  repo_url: https://github.com/piratenetwork/sapling-crypto
+  description: Zcash "Sapling" cryptography
+  keywords: []
+  proposed: {}
+- lib_id: pkg:github/powdr-labs/elliptic-curves-k256
+  projects:
+  - powdr-labs
+  registry_url: https://github.com/powdr-labs/elliptic-curves-k256
+  repo_url: https://github.com/powdr-labs/elliptic-curves-k256
+  description: 'Collection of pure Rust elliptic curve implementations: NIST P-224, P-256, P-384, P-521, secp256k1, SM2'
+  keywords: []
+  proposed:
+    ecdsa-p256: 'ptic curve implementations: nist p-224, p-256, p-384, p-521, secp256k1, sm2'
+    ecdsa-secp256k1: 'tions: nist p-224, p-256, p-384, p-521, secp256k1, sm2'
+- lib_id: pkg:github/risc0/c-kzg-4844
+  projects:
+  - risc-zero
+  registry_url: https://github.com/risc0/c-kzg-4844
+  repo_url: https://github.com/risc0/c-kzg-4844
+  description: Minimal 4844 version of c-kzg
+  keywords: []
+  proposed:
+    kzg: risc0/c-kzg-4844 minimal 4844 version of c-kzg
+- lib_id: pkg:github/risc0/rustcrypto-elliptic-curves
+  projects:
+  - taiko
+  registry_url: https://github.com/risc0/rustcrypto-elliptic-curves
+  repo_url: https://github.com/risc0/rustcrypto-elliptic-curves
+  description: 'Collection of pure Rust elliptic curve implementations: NIST P-256, P-384, secp256k1'
+  keywords: []
+  proposed:
+    ecdsa-p256: 'st elliptic curve implementations: nist p-256, p-384, secp256k1'
+    ecdsa-secp256k1: 'rve implementations: nist p-256, p-384, secp256k1'
+- lib_id: pkg:github/scroll-tech/elliptic-curves
+  projects:
+  - scroll
+  registry_url: https://github.com/scroll-tech/elliptic-curves
+  repo_url: https://github.com/scroll-tech/elliptic-curves
+  description: 'Collection of pure Rust elliptic curve implementations: NIST P-224, P-256, P-384, P-521, secp256k1, SM2'
+  keywords: []
+  proposed:
+    ecdsa-p256: 'ptic curve implementations: nist p-224, p-256, p-384, p-521, secp256k1, sm2'
+    ecdsa-secp256k1: 'tions: nist p-224, p-256, p-384, p-521, secp256k1, sm2'
+- lib_id: pkg:github/solana-program/groth16-verifier-program
+  projects:
+  - solana
+  registry_url: https://github.com/solana-program/groth16-verifier-program
+  repo_url: https://github.com/solana-program/groth16-verifier-program
+  description: A solana program for Groth16 verifier
+  keywords: []
+  proposed:
+    groth16: solana-program/groth16-verifier-program a solana program for g
+- lib_id: pkg:github/sp1-patches/bls12_381
+  projects:
+  - morph
+  registry_url: https://github.com/sp1-patches/bls12_381
+  repo_url: https://github.com/sp1-patches/bls12_381
+  description: Implementation of the BLS12-381 pairing-friendly elliptic curve group
+  keywords: []
+  proposed:
+    bls12-381-pairing: sp1-patches/bls12_381 implementation of the bls12-381 pairing
+- lib_id: pkg:github/sp1-patches/elliptic-curves
+  projects:
+  - taiko
+  registry_url: https://github.com/sp1-patches/elliptic-curves
+  repo_url: https://github.com/sp1-patches/elliptic-curves
+  description: 'Collection of pure Rust elliptic curve implementations: NIST P-224, P-256, P-384, P-521, secp256k1, SM2'
+  keywords: []
+  proposed:
+    ecdsa-p256: 'ptic curve implementations: nist p-224, p-256, p-384, p-521, secp256k1, sm2'
+    ecdsa-secp256k1: 'tions: nist p-224, p-256, p-384, p-521, secp256k1, sm2'
+- lib_id: pkg:github/sp1-patches/rustcrypto-hashes
+  projects:
+  - taiko
+  registry_url: https://github.com/sp1-patches/rustcrypto-hashes
+  repo_url: https://github.com/sp1-patches/rustcrypto-hashes
+  description: Collection of cryptographic hash functions written in pure Rust
+  keywords: []
+  proposed: {}
+- lib_id: pkg:github/status-im/nim-blscurve
+  projects:
+  - status
+  registry_url: https://github.com/status-im/nim-blscurve
+  repo_url: https://github.com/status-im/nim-blscurve
+  description: Nim implementation of BLS signature scheme (Boneh-Lynn-Shacham) over Barreto-Lynn-Scott (BLS) curve BLS12-381
+  keywords:
+  - bls
+  - cryptography
+  - elliptic-curve-arithmetic
+  - elliptic-curve-cryptography
+  - elliptic-curves
+  - pairing
+  - pairing-cryptography
+  - signature-scheme
+  proposed:
+    bls12-381-pairing: am) over barreto-lynn-scott (bls) curve bls12-381 bls cryptography elliptic-curve-arithme
+    bls12-381-signature: s-im/nim-blscurve nim implementation of bls signature scheme (boneh-lynn-shacham) o
+- lib_id: pkg:github/status-im/nim-bncurve
+  projects:
+  - status
+  registry_url: https://github.com/status-im/nim-bncurve
+  repo_url: https://github.com/status-im/nim-bncurve
+  description: Nim Barreto-Naehrig pairing-friendly elliptic curve implementation
+  keywords: []
+  proposed: {}
+- lib_id: pkg:github/status-im/nim-kzg4844
+  projects:
+  - status
+  registry_url: https://github.com/status-im/nim-kzg4844
+  repo_url: https://github.com/status-im/nim-kzg4844
+  description: c-kzg-4844 wrapper in Nim
+  keywords: []
+  proposed:
+    kzg: status-im/nim-kzg4844 c-kzg-4844 wrapper in nim
+- lib_id: pkg:github/status-im/nim-secp256k1
+  projects:
+  - status
+  registry_url: https://github.com/status-im/nim-secp256k1
+  repo_url: https://github.com/status-im/nim-secp256k1
+  description: A wrapper for libsecp256k1
+  keywords: []
+  proposed:
+    ecdsa-secp256k1: status-im/nim-secp256k1 a wrapper for libsecp256k1
+- lib_id: pkg:github/taikoxyz/kzg-rs
+  projects:
+  - taiko
+  registry_url: https://github.com/taikoxyz/kzg-rs
+  repo_url: https://github.com/taikoxyz/kzg-rs
+  description: Rust implementation of KZG point evaluation
+  keywords: []
+  proposed:
+    kzg: taikoxyz/kzg-rs rust implementation of kzg point eva
+- lib_id: pkg:github/valida-xyz/plonky3
+  projects:
+  - valida
+  registry_url: https://github.com/valida-xyz/plonky3
+  repo_url: https://github.com/valida-xyz/plonky3
+  description: A toolkit for polynomial IOPs (PIOPs)
+  keywords: []
+  proposed:
+    fri: valida-xyz/plonky3 a toolkit for polynomial iops (piops)
+    plonk: valida-xyz/plonky3 a toolkit for polynomial iops (piops)
+- lib_id: pkg:golang/github.com/Lightprotocol/gnark-lean-extractor/v3
+  projects:
+  - light-protocol
+  registry_url: https://github.com/Lightprotocol/gnark-lean-extractor
+  repo_url: https://github.com/Lightprotocol/gnark-lean-extractor
+  description: A tool to extract gnark circuits defined in Go to Lean for formal verification.
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/btcsuite/golangcrypto
+  projects:
+  - lightning-network
+  registry_url: https://github.com/btcsuite/golangcrypto
+  repo_url: https://github.com/btcsuite/golangcrypto
+  description: '[mirror] Go supplementary cryptography libraries'
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/crypto-org-chain/cometbft
+  projects:
+  - cronos
+  registry_url: https://github.com/crypto-org-chain/cometbft
+  repo_url: https://github.com/crypto-org-chain/cometbft
+  description: 'CometBFT: A distributed, Byzantine fault-tolerant, deterministic state machine replication engine. A fork
+    and successor to Tendermint Core.'
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/crypto-org-chain/cosmos-sdk
+  projects:
+  - cronos
+  registry_url: https://github.com/crypto-org-chain/cosmos-sdk
+  repo_url: https://github.com/crypto-org-chain/cosmos-sdk
+  description: ':chains: A Framework for Building High Value Public Blockchains :sparkles:'
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/crypto-org-chain/cronos-store/memiavl
+  projects:
+  - cronos
+  registry_url: https://github.com/crypto-org-chain/cronos-store
+  repo_url: https://github.com/crypto-org-chain/cronos-store
+  description: This repository contains the implementation of the store used in Cronos projects
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/crypto-org-chain/cronos-store/store
+  projects:
+  - cronos
+  registry_url: https://github.com/crypto-org-chain/cronos-store
+  repo_url: https://github.com/crypto-org-chain/cronos-store
+  description: This repository contains the implementation of the store used in Cronos projects
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/crypto-org-chain/cronos-store/versiondb
+  projects:
+  - cronos
+  registry_url: https://github.com/crypto-org-chain/cronos-store
+  repo_url: https://github.com/crypto-org-chain/cronos-store
+  description: This repository contains the implementation of the store used in Cronos projects
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/crypto-org-chain/ethermint
+  projects:
+  - cronos
+  registry_url: https://github.com/crypto-org-chain/ethermint
+  repo_url: https://github.com/crypto-org-chain/ethermint
+  description: Cronos is the Crypto.org EVM Chain aims to massively scale the DeFi ecosystem. It is powered by Ethermint,
+    a scalable and interoperable Ethereum, built on Proof-of-Stake with fast-finality using the Cosmos SDK.
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/crypto-org-chain/go-ethereum
+  projects:
+  - cronos
+  registry_url: https://github.com/crypto-org-chain/go-ethereum
+  repo_url: https://github.com/crypto-org-chain/go-ethereum
+  description: Official Go implementation of the Ethereum protocol
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/decred/dcrd/crypto/rand
+  projects:
+  - hemi
+  registry_url: https://github.com/decred/dcrd
+  repo_url: https://github.com/decred/dcrd
+  description: Decred daemon in Go (golang).
+  keywords:
+  - blockchain
+  - cryptocurrency
+  - dcrd
+  - decred
+  - decred-daemon
+  - decred-nodes
+  - go
+  - golang
+  - p2p
+  - peer-to-peer
+  proposed: {}
+- lib_id: pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1
+  projects:
+  - dymension
+  registry_url: https://github.com/dymensionxyz/kaspa-go-secp256k1
+  repo_url: https://github.com/dymensionxyz/kaspa-go-secp256k1
+  description: Go bindings to kaspanet/secp256k1
+  keywords: []
+  proposed:
+    ecdsa-secp256k1: github.com/dymensionxyz/kaspa-go-secp256k1 go bindings to kaspanet/secp256k1
+- lib_id: pkg:golang/github.com/ethereum/c-kzg-4844/bindings/go
+  projects:
+  - scroll
+  registry_url: https://github.com/ethereum/c-kzg-4844
+  repo_url: https://github.com/ethereum/c-kzg-4844
+  description: A minimal implementation of the Polynomial Commitments API for EIP-4844 and EIP-7594, written in C.
+  keywords: []
+  proposed:
+    kzg: github.com/ethereum/c-kzg-4844/bindings/go a minimal implementati
+- lib_id: pkg:golang/github.com/ingonyama-zk/iciclegnark
+  projects:
+  - eigen-network
+  registry_url: https://github.com/ingonyama-zk/iciclegnark
+  repo_url: https://github.com/ingonyama-zk/iciclegnark
+  description: ''
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/iotaledger/hive.go/crypto
+  projects:
+  - iota
+  registry_url: https://github.com/iotaledger/hive.go
+  repo_url: https://github.com/iotaledger/hive.go
+  description: A Go library containing data structures, various utils and abstractions which are used by both GoShimmer and
+    Hornet.
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/kape1395/kyber/v3
+  projects:
+  - iota
+  registry_url: https://github.com/kape1395/kyber
+  repo_url: https://github.com/kape1395/kyber
+  description: Advanced crypto library for the Go language
+  keywords: []
+  proposed:
+    ml-kem: github.com/kape1395/kyber/v3 advanced crypto library for the go l
+- lib_id: pkg:golang/github.com/lestrrat-go/dsig-secp256k1
+  projects:
+  - streaming-fast
+  registry_url: https://github.com/lestrrat-go/dsig-secp256k1
+  repo_url: https://github.com/lestrrat-go/dsig-secp256k1
+  description: Enable secp256k1 in github.com/lestrrat-go/dsig
+  keywords: []
+  proposed:
+    ecdsa-secp256k1: github.com/lestrrat-go/dsig-secp256k1 enable secp256k1 in github.com/lestrrat
+- lib_id: pkg:golang/github.com/onflow/flow-go/crypto
+  projects:
+  - multichain
+  registry_url: https://github.com/onflow/flow-go
+  repo_url: https://github.com/onflow/flow-go
+  description: Reference implementation of the Flow network in Go. Layer 1 proof-of-stake protocol built for consumer apps,
+    AI Agents, and DeFi at scale
+  keywords:
+  - blockchain
+  - byzantine-fault-tolerance
+  - cadence
+  - consensus
+  - distributed-systems
+  - flow
+  - go
+  - golang
+  - hotstuff
+  - layer-1
+  - proof-of-stake
+  - reference-implementation
+  proposed: {}
+- lib_id: pkg:golang/github.com/risc0/gnark
+  projects:
+  - risc-zero
+  registry_url: https://github.com/risc0/gnark
+  repo_url: https://github.com/risc0/gnark
+  description: gnark is a fast zk-SNARK library that offers a high-level API to design circuits. The library is open source
+    and developed under the Apache 2.0 license
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/vocdoni/circom2gnark
+  projects:
+  - xion
+  registry_url: https://github.com/vocdoni/circom2gnark
+  repo_url: https://github.com/vocdoni/circom2gnark
+  description: Circom to Gnark Groth16 parser and recursion example
+  keywords: []
+  proposed:
+    groth16: om/vocdoni/circom2gnark circom to gnark groth16 parser and recursion example
+- lib_id: pkg:golang/github.com/vocdoni/gnark-crypto-primitives
+  projects:
+  - solana
+  registry_url: https://github.com/vocdoni/gnark-crypto-primitives
+  repo_url: https://github.com/vocdoni/gnark-crypto-primitives
+  description: A set of custom circuits writted in Gnark that are required to support anonymous voting on Vocdoni.
+  keywords: []
+  proposed: {}
+- lib_id: pkg:golang/github.com/wollac/iota-crypto-demo
+  projects:
+  - iota
+  registry_url: https://github.com/wollac/iota-crypto-demo
+  repo_url: https://github.com/wollac/iota-crypto-demo
+  description: Go implementations for various DLT crypto primitives
+  keywords: []
+  proposed: {}
+- lib_id: pkg:npm/%40ambire/react-native-crypto
+  projects:
+  - ambire-wallet
+  registry_url: https://www.npmjs.com/package/@ambire/react-native-crypto
+  repo_url: git+https://github.com/AmbireTech/react-native-crypto.git
+  description: Rust-accelerated keccak256, hex and ABI coding for the Ambire wallet
+  keywords:
+  - react-native
+  - ios
+  - android
+  proposed:
+    keccak-256: re/react-native-crypto rust-accelerated keccak256, hex and abi coding for the ambire w
+- lib_id: pkg:npm/%40borislav.itskov/schnorrkel.js
+  projects:
+  - ambire-wallet
+  registry_url: https://www.npmjs.com/package/@borislav.itskov/schnorrkel.js
+  repo_url: git+https://github.com/borislav-itskov/schnorrkel.js.git
+  description: A javaScript library for signing and verifying Schnorr Signatures.   It can be used for single and multi signatures.   Blockchain
+    validation via ecrecover is also supported.
+  keywords: []
+  proposed:
+    bip340: '@borislav.itskov/schnorrkel.js a javascript library for signing'
+    sr25519: '@borislav.itskov/schnorrkel.js a javascript library for signing and'
+- lib_id: pkg:npm/%40celo/bls12377js
+  projects:
+  - celo
+  registry_url: https://www.npmjs.com/package/@celo/bls12377js
+  repo_url: null
+  description: This package implements BLS12-377 in TypeScript. It also contains functions for the generation of BLS proofs
+    of possession, as done in [Celo](https://github.com/celo-org/celo-monorepo).
+  keywords: []
+  proposed:
+    bls12-377-pairing: '@celo/bls12377js this package implements bls12-377 in'
+    bls12-381-signature: ontains functions for the generation of bls proofs of possession, as done in [celo]
+- lib_id: pkg:npm/%40celo/cryptographic-utils
+  projects:
+  - celo
+  registry_url: https://www.npmjs.com/package/@celo/cryptographic-utils
+  repo_url: git+https://github.com/celo-org/developer-tooling.git
+  description: Some Celo utils for comment/data encryption, bls, and mnemonics
+  keywords: []
+  proposed:
+    bip39: s for comment/data encryption, bls, and mnemonics
+    bls12-381-signature: celo utils for comment/data encryption, bls, and mnemonics
+- lib_id: pkg:npm/%40ceramicnetwork/ipfs-daemon
+  projects:
+  - ceramic-network
+  registry_url: https://www.npmjs.com/package/@ceramicnetwork/ipfs-daemon
+  repo_url: git+https://github.com/ceramicnetwork/js-ceramic.git
+  description: IPFS daemon wraps js-ipfs instance with dag-jose codec enabled
+  keywords:
+  - ipfs
+  - dag-jose
+  proposed: {}
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg
+  projects:
+  - the-interfold
+  registry_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg
+  repo_url: git+https://github.com/crate-crypto/rust-eth-kzg.git
+  description: '## Overview'
+  keywords: []
+  proposed:
+    kzg: '@crate-crypto/node-eth-kzg ## overview'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg-darwin-arm64
+  projects:
+  - the-interfold
+  registry_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-darwin-arm64
+  repo_url: null
+  description: This is the **aarch64-apple-darwin** binary for `node-eth-kzg`
+  keywords: []
+  proposed:
+    kzg: '@crate-crypto/node-eth-kzg-darwin-arm64 this is the **aarch64-appl'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg-darwin-x64
+  projects:
+  - the-interfold
+  registry_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-darwin-x64
+  repo_url: null
+  description: This is the **x86_64-apple-darwin** binary for `node-eth-kzg`
+  keywords: []
+  proposed:
+    kzg: '@crate-crypto/node-eth-kzg-darwin-x64 this is the **x86_64-apple-d'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg-linux-arm64-gnu
+  projects:
+  - the-interfold
+  registry_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-linux-arm64-gnu
+  repo_url: null
+  description: This is the **aarch64-unknown-linux-gnu** binary for `node-eth-kzg`
+  keywords: []
+  proposed:
+    kzg: '@crate-crypto/node-eth-kzg-linux-arm64-gnu this is the **aarch64-u'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg-linux-x64-gnu
+  projects:
+  - the-interfold
+  registry_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-linux-x64-gnu
+  repo_url: null
+  description: This is the **x86_64-unknown-linux-gnu** binary for `node-eth-kzg`
+  keywords: []
+  proposed:
+    kzg: '@crate-crypto/node-eth-kzg-linux-x64-gnu this is the **x86_64-unkn'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg-win32-arm64-msvc
+  projects:
+  - the-interfold
+  registry_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-win32-arm64-msvc
+  repo_url: null
+  description: This is the **aarch64-pc-windows-msvc** binary for `node-eth-kzg`
+  keywords: []
+  proposed:
+    kzg: '@crate-crypto/node-eth-kzg-win32-arm64-msvc this is the **aarch64-'
+- lib_id: pkg:npm/%40crate-crypto/node-eth-kzg-win32-x64-msvc
+  projects:
+  - the-interfold
+  registry_url: https://www.npmjs.com/package/@crate-crypto/node-eth-kzg-win32-x64-msvc
+  repo_url: null
+  description: This is the **x86_64-pc-windows-msvc** binary for `node-eth-kzg`
+  keywords: []
+  proposed:
+    kzg: '@crate-crypto/node-eth-kzg-win32-x64-msvc this is the **x86_64-pc-'
+- lib_id: pkg:npm/%40didtools/key-webcrypto
+  projects:
+  - ceramic-network
+  registry_url: https://www.npmjs.com/package/@didtools/key-webcrypto
+  repo_url: git+https://github.com/ceramicnetwork/js-did.git
+  description: This is a DID Provider which implements [EIP2844](https://eips.ethereum.org/EIPS/eip-2844) for `did:key:` using
+    webcrypto with non-extractable keys. Currently P-256 is supported.
+  keywords:
+  - DID
+  - identity
+  - did-provider
+  - self-sovereign
+  proposed:
+    bcrypt: '@didtools/key-webcrypto this is a did provider which implement'
+    ecdsa-p256: to with non-extractable keys. currently p-256 is supported. did identity did-provider
+- lib_id: pkg:npm/%40keep-network/ecdsa
+  projects:
+  - tbtc
+  registry_url: https://www.npmjs.com/package/@keep-network/ecdsa
+  repo_url: null
+  description: ''
+  keywords: []
+  proposed: {}
+- lib_id: pkg:npm/%40kohaku-eth/poseidon
+  projects:
+  - ambire-wallet
+  registry_url: https://www.npmjs.com/package/@kohaku-eth/poseidon
+  repo_url: git+https://github.com/ethereum/kohaku.git
+  description: Poseidon hash implementation
+  keywords: []
+  proposed:
+    poseidon: '@kohaku-eth/poseidon poseidon hash implementation'
+- lib_id: pkg:npm/%40kohaku-eth/poseidon-lean-imt
+  projects:
+  - ambire-wallet
+  registry_url: https://www.npmjs.com/package/@kohaku-eth/poseidon-lean-imt
+  repo_url: https://github.com/ethereum/kohaku.git
+  description: Lean incremental Merkle tree over Poseidon T3, with a parallel build
+  keywords: []
+  proposed:
+    merkle-tree: -eth/poseidon-lean-imt lean incremental merkle tree over poseidon t3, with a parallel
+    poseidon: '@kohaku-eth/poseidon-lean-imt lean incremental merkle tree o'
+- lib_id: pkg:npm/%40ledgerhq/types-cryptoassets
+  projects:
+  - rabby-wallet
+  registry_url: https://www.npmjs.com/package/@ledgerhq/types-cryptoassets
+  repo_url: git+https://github.com/LedgerHQ/ledger-live.git
+  description: Ledger types for crypto assets and tokens
+  keywords:
+  - Ledger
+  proposed: {}
+- lib_id: pkg:npm/%40lit-protocol/crypto
+  projects:
+  - cheqd
+  registry_url: https://www.npmjs.com/package/@lit-protocol/crypto
+  repo_url: git+https://github.com/LIT-Protocol/js-sdk.git
+  description: The crypto.ts file in the Lit SDK handles cryptographic operations, including the generation, import, encryption
+    and decryption of keys, as well as management of cryptographic shares using BLS and ECDSA schemes.
+  keywords:
+  - library
+  proposed:
+    bls12-381-signature: anagement of cryptographic shares using bls and ecdsa schemes. library
+- lib_id: pkg:npm/%40lit-protocol/ecdsa-sdk
+  projects:
+  - cheqd
+  registry_url: https://www.npmjs.com/package/@lit-protocol/ecdsa-sdk
+  repo_url: git+https://github.com/LIT-Protocol/js-sdk.git
+  description: 'Read more about it here:'
+  keywords:
+  - library
+  proposed: {}
+- lib_id: pkg:npm/%40lit-protocol/nacl
+  projects:
+  - cheqd
+  registry_url: https://www.npmjs.com/package/@lit-protocol/nacl
+  repo_url: git+https://github.com/LIT-Protocol/js-sdk.git
+  description: This package provides essential cryptographic operations for the Lit Protocol by re-exporting TweetNaCl.js
+    (https://www.npmjs.com/package/nacl). It offers a lightweight implementation of the NaCl (pronounced "salt") cryptography
+    library, enabling secure e
+  keywords:
+  - library
+  proposed:
+    xsalsa20-poly1305: '@lit-protocol/nacl this package provides essential cryptog'
+- lib_id: pkg:npm/%40mapped/elliptic
+  projects:
+  - injective
+  registry_url: https://www.npmjs.com/package/@mapped/elliptic
+  repo_url: git+ssh://git@github.com/mapped/elliptic.git
+  description: EC cryptography (mapped fork with CVE-2025-14505 fix)
+  keywords:
+  - EC
+  - Elliptic
+  - curve
+  - Cryptography
+  proposed: {}
+- lib_id: pkg:npm/%40otplib/plugin-crypto
+  projects:
+  - ambire-wallet
+  registry_url: https://www.npmjs.com/package/@otplib/plugin-crypto
+  repo_url: https://github.com/yeojz/otplib/tree/master/packages/otplib-plugin-crypto
+  description: node crypto plugin for otplib
+  keywords:
+  - otplib-plugin
+  - crypto
+  proposed: {}
+- lib_id: pkg:npm/%40reclaimprotocol/zk-symmetric-crypto
+  projects:
+  - reclaim-protocol
+  registry_url: https://www.npmjs.com/package/@reclaimprotocol/zk-symmetric-crypto
+  repo_url: git+https://github.com/reclaimprotocol/zk-symmetric-crypto.git
+  description: JS Wrappers for Various ZK Snark Circuits
+  keywords:
+  - circom
+  - chacha20
+  - symmetric-crypto
+  - zero-knowledge
+  - zk-snark
+  - cryptography
+  - blockchain
+  - privacy
+  - encryption
+  - decryption
+  - reclaim-protocol
+  proposed:
+    chacha20: rs for various zk snark circuits circom chacha20 symmetric-crypto zero-knowledge zk-snar
+- lib_id: pkg:npm/%40sentio/fuel-ts-crypto
+  projects:
+  - sentio-xyz
+  registry_url: https://www.npmjs.com/package/@sentio/fuel-ts-crypto
+  repo_url: git+https://github.com/FuelLabs/fuels-ts.git
+  description: Utilities for encrypting and decrypting data
+  keywords: []
+  proposed: {}
+- lib_id: pkg:npm/%40serenity-kit/noble-sodium
+  projects:
+  - hyperlane
+  registry_url: https://www.npmjs.com/package/@serenity-kit/noble-sodium
+  repo_url: git+https://github.com/serenity-kit/noble-sodium.git
+  description: TypeScript library offering a Libsodium-compatible API built on top of Noble packages
+  keywords:
+  - noble
+  - libsodium
+  - crypto
+  - cryptography
+  proposed:
+    xsalsa20-poly1305: '@serenity-kit/noble-sodium typescript library offering a libsodium'
+- lib_id: pkg:npm/%40toruslabs/openlogin-ed25519
+  projects:
+  - portal
+  registry_url: https://www.npmjs.com/package/@toruslabs/openlogin-ed25519
+  repo_url: git+https://github.com/torusresearch/OpenLoginSdk.git
+  description: OpenLogin is a plug & play authentication suite that combines the simplicity of passwordless authentication
+    with the security of non-custodial public key infrastructure (PKI).
+  keywords: []
+  proposed:
+    ed25519: '@toruslabs/openlogin-ed25519 openlogin is a plug & play authenticati'
+- lib_id: pkg:npm/%40types/bcryptjs
+  projects:
+  - zora
+  registry_url: https://www.npmjs.com/package/@types/bcryptjs
+  repo_url: null
+  description: Stub TypeScript definitions entry for bcryptjs, which provides its own types definitions
+  keywords: []
+  proposed:
+    bcrypt: '@types/bcryptjs stub typescript definitions entry for'
+- lib_id: pkg:npm/%40types/bip39
+  projects:
+  - pyth-network
+  registry_url: https://www.npmjs.com/package/@types/bip39
+  repo_url: null
+  description: Stub TypeScript definitions entry for bip39, which provides its own types definitions
+  keywords: []
+  proposed:
+    bip39: '@types/bip39 stub typescript definitions entry for b'
+- lib_id: pkg:npm/%40types/create-hmac
+  projects:
+  - stellar
+  registry_url: https://www.npmjs.com/package/@types/create-hmac
+  repo_url: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+  description: TypeScript definitions for create-hmac
+  keywords: []
+  proposed:
+    hmac: '@types/create-hmac typescript definitions for create-hmac'
+- lib_id: pkg:npm/%40types/libsodium-wrappers
+  projects:
+  - the-interfold
+  registry_url: https://www.npmjs.com/package/@types/libsodium-wrappers
+  repo_url: null
+  description: Stub TypeScript definitions entry for libsodium-wrappers, which provides its own types definitions
+  keywords: []
+  proposed:
+    xsalsa20-poly1305: '@types/libsodium-wrappers stub typescript definitions en'
+- lib_id: pkg:npm/%40types/ripemd160
+  projects:
+  - initia
+  registry_url: https://www.npmjs.com/package/@types/ripemd160
+  repo_url: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+  description: TypeScript definitions for ripemd160
+  keywords: []
+  proposed:
+    ripemd-160: '@types/ripemd160 typescript definitions for ripemd160'
+- lib_id: pkg:npm/%40types/tiny-secp256k1
+  projects:
+  - avalanche
+  registry_url: https://www.npmjs.com/package/@types/tiny-secp256k1
+  repo_url: null
+  description: Stub TypeScript definitions entry for tiny-secp256k1, which provides its own types definitions
+  keywords: []
+  proposed:
+    ecdsa-secp256k1: '@types/tiny-secp256k1 stub typescript definitions entry for t'
+- lib_id: pkg:npm/bitauth
+  projects:
+  - bitpay
+  registry_url: https://www.npmjs.com/package/bitauth
+  repo_url: git+https://github.com/bitpay/bitauth.git
+  description: Passwordless authentication using Bitcoin cryptography
+  keywords: []
+  proposed: {}
+- lib_id: pkg:npm/credential-status
+  projects:
+  - cheqd
+  registry_url: https://www.npmjs.com/package/credential-status
+  repo_url: git+https://github.com/veramolabs/credential-status.git
+  description: credential status aggregator for did-jwt
+  keywords:
+  - Verifiable Credential
+  - W3C
+  - status check
+  - revocation
+  - credentialStatus
+  - JWT
+  proposed: {}
+- lib_id: pkg:npm/crypto-balances
+  projects:
+  - wbtc
+  registry_url: https://www.npmjs.com/package/crypto-balances
+  repo_url: git+https://github.com/ValeryLitvin/crypto-balances.git
+  description: Easy check addresses balances of various crypto tokens. Script automaticaly recognize a protocol by address
+    and return balance of tokens associated with it.
+  keywords:
+  - token
+  - blockchain
+  - crypto
+  - balance
+  - money
+  - currency
+  - bitcoin
+  - btc
+  - litecoin
+  - ltc
+  - dogecoin
+  - doge
+  proposed: {}
+- lib_id: pkg:npm/crypto-randomuuid
+  projects:
+  - dydx
+  registry_url: https://www.npmjs.com/package/crypto-randomuuid
+  repo_url: null
+  description: Polyfill crypto.randomUUID
+  keywords:
+  - crypto
+  - random
+  - uuid
+  - polyfill
+  proposed: {}
+- lib_id: pkg:npm/crypto-wallet-core
+  projects:
+  - bitpay
+  registry_url: https://www.npmjs.com/package/crypto-wallet-core
+  repo_url: null
+  description: A multi-currency support library for address derivation, private key creation, and transaction creation
+  keywords:
+  - multi-currency
+  - addresses
+  - and
+  - transactions
+  proposed: {}
+- lib_id: pkg:npm/dag-jose-utils
+  projects:
+  - ceramic-network
+  registry_url: https://www.npmjs.com/package/dag-jose-utils
+  repo_url: git+https://github.com/ceramicnetwork/js-dag-jose-utils.git
+  description: Utility functions for the dag-jose ipld codec
+  keywords:
+  - ipld
+  - ipfs
+  - jose
+  - dag
+  - cbor
+  proposed: {}
+- lib_id: pkg:npm/did-jwt-vc
+  projects:
+  - cheqd
+  registry_url: https://www.npmjs.com/package/did-jwt-vc
+  repo_url: https://github.com/decentralized-identity/did-jwt-vc.git
+  description: Create and verify W3C Verifiable Credentials and Presentations in JWT format
+  keywords: []
+  proposed: {}
+- lib_id: pkg:npm/ed25519-signature-2018-context
+  projects:
+  - cheqd
+  registry_url: https://www.npmjs.com/package/ed25519-signature-2018-context
+  repo_url: git+https://github.com/digitalbazaar/ed25519-signature-2018-context.git
+  description: JSON-LD Context for the Ed25519 2018 Cryptosuite.
+  keywords: []
+  proposed:
+    ed25519: ed25519-signature-2018-context json-ld context
+- lib_id: pkg:npm/forge-light
+  projects:
+  - hedera
+  registry_url: https://www.npmjs.com/package/forge-light
+  repo_url: git+https://github.com/kintaB/custom-forge.git
+  description: A custom version of node-forge with selected algorithms.
+  keywords:
+  - aes
+  - asn
+  - asn.1
+  - cbc
+  - crypto
+  - cryptography
+  - csr
+  - des
+  - gcm
+  - hmac
+  - http
+  - https
+  proposed:
+    aes: of node-forge with selected algorithms. aes asn asn.1 cbc crypto cryptography csr d
+    hmac: n.1 cbc crypto cryptography csr des gcm hmac http https md5 network pkcs pki prng rc
+    md5: ryptography csr des gcm hmac http https md5 network pkcs pki prng rc2 rsa sha1 sha2
+    rsa: ttp https md5 network pkcs pki prng rc2 rsa sha1 sha256 sha384 sha512 ssh tls x.509
+    sha-1: https md5 network pkcs pki prng rc2 rsa sha1 sha256 sha384 sha512 ssh tls x.509 x509
+    sha-256: md5 network pkcs pki prng rc2 rsa sha1 sha256 sha384 sha512 ssh tls x.509 x509
+    sha-512: kcs pki prng rc2 rsa sha1 sha256 sha384 sha512 ssh tls x.509 x509
+    sha3-256: twork pkcs pki prng rc2 rsa sha1 sha256 sha384 sha512 ssh tls x.509 x509
+- lib_id: pkg:npm/js-crypto-env
+  projects:
+  - likecoin
+  registry_url: https://www.npmjs.com/package/js-crypto-env
+  repo_url: git+https://github.com/junkurihara/jscu.git
+  description: Shared environment modules for jscu
+  keywords:
+  - jscu
+  proposed: {}
+- lib_id: pkg:npm/js-crypto-random
+  projects:
+  - likecoin
+  registry_url: https://www.npmjs.com/package/js-crypto-random
+  repo_url: git+https://github.com/junkurihara/jscu.git
+  description: Universal Module for Secure Random Generator in JavaScript
+  keywords:
+  - crypto
+  - random
+  - webcrypto
+  proposed:
+    bcrypt: generator in javascript crypto random webcrypto
+- lib_id: pkg:npm/js-scrypt
+  projects:
+  - hardhat
+  registry_url: https://www.npmjs.com/package/js-scrypt
+  repo_url: git://github.com/tracker1/node-js-scrypt.git
+  description: JS Implementation of SCrypt for use with NodeJS
+  keywords: []
+  proposed:
+    scrypt: js-scrypt js implementation of scrypt for use wit
+- lib_id: pkg:npm/just-curves
+  projects:
+  - bitpay
+  registry_url: https://www.npmjs.com/package/just-curves
+  repo_url: git+https://github.com/just-animate/just-curves.git
+  description: A library of reusuable easing functions
+  keywords: []
+  proposed: {}
+- lib_id: pkg:npm/libp2p-crypto-secp256k1
+  projects:
+  - butter-network
+  registry_url: https://www.npmjs.com/package/libp2p-crypto-secp256k1
+  repo_url: git+https://github.com/libp2p/js-libp2p-crypto-secp256k1.git
+  description: Support for secp256k1 keys in libp2p-crypto
+  keywords:
+  - IPFS
+  - libp2p
+  - crypto
+  - secp256k1
+  proposed:
+    ecdsa-secp256k1: libp2p-crypto-secp256k1 support for secp256k1 keys in libp2p-cr
+- lib_id: pkg:npm/polyfill-crypto.getrandomvalues
+  projects:
+  - haqq
+  registry_url: https://www.npmjs.com/package/polyfill-crypto.getrandomvalues
+  repo_url: null
+  description: This is a polyfill for `window.crypto.getRandomValues()`. In place of `Math.random()` it uses the [Mersenne
+    Twister pseudorandom number generator](https://github.com/boo1ean/mersenne-twister) seeded by `Math.random()`.
+  keywords: []
+  proposed: {}
+- lib_id: pkg:npm/react-native-device-crypto
+  projects:
+  - safe
+  registry_url: https://www.npmjs.com/package/react-native-device-crypto
+  repo_url: git+https://github.com/arifaydogmus/react-native-device-crypto.git
+  description: Cryptographic operations inside the secure hardware for React Native
+  keywords:
+  - react-native
+  - ios
+  - android
+  - secure hardware
+  - secure enclave
+  - strongbox
+  - tee
+  - secure element
+  - cryptography
+  - symmetric key
+  - asymmetric key
+  - biometry
+  proposed: {}
+- lib_id: pkg:npm/react-native-scrypt
+  projects:
+  - vechain
+  registry_url: https://www.npmjs.com/package/react-native-scrypt
+  repo_url: git+https://github.com/crypho/react-native-scrypt.git
+  description: Native scrypt for React Native
+  keywords:
+  - react-native
+  - security
+  - scrypt
+  - crypto
+  proposed:
+    scrypt: react-native-scrypt native scrypt for react native react-na
+- lib_id: pkg:npm/rsa-key
+  projects:
+  - zk-email
+  registry_url: https://www.npmjs.com/package/rsa-key
+  repo_url: git+https://github.com/racbart/rsa-key.git
+  description: Converts between RSA key formats, detecting input format (PEM, DER, PKCS1, PKCS8). No OpenSSL needed.
+  keywords:
+  - node
+  - rsa
+  - convert
+  - detect
+  - format
+  - formats
+  - PEM
+  - DER
+  - PKCS1
+  - PKCS8
+  - keys
+  - key
+  proposed:
+    rsa: rsa-key converts between rsa key formats, d
+- lib_id: pkg:npm/rsa-pem-to-jwk
+  projects:
+  - butter-network
+  registry_url: https://www.npmjs.com/package/rsa-pem-to-jwk
+  repo_url: https://github.com/OADA/rsa-pem-to-jwk.git
+  description: Converts PEM encoded RSA public and private keys to the JWK (JSON Web Key) format.
+  keywords:
+  - RSA
+  - PEM
+  - public
+  - private
+  - jwk
+  - jwks
+  proposed:
+    rsa: rsa-pem-to-jwk converts pem encoded rsa pub
+- lib_id: pkg:npm/rsa-unpack
+  projects:
+  - butter-network
+  registry_url: https://www.npmjs.com/package/rsa-unpack
+  repo_url: git://github.com/substack/rsa-unpack.git
+  description: unpack rsa fields from PEM strings
+  keywords: []
+  proposed:
+    rsa: rsa-unpack unpack rsa fields from pem strin
+- lib_id: pkg:npm/scrypt
+  projects:
+  - wbtc
+  registry_url: https://www.npmjs.com/package/scrypt
+  repo_url: https://github.com/barrysteyn/node-scrypt.git
+  description: The scrypt crypto library for NodeJS
+  keywords:
+  - scrypt
+  - password
+  - auth
+  - authentication
+  - encryption
+  - crypto
+  - secret
+  - key
+  - secret key
+  - hash
+  - verify
+  proposed:
+    scrypt: scrypt the scrypt crypto library for nodejs sc
+- lib_id: pkg:npm/scrypt-shim
+  projects:
+  - relaychain
+  registry_url: https://www.npmjs.com/package/scrypt-shim
+  repo_url: npm/security-holder
+  description: security holding package
+  keywords: []
+  proposed:
+    scrypt: scrypt-shim security holding package
+- lib_id: pkg:npm/simple-crypto-js
+  projects:
+  - xp-network
+  registry_url: https://www.npmjs.com/package/simple-crypto-js
+  repo_url: https://github.com/danang-id/simple-crypto-js.git
+  description: Simplify AES encryption and decryption of any JavaScript objects, implementing crypto-js library.
+  keywords: []
+  proposed:
+    aes: simple-crypto-js simplify aes encryption and decryption of any javasc
+- lib_id: pkg:npm/zksync-crypto
+  projects:
+  - zksync-era
+  registry_url: https://www.npmjs.com/package/zksync-crypto
+  repo_url: null
+  description: ''
+  keywords: []
+  proposed: {}
