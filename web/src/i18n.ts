@@ -100,7 +100,7 @@ const zh = {
   'm.levels': '证据层级', 'm.bench': '基准评测', 'm.benchLede': '51 个基准项目、人工复核过的标注。召回率 = 找到的已用原语比例；精确率只按人工标注的“未使用”计算。',
   'm.track': '证据轨', 'm.recall': '召回率', 'm.precision': '精确率', 'm.fp': '误报', 'm.coverage': '清单扫描覆盖', 'm.limits': '已知局限',
   'm.limit1': '依赖和源码证据说明代码具备这项能力，不等于每条执行路径都调用它。',
-  'm.limit2': '代码层与链上扫描目前只覆盖 51 个基准项目，其他项目只有依赖与声明证据。',
+  'm.limit2': '源码扫描覆盖全部能下载的仓库（571 个快照），链上扫描目前只覆盖 20 个重点项目。',
   'm.limit3': '字节码分析无法追踪经过内部跳转传入的预编译地址，也不展开 Diamond 与 Aragon 代理。',
   'm.limit4': '基准标注从扫描结果出发复核，源码扫描的召回率可能偏高。',
   // data
@@ -202,7 +202,7 @@ const en: typeof zh = {
   'm.levels': 'Evidence levels', 'm.bench': 'Benchmark', 'm.benchLede': '51 benchmark projects with human-reviewed labels. Recall is the share of used primitives found; precision counts only labels reviewed as unused.',
   'm.track': 'Evidence track', 'm.recall': 'Recall', 'm.precision': 'Precision', 'm.fp': 'False positives', 'm.coverage': 'Manifest scan coverage', 'm.limits': 'Known limits',
   'm.limit1': 'Dependency and source evidence shows that code can use a primitive, not that every execution path calls it.',
-  'm.limit2': 'Code-layer and on-chain scans cover the 51 benchmark projects so far; other projects have dependency and claim evidence only.',
+  'm.limit2': 'Source scanning covers every downloadable repository (571 snapshots); on-chain scanning covers 20 priority projects so far.',
   'm.limit3': 'Bytecode analysis cannot follow precompile addresses passed through internal jumps, and does not expand Diamond or Aragon proxies.',
   'm.limit4': 'Benchmark labels were reviewed starting from scanner output, so source-scan recall is probably overstated.',
   'd.title': 'Data & tools', 'd.lede': 'All evidence lives in Git as JSONL and YAML. Each release also ships DuckDB and SQLite databases.',

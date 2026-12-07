@@ -17,7 +17,7 @@
 <!-- AUTO_PREVIEW_START -->
 <img alt="Projects: 234" src="https://img.shields.io/badge/Projects-234-087e78">
 <img alt="Repos: 587" src="https://img.shields.io/badge/Repos-587-087e78">
-<img alt="Crypto Libs: 777" src="https://img.shields.io/badge/Crypto%20Libs-777-087e78">
+<img alt="Crypto Libs: 872" src="https://img.shields.io/badge/Crypto%20Libs-872-087e78">
 <img alt="Primitives: 135" src="https://img.shields.io/badge/Primitives-135-087e78">
 <!-- AUTO_PREVIEW_END -->
 <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-263a5e">
@@ -35,20 +35,22 @@
 
 </div>
 
-## 2026-12-07 数据发布
+## 数据发布 · 2026-12-08（v2）
 
-六个公开来源合并后得到 **16,506 个实体**。其中 773 个项目有明确的仓库和官网，已进入 `project_catalog`。正式 CBOM 收录 234 个核心项目及其 587 条仓库记录。[项目池摸底报告](reports/universe/2026-12-06/UNIVERSE_REPORT.md)
+v2 在依赖扫描之外增加了代码层和链上证据。所有仓库都按固定提交下载并扫描了加密 API 调用、算法常量和文件路径；其中 20 个项目还分析了已部署的 EVM 合约和 Solana 程序。
 
-| 扫描指标 | 结果 |
+| 证据 | 结果 |
 | --- | --- |
-| 完整解析清单的仓库记录 | 532 / 587（90.63%），含 29 条零命中记录 |
-| 其余仓库记录 | 41 条无支持的清单，2 条部分解析，12 条返回 HTTP 404 |
-| 仓库 → 已映射加密库 | 50,141 条依赖观测 |
-| 包 → 包 | 48,176 条锁文件依赖边观测，涉及 8,395 对不同的父包与子包，另有 128 条直接子模块关系 |
+| 项目 · 仓库 | 234 个核心项目，587 条仓库记录；下载了 571 个不同的源码快照 |
+| 依赖 | 50,361 条仓库 → 加密库观测（872 个已映射库），47,413 条锁文件依赖边 |
+| 源码 | 61,331 条代码发现；218 个项目、522 个仓库有排除注释后确认的源码证据 |
+| 可达性 | 12,381 条 Rust 与 Go 发现按 crate 图和导入图检查，其中 1,077 条位于没有入口能到达的代码 |
+| 链上 | 30 个登记目标（21 个以太坊合约、9 个 Solana 程序），114 条发现 |
+| 基准集 | 51 个项目，561 条人工复核的正标注和 211 条负标注 |
 
-下载 `crypto_cbom.duckdb` 或 `crypto_cbom.sqlite` 可查询正式项目、仓库血缘和依赖边。下载 `universe.duckdb` 可查询六源项目池。各源原始快照保存在本地，同步清单记录拉取时间和校验值。[数据库下载](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-mappings-2026-12-07) · [同步清单](reports/universe/2026-12-06/snapshot_manifest.json) · [上轮 Top 150 的逐项审核](data/reviewed/unmapped_top150_2026-12-06.tsv) · [本轮剩余候选库](reports/unmapped_crypto_libs_2026-12-07.yaml)
+源码扫描找到了 634 个生产依赖无法解释的（项目，原语）组合，例如复制进仓库的 C 库、电路和 Solidity 预编译调用。在基准集上，确认的源码匹配召回率 99.5%、精确率 90.1%；生产依赖分别为 87.0% 和 76.5%。标注是从扫描结果出发复核的，源码召回率可能偏高。[基准报告](reports/bench/v2-release.md) · [标注格式与复核说明](data/bench/README.md)
 
-上轮 150 个候选中，105 个已映射到原语，45 个已记录排除理由。本轮识别到 524 个被至少 3 个核心项目依赖的加密库，全部有映射。映射记录了具体版本或模块提供的算法能力。判断某个项目实际使用了哪个算法，还需核对依赖版本、启用的功能和调用路径。
+可从 [Release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v2-2026-12-08) 下载 `crypto_cbom.duckdb`、`crypto_cbom.sqlite` 以及每个项目的 CycloneDX 1.6 CBOM。映射说明库或代码具备的能力；某条执行路径是否实际调用，仍取决于版本、功能开关和调用路径。
 
 ## 谁适合使用？
 
@@ -59,113 +61,70 @@
 
 ## 快速开始
 
-在仓库根目录运行以下命令。需要 Python 3.11+、Make、Node.js 22.12+ 和 npm。仓库自带的数据足以在本地建图。
+在仓库根目录运行。需要 Python 3.11+、Make、ripgrep、Node.js 22.12+ 和 npm。仓库内的证据足以在本地构建数据库和网站。
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install .
-make validate build-db export-graph
+python3 -m venv .venv && . .venv/bin/activate
+python -m pip install '.[test]'
+make validate build-db
+cbom export site
 
-cd web
-npm ci
-npm run dev
+cd web && npm ci && npm run dev
 ```
 
-打开 Vite 输出的地址即可浏览图谱。在 `web/` 中依次运行 `npm run build` 和 `npm run preview` 可预览生产构建。
+需要重新扫描时，把 `CBOM_CACHE` 指向大容量磁盘，依次运行 `cbom fetch --all`、`cbom scan code --all --tiers t0,t2`、`cbom scan reach --all` 和 `cbom bench --confirmed-only`。
 
 ## 架构与数据流
 
-
 ```mermaid
 flowchart LR
-  P[Projects] --> R[Repositories] --> L["Crypto Libraries (PURL)"] --> A[Primitives]
-  P -. official claims .-> A
+  P[项目] --> R[仓库与链上部署] --> C["组件：依赖库（PURL）、源码、预编译"] --> A[原语] --> F[算法族]
+  P -. 官方声明 .-> A
 ```
 
-**构建流程** · YAML / JSONL → Schema 校验 → DuckDB / SQLite → 静态 JSON 与 Web 浏览器
+| 层级 | 证据 | 命令 |
+| --- | --- | --- |
+| L0 | 官方文档和规范中的声明 | 记录在 `data/projects/*.yaml` |
+| L1/L2 | 固定提交下的依赖清单与锁文件，标注生产、开发、测试、文档或构建作用范围 | `python pipelines/scan_deps.py --all --cached` |
+| L3 | T0 路径规则、T2 源码匹配与排除注释的 T3 确认；链上字节码、已验证源码与 Solana 系统调用 | `cbom scan code`、`cbom scan onchain` |
+| L4 | 从入口出发的 crate 与包可达性（Rust、Go） | `cbom scan reach` |
 
-前端把仓库收进项目卡片。图谱按证据记录计边，因此预览中的一条连线可能对应多条记录。[前端图谱](web/public/data/graph.json) · [四层图谱](dist/graph.json)
+规则与映射集中在同一个知识库：[API 规则](data/kb/api_rules.yaml)、[算法常量](data/kb/constants.yaml)、[路径规则](data/kb/paths.yaml)、[链上特征](data/kb/onchain.yaml)和[库映射](data/libs/)。新的长尾库先经过 `cbom kb candidates` 生成候选，在 [kb_decisions.tsv](data/reviewed/kb_decisions.tsv) 中人工复核，再用 `cbom kb promote` 入库。
 
-从本次发布的数据库重新导出图谱，可得到以下规模。
+**构建流程** · YAML / JSONL → Schema 校验 → DuckDB / SQLite → `cbom export site`（分片 JSON）与 `cbom export cyclonedx` → Web 浏览器
 
 <!-- SNAPSHOT_START -->
-三列图有 **1,146 个节点、51,429 条边**，其中有 50,141 条依赖观测、1,269 条实现映射、19 条官方声明。展开仓库层后，完整图有 **1,733 个节点、52,016 条边**。
 <!-- SNAPSHOT_END -->
 
 ## 核心能力
 
-### 双轨证据交叉验证
+### 证据星图
 
-Ethereum 的官方资料记载了验证者使用 BLS 签名。可以把这条声明与客户端清单中发现的库逐项比对。依赖记录表明库具备相应能力，判断特定运行路径是否实际调用该原语，还需核对源码。[Ethereum 条目](data/projects/ethereum.yaml) · [交叉验证报告](reports/claim_vs_detected.md)
+[在线浏览器](https://thelablens.github.io/crypto-cbom/)用 WebGL 把所有算法族、原语、实现库和项目画成同心环。节点大小代表权重，连线颜色代表证据类型，选中节点会点亮它的关联节点。另有十六个页面覆盖项目 × 原语矩阵、证据流、量子风险、共享依赖、链上部署、透镜和基准评测，支持中英双语。
 
-```sql
-SELECT algo_id, status
-FROM v_claim_vs_detected
-WHERE project_id = 'ethereum'
-ORDER BY algo_id;
-```
-
-| 证据来源 | 可核查内容 |
-| --- | --- |
-| 代码扫描 | 仓库提交、清单路径、包版本及库映射到的原语 |
-| 官方声明 | 来源链接、使用场景及已收录的原文引述 |
-
-### 可插拔 SQL 透镜
-
-每个透镜用 SQL 选出起始节点，并给出命中原因。导出器沿上下游关系展开，把需要高亮的节点和连线写入[透镜快照](web/public/data/lenses.json)。
-
-| 内置透镜 | 筛选条件 | 命中节点（去重） |
-| --- | --- | ---: |
-| [AI 数学难题前沿关注](queries/lenses/ai_math_watch.sql) | 数学假设或标签涉及格、配对、代数友好哈希等方向 | 20 |
-| [声明与代码差异](queries/lenses/claim_vs_code_gap.sql) | 只有一条证据轨支持的项目与原语组合 | 339 |
-| [Shor 量子风险](queries/lenses/quantum_shor.sql) | 标记为 `vulnerable_shor` 的原语 | 46 |
-| [单点依赖库](queries/lenses/single_point_libs.sql) | 至少五个不同项目共同依赖的库 | 407 |
-
-在 `queries/lenses/` 下新增文件，例如 `hash_family.sql`，并指定唯一的透镜 ID。运行 `make export-graph` 后刷新页面，新透镜即会自动出现。静态部署还需重新构建前端。
+### 可查询的数据库
 
 ```sql
--- lens_id: hash_family
--- title: Hash primitives
--- description: Trace projects and packages connected to hash primitives.
--- theme: info
-SELECT 'algorithm' AS node_type, algo_id AS node_id, family AS reason
-FROM algorithms
-WHERE family = 'Hash-based';
-```
-
-### 交互式三列浏览器
-
-搜索 `Ed25519` 等原语，即可查看跨越三列的关联节点。点选任意卡片，再选择**单点聚焦**，便可只看该节点的上下游。
-
-```text
-项目  ── 依赖 ──▶  加密库  ── 实现 ──▶  算法原语
-```
-
-| 起点 | 可追溯的信息 |
-| --- | --- |
-| 项目 | 登记的仓库、扫描到的依赖，以及文档声明的原语 |
-| 原语 | 实现它的库，以及通过依赖或声明与它关联的项目 |
-
-### Git 优先与本地数据库
-
-在 Git 中审核源记录变更，再用 DuckDB 或 SQLite 查询同一份证据。例如，可用 SQLite 按状态统计两条证据轨的覆盖情况。[完整表结构与视图](schema/schema.sql)
-
-```sh
-sqlite3 dist/crypto_cbom.sqlite 'SELECT status, COUNT(*) FROM v_claim_vs_detected GROUP BY status;'
+-- Ethereum 代码中用到、但没有生产依赖能解释的原语
+SELECT algo_id FROM v_code_detected_algos WHERE project_id = 'ethereum' AND tier = 'T3'
+EXCEPT
+SELECT algo_id FROM v_project_detected_algos_prod WHERE project_id = 'ethereum';
 ```
 
 | 核心表 | 连接键与关系 |
 | --- | --- |
 | `projects` · `repositories` | 用 `project_id` 归集仓库，每个仓库由 `repo_id` 标识。 |
-| `crypto_libs` · `algorithms` | `lib_id` 采用包标识符 PURL（Package URL），`algo_id` 标识原语。 |
-| `repo_lib_deps` | 将指定提交上的仓库依赖关联到 `package_purl`。 |
-| `lib_algorithm_map` | 将库映射到算法，可细化到模块或功能。 |
-| `project_algo_claims` | 将项目关联到算法，并保留支持该声明的文档证据。 |
-| `project_catalog` | 有官网和明确仓库的项目底账，`in_formal_cbom` 标记正式收录状态。 |
-| `scan_snapshots` | 按仓库记录扫描状态，包括部分解析、无支持清单和获取失败。 |
-| `repo_relations` | 通过来源证据追溯仓库的 fork 血缘。 |
-| `dep_chain_edges` | 以仓库、提交和清单路径定位父包 → 子包的依赖证据。 |
+| `crypto_libs` · `lib_algorithm_map` · `algorithms` | 以 PURL 标识的库，通过 `algo_id` 映射到原语。 |
+| `repo_lib_deps` · `dep_chain_edges` | 固定提交下的依赖观测与锁文件依赖边，带 `scope`。 |
+| `code_findings` | 路径规则、源码匹配与确认，带提交、路径、行号和规则。 |
+| `reach_findings` | 确认发现所在的 crate 或包是否可达。 |
+| `onchain_targets` · `onchain_findings` | 登记的合约与程序，以及其代码中包含的能力。 |
+| `project_algo_claims` | 官方声明，带来源链接与原文。 |
+| `bench_labels` | 基准集的人工复核标注。 |
+
+### 可插拔 SQL 透镜
+
+透镜是 [queries/lenses/](queries/lenses/) 下的 SQL 文件，用来选出项目、库或原语并说明命中原因。`cbom export site` 会运行所有透镜，浏览器在星图和单独页面中展示结果。
 
 ## 仓库布局
 
@@ -185,7 +144,7 @@ sqlite3 dist/crypto_cbom.sqlite 'SELECT status, COUNT(*) FROM v_claim_vs_detecte
 
 - 为项目、仓库与声明分配稳定的 ID。声明应附来源链接和使用场景，扫描记录应附清单路径和提交。
 - 使用不含版本号的 PURL 标识库。新原语先登记到[算法字典](data/algorithms.yaml)，映射依赖特定模块或功能时请注明。
-- 在根目录运行 `make validate build-db export-graph update-preview`，然后在 `web/` 中运行 `npm run build`。将更新后的快照与源数据一起提交。
+- 在根目录运行 `make validate build-db export-graph update-preview && cbom bench --confirmed-only`，然后在 `web/` 中运行 `npm run build`。将更新后的快照与源数据一起提交。
 
 </details>
 

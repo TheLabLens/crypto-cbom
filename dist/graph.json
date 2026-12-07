@@ -31136,6 +31136,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "008ee4254e31507ad5fd9a89791f518441298cb2ef31d9601ea9bf33e2749ee1",
+      "repo_id": "xion/burnt-labs/xion",
+      "package_purl": "pkg:golang/github.com/vocdoni/circom2gnark",
+      "version": "v1.0.1-0.20250724130734-1549c2c0cff7",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "go.mod",
+      "scanned_commit_sha": "b5ce16d26f9bd33a1d2631df36355a507a02c63b",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:xion/burnt-labs/xion",
+      "to": "library:pkg:golang/github.com/vocdoni/circom2gnark",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "008f527e7fd380716193c026aab498edebb62dbb44251822a0e7607b05646853",
       "repo_id": "neutron/solva-solutions/neutron",
       "package_purl": "pkg:golang/github.com/ferranbt/fastssz",
@@ -36400,6 +36416,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "026b432a8da124c0830f336417b2a01016fd7a2931d675bd88b08d1340290f61",
+      "repo_id": "xion/burnt-labs/xion",
+      "package_purl": "pkg:golang/github.com/vocdoni/circom2gnark",
+      "version": "v1.0.1-0.20250724130734-1549c2c0cff7",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "e2e_tests/go.mod",
+      "scanned_commit_sha": "b5ce16d26f9bd33a1d2631df36355a507a02c63b",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:xion/burnt-labs/xion",
+      "to": "library:pkg:golang/github.com/vocdoni/circom2gnark",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "026dfddbe3bf9002dc5a9dbdb96d5988bcc269de37b1bac346d612ac6add5830",
       "repo_id": "eigen-network/0xeigenlabs/eigen-zkvm",
       "package_purl": "pkg:cargo/hmac",
@@ -39024,6 +39056,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "0352c6c7d20df291a669903ebdeb425a8054a9aed10fdfc5a11d1f8294aa95eb",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "native_field/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "035558946405184d7c2da1c37f2ff4867e15a86e496940b571cc9e8ae8c23642",
       "repo_id": "zerion-wallet/zeriontech/zerion-wallet-extension",
       "package_purl": "pkg:npm/%40noble/hashes",
@@ -41133,6 +41181,22 @@
       "is_vendored": 0,
       "from": "repository:ssv-network/ssvlabs/ssv-dkg",
       "to": "library:pkg:npm/create-hash",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "040d5155b3a135540600091913a982a081ed96ec5304c3ff3610510502ba8975",
+      "repo_id": "butter-network/butternetwork/butter-router-contracts",
+      "package_purl": "pkg:npm/libp2p-crypto-secp256k1",
+      "version": "0.3.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "ad8ab1beae0c87090a98d5e908f5ee1e768515e8",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:butter-network/butternetwork/butter-router-contracts",
+      "to": "library:pkg:npm/libp2p-crypto-secp256k1",
       "type": "observed_dependency"
     },
     {
@@ -44224,6 +44288,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "0500c2d2a972af261bdaca284c0486a692b515b1154f0ea9d51d8ef2ef19747d",
+      "repo_id": "zokrates/zokrates/zokrates",
+      "package_purl": "pkg:cargo/sapling-crypto_ce",
+      "version": "0.1.3",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "8699128ad0034f2f60d7de60d397ae7986bb23fe",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:zokrates/zokrates/zokrates",
+      "to": "library:pkg:cargo/sapling-crypto_ce",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "050222e937c5942044f53271e159dc9d944e03fac61ea6bde202eb00b44b25b2",
       "repo_id": "desmos/desmos-labs/desmos",
       "package_purl": "pkg:golang/filippo.io/edwards25519",
@@ -44461,6 +44541,22 @@
       "is_vendored": 0,
       "from": "repository:flow/onflow/cadence",
       "to": "library:pkg:golang/github.com/ethereum/c-kzg-4844",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "050edbe4a3c823060066e269ec6d995075bdb1116369bb28ebdc2420adada148",
+      "repo_id": "eigencloud/layr-labs/eigenda",
+      "package_purl": "pkg:github/layr-labs/rust-kzg-bn254",
+      "version": "60b2bdbcd08aa4e4aa309b408a595f1e7bbe41a6",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "rust/crates/eigenda-srs-data/Cargo.toml",
+      "scanned_commit_sha": "bfa451e1aaa5eb53ec250758054bbc3267e66208",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:eigencloud/layr-labs/eigenda",
+      "to": "library:pkg:github/layr-labs/rust-kzg-bn254",
       "type": "observed_dependency"
     },
     {
@@ -45005,6 +45101,22 @@
       "is_vendored": 0,
       "from": "repository:fraxtal/fraxfinance/fraxtal-contracts",
       "to": "library:pkg:npm/unix-crypt-td-js",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "053973b386912c544da4cfb27d5e170065d3387aa71d4359d28cc3cd3ec35c6b",
+      "repo_id": "pirate-chain/piratenetwork/stashi-wallet",
+      "package_purl": "pkg:github/piratenetwork/sapling-crypto",
+      "version": "62fcf59a4d933244ee6280182c6cd3e5290e8a90",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "crates/pirate-core/Cargo.toml",
+      "scanned_commit_sha": "fffeeb70586d1a95395d9b442b24d22e67556902",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:pirate-chain/piratenetwork/stashi-wallet",
+      "to": "library:pkg:github/piratenetwork/sapling-crypto",
       "type": "observed_dependency"
     },
     {
@@ -48157,6 +48269,22 @@
       "is_vendored": 0,
       "from": "repository:livepeer/livepeer/protocol",
       "to": "library:pkg:npm/create-hmac",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "062e4f7a8f870e4cf8e010418b4282b04164cba59cd61df62e46ba054f3ea5f9",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/kape1395/kyber/v3",
+      "version": "v3.0.14-0.20230124095845-ec682ff08c93",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "tools/gendoc/go.sum",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/kape1395/kyber/v3",
       "type": "observed_dependency"
     },
     {
@@ -55024,6 +55152,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "087e622187f57ae28161bb5376e7a166ca26dd5164582a97a6d643e0f838a359",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "version": "v0.0.0-20251001162450-d572d7955f11",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "tools/wasp-cli/go.sum",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "088032481841a55f786f2582bfc31868fdfd10f8e63c7b071033f6d81a66fffe",
       "repo_id": "zcash-via-near-intents/chainapsis/vizor-wallet",
       "package_purl": "pkg:cargo/ghash",
@@ -56061,6 +56205,22 @@
       "is_vendored": 0,
       "from": "repository:pocket-network/pokt-network/xpokt-bridge",
       "to": "library:pkg:npm/%40noble/curves",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "08cc14019c896ec10ba69759b9898f469f41d305bf0b856141fab65b6fda2e38",
+      "repo_id": "ethereum-lighthouse",
+      "package_purl": "pkg:cargo/milhouse",
+      "version": "0.9",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "beacon_node/store/Cargo.toml",
+      "scanned_commit_sha": "57c2abc13078bf949e4d19df6178a644b064c32c",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ethereum-lighthouse",
+      "to": "library:pkg:cargo/milhouse",
       "type": "observed_dependency"
     },
     {
@@ -57933,6 +58093,22 @@
       "is_vendored": 0,
       "from": "repository:tbtc/threshold-network/tbtc-v2",
       "to": "library:pkg:npm/create-ecdh",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "096057dbbd6efb4a3bc882248f753b52021acc4d26e490ca59498b16041e167e",
+      "repo_id": "ton/ton-blockchain/token-bridge",
+      "package_purl": "pkg:npm/webcrypto-shim",
+      "version": "0.1.7",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "c080a8022c7af39b60028a931aa0428c239c0a46",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ton/ton-blockchain/token-bridge",
+      "to": "library:pkg:npm/webcrypto-shim",
       "type": "observed_dependency"
     },
     {
@@ -63773,6 +63949,22 @@
       "is_vendored": 0,
       "from": "repository:likecoin/likecoin/likecoin-op",
       "to": "library:pkg:npm/%40scure/bip32",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "0b30d94245da5ec0ca2bd42c032ec379abbc6f2a2ae0407502e20f2aa337feeb",
+      "repo_id": "bitpay/bitpay/wallet",
+      "package_purl": "pkg:npm/crypto-wallet-core",
+      "version": "8.25.27",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "ff2e9d05b8157e2931824a20daa6d61c9425d02d",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:bitpay/bitpay/wallet",
+      "to": "library:pkg:npm/crypto-wallet-core",
       "type": "observed_dependency"
     },
     {
@@ -77728,6 +77920,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "0f8d551bec8048f860660bbf181efd73963badc68390f8c45404197454e04218",
+      "repo_id": "cardano/intersectmbo/mithril",
+      "package_purl": "pkg:cargo/sha3-circuit",
+      "version": "0.2.0",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "03627f817214b7cdac04121df03288c84aebbdb3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cardano/intersectmbo/mithril",
+      "to": "library:pkg:cargo/sha3-circuit",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "0f8da4c56250f429ec78f7d6c3deae8a10d9a1c357c491f5e5af26ff75c3f108",
       "repo_id": "polkadot/paritytech/parity-bridges-common",
       "package_purl": "pkg:cargo/curve25519-dalek",
@@ -77917,6 +78125,22 @@
       "is_vendored": 0,
       "from": "repository:monad/category-labs/monad-bft",
       "to": "library:pkg:cargo/sha2",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "0f95711781daef95f888511ef6b371a74b49e2bc26f4e2dbbce063f9ab7563ce",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/kape1395/kyber/v3",
+      "version": "v3.0.14-0.20230124095845-ec682ff08c93",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "tools/cluster/go.sum",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/kape1395/kyber/v3",
       "type": "observed_dependency"
     },
     {
@@ -81760,6 +81984,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "10e40b3eccd40eacc8e2d2abf4eee22f51d8aa50205d511498266a495b8d1045",
+      "repo_id": "ambire-wallet/ambiretech/extension",
+      "package_purl": "pkg:npm/%40kohaku-eth/poseidon-lean-imt",
+      "version": "0.0.1-alpha.2",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "package.json",
+      "scanned_commit_sha": "11b9656f1e4dc62b03e359341ca618756132a6e7",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ambire-wallet/ambiretech/extension",
+      "to": "library:pkg:npm/%40kohaku-eth/poseidon-lean-imt",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "10e423fa3f4be31d2878a8cdf875346e7496e2814f8dc4bb25db10a64b00593d",
       "repo_id": "base/base/withdrawer",
       "package_purl": "pkg:golang/github.com/ethereum-optimism/go-ethereum-hdwallet",
@@ -84349,6 +84589,22 @@
       "is_vendored": 0,
       "from": "repository:arbitrum-nova/offchainlabs/nitro",
       "to": "library:pkg:cargo/alloy-primitives",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "11c38190f04236a1fbec27e94891beda56dff9ad046a227232465031a2f00cfc",
+      "repo_id": "hemi/hemilabs/heminetwork",
+      "package_purl": "pkg:golang/github.com/decred/dcrd/crypto/rand",
+      "version": "v1.0.1",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "go.sum",
+      "scanned_commit_sha": "8ae24281757011562d596cfa7d2afa982138d138",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:hemi/hemilabs/heminetwork",
+      "to": "library:pkg:golang/github.com/decred/dcrd/crypto/rand",
       "type": "observed_dependency"
     },
     {
@@ -88141,6 +88397,22 @@
       "is_vendored": 0,
       "from": "repository:hemi/hemilabs/heminetwork",
       "to": "library:pkg:golang/github.com/decred/dcrd/crypto/blake256",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "12de42e90df45dbce1937ef9799745c0fe864d70c182d6b9dd1a879ce4dd88b3",
+      "repo_id": "zcash-via-near-intents/chainapsis/vizor-wallet",
+      "package_purl": "pkg:cargo/zakura-pairing",
+      "version": "5.4.0",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "rust/Cargo.lock",
+      "scanned_commit_sha": "dd518bc4019f14a99858158efd349ad7dcfa90f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:zcash-via-near-intents/chainapsis/vizor-wallet",
+      "to": "library:pkg:cargo/zakura-pairing",
       "type": "observed_dependency"
     },
     {
@@ -96672,6 +96944,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "15de0cd2d632d316737ea303e7e4758ef920a73bce1f250e7ce09b64cab6c30e",
+      "repo_id": "the-interfold/theinterfold/crisp",
+      "package_purl": "pkg:npm/%40crate-crypto/node-eth-kzg-win32-arm64-msvc",
+      "version": "0.10.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "pnpm-lock.yaml",
+      "scanned_commit_sha": "bc32d4822bc668e42618d34d882c53dd09e4d799",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:the-interfold/theinterfold/crisp",
+      "to": "library:pkg:npm/%40crate-crypto/node-eth-kzg-win32-arm64-msvc",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "15de7c336b07bdd64a8ebb8b6004d19aab165b26e0595dde7b34d59f5801eecd",
       "repo_id": "zetachain/zeta-chain/node",
       "package_purl": "pkg:golang/github.com/btcsuite/btcd/chaincfg/chainhash",
@@ -101485,6 +101773,22 @@
       "is_vendored": 0,
       "from": "repository:portal/wormhole-foundation/wormhole",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "17800797c7c4f8279734cc6e9e88706de0ce06b1785bd5d8ac7760742abc52a7",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "version": "v0.0.0-20251001162450-d572d7955f11",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "go.mod",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
       "type": "observed_dependency"
     },
     {
@@ -109136,6 +109440,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "19c12b9490c42aaa86c95c5c891c8974a7a1bb667132db07eea418913ec6702a",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "version": "v0.0.0-20251001162450-d572d7955f11",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "tools/evm/evmemulator/go.sum",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "19c25c8ac51a4efa872d998e138823bb8702142c9b811299c797634e2a03e4f6",
       "repo_id": "metis/metisprotocol/mvm",
       "package_purl": "pkg:npm/sha.js",
@@ -112061,6 +112381,22 @@
       "is_vendored": 0,
       "from": "repository:gasp/gasp-xyz/gasp-monorepo",
       "to": "library:pkg:npm/%40noble/curves",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "1ac169b29eb6bcb252a3cf021fdba8879a4be6d33cf3c7d3a6d7feda7d24b194",
+      "repo_id": "ambire-wallet/ambiretech/extension",
+      "package_purl": "pkg:npm/%40kohaku-eth/poseidon",
+      "version": "0.0.1",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "yarn.lock",
+      "scanned_commit_sha": "11b9656f1e4dc62b03e359341ca618756132a6e7",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ambire-wallet/ambiretech/extension",
+      "to": "library:pkg:npm/%40kohaku-eth/poseidon",
       "type": "observed_dependency"
     },
     {
@@ -123184,6 +123520,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "1e3cbfcf86f962345489cb2175d83f7d743fe114d9669676845941329a992218",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "basic/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "1e3d0dfe884c1404266b6d60eb1f34c926b384f008a6a6cde7317d806ab00e26",
       "repo_id": "taiko/taikoxyz/raiko2",
       "package_purl": "pkg:cargo/p3-koala-bear",
@@ -123213,6 +123565,22 @@
       "is_vendored": 0,
       "from": "repository:arbitrum/offchainlabs/nitro",
       "to": "library:pkg:cargo/alloy-primitives",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "1e402c78b2d50fdd89a74afd3fd52b2c62ac57cbcccf74c059e1ec2a32254f0b",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/kape1395/kyber/v3",
+      "version": "v3.0.14-0.20230124095845-ec682ff08c93",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "tools/wasp-cli/go.sum",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/kape1395/kyber/v3",
       "type": "observed_dependency"
     },
     {
@@ -127981,6 +128349,22 @@
       "is_vendored": 0,
       "from": "repository:bob/bob-collective/bob",
       "to": "library:pkg:npm/%40bitcoinerlab/secp256k1",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "1fe5649cd733e9bf94cb03bee699465cf553149eb5a91a4bcbf04630db4788d4",
+      "repo_id": "the-interfold/theinterfold/crisp",
+      "package_purl": "pkg:npm/%40crate-crypto/node-eth-kzg-linux-arm64-gnu",
+      "version": "0.10.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "pnpm-lock.yaml",
+      "scanned_commit_sha": "bc32d4822bc668e42618d34d882c53dd09e4d799",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:the-interfold/theinterfold/crisp",
+      "to": "library:pkg:npm/%40crate-crypto/node-eth-kzg-linux-arm64-gnu",
       "type": "observed_dependency"
     },
     {
@@ -144752,6 +145136,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "25a384b0e2f331d1befe91fb6d13ff9c65041a4d804121929155dc0135597034",
+      "repo_id": "eigen-network/0xeigenlabs/eigen-zkvm",
+      "package_purl": "pkg:github/matter-labs/franklin-crypto",
+      "version": "0.0.5",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "algebraic/Cargo.toml",
+      "scanned_commit_sha": "9f4ded23d817666f9131b734afd5be5afbc412b4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:eigen-network/0xeigenlabs/eigen-zkvm",
+      "to": "library:pkg:github/matter-labs/franklin-crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "25a3a274071f3eb54866ae1c1be55a1758cb0752db830883e20ac9abcc8388d0",
       "repo_id": "cloaked/cloakedxyz/clkd-puddle",
       "package_purl": "pkg:npm/%40ethersproject/sha2",
@@ -145245,6 +145645,22 @@
       "is_vendored": 0,
       "from": "repository:butter-network/butternetwork/butter-core-contracts",
       "to": "library:pkg:npm/%40ethersproject/signing-key",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "25c968ebd7b4f82195423e313a64dac8de86c7670fc24293505d0966541838a7",
+      "repo_id": "cronos-zkevm/cronos-labs/cronos-zkevm",
+      "package_purl": "pkg:cargo/zksync_kzg",
+      "version": "=0.153.12",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "core/lib/l1_contract_interface/Cargo.toml",
+      "scanned_commit_sha": "2200a667ec9dbee0b222f3e0184a2ade100d0f3e",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cronos-zkevm/cronos-labs/cronos-zkevm",
+      "to": "library:pkg:cargo/zksync_kzg",
       "type": "observed_dependency"
     },
     {
@@ -148813,6 +149229,22 @@
       "is_vendored": 0,
       "from": "repository:fantom/fantom-foundation/go-opera",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "26dc1b521848257f8e26ab1a252ea6cfd5bceb6a5075c70f152d70d72b6f13f7",
+      "repo_id": "hedera/hiero-ledger/hiero-sdk-js",
+      "package_purl": "pkg:npm/forge-light",
+      "version": "1.1.4",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "packages/cryptography/package.json",
+      "scanned_commit_sha": "96e5955fd3b4f5912315f85e6d40cf040a4bacaf",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:hedera/hiero-ledger/hiero-sdk-js",
+      "to": "library:pkg:npm/forge-light",
       "type": "observed_dependency"
     },
     {
@@ -167488,6 +167920,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "2cda2823bfe13982125201ffdcaefd083a528f1220f29b38cf8b282797353b86",
+      "repo_id": "cardano/intersectmbo/mithril",
+      "package_purl": "pkg:cargo/kes-summed-ed25519",
+      "version": "0.2.1",
+      "dep_type": "direct",
+      "is_dev_dep": 1,
+      "manifest_path": "internal/cardano-node/mithril-cardano-node-chain/Cargo.toml",
+      "scanned_commit_sha": "03627f817214b7cdac04121df03288c84aebbdb3",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:cardano/intersectmbo/mithril",
+      "to": "library:pkg:cargo/kes-summed-ed25519",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "2cdae9a65c020a89fa974b708c58cdbc2487cdf6c10faafece47861b65e05907",
       "repo_id": "hyperlane/hyperlane-xyz/hyperlane-monorepo",
       "package_purl": "pkg:cargo/eth-keystore",
@@ -167661,6 +168109,22 @@
       "is_vendored": 0,
       "from": "repository:portal/wormhole-foundation/wormhole",
       "to": "library:pkg:npm/%40ethersproject/signing-key",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "2cf1cecc352616367e1f3975890a2485c050698cce779c5e0ef7de6665319eb2",
+      "repo_id": "cardano/intersectmbo/mithril",
+      "package_purl": "pkg:cargo/midnight-curves",
+      "version": "0.3.1",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "03627f817214b7cdac04121df03288c84aebbdb3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cardano/intersectmbo/mithril",
+      "to": "library:pkg:cargo/midnight-curves",
       "type": "observed_dependency"
     },
     {
@@ -169504,6 +169968,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "2d77e60345932e5f4d978e21e5923a285ece0d4475f012e699fa0c4d229ae1b0",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "version": "v0.0.0-20251001162450-d572d7955f11",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "tools/gendoc/go.mod",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "2d794278ff45ad3add62bd89d228d50254770d7dfe7a35e21d9e2858aa1a4380",
       "repo_id": "tezos/tezos/tezos-mirror",
       "package_purl": "pkg:cargo/cryptoxide",
@@ -170000,6 +170480,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "2da50c7b66e4c709bc45103910a00f78807b53075cc3b5c59473d9560f9ddca3",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "bus/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "2daa507a6ed50ffc09b7b47a66eead16f34a88e0d94e41a5e81496f58d07b6eb",
       "repo_id": "ceramic-network/ceramicnetwork/rust-ceramic",
       "package_purl": "pkg:cargo/k256",
@@ -170349,6 +170845,22 @@
       "is_vendored": 0,
       "from": "repository:iota/iotaledger/iota",
       "to": "library:pkg:cargo/rand_chacha",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "2dc4c4c74e2906cb1f518e1bd8555ea4c710b043befb1344eefc8bad065c38ca",
+      "repo_id": "wbtc/wrappedbtc/bitcoin-token-smart-contracts",
+      "package_purl": "pkg:npm/scrypt.js",
+      "version": "0.2.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "ethereum/package-lock.json",
+      "scanned_commit_sha": "41dc747a4649b524b583e93f734351a331e766d4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:wbtc/wrappedbtc/bitcoin-token-smart-contracts",
+      "to": "library:pkg:npm/scrypt.js",
       "type": "observed_dependency"
     },
     {
@@ -183104,6 +183616,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "318dceef308ea5e6bbde9945fbdd5e9e3b6b722466893f036e2e5e872fb4cf0e",
+      "repo_id": "cheqd/cheqd/did-provider-cheqd",
+      "package_purl": "pkg:npm/%40lit-protocol/crypto",
+      "version": "6.11.5",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "e2b1e11ddefa16a0191bfc136aa0f550f48784f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cheqd/cheqd/did-provider-cheqd",
+      "to": "library:pkg:npm/%40lit-protocol/crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "318df462b95673fdad1b31ac4c8113f20e3f6c4dbf9da74f9458cb0ee98ec53f",
       "repo_id": "xai/offchainlabs/nitro",
       "package_purl": "pkg:cargo/alloy-primitives",
@@ -184285,6 +184813,22 @@
       "is_vendored": 0,
       "from": "repository:liquid-collective/liquid-collective/liquid-collective-protocol",
       "to": "library:pkg:npm/ethereumjs-util",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "3201d02bfc694a21978654a165a0d37fd284cbe369c155e01084d831d80ace12",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/kape1395/kyber/v3",
+      "version": "v3.0.14-0.20230124095845-ec682ff08c93",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "tools/evm/evmemulator/go.mod",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/kape1395/kyber/v3",
       "type": "observed_dependency"
     },
     {
@@ -185952,6 +186496,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "32911420e44ed4679c609a710423ad37921439191991e2385b301f33e4a45def",
+      "repo_id": "symbiosis/symbiosis-finance/wdk-protocol-swidge-symbiosis",
+      "package_purl": "pkg:npm/sodium-universal",
+      "version": "5.0.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "f13d724014032719d4162fdaf816e2739a941486",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:symbiosis/symbiosis-finance/wdk-protocol-swidge-symbiosis",
+      "to": "library:pkg:npm/sodium-universal",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "329384099000b8f7489ec81fe3b092a8dfabf1db94e00928f8af56445c56eb3b",
       "repo_id": "cosmoshub/cosmos/platform-relayer",
       "package_purl": "pkg:golang/github.com/ethereum/go-verkle",
@@ -186621,6 +187181,22 @@
       "is_vendored": 0,
       "from": "repository:internet-computer/dfinity/ic",
       "to": "library:pkg:cargo/curve25519-dalek",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "32be90a48390e6c18b6a8baf30552ae1a128f52633e5610d703ae1579370f5a9",
+      "repo_id": "light-protocol/lightprotocol/groth16-solana",
+      "package_purl": "pkg:cargo/solana-nostd-keccak",
+      "version": "0.1.3",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "tests/rust-vk/Cargo.lock",
+      "scanned_commit_sha": "dad4eb60852e1d1ae7473a444f0cad93c541d60d",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:light-protocol/lightprotocol/groth16-solana",
+      "to": "library:pkg:cargo/solana-nostd-keccak",
       "type": "observed_dependency"
     },
     {
@@ -190285,6 +190861,22 @@
       "is_vendored": 0,
       "from": "repository:lido/lidofinance/lido-ethereum-sdk",
       "to": "library:pkg:npm/iron-webcrypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "33e76ff6557ea6573b21a993911808ed6db4ea6fb5b90211260d3e99ce337555",
+      "repo_id": "ceramic-network/ceramicnetwork/rust-ceramic",
+      "package_purl": "pkg:npm/%40didtools/key-webcrypto",
+      "version": "0.2.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "tests/suite/pnpm-lock.yaml",
+      "scanned_commit_sha": "931d6817af7c015f30c1c65f70a3dbefe999e5f2",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:ceramic-network/ceramicnetwork/rust-ceramic",
+      "to": "library:pkg:npm/%40didtools/key-webcrypto",
       "type": "observed_dependency"
     },
     {
@@ -195309,6 +195901,22 @@
       "is_vendored": 0,
       "from": "repository:zk-email/zkemail/email-tx-builder",
       "to": "library:pkg:cargo/rustls-webpki",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "3589a39ddecac4e134d130a356a8138569d71987589871168516a9eed8d02f2d",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "2.1.0-dev.19",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "cross-chain/arbitrum/yarn.lock",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
       "type": "observed_dependency"
     },
     {
@@ -206592,6 +207200,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "392fab5fdcda06ec6990f4d25dd9e41193901f2d7b41b3051dd1c82fc6ba3e9e",
+      "repo_id": "hyperlane/hyperlane-xyz/hyperlane-monorepo",
+      "package_purl": "pkg:cargo/sodiumbox",
+      "version": "0.1.0",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "rust/main/Cargo.lock",
+      "scanned_commit_sha": "530782e2fabdb4877121e6a532e159517de34952",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:hyperlane/hyperlane-xyz/hyperlane-monorepo",
+      "to": "library:pkg:cargo/sodiumbox",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "39330f37ca96d095b46566f2a5a64301c606d924057eac9c65defbde4da91f90",
       "repo_id": "aleo/aleo-labs-protocol/snarkos",
       "package_purl": "pkg:cargo/snow",
@@ -206621,6 +207245,22 @@
       "is_vendored": 0,
       "from": "repository:composable-finance/composablefi/sp1-tendermint",
       "to": "library:pkg:cargo/blake2b_simd",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "3934041696b719103d7e30d86a1c02d8ec776e662990b475e9df305e0c200711",
+      "repo_id": "the-interfold/theinterfold/crisp",
+      "package_purl": "pkg:npm/%40crate-crypto/node-eth-kzg-darwin-arm64",
+      "version": "0.10.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "pnpm-lock.yaml",
+      "scanned_commit_sha": "bc32d4822bc668e42618d34d882c53dd09e4d799",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:the-interfold/theinterfold/crisp",
+      "to": "library:pkg:npm/%40crate-crypto/node-eth-kzg-darwin-arm64",
       "type": "observed_dependency"
     },
     {
@@ -218000,6 +218640,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "3cd96d99fa7dececd0004d8b81d02ebf5509089e54a386e80a3ac3d2fafa7fd6",
+      "repo_id": "multichain/anyswap/crosschain-router",
+      "package_purl": "pkg:golang/github.com/onflow/flow-go/crypto",
+      "version": "v0.24.7",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "go.mod",
+      "scanned_commit_sha": "75493d931d814b7ea1cf2f785733cd2f21fdccd9",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:multichain/anyswap/crosschain-router",
+      "to": "library:pkg:golang/github.com/onflow/flow-go/crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "3cd9735feaf9f703641bdb8859cde4eb0c4a40a4bc8399470bf0bfa7b3366837",
       "repo_id": "portal/wormhole-foundation/wormhole",
       "package_purl": "pkg:golang/github.com/dvsekhvalnov/jose2go",
@@ -221405,6 +222061,22 @@
       "is_vendored": 0,
       "from": "repository:cosmoshub/cosmos/cosmos-sdk",
       "to": "library:pkg:golang/github.com/davidlazar/go-crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "3de40992e71f24adac4affba18f1eeac76234b3bcf37f6c427c638284b03b332",
+      "repo_id": "hyperlane/hyperlane-xyz/hyperlane-monorepo",
+      "package_purl": "pkg:cargo/sodiumbox",
+      "version": "0.1.0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "rust/main/chains/hyperlane-aleo/Cargo.toml",
+      "scanned_commit_sha": "530782e2fabdb4877121e6a532e159517de34952",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:hyperlane/hyperlane-xyz/hyperlane-monorepo",
+      "to": "library:pkg:cargo/sodiumbox",
       "type": "observed_dependency"
     },
     {
@@ -225920,6 +226592,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "3f45c28316b5315ec6b1d1640122d64df879dc5373350b4c3e65374a7aacc2d1",
+      "repo_id": "supra/entropy-foundation/bls-miracl-mcl",
+      "package_purl": "pkg:cargo/miracl_core_bls12381",
+      "version": "4.2.2",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "Cargo.toml",
+      "scanned_commit_sha": "732ab4d276a5bc19bec9322cd74bae6ad85d9427",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:supra/entropy-foundation/bls-miracl-mcl",
+      "to": "library:pkg:cargo/miracl_core_bls12381",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "3f47f132da7ca888980dc47e2c8aaf766ffc0ba3b67832997c66669460d3baba",
       "repo_id": "composable-finance/composablefi/composable-ibc",
       "package_purl": "pkg:npm/%40nomicfoundation/ethereumjs-ethash",
@@ -227693,6 +228381,22 @@
       "is_vendored": 0,
       "from": "repository:sui/mystenlabs/sui",
       "to": "library:pkg:github/mystenlabs/fastcrypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "3fd63d0d70a0fb6233bfe1c7053f17aacc139649fbf7ed578f1c4f4932bff307",
+      "repo_id": "risc-zero/risc0/risc0",
+      "package_purl": "pkg:golang/github.com/risc0/gnark",
+      "version": "v0.12.0-risczero.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "groth16_proof/circom-compat/go.sum",
+      "scanned_commit_sha": "6b4b78dca096e7689b38faebec56f19c48afdf29",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:risc-zero/risc0/risc0",
+      "to": "library:pkg:golang/github.com/risc0/gnark",
       "type": "observed_dependency"
     },
     {
@@ -234493,6 +235197,22 @@
       "is_vendored": 0,
       "from": "repository:gasp/gasp-xyz/gasp-monorepo",
       "to": "library:pkg:cargo/blake2-rfc",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "41f08f27a8f045e261ec9a49ccc893261cce9306d6f2e2ea3a47d2ff888937a6",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "version": "v0.0.0-20251001162450-d572d7955f11",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "tools/cluster/go.mod",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
       "type": "observed_dependency"
     },
     {
@@ -244560,6 +245280,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "451f3ca2317a76a6eb1c7aa16a1e231f8c0eed8a978bc684ea8a124e7786ccb2",
+      "repo_id": "powdr-labs/powdr-labs/powdr",
+      "package_purl": "pkg:github/powdr-labs/elliptic-curves-k256",
+      "version": "0c5ad17",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "openvm-riscv/guest-ecc-powdr-affine-hint/Cargo.toml",
+      "scanned_commit_sha": "e21205e3a1cf6d92de5467b89edc2d05d8fdb2aa",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:powdr-labs/powdr-labs/powdr",
+      "to": "library:pkg:github/powdr-labs/elliptic-curves-k256",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "4520877e984366178b9ed45fe18057ac7dd6d117bd614ac3b53960dd81994fe0",
       "repo_id": "opbnb/bnb-chain/opbnb",
       "package_purl": "pkg:npm/%40ethersproject/wallet",
@@ -250320,6 +251056,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "46eb0e11af8ab7337a857a8dc146ca6ca78eebae469c8a0b04cac81bce03be9b",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "range/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "46ee990b793c48689cffd7b54ccf129d99ea4a32a99237defc1584baf107c156",
       "repo_id": "convex-finance/convex-eth/voting",
       "package_purl": "pkg:npm/%40scure/bip32",
@@ -252864,6 +253616,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "47b1829b95cfc6b06d1242338d95c7d34ed39c67663e1fa20a4959dffd44ae07",
+      "repo_id": "solana/anza-xyz/cryptography",
+      "package_purl": "pkg:golang/github.com/vocdoni/gnark-crypto-primitives",
+      "version": "v0.0.6",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "experimental/private-tx/circuits/go.mod",
+      "scanned_commit_sha": "6b4630be7045243c1ada48e2982e510579ae9359",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:solana/anza-xyz/cryptography",
+      "to": "library:pkg:golang/github.com/vocdoni/gnark-crypto-primitives",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "47b1b3c4562048d60a9c9741c8acaec27620adb65b5cf74d164e41731afa64fe",
       "repo_id": "portal/wormhole-foundation/wormhole",
       "package_purl": "pkg:npm/bip39",
@@ -253168,6 +253936,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "47c70e30d99ac2ce95941657e6dbc25d26c5e76c0185f9a610d69348a9fa5802",
+      "repo_id": "zcash-via-near-intents/chainapsis/vizor-wallet",
+      "package_purl": "pkg:cargo/zakura-sapling-crypto",
+      "version": "5.4.0",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "rust/Cargo.lock",
+      "scanned_commit_sha": "dd518bc4019f14a99858158efd349ad7dcfa90f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:zcash-via-near-intents/chainapsis/vizor-wallet",
+      "to": "library:pkg:cargo/zakura-sapling-crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "47c7a65dc6cc81cacf811e9d6394d0b689af96f11dfc6aec7c6afe9f949bd8ec",
       "repo_id": "trust-wallet/trustwallet/wallet-core",
       "package_purl": "pkg:cargo/secp256k1-sys",
@@ -253341,6 +254125,22 @@
       "is_vendored": 0,
       "from": "repository:solana/anza-xyz/solana-sdk",
       "to": "library:pkg:cargo/blake3",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "47daa1ea4c92d31f073072a12d2403bab0be3790abcc1ee0420f0c35498bb62a",
+      "repo_id": "cronos-zkevm/cronos-labs/cronos-zkevm",
+      "package_purl": "pkg:cargo/zksync_kzg",
+      "version": "0.153.12",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "prover/Cargo.lock",
+      "scanned_commit_sha": "2200a667ec9dbee0b222f3e0184a2ade100d0f3e",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cronos-zkevm/cronos-labs/cronos-zkevm",
+      "to": "library:pkg:cargo/zksync_kzg",
       "type": "observed_dependency"
     },
     {
@@ -260605,6 +261405,22 @@
       "is_vendored": 0,
       "from": "repository:ambire-wallet/ambiretech/react-native-crypto",
       "to": "library:pkg:cargo/sha3-asm",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "49fccc40b5b8a11add8e5530d54b989e8f6f54c0afed38776a9e684a5aeabecb",
+      "repo_id": "celo/celo-org/developer-tooling",
+      "package_purl": "pkg:npm/%40celo/bls12377js",
+      "version": "0.1.1",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "yarn.lock",
+      "scanned_commit_sha": "cfa6cbed8b3cf518799ccfe459514b79292e655f",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:celo/celo-org/developer-tooling",
+      "to": "library:pkg:npm/%40celo/bls12377js",
       "type": "observed_dependency"
     },
     {
@@ -268656,6 +269472,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "4c8a69895678f1407fc83ac5772cb811151eb5a49a2fae90b6ef34ef8fea5679",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "output/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "4c8b24efb4438d33f25842db13c02d347851f26ef9944de74d8b97049bc1e48d",
       "repo_id": "portal/wormhole-foundation/wormhole",
       "package_purl": "pkg:npm/aes-js",
@@ -271645,6 +272477,22 @@
       "is_vendored": 0,
       "from": "repository:pyth-network/pyth-network/pyth-crosschain",
       "to": "library:pkg:cargo/secp256k1-sys",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "4d87ea45f621e7b634bf2f517f6ec4f185d948da50c83f4d7918b5bd1344503d",
+      "repo_id": "hedera/hiero-ledger/hiero-sdk-js",
+      "package_purl": "pkg:npm/forge-light",
+      "version": "1.1.4",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "pnpm-lock.yaml",
+      "scanned_commit_sha": "96e5955fd3b4f5912315f85e6d40cf040a4bacaf",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:hedera/hiero-ledger/hiero-sdk-js",
+      "to": "library:pkg:npm/forge-light",
       "type": "observed_dependency"
     },
     {
@@ -278032,6 +278880,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "4f98d4bd574b26ba4c5b43886cda6a406e1235cafe8f2aca017a6bf49db53147",
+      "repo_id": "arkworks/arkworks-rs/circom-compat",
+      "package_purl": "pkg:github/arkworks-rs/crypto-primitives",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "Cargo.toml",
+      "scanned_commit_sha": "09e92d4c5887cec9ea558dc7e775a8ab3b02aafc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:arkworks/arkworks-rs/circom-compat",
+      "to": "library:pkg:github/arkworks-rs/crypto-primitives",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "4f9c4c5b9c4811bfc493d6641e13b8e09a1b06fe2221b66385875df36828d5bd",
       "repo_id": "ethereum-lighthouse",
       "package_purl": "pkg:cargo/keccak",
@@ -279328,6 +280192,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "4fef13905ce99402b7cb1efcf6a9142fadcc7c16ffe67e19adecf2c836e836c2",
+      "repo_id": "compound-v2/compound-finance/compound-protocol",
+      "package_purl": "pkg:npm/scrypt.js",
+      "version": "0.6.3",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "scenario/yarn.lock",
+      "scanned_commit_sha": "a3214f67b73310d547e00fc578e8355911c9d376",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:compound-v2/compound-finance/compound-protocol",
+      "to": "library:pkg:npm/scrypt.js",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "4ff150cbd8642ec1a4986f18b56840a5fc9157945055ec34beff66b3f99a4837",
       "repo_id": "noir/noir-lang/noir",
       "package_purl": "pkg:cargo/p256",
@@ -280397,6 +281277,22 @@
       "is_vendored": 0,
       "from": "repository:sei/sei-protocol/bridging-tools",
       "to": "library:pkg:npm/%40noble/hashes",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "50418071d4963f1d4c38cf9b343db39731f7808893155685433a96dd56f6ae9f",
+      "repo_id": "bitpay/bitpay/wallet",
+      "package_purl": "pkg:npm/bitauth",
+      "version": "git+https://github.com/bitpay/bitauth.git#68cf0353bf517a7e5293478608839fa904351eb6",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "ff2e9d05b8157e2931824a20daa6d61c9425d02d",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:bitpay/bitpay/wallet",
+      "to": "library:pkg:npm/bitauth",
       "type": "observed_dependency"
     },
     {
@@ -282701,6 +283597,22 @@
       "is_vendored": 0,
       "from": "repository:ethereum-go-ethereum",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "50fe67618f2a9c470b3c41b0bd3949c9272209c4798e3b969a03d04e10932149",
+      "repo_id": "supra/entropy-foundation/supra-client",
+      "package_purl": "pkg:cargo/sp-consensus-vrf",
+      "version": "0.9.0",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "c7e1d7f68d56dc38bb2efeb7ba6674fd964f967a",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:supra/entropy-foundation/supra-client",
+      "to": "library:pkg:cargo/sp-consensus-vrf",
       "type": "observed_dependency"
     },
     {
@@ -287133,6 +288045,22 @@
       "is_vendored": 0,
       "from": "repository:symbiotic/symbioticfi/cosmos-relay-sdk",
       "to": "library:pkg:golang/github.com/minio/highwayhash",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "526b18b15a73aceaea8a05165451a180db991a1ea229aa9c7c3ceeff85597d9d",
+      "repo_id": "hardhat/nomicfoundation/hardhat-vscode",
+      "package_purl": "pkg:npm/js-scrypt",
+      "version": "^0.2.0",
+      "dep_type": "direct",
+      "is_dev_dep": 1,
+      "manifest_path": "test/protocol/projects/truffle/node_modules/truffle/package.json",
+      "scanned_commit_sha": "80f4b2944d9b70ab35a9cdd48cec1b6f96369017",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:hardhat/nomicfoundation/hardhat-vscode",
+      "to": "library:pkg:npm/js-scrypt",
       "type": "observed_dependency"
     },
     {
@@ -294080,6 +295008,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "54e5bf2a88424be64612a6334c698d17dd678bab6c8fe34a509c12194bfd3d39",
+      "repo_id": "taiko/taikoxyz/raiko2",
+      "package_purl": "pkg:cargo/risc0-groth16-sys",
+      "version": "0.1.0",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "837df75b624cf97129bb775d9778f46a2a052f5a",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:taiko/taikoxyz/raiko2",
+      "to": "library:pkg:cargo/risc0-groth16-sys",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "54e7ba9a11e85de3f2483075696a763c271993355707cb680dd42d2b246d1e00",
       "repo_id": "composable-finance/composablefi/sp1-tendermint",
       "package_purl": "pkg:cargo/p3-keccak-air",
@@ -295741,6 +296685,22 @@
       "is_vendored": 0,
       "from": "repository:zk-email/zkemail/zk-email-verify",
       "to": "library:pkg:npm/blake2b-wasm",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "555e73cb6531b9eca562fc5cc8060e072372b89a966e3db9b2693694b3247850",
+      "repo_id": "ambire-wallet/ambiretech/extension",
+      "package_purl": "pkg:npm/%40borislav.itskov/schnorrkel.js",
+      "version": "2.0.85",
+      "dep_type": "direct",
+      "is_dev_dep": 1,
+      "manifest_path": "package.json",
+      "scanned_commit_sha": "11b9656f1e4dc62b03e359341ca618756132a6e7",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:ambire-wallet/ambiretech/extension",
+      "to": "library:pkg:npm/%40borislav.itskov/schnorrkel.js",
       "type": "observed_dependency"
     },
     {
@@ -303376,6 +304336,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "57d389e29119ffacb8c7e47f4c3b87930a2ae8ea0ef9f23b78e8cc5becad9756",
+      "repo_id": "eigencloud/layr-labs/eigenda",
+      "package_purl": "pkg:github/layr-labs/rust-kzg-bn254",
+      "version": "60b2bdbcd08aa4e4aa309b408a595f1e7bbe41a6",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "rust/crates/eigenda-verification/Cargo.toml",
+      "scanned_commit_sha": "bfa451e1aaa5eb53ec250758054bbc3267e66208",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:eigencloud/layr-labs/eigenda",
+      "to": "library:pkg:github/layr-labs/rust-kzg-bn254",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "57d3aa574d7989a7d5a60696640dff25d52cb73cf4871156e38d9b4dcd7bedce",
       "repo_id": "sui/mystenlabs/sui",
       "package_purl": "pkg:npm/%40ethersproject/pbkdf2",
@@ -304061,6 +305037,22 @@
       "is_vendored": 0,
       "from": "repository:fraxtal/fraxfinance/fraxtal-contracts",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "58055ab2aaed8cdc42ddea85a7d6a12610480f6f3ce284b7a6b6f55b19a0e6bb",
+      "repo_id": "taiko/taikoxyz/raiko2",
+      "package_purl": "pkg:github/sp1-patches/elliptic-curves",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "guests/sp1/Cargo.toml",
+      "scanned_commit_sha": "837df75b624cf97129bb775d9778f46a2a052f5a",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:taiko/taikoxyz/raiko2",
+      "to": "library:pkg:github/sp1-patches/elliptic-curves",
       "type": "observed_dependency"
     },
     {
@@ -305293,6 +306285,22 @@
       "is_vendored": 0,
       "from": "repository:linea/lfdt-lineth/lineth-monorepo",
       "to": "library:pkg:golang/github.com/crate-crypto/go-eth-kzg",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "586567f5be286185bb076fe45bbf177fba11b58e3810e20def562b3a5de7f0bc",
+      "repo_id": "supra/entropy-foundation/aptos-core",
+      "package_purl": "pkg:cargo/miracl_core_bls12381",
+      "version": "4.2.2",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "3fecf50d0701f38064faa83c980aabe5c63309fe",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:supra/entropy-foundation/aptos-core",
+      "to": "library:pkg:cargo/miracl_core_bls12381",
       "type": "observed_dependency"
     },
     {
@@ -317504,6 +318512,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "5c65a8f597640c38f469b633b4e9debf3cc96f6c650bd4077225514c66d45a38",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "2.1.0-dev.10",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "cross-chain/polygon/yarn.lock",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "5c66620489c08b48a041792b663679fbd1d5c6f7b048e11c57cd220cf9ebc791",
       "repo_id": "arbitrum-nova/arbitrumfoundation/governance",
       "package_purl": "pkg:npm/create-hash",
@@ -317613,6 +318637,22 @@
       "is_vendored": 0,
       "from": "repository:xpla/xpladev/wallet-provider",
       "to": "library:pkg:npm/browserify-aes",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "5c6bc4655a2819ba78ea743fd6625f3ad0053bc0e9d7c995544be2c0c665d5f9",
+      "repo_id": "hedera/hiero-ledger/hiero-sdk-js",
+      "package_purl": "pkg:npm/forge-light",
+      "version": "1.1.4",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "pnpm-lock.yaml",
+      "scanned_commit_sha": "96e5955fd3b4f5912315f85e6d40cf040a4bacaf",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:hedera/hiero-ledger/hiero-sdk-js",
+      "to": "library:pkg:npm/forge-light",
       "type": "observed_dependency"
     },
     {
@@ -321840,6 +322880,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "5db97781b1ed31e47dd3eeb76880bbe2b2b8f0bfc8d88a1013b209108ac51c9e",
+      "repo_id": "internet-computer/dfinity/ic",
+      "package_purl": "pkg:cargo/ic-certificate-verification",
+      "version": "3.2.0",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "ce818f2fb26773976b05b965ca4233628b444da6",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:internet-computer/dfinity/ic",
+      "to": "library:pkg:cargo/ic-certificate-verification",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "5dba24b7456f21c7d283394f920debe7d2817b99f3509b72aa149231b992ab7b",
       "repo_id": "zora/ourzora/optimism",
       "package_purl": "pkg:npm/hmac-drbg",
@@ -322189,6 +323245,22 @@
       "is_vendored": 0,
       "from": "repository:zora/ourzora/optimism",
       "to": "library:pkg:npm/pbkdf2",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "5ddabd65b8dbb2c6abbda2e324d274bd89aaa28edc970184367527357e03bbd0",
+      "repo_id": "ambire-wallet/ambiretech/extension",
+      "package_purl": "pkg:npm/%40ambire/react-native-crypto",
+      "version": "1.0.1",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "package.json",
+      "scanned_commit_sha": "11b9656f1e4dc62b03e359341ca618756132a6e7",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ambire-wallet/ambiretech/extension",
+      "to": "library:pkg:npm/%40ambire/react-native-crypto",
       "type": "observed_dependency"
     },
     {
@@ -324288,6 +325360,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "5e77dd50c3a2db626b9db2f707a2507fe810d5f836d1e3b57411a292d0d84824",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "development",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "typescript/package.json",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "5e7a07b86728985ef9e84f615ec83549219f5e9287224eae5aec2e243e13fe2c",
       "repo_id": "portal/wormhole-foundation/wormhole",
       "package_purl": "pkg:npm/%40cosmjs/crypto",
@@ -324301,6 +325389,22 @@
       "is_vendored": 0,
       "from": "repository:portal/wormhole-foundation/wormhole",
       "to": "library:pkg:npm/%40cosmjs/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "5e7a22b4374e237a68693130c59d65c9cc88a7d24fbbe79a85f5cd0298cfc30f",
+      "repo_id": "celo/celo-org/developer-tooling",
+      "package_purl": "pkg:npm/%40celo/cryptographic-utils",
+      "version": "^6.0.0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "packages/cli/package.json",
+      "scanned_commit_sha": "cfa6cbed8b3cf518799ccfe459514b79292e655f",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:celo/celo-org/developer-tooling",
+      "to": "library:pkg:npm/%40celo/cryptographic-utils",
       "type": "observed_dependency"
     },
     {
@@ -325312,6 +326416,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "5ecaaa578549a3c53fac80258cc0266ff15b5d36cf9d379d0e10ae4fbdd2042c",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "version": "v0.0.0-20251001162450-d572d7955f11",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "go.sum",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "5ecaf49512476e574b09999b6fe224aa86590fe5741b1cc0b5fe8218d6a01b7f",
       "repo_id": "base/base/base",
       "package_purl": "pkg:cargo/sha3",
@@ -325373,6 +326493,22 @@
       "is_vendored": 0,
       "from": "repository:sui/mystenlabs/fastcrypto",
       "to": "library:pkg:cargo/rfc6979",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "5ecd85e8e51f18a320b0443d58e17dc99d8947b26975227de8acc2f00b319df9",
+      "repo_id": "taiko/taikoxyz/raiko2",
+      "package_purl": "pkg:cargo/risc0-circuit-keccak-sys",
+      "version": "4.1.0",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "837df75b624cf97129bb775d9778f46a2a052f5a",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:taiko/taikoxyz/raiko2",
+      "to": "library:pkg:cargo/risc0-circuit-keccak-sys",
       "type": "observed_dependency"
     },
     {
@@ -326573,6 +327709,22 @@
       "is_vendored": 0,
       "from": "repository:tbtc/threshold-network/tbtc-v2",
       "to": "library:pkg:npm/ethashjs",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "5f1ce64267d349dbf4e6bc099c3dba388d24d70fb3af94fc04d187bbb4bcd4aa",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "2.1.0-dev.19",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "cross-chain/starknet/yarn.lock",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
       "type": "observed_dependency"
     },
     {
@@ -328349,6 +329501,22 @@
       "is_vendored": 0,
       "from": "repository:arbitrum/offchainlabs/stylus-sdk-rs",
       "to": "library:pkg:npm/%40scure/bip39",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "5fafdc2db6af3d85fef65113cc9209cdc328c9f1109298bbf44ca35adf6276da",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "util/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
       "type": "observed_dependency"
     },
     {
@@ -330381,6 +331549,22 @@
       "is_vendored": 0,
       "from": "repository:tezos/tezos/tezos-mirror",
       "to": "library:pkg:cargo/alloy-primitives",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "60570411ffbf207d6b4783d661a471483524336c564b50897edd01a76208a81d",
+      "repo_id": "imtoken/consenlabs/token-core-monorepo",
+      "package_purl": "pkg:cargo/nacl",
+      "version": "0.5.3",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "token-core/tcx-libs/tonlib-core/Cargo.lock",
+      "scanned_commit_sha": "71d7b808058915bc40eda4a40f090ab282b5f66e",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:imtoken/consenlabs/token-core-monorepo",
+      "to": "library:pkg:cargo/nacl",
       "type": "observed_dependency"
     },
     {
@@ -333040,6 +334224,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "613c3460779d8ee759213a2221986337f611cc3457fec75af1a7151e8d4a6d8e",
+      "repo_id": "metamask/metamask/delegation-framework",
+      "package_purl": "pkg:github/get-smooth/crypto-lib",
+      "version": null,
+      "dep_type": "submodule",
+      "is_dev_dep": null,
+      "manifest_path": ".gitmodules",
+      "scanned_commit_sha": "b4b8c41fc912455a1af2300bfcd1276676b92a2e",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 1,
+      "from": "repository:metamask/metamask/delegation-framework",
+      "to": "library:pkg:github/get-smooth/crypto-lib",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "613e8f7c75fa298be1feabb120082be8503dd8f57edd29c0ea1f5f2e4402f4e3",
       "repo_id": "1inch/1inch/wallet-core",
       "package_purl": "pkg:cargo/sha3",
@@ -335056,6 +336256,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "61c8e8595b74cdefd369abbdedc821046b783fef3fca9cf6b36d2144b3ed10fd",
+      "repo_id": "status/status-im/nimbus-eth1",
+      "package_purl": "pkg:github/status-im/nim-blscurve",
+      "version": null,
+      "dep_type": "submodule",
+      "is_dev_dep": null,
+      "manifest_path": ".gitmodules",
+      "scanned_commit_sha": "e42269bfd1c6032233634a23b269af1412d91608",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 1,
+      "from": "repository:status/status-im/nimbus-eth1",
+      "to": "library:pkg:github/status-im/nim-blscurve",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "61c93787b90f0b3f157e5133b409dd7db2bb991e6e995a4a78b3e2780d97f314",
       "repo_id": "arbitrum/offchainlabs/stylus-sdk-rs",
       "package_purl": "pkg:cargo/rand_chacha",
@@ -335597,6 +336813,22 @@
       "is_vendored": 0,
       "from": "repository:portal/wormhole-foundation/wormhole",
       "to": "library:pkg:npm/%40ethersproject/keccak256",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "61e92a74ee7605868f2ab3e4bd599eccaf4ef78a0cf1409a559174f24c7ffc3a",
+      "repo_id": "ambire-wallet/ambiretech/extension",
+      "package_purl": "pkg:npm/%40ambire/react-native-crypto",
+      "version": "1.0.1",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "yarn.lock",
+      "scanned_commit_sha": "11b9656f1e4dc62b03e359341ca618756132a6e7",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ambire-wallet/ambiretech/extension",
+      "to": "library:pkg:npm/%40ambire/react-native-crypto",
       "type": "observed_dependency"
     },
     {
@@ -338813,6 +340045,22 @@
       "is_vendored": 0,
       "from": "repository:initia/initia-labs/rapid-relayer",
       "to": "library:pkg:npm/hmac-drbg",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "630852c365c28b10bad795fbc9e76918f89e4e6e02f30ad48cba7eff6eff3533",
+      "repo_id": "zcash-via-near-intents/chainapsis/vizor-wallet",
+      "package_purl": "pkg:cargo/zakura-sapling-crypto",
+      "version": "2.0.0",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "rust/examples/regtest-orchard-funder/Cargo.lock",
+      "scanned_commit_sha": "dd518bc4019f14a99858158efd349ad7dcfa90f3",
+      "scanned_at": null,
+      "scope": "docs",
+      "is_vendored": 0,
+      "from": "repository:zcash-via-near-intents/chainapsis/vizor-wallet",
+      "to": "library:pkg:cargo/zakura-sapling-crypto",
       "type": "observed_dependency"
     },
     {
@@ -342269,6 +343517,22 @@
       "is_vendored": 0,
       "from": "repository:pyth-network/pyth-network/pyth-lazer-public",
       "to": "library:pkg:cargo/curve25519-dalek",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "63fb13b6b2f8249b64ad234f2f190da48ce7fd0b883f28f7052ed858973d769b",
+      "repo_id": "ambire-wallet/ambiretech/wallet",
+      "package_purl": "pkg:npm/%40otplib/plugin-crypto",
+      "version": "12.0.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "60e558d82e2dcdb1b7c58016aca9bd5bd75e3b4d",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ambire-wallet/ambiretech/wallet",
+      "to": "library:pkg:npm/%40otplib/plugin-crypto",
       "type": "observed_dependency"
     },
     {
@@ -346128,6 +347392,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "6522b1c7d6ea0cc60d8b9555cb7a5d7262ae99a688d64867be75656a5f33f4eb",
+      "repo_id": "morph/morph-l2/morph",
+      "package_purl": "pkg:github/sp1-patches/bls12_381",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "prover/tests/bls12381/client/Cargo.toml",
+      "scanned_commit_sha": "b65aae416f30423a6cbc12290d52aaf1acc0063d",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:morph/morph-l2/morph",
+      "to": "library:pkg:github/sp1-patches/bls12_381",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "652317aa2ae9ee8108bd1dcf67f3968e6b4d26cc11e96e07d110aa27b5890937",
       "repo_id": "pyth-network/pyth-network/pyth-crosschain",
       "package_purl": "pkg:npm/libsodium-sumo",
@@ -349680,6 +350960,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "663af206c533167ed09b373381fdb2e9be5cb7d056afc66edf1c309abd3b2d8d",
+      "repo_id": "cardano/intersectmbo/mithril",
+      "package_purl": "pkg:cargo/midnight-curves",
+      "version": "=0.3.1",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "mithril-stm/Cargo.toml",
+      "scanned_commit_sha": "03627f817214b7cdac04121df03288c84aebbdb3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cardano/intersectmbo/mithril",
+      "to": "library:pkg:cargo/midnight-curves",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "663b4eb145b77eb1017c3c80a2fd09085421b6d296fef4b8e97cae2c083cbb9d",
       "repo_id": "opbnb/bnb-chain/opbnb",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -350397,6 +351693,22 @@
       "is_vendored": 0,
       "from": "repository:tezos/tezos/tezos-mirror",
       "to": "library:pkg:cargo/p256",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "66698a395c8f646ff50df6d21037a13d0b95deea014ab944da4a00f890e0073b",
+      "repo_id": "safe/safe-global/safe-wallet-monorepo",
+      "package_purl": "pkg:npm/react-native-device-crypto",
+      "version": "0.1.7",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "yarn.lock",
+      "scanned_commit_sha": "d6e4b79c4298495a1ca6e8b49308fcce034d62dd",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:safe/safe-global/safe-wallet-monorepo",
+      "to": "library:pkg:npm/react-native-device-crypto",
       "type": "observed_dependency"
     },
     {
@@ -359936,6 +361248,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "697d3d514ce6c64ccac49ec190d64146168bfe00d443277dbdad7928637ad976",
+      "repo_id": "light-protocol/lightprotocol/light-protocol",
+      "package_purl": "pkg:cargo/solana-nostd-keccak",
+      "version": "0.1.3",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "program-libs/bloom-filter/Cargo.toml",
+      "scanned_commit_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:light-protocol/lightprotocol/light-protocol",
+      "to": "library:pkg:cargo/solana-nostd-keccak",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "697f42e9f1514aa88e9956729567bac400c4b61ce76f01d7ee2f3e15efaaf671",
       "repo_id": "polygon/0xpolygon/bor",
       "package_purl": "pkg:golang/github.com/minio/highwayhash",
@@ -361101,6 +362429,22 @@
       "is_vendored": 0,
       "from": "repository:ambire-wallet/ambiretech/extension",
       "to": "library:pkg:npm/hmac-drbg",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "69f339b4830eccaa8df2d2a97862d5464c05573bc99cfd7cfc086d21d097e3d1",
+      "repo_id": "ethereum-lighthouse",
+      "package_purl": "pkg:cargo/milhouse",
+      "version": "0.9",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "beacon_node/beacon_chain/Cargo.toml",
+      "scanned_commit_sha": "57c2abc13078bf949e4d19df6178a644b064c32c",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ethereum-lighthouse",
+      "to": "library:pkg:cargo/milhouse",
       "type": "observed_dependency"
     },
     {
@@ -362333,6 +363677,22 @@
       "is_vendored": 0,
       "from": "repository:zcash/zcash/zcash",
       "to": "library:pkg:cargo/reddsa",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "6a587c8895e80ff3b32824cb31aac5612887bcdf81b4ddabf7186938b3624126",
+      "repo_id": "dymension/dymensionxyz/dymint",
+      "package_purl": "pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1",
+      "version": "v0.0.0-20250430112425-a3ecc0fdaadb",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "go.sum",
+      "scanned_commit_sha": "f54649f8b71c7a508f571fde94c8dc007e594823",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:dymension/dymensionxyz/dymint",
+      "to": "library:pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1",
       "type": "observed_dependency"
     },
     {
@@ -365984,6 +367344,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "6b728da3b794cf544beb2b732e89eade2c43021de7d4ae6e7ce5f862753a3193",
+      "repo_id": "likecoin/likecoin/likecoin-wallet-connector",
+      "package_purl": "pkg:npm/js-crypto-random",
+      "version": "0.4.3",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "yarn.lock",
+      "scanned_commit_sha": "b575df640e95133591f541b2bd3e997aaf7280ba",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:likecoin/likecoin/likecoin-wallet-connector",
+      "to": "library:pkg:npm/js-crypto-random",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "6b768acd3f8a42e55c3acd2daa07484f2f2c6ab3ff89297e4d82e595d1c631c7",
       "repo_id": "light-protocol/lightprotocol/groth16-solana",
       "package_purl": "pkg:cargo/curve25519-dalek",
@@ -366493,6 +367869,22 @@
       "is_vendored": 0,
       "from": "repository:wanchain/wanchain/smoot_bridge",
       "to": "library:pkg:npm/%40noble/secp256k1",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "6b9d94aafdf5673160b1d3460d19c37f78c5a95e3dadf47002bc4d70af3ce865",
+      "repo_id": "internet-computer/dfinity/ic",
+      "package_purl": "pkg:cargo/ic-certificate-verification",
+      "version": "3.0.3",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "rs/nns/integration_tests/Cargo.toml",
+      "scanned_commit_sha": "ce818f2fb26773976b05b965ca4233628b444da6",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:internet-computer/dfinity/ic",
+      "to": "library:pkg:cargo/ic-certificate-verification",
       "type": "observed_dependency"
     },
     {
@@ -368128,6 +369520,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "6c287e3927945e171b1cb7151ed8e4a7c2ca6fadfc88b5a055b2b2b09aa9167f",
+      "repo_id": "dymension/dymensionxyz/dymint",
+      "package_purl": "pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1",
+      "version": "v0.0.0-20250430112425-a3ecc0fdaadb",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "go.mod",
+      "scanned_commit_sha": "f54649f8b71c7a508f571fde94c8dc007e594823",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:dymension/dymensionxyz/dymint",
+      "to": "library:pkg:golang/github.com/dymensionxyz/kaspa-go-secp256k1",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "6c28bee6aebb33f733ae5520e85a31bd4ff2e64686b1cca6004b735f1d80101a",
       "repo_id": "band-protocol/bandprotocol/bandchain.js",
       "package_purl": "pkg:npm/libsodium-sumo",
@@ -368141,6 +369549,22 @@
       "is_vendored": 0,
       "from": "repository:band-protocol/bandprotocol/bandchain.js",
       "to": "library:pkg:npm/libsodium-sumo",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "6c29dcc55d5ef10fff58df66df897af58ca0c0814bf1a51f332aee06141fec5e",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 1,
+      "manifest_path": "basic/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
       "type": "observed_dependency"
     },
     {
@@ -369328,6 +370752,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "6c88507384b0fc6892c218568a85232c4652ed3c9ad2cd1565dd5ea2272419f5",
+      "repo_id": "portal/wormhole-foundation/wormhole",
+      "package_purl": "pkg:npm/%40toruslabs/openlogin-ed25519",
+      "version": "0.10.2",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "lp_ui/package-lock.json",
+      "scanned_commit_sha": "3b1f0d711e1eba260d36686f45bf005fc0673113",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:portal/wormhole-foundation/wormhole",
+      "to": "library:pkg:npm/%40toruslabs/openlogin-ed25519",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "6c888860525e2967fa96ff6082e29b2ac8c6fa1e73965566810167421ad38b36",
       "repo_id": "sui/mystenlabs/fastcrypto",
       "package_purl": "pkg:cargo/hmac",
@@ -369760,6 +371200,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "6cb44cc7d3471af1efc605d8b244da45d7e58097b77b5d2edac43a0899b9e464",
+      "repo_id": "reclaim-protocol/reclaimprotocol/attestor-core",
+      "package_purl": "pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
+      "version": "^5.1.7",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "package.json",
+      "scanned_commit_sha": "9ad33453b8cb94302085f119d50be4206f95b438",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:reclaim-protocol/reclaimprotocol/attestor-core",
+      "to": "library:pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "6cb660a1801e9b9c0e910124763a96eebec79198efb9254eca0a606d00fcdd08",
       "repo_id": "gasp/gasp-xyz/gasp-monorepo",
       "package_purl": "pkg:npm/%40scure/bip32",
@@ -369885,6 +371341,22 @@
       "is_vendored": 1,
       "from": "repository:aptos/aptos-labs/aptos-core",
       "to": "library:pkg:npm/%40ethersproject/sha2",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "6cc9544813548b07ce685e8adf16b79f47f8d006f3dc3713d6f2a33f9fa6cfab",
+      "repo_id": "hyperlane/hyperlane-xyz/hyperlane-monorepo",
+      "package_purl": "pkg:npm/%40serenity-kit/noble-sodium",
+      "version": "0.2.3",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "pnpm-lock.yaml",
+      "scanned_commit_sha": "530782e2fabdb4877121e6a532e159517de34952",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:hyperlane/hyperlane-xyz/hyperlane-monorepo",
+      "to": "library:pkg:npm/%40serenity-kit/noble-sodium",
       "type": "observed_dependency"
     },
     {
@@ -370445,6 +371917,22 @@
       "is_vendored": 0,
       "from": "repository:base/base/base",
       "to": "library:pkg:cargo/alloy-signer-local",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "6ced11d3d805d77c67334eeb80e2b89151805ae17fc014b9b04ce14021d4b9a3",
+      "repo_id": "internet-computer/dfinity/ic",
+      "package_purl": "pkg:cargo/ic-certificate-verification",
+      "version": "3.0.3",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "rs/ic_os/alternative_guestos/Cargo.toml",
+      "scanned_commit_sha": "ce818f2fb26773976b05b965ca4233628b444da6",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:internet-computer/dfinity/ic",
+      "to": "library:pkg:cargo/ic-certificate-verification",
       "type": "observed_dependency"
     },
     {
@@ -376080,6 +377568,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "6eb57fbd44e2cc95217b43b958c0a224cf884043954ad68740dafce8b953c4a4",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "2.1.0-dev.19",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "monitoring/yarn.lock",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "6eb6b3ba3e259a98195f7fd741ffbb7fffd4b08594999e339bab95a65b7fd217",
       "repo_id": "the-interfold/theinterfold/interfold",
       "package_purl": "pkg:npm/%40noble/hashes",
@@ -378320,6 +379824,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "6f7ebe670f1d66007a777f3e2d0ae0b245420ec923a606939821baeeded5870a",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "basic_macro/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "6f8303065e1fdea06cfd1b5a63bf2cd9a31d0e4c020199cc5056f4e8c60e3fdc",
       "repo_id": "linea-prover/consensys/linea-monorepo",
       "package_purl": "pkg:npm/%40ethereumjs/util",
@@ -379709,6 +381229,22 @@
       "is_vendored": 0,
       "from": "repository:xion/burnt-labs/xion",
       "to": "library:pkg:golang/github.com/cosmos/keyring",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "6fede03a3cdd6a629780d11d01897df6fa981af57ca1a10c412a45ad210ba521",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "2.1.0-dev.19",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "solidity/yarn.lock",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
       "type": "observed_dependency"
     },
     {
@@ -383936,6 +385472,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "7133ef2374233dbfe51c755aad63c4e23c72f937bfc7ed847ba14ee055d5b6ab",
+      "repo_id": "the-interfold/theinterfold/crisp",
+      "package_purl": "pkg:npm/%40crate-crypto/node-eth-kzg-linux-x64-gnu",
+      "version": "0.10.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "pnpm-lock.yaml",
+      "scanned_commit_sha": "bc32d4822bc668e42618d34d882c53dd09e4d799",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:the-interfold/theinterfold/crisp",
+      "to": "library:pkg:npm/%40crate-crypto/node-eth-kzg-linux-x64-gnu",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "71344452ce9541e29c613c44947f3c2694a8f8744a97e03f94c1e184d27f97b1",
       "repo_id": "xrpl-evm/xrplevm/xrplevm-cosmovisor",
       "package_purl": "pkg:golang/github.com/decred/dcrd/dcrec/secp256k1/v4",
@@ -385456,6 +387008,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "71b14727b18982147e04b32d8c50833f2af18afa9dea7e42b901fe89596fe3f4",
+      "repo_id": "light-protocol/lightprotocol/groth16-solana",
+      "package_purl": "pkg:cargo/solana-nostd-keccak",
+      "version": "0.1.3",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "dad4eb60852e1d1ae7473a444f0cad93c541d60d",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:light-protocol/lightprotocol/groth16-solana",
+      "to": "library:pkg:cargo/solana-nostd-keccak",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "71b14a8f1cf60fdc6f99d36f918dd1b7f6adc13ff6f2e779325cf5cd0da0ade6",
       "repo_id": "babylon-protocol/babylonlabs-io/babylon",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -386560,6 +388128,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "72232e6b82bb70ba79a3c75eaeaa749d23e168bfd45fe6d4df7c2c9db7b44921",
+      "repo_id": "eigen-network/0xeigenlabs/eigen-zkvm",
+      "package_purl": "pkg:golang/github.com/ingonyama-zk/iciclegnark",
+      "version": "v0.1.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "recursion-gnark/ffi/go/go.sum",
+      "scanned_commit_sha": "9f4ded23d817666f9131b734afd5be5afbc412b4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:eigen-network/0xeigenlabs/eigen-zkvm",
+      "to": "library:pkg:golang/github.com/ingonyama-zk/iciclegnark",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "722422cb7167315bfe1678be69ef8e806cf0f0c2b9b620dbf96f547677d409cb",
       "repo_id": "exodus-movement/exodusmovement/wallet-aggregator-sdk",
       "package_purl": "pkg:npm/ethereumjs-abi",
@@ -386605,6 +388189,22 @@
       "is_vendored": 0,
       "from": "repository:composable-finance/composablefi/composable-ibc",
       "to": "library:pkg:npm/%40scure/bip32",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "72289e1cfa4e0a66b3142813eafc18a6cec56f4918cb9658a5125fad59bcd701",
+      "repo_id": "light-protocol/lightprotocol/light-protocol",
+      "package_purl": "pkg:cargo/solana-nostd-keccak",
+      "version": "0.1.3",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:light-protocol/lightprotocol/light-protocol",
+      "to": "library:pkg:cargo/solana-nostd-keccak",
       "type": "observed_dependency"
     },
     {
@@ -387469,6 +389069,22 @@
       "is_vendored": 0,
       "from": "repository:convex-finance/convex-eth/platform",
       "to": "library:pkg:npm/%40ethersproject/sha2",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "726b5ce059299834493a950aea848d01cc5f55adafccbb57d6a06e63abfa8d46",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "2.1.0-dev.10",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "cross-chain/optimism/yarn.lock",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
       "type": "observed_dependency"
     },
     {
@@ -394480,6 +396096,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "748ad6abc710b909855b020622793b74d0d83f050f6781fc49229b778d0eb0d4",
+      "repo_id": "sentio-xyz/sentioxyz/sentio-sdk",
+      "package_purl": "pkg:npm/%40sentio/fuel-ts-crypto",
+      "version": "0.103.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "pnpm-lock.yaml",
+      "scanned_commit_sha": "493c2cd1f596b9d2ab439bbee600beddc8b2013c",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:sentio-xyz/sentioxyz/sentio-sdk",
+      "to": "library:pkg:npm/%40sentio/fuel-ts-crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "748b487120199d186e821db84c97b5234b6b942b50daa3ddbb6b112e88f41cfd",
       "repo_id": "arbitrum/offchainlabs/nitro",
       "package_purl": "pkg:cargo/sha3-asm",
@@ -397216,6 +398848,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "757405d32435a364a258b26865e5620a08f3e334d6dcba8a959169e4097f3bf1",
+      "repo_id": "solana/anza-xyz/cryptography",
+      "package_purl": "pkg:github/solana-program/groth16-verifier-program",
+      "version": "8bd06b4fb07f636c1872993a99f1a296b23b69fa",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "experimental/private-tx/e2e/Cargo.toml",
+      "scanned_commit_sha": "6b4630be7045243c1ada48e2982e510579ae9359",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:solana/anza-xyz/cryptography",
+      "to": "library:pkg:github/solana-program/groth16-verifier-program",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "75748f04a01316730d40e89fe7fa7dce490adbf096bc3c26c60dd8bb61ef1c7e",
       "repo_id": "uniswap-v3/uniswap/v3-periphery",
       "package_purl": "pkg:npm/sha.js",
@@ -398976,6 +400624,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "76108642d6d4accfcef8ec79c835c7b962a7a70e24dc1d718f8d6638a926da5e",
+      "repo_id": "internet-computer/dfinity/oisy-wallet",
+      "package_purl": "pkg:cargo/ic-secp256k1",
+      "version": "0.3.0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "src/backend/Cargo.toml",
+      "scanned_commit_sha": "ea394663b6cc2aeab3e1c28d5052d56f0ab36ac9",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:internet-computer/dfinity/oisy-wallet",
+      "to": "library:pkg:cargo/ic-secp256k1",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "7611394bffb49e69430e84a115d58bf4db750607f60e791551c4f50095b79636",
       "repo_id": "celestia/celestiaorg/celestia-zkevm",
       "package_purl": "pkg:cargo/p3-baby-bear",
@@ -400493,6 +402157,22 @@
       "is_vendored": 0,
       "from": "repository:sei/sei-protocol/bridging-tools",
       "to": "library:pkg:cargo/const-crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "768355dfb4fc07878c26de88bac0561c7b4f2ab5048d110440ce576f4d50da97",
+      "repo_id": "eigen-network/0xeigenlabs/eigen-zkvm",
+      "package_purl": "pkg:golang/github.com/ingonyama-zk/iciclegnark",
+      "version": "v0.1.0",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "recursion-gnark/ffi/go/go.mod",
+      "scanned_commit_sha": "9f4ded23d817666f9131b734afd5be5afbc412b4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:eigen-network/0xeigenlabs/eigen-zkvm",
+      "to": "library:pkg:golang/github.com/ingonyama-zk/iciclegnark",
       "type": "observed_dependency"
     },
     {
@@ -414480,6 +416160,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "7b085a967e49def53770b4bb784ccc00e96eaa218fbbf094d8a2e46a7426f3d1",
+      "repo_id": "streaming-fast/streamingfast/firehose-ethereum",
+      "package_purl": "pkg:golang/github.com/lestrrat-go/dsig-secp256k1",
+      "version": "v1.0.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "go.sum",
+      "scanned_commit_sha": "cb8e1da92471c6ac01df0a156513a649d328022a",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:streaming-fast/streamingfast/firehose-ethereum",
+      "to": "library:pkg:golang/github.com/lestrrat-go/dsig-secp256k1",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "7b0893996b1f2bdcf9df21274957e9094edcdc8c0bc446b51201eebd10a8f179",
       "repo_id": "initia/initia-labs/rapid-relayer",
       "package_purl": "pkg:npm/keccak256",
@@ -414733,6 +416429,22 @@
       "is_vendored": 0,
       "from": "repository:rosen-bridge/rosen-bridge/guard-service",
       "to": "library:pkg:npm/bcrypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "7b204f92a0340f65c2675e9b2f926bec5c1e71f42103de15ec4a2d04973458be",
+      "repo_id": "status/status-im/nimbus-eth1",
+      "package_purl": "pkg:github/status-im/nim-secp256k1",
+      "version": null,
+      "dep_type": "submodule",
+      "is_dev_dep": null,
+      "manifest_path": ".gitmodules",
+      "scanned_commit_sha": "e42269bfd1c6032233634a23b269af1412d91608",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 1,
+      "from": "repository:status/status-im/nimbus-eth1",
+      "to": "library:pkg:github/status-im/nim-secp256k1",
       "type": "observed_dependency"
     },
     {
@@ -417245,6 +418957,22 @@
       "is_vendored": 0,
       "from": "repository:celo/celo-org/celo-blockchain",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "7befb5384eaa018b693f1d5937d029b151b0a179fc63a51e903f0efe8bf69f5e",
+      "repo_id": "ethereum-lighthouse",
+      "package_purl": "pkg:cargo/milhouse",
+      "version": "0.9",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "consensus/types/Cargo.toml",
+      "scanned_commit_sha": "57c2abc13078bf949e4d19df6178a644b064c32c",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ethereum-lighthouse",
+      "to": "library:pkg:cargo/milhouse",
       "type": "observed_dependency"
     },
     {
@@ -423088,6 +424816,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "7de4a58057198ba6ebc0994d68a4eb4704eba8bbb96173192374093ab5191b15",
+      "repo_id": "xp-network/xp-network/bridge-interface",
+      "package_purl": "pkg:npm/webcrypto-shim",
+      "version": "0.1.7",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "yarn.lock",
+      "scanned_commit_sha": "17e8b7589a245e54fe1c0a14c79fb6af51c468ac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:xp-network/xp-network/bridge-interface",
+      "to": "library:pkg:npm/webcrypto-shim",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "7de7fa04bd7a47033a0b9a4752c5a4c8d41d45b961ca6daadb9cbeadbd3a6f5d",
       "repo_id": "eigen-network/0xeigenlabs/eigen-zkvm",
       "package_purl": "pkg:cargo/rand_chacha",
@@ -427760,6 +429504,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "7f50065b020593311e40bf54bb8b6d716c848d275035f34d3ee60016a311105d",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/kape1395/kyber/v3",
+      "version": "v3.0.14-0.20230124095845-ec682ff08c93",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "go.sum",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/kape1395/kyber/v3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "7f51cafbc130b6905354af292a69a7c0260f98d43cebf11c8301d6cf9fd45025",
       "repo_id": "op-mainnet/ethereum-optimism/optimism",
       "package_purl": "pkg:cargo/keccak",
@@ -429520,6 +431280,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "7ff1020599c646bec07fc23394da87ce0f9508f4a809a6e4f0fd1b57f8f8a22d",
+      "repo_id": "pirate-chain/piratenetwork/stashi-wallet",
+      "package_purl": "pkg:github/piratenetwork/sapling-crypto",
+      "version": "62fcf59a4d933244ee6280182c6cd3e5290e8a90",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "crates/pirate-wallet-service/Cargo.toml",
+      "scanned_commit_sha": "fffeeb70586d1a95395d9b442b24d22e67556902",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:pirate-chain/piratenetwork/stashi-wallet",
+      "to": "library:pkg:github/piratenetwork/sapling-crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "7ff2f21b75faa81d7ba9ab2eb094c0ea1e54ee2da8893a556d41ae183cd0c88a",
       "repo_id": "sei/sei-protocol/bridging-tools",
       "package_purl": "pkg:npm/create-hash",
@@ -429629,6 +431405,22 @@
       "is_vendored": 0,
       "from": "repository:fraxtal/fraxfinance/fraxtal-contracts",
       "to": "library:pkg:golang/github.com/davidlazar/go-crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "7ff7821db410df57230fdd38859dc8bc8ba80a38c15f1ae91ee2b88001ba222b",
+      "repo_id": "cronos-zkevm/cronos-labs/cronos-zkevm",
+      "package_purl": "pkg:cargo/zksync_kzg",
+      "version": "=0.153.12",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "core/node/state_keeper/Cargo.toml",
+      "scanned_commit_sha": "2200a667ec9dbee0b222f3e0184a2ade100d0f3e",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cronos-zkevm/cronos-labs/cronos-zkevm",
+      "to": "library:pkg:cargo/zksync_kzg",
       "type": "observed_dependency"
     },
     {
@@ -434832,6 +436624,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "81c16ba4fe63e375027f5ce75d9779b5dda897320d78b6e8f02156a008119aad",
+      "repo_id": "cheqd/cheqd/did-provider-cheqd",
+      "package_purl": "pkg:npm/%40lit-protocol/ecdsa-sdk",
+      "version": "2.2.63",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "e2b1e11ddefa16a0191bfc136aa0f550f48784f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cheqd/cheqd/did-provider-cheqd",
+      "to": "library:pkg:npm/%40lit-protocol/ecdsa-sdk",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "81c366ff09c92723b5b796aa62fd3688521917562be5a93dca1bff975cf60aa1",
       "repo_id": "tbtc/threshold-network/tbtc-v2",
       "package_purl": "pkg:npm/%40ethersproject/wallet",
@@ -435245,6 +437053,22 @@
       "is_vendored": 0,
       "from": "repository:iota/iotaledger/wasp",
       "to": "library:pkg:golang/github.com/supranational/blst",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "81da205eb70b538cdd289249113e975b1e21f4a53852b9b559283920def2cb79",
+      "repo_id": "cheqd/cheqd/did-provider-cheqd",
+      "package_purl": "pkg:npm/%40lit-protocol/crypto",
+      "version": "3.1.4",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "e2b1e11ddefa16a0191bfc136aa0f550f48784f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cheqd/cheqd/did-provider-cheqd",
+      "to": "library:pkg:npm/%40lit-protocol/crypto",
       "type": "observed_dependency"
     },
     {
@@ -438368,6 +440192,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "82d206d94b7f58e1d3af758b506d2802b928895a0110ddf8fee7eabee3c8bff8",
+      "repo_id": "the-interfold/theinterfold/crisp",
+      "package_purl": "pkg:npm/%40crate-crypto/node-eth-kzg-win32-x64-msvc",
+      "version": "0.10.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "pnpm-lock.yaml",
+      "scanned_commit_sha": "bc32d4822bc668e42618d34d882c53dd09e4d799",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:the-interfold/theinterfold/crisp",
+      "to": "library:pkg:npm/%40crate-crypto/node-eth-kzg-win32-x64-msvc",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "82d39c8d5a50a1be9871963da80808bc0ce30453bf4885f74b78a740f572b0cd",
       "repo_id": "noble/strangelove-ventures/noble",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -439501,6 +441341,22 @@
       "is_vendored": 0,
       "from": "repository:fuel-ignition/fuellabs/fuels-wallet",
       "to": "library:pkg:npm/elliptic",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "831b8577d1c045b7c28ca12b7d8b083cac87b5acc31259273e1008d306a9a7d0",
+      "repo_id": "wbtc/wrappedbtc/bitcoin-token-smart-contracts",
+      "package_purl": "pkg:npm/scrypt",
+      "version": "6.0.3",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "ethereum/package-lock.json",
+      "scanned_commit_sha": "41dc747a4649b524b583e93f734351a331e766d4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:wbtc/wrappedbtc/bitcoin-token-smart-contracts",
+      "to": "library:pkg:npm/scrypt",
       "type": "observed_dependency"
     },
     {
@@ -441341,6 +443197,22 @@
       "is_vendored": 0,
       "from": "repository:metis/metisprotocol/mvm",
       "to": "library:pkg:golang/github.com/ethereum/go-verkle",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "83a026d786fe4e2bca81e130d97c46a1d292bcd83317bc85760ef39aabd0274b",
+      "repo_id": "imtoken/consenlabs/imkey-core",
+      "package_purl": "pkg:cargo/forest_crypto",
+      "version": "0.4.0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "wallet/coin-filecoin/Cargo.toml",
+      "scanned_commit_sha": "80ddae20a2ece117bd443803e9bc6d5de519e575",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:imtoken/consenlabs/imkey-core",
+      "to": "library:pkg:cargo/forest_crypto",
       "type": "observed_dependency"
     },
     {
@@ -453264,6 +455136,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "877650df94493ac86b04f91571bcb317e3b11fd279bc0880ae5bd7a861f8e750",
+      "repo_id": "scroll/scroll-tech/ceno",
+      "package_purl": "pkg:github/scroll-tech/elliptic-curves",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "ceno_emul/Cargo.toml",
+      "scanned_commit_sha": "7c58fdd4a76ae4d2002e8683f6868d57a178c2df",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:scroll/scroll-tech/ceno",
+      "to": "library:pkg:github/scroll-tech/elliptic-curves",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "87767ba7a26f06316212707c91eeca4f583b9b7a1567379d26524a183620d9fe",
       "repo_id": "debridge/debridge-finance/debridge-contracts-v1",
       "package_purl": "pkg:npm/eth-lib",
@@ -456224,6 +458112,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "886ae5413738f981db2d091fd1500841080c3c1c72b8e1cf8667d622ec0b8538",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "cpu/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "886bb7a940dbf8d84ac8ed0239836d667a645d99822c7357bb56e0fd4fe75b2f",
       "repo_id": "mantle/mantlenetworkio/mantle-token-contracts",
       "package_purl": "pkg:npm/%40noble/curves",
@@ -456237,6 +458141,22 @@
       "is_vendored": 0,
       "from": "repository:mantle/mantlenetworkio/mantle-token-contracts",
       "to": "library:pkg:npm/%40noble/curves",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "886da494196033b26b17201b37e91ccf9881ff31e4afb852b555a2253510b657",
+      "repo_id": "pirate-chain/piratenetwork/stashi-wallet",
+      "package_purl": "pkg:github/piratenetwork/sapling-crypto",
+      "version": "62fcf59a4d933244ee6280182c6cd3e5290e8a90",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "crates/pirate-sync-lightd/Cargo.toml",
+      "scanned_commit_sha": "fffeeb70586d1a95395d9b442b24d22e67556902",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:pirate-chain/piratenetwork/stashi-wallet",
+      "to": "library:pkg:github/piratenetwork/sapling-crypto",
       "type": "observed_dependency"
     },
     {
@@ -461360,6 +463280,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "8a149e4aa73280533b4d2fe98c9123de6c1a965901f02375926bcd3a3440cf9c",
+      "repo_id": "eigen-network/0xeigenlabs/eigen-zkvm",
+      "package_purl": "pkg:github/matter-labs/franklin-crypto",
+      "version": "0.0.5",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "groth16/Cargo.toml",
+      "scanned_commit_sha": "9f4ded23d817666f9131b734afd5be5afbc412b4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:eigen-network/0xeigenlabs/eigen-zkvm",
+      "to": "library:pkg:github/matter-labs/franklin-crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "8a15ea231836266aae13e46dc3c5a8882fec0bc24c739a817670c15ba91514c3",
       "repo_id": "cosmoshub/cosmos/cosmos-sdk",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -466272,6 +468208,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "8ba581c213c74f62e176ae9894f26a777a393151ed87f60aa30d879795e48a6c",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/kape1395/kyber/v3",
+      "version": "v3.0.14-0.20230124095845-ec682ff08c93",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "go.mod",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/kape1395/kyber/v3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "8ba6eb389e13c6db42d74b74117c46bf40c974857c313b47fa4fd39d7e0dad99",
       "repo_id": "flare/flare-foundation/flare-smart-contracts-v2",
       "package_purl": "pkg:npm/create-hmac",
@@ -466720,6 +468672,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "8bce12e673751c1c54593bdd1640cf8dfcd410a2544c3fe61cd6405fe8fae4f3",
+      "repo_id": "zcash-via-near-intents/chainapsis/vizor-wallet",
+      "package_purl": "pkg:cargo/zakura-sapling-crypto",
+      "version": "=2.0.0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "rust/examples/regtest-orchard-funder/Cargo.toml",
+      "scanned_commit_sha": "dd518bc4019f14a99858158efd349ad7dcfa90f3",
+      "scanned_at": null,
+      "scope": "docs",
+      "is_vendored": 0,
+      "from": "repository:zcash-via-near-intents/chainapsis/vizor-wallet",
+      "to": "library:pkg:cargo/zakura-sapling-crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "8bce64bed6c9f343fe5776e7c44b869eaddc512a1fa4534982e8bc7d1d6700f4",
       "repo_id": "shido/shidoglobal/cosmos-sdk",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -467069,6 +469037,22 @@
       "is_vendored": 0,
       "from": "repository:flare/flare-foundation/go-flare",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "8bedefc1b54e92cac9442f2246eb84d013876558fc1a02bc325f786cc17fe4fc",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "2.0.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "system-tests/yarn.lock",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
       "type": "observed_dependency"
     },
     {
@@ -471392,6 +473376,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "8d47d5138f3dd26c310d31b90c52cf3e50f0fa45b2167846ff1f06fb851df9f7",
+      "repo_id": "ethereum-lighthouse",
+      "package_purl": "pkg:cargo/milhouse",
+      "version": "0.9",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "testing/ef_tests/Cargo.toml",
+      "scanned_commit_sha": "57c2abc13078bf949e4d19df6178a644b064c32c",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:ethereum-lighthouse",
+      "to": "library:pkg:cargo/milhouse",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "8d4aa18eb136a882f333e6c80d05cb927ab1cc31f51533f105c53df48c3afa64",
       "repo_id": "risc-zero/risc0/risc0",
       "package_purl": "pkg:cargo/rand_chacha",
@@ -471885,6 +473885,22 @@
       "is_vendored": 0,
       "from": "repository:fluent/fluentlabs-xyz/fluentbase",
       "to": "library:pkg:cargo/triehash",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "8d7dc36269a2284dbc8b615f75a9a2721d6e521c809d112e18b7a0aab30b0eb5",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "machine/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
       "type": "observed_dependency"
     },
     {
@@ -475488,6 +477504,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "8e77ac626be111ced21375e44a81b11e5e82ef84911ed7f90e38f8bed8011fc8",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/kape1395/kyber/v3",
+      "version": "v3.0.14-0.20230124095845-ec682ff08c93",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "tools/evm/evmemulator/go.sum",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/kape1395/kyber/v3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "8e78a57db358f4422df1a3d682d25b6d844684eba3a62c5dc7cf4c7002b2909a",
       "repo_id": "sei/sei-protocol/bridging-tools",
       "package_purl": "pkg:npm/%40ethersproject/pbkdf2",
@@ -478173,6 +480205,22 @@
       "is_vendored": 0,
       "from": "repository:iotube/iotubeproject/iotube-contracts",
       "to": "library:pkg:npm/ripemd160",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "8f528073c712fc888c959b8bd521ccac14c8eea48541416c299e11e032175a16",
+      "repo_id": "zokrates/zokrates/zokrates",
+      "package_purl": "pkg:cargo/sapling-crypto_ce",
+      "version": "^0.1",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "zokrates_embed/Cargo.toml",
+      "scanned_commit_sha": "8699128ad0034f2f60d7de60d397ae7986bb23fe",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:zokrates/zokrates/zokrates",
+      "to": "library:pkg:cargo/sapling-crypto_ce",
       "type": "observed_dependency"
     },
     {
@@ -497488,6 +499536,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "959aa421d5b6539a93d8fbb664badbf90831a0ea1155da26a30336ac1c73fa56",
+      "repo_id": "vechain/vechain/veworld-mobile",
+      "package_purl": "pkg:npm/react-native-scrypt",
+      "version": "1.2.1",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "yarn.lock",
+      "scanned_commit_sha": "b77328c4f6230d467dd8521595df5d7ed158b842",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:vechain/vechain/veworld-mobile",
+      "to": "library:pkg:npm/react-native-scrypt",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "959bac19effdfa09504aea4c1dca98f29ad3726355e1e4215ef642f6a651a67c",
       "repo_id": "zksync-era/matter-labs/anvil-zksync",
       "package_purl": "pkg:npm/bs58check",
@@ -499069,6 +501133,22 @@
       "is_vendored": 0,
       "from": "repository:pyth-network/pyth-network/pyth-crosschain",
       "to": "library:pkg:cargo/coins-bip32",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "9615d73215efbe26b3c239d30872ff042cc58a96b517acaa7edec05bcd0d2548",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "memory/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
       "type": "observed_dependency"
     },
     {
@@ -504909,6 +506989,22 @@
       "is_vendored": 0,
       "from": "repository:dymension/dymensionxyz/bridge-sdk",
       "to": "library:pkg:npm/%40noble/curves",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "9825bf03915a5bdf269c73484938690d8c2909e1cc1b007b0813359d72f6dcea",
+      "repo_id": "imtoken/consenlabs/imkey-core",
+      "package_purl": "pkg:cargo/forest_crypto",
+      "version": "0.4.1",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "80ddae20a2ece117bd443803e9bc6d5de519e575",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:imtoken/consenlabs/imkey-core",
+      "to": "library:pkg:cargo/forest_crypto",
       "type": "observed_dependency"
     },
     {
@@ -512301,6 +514397,22 @@
       "is_vendored": 0,
       "from": "repository:internet-computer/dfinity/ic",
       "to": "library:pkg:cargo/sha2",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "9a87195c18fdd6a0a7e77de87e99903a40bfafafecad8e9f0f8b66007e2f64a2",
+      "repo_id": "the-interfold/theinterfold/crisp",
+      "package_purl": "pkg:npm/%40crate-crypto/node-eth-kzg-darwin-x64",
+      "version": "0.10.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "pnpm-lock.yaml",
+      "scanned_commit_sha": "bc32d4822bc668e42618d34d882c53dd09e4d799",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:the-interfold/theinterfold/crisp",
+      "to": "library:pkg:npm/%40crate-crypto/node-eth-kzg-darwin-x64",
       "type": "observed_dependency"
     },
     {
@@ -521792,6 +523904,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "9db92b0ed790763d147f8d3ff1e0df88b268a8596fbd72d7ef0d65de6d3d0e98",
+      "repo_id": "xion/burnt-labs/xion",
+      "package_purl": "pkg:golang/github.com/vocdoni/circom2gnark",
+      "version": "v1.0.1-0.20250724130734-1549c2c0cff7",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "go.sum",
+      "scanned_commit_sha": "b5ce16d26f9bd33a1d2631df36355a507a02c63b",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:xion/burnt-labs/xion",
+      "to": "library:pkg:golang/github.com/vocdoni/circom2gnark",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "9db96c8464d5317169700cee770b4d99e6517de58502bc835aad2ef9b30f0707",
       "repo_id": "symbiotic/symbioticfi/cosmos-relay-sdk",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -528672,6 +530800,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "9ffd828f8df05a1c12ad2fe9b5f3fb10251d48dfadcdc096ea9237bb5b4350ff",
+      "repo_id": "status/status-im/nimbus-eth1",
+      "package_purl": "pkg:github/status-im/nim-bncurve",
+      "version": null,
+      "dep_type": "submodule",
+      "is_dev_dep": null,
+      "manifest_path": ".gitmodules",
+      "scanned_commit_sha": "e42269bfd1c6032233634a23b269af1412d91608",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 1,
+      "from": "repository:status/status-im/nimbus-eth1",
+      "to": "library:pkg:github/status-im/nim-bncurve",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "9ffff0b3fa213f8242453317744f2f5c7391e80edb0669ca7755166551ab7d16",
       "repo_id": "taiko/taikoxyz/taiko-mono",
       "package_purl": "pkg:npm/%40ethersproject/keccak256",
@@ -530621,6 +532765,22 @@
       "is_vendored": 0,
       "from": "repository:spruce/spruceid/sprucekit-mobile",
       "to": "library:pkg:cargo/polyval",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "a0aaac452d450c5b3cdb6d826c1b9dbeb36e498cab8a119974a8075029496c85",
+      "repo_id": "ceramic-network/ceramicnetwork/rust-ceramic",
+      "package_purl": "pkg:npm/%40didtools/key-webcrypto",
+      "version": "0.2.0",
+      "dep_type": "direct",
+      "is_dev_dep": 1,
+      "manifest_path": "sdk/pnpm-lock.yaml",
+      "scanned_commit_sha": "931d6817af7c015f30c1c65f70a3dbefe999e5f2",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:ceramic-network/ceramicnetwork/rust-ceramic",
+      "to": "library:pkg:npm/%40didtools/key-webcrypto",
       "type": "observed_dependency"
     },
     {
@@ -533197,6 +535357,22 @@
       "is_vendored": 0,
       "from": "repository:celestia/celestiaorg/forwarding-relayer",
       "to": "library:pkg:cargo/sct",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "a17de83b67eb25675340f1c99cb4426e18bbee43a2b10562cc123295e00e1086",
+      "repo_id": "celo/celo-org/developer-tooling",
+      "package_purl": "pkg:npm/%40celo/cryptographic-utils",
+      "version": "0.0.0-use.local",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "yarn.lock",
+      "scanned_commit_sha": "cfa6cbed8b3cf518799ccfe459514b79292e655f",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:celo/celo-org/developer-tooling",
+      "to": "library:pkg:npm/%40celo/cryptographic-utils",
       "type": "observed_dependency"
     },
     {
@@ -542656,6 +544832,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "a471982cefc79a58706deea271f2a7b32343e6929cca6d88a4e1fb1c136e37a8",
+      "repo_id": "reclaim-protocol/reclaimprotocol/attestor-contracts",
+      "package_purl": "pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
+      "version": "3.0.5",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "examples/attestor/package-lock.json",
+      "scanned_commit_sha": "86602dbd60129fd1fe95a93b96efad0db6c5fd90",
+      "scanned_at": null,
+      "scope": "docs",
+      "is_vendored": 0,
+      "from": "repository:reclaim-protocol/reclaimprotocol/attestor-contracts",
+      "to": "library:pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "a472c4d7592b9d01af540486b79128a0fe7703950761aa20b7905868742ad26d",
       "repo_id": "nibiru/saidotfun/ts-sdk",
       "package_purl": "pkg:npm/%40noble/hashes",
@@ -547520,6 +549712,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "a603f96494c871687da3e273a877029d86a54199ff11d5e47c9ef1f6b8a199af",
+      "repo_id": "xion/burnt-labs/xion",
+      "package_purl": "pkg:golang/github.com/vocdoni/circom2gnark",
+      "version": "v1.0.1-0.20250724130734-1549c2c0cff7",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "e2e_tests/go.sum",
+      "scanned_commit_sha": "b5ce16d26f9bd33a1d2631df36355a507a02c63b",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:xion/burnt-labs/xion",
+      "to": "library:pkg:golang/github.com/vocdoni/circom2gnark",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "a605ac207de425549f261d29f8a1109fc861bd5f88d05a7a56bbbd88041f0f91",
       "repo_id": "cronos-zkevm/cronos-labs/cronos-zkevm",
       "package_purl": "pkg:npm/aes-js",
@@ -550093,6 +552301,22 @@
       "is_vendored": 0,
       "from": "repository:solana/anza-xyz/agave",
       "to": "library:pkg:cargo/bip39",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "a6e00aaac05c6d7cc6cca734442555027cb423c0b07d596d981e5b0460c4fe62",
+      "repo_id": "arkworks/arkworks-rs/circom-compat",
+      "package_purl": "pkg:github/arkworks-rs/groth16",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "Cargo.toml",
+      "scanned_commit_sha": "09e92d4c5887cec9ea558dc7e775a8ab3b02aafc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:arkworks/arkworks-rs/circom-compat",
+      "to": "library:pkg:github/arkworks-rs/groth16",
       "type": "observed_dependency"
     },
     {
@@ -556128,6 +558352,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "a8dc1b54b4319fde9c70960e3bb3e1704fc4847bd2a9ca71f41a45d626dbe051",
+      "repo_id": "monad/category-labs/monad",
+      "package_purl": "pkg:github/blake3-team/blake3",
+      "version": null,
+      "dep_type": "submodule",
+      "is_dev_dep": null,
+      "manifest_path": ".gitmodules",
+      "scanned_commit_sha": "616b743998f340a1aeee8dccb9d6f7416ad02c7c",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 1,
+      "from": "repository:monad/category-labs/monad",
+      "to": "library:pkg:github/blake3-team/blake3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "a8dc31cfdb44e2023779b9778c94995b70f0f6bbb633d09326eb98a61980fd37",
       "repo_id": "harmony/harmony-one/harmony",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -561808,6 +564048,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "aa92f1369d463b09803217b26c7200c04cd44fc9e1b3b5fb615194a5d0cf5dc5",
+      "repo_id": "taiko/taikoxyz/raiko2",
+      "package_purl": "pkg:cargo/risc0-crypto-evm",
+      "version": "0.1.0-rc.1",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "guests/risc0/Cargo.lock",
+      "scanned_commit_sha": "837df75b624cf97129bb775d9778f46a2a052f5a",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:taiko/taikoxyz/raiko2",
+      "to": "library:pkg:cargo/risc0-crypto-evm",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "aa9344ef9f9799c40d0d20dc520967667ec4b6f51df63276fb6f67dc817257cc",
       "repo_id": "cosmoshub/cosmos/cosmos-sdk",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -564301,6 +566557,22 @@
       "is_vendored": 0,
       "from": "repository:hemi/hemilabs/heminetwork",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "ab52993126f93e64ec282e7d74b6760f6dc6e6b06a2e158635ff5b8c49c1f5dc",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "2.1.0-dev.19",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "typescript/yarn.lock",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
       "type": "observed_dependency"
     },
     {
@@ -576048,6 +578320,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "aefd498a35f0c2fe46d35088c10f28fd07a386d95917797fa7f88956b2e547ed",
+      "repo_id": "pirate-chain/piratenetwork/stashi-wallet",
+      "package_purl": "pkg:github/piratenetwork/sapling-crypto",
+      "version": "62fcf59a4d933244ee6280182c6cd3e5290e8a90",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "crates/pirate-storage-sqlite/Cargo.toml",
+      "scanned_commit_sha": "fffeeb70586d1a95395d9b442b24d22e67556902",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:pirate-chain/piratenetwork/stashi-wallet",
+      "to": "library:pkg:github/piratenetwork/sapling-crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "aeff6cd99b34984f905cfcce09f8442ff7710900d355b80476a946ba39948d71",
       "repo_id": "flow/onflow/flow-go",
       "package_purl": "pkg:golang/github.com/supranational/blst",
@@ -576477,6 +578765,22 @@
       "is_vendored": 0,
       "from": "repository:kava/kava-labs/kava",
       "to": "library:pkg:npm/scrypt-js",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "af1c430a18f80b29fe77fe6155d5c97744bbe439e0087b641923a74b4ed4962b",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "program/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
       "type": "observed_dependency"
     },
     {
@@ -578416,6 +580720,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "afc59d100641f95bbdec9139f5a6bb0c7d8fcd81d651fedacaf57190892fe7d9",
+      "repo_id": "metamask/metamask/delegation-framework",
+      "package_purl": "pkg:github/get-smooth/crypto-lib",
+      "version": null,
+      "dep_type": "submodule",
+      "is_dev_dep": null,
+      "manifest_path": "remappings.txt",
+      "scanned_commit_sha": "b4b8c41fc912455a1af2300bfcd1276676b92a2e",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 1,
+      "from": "repository:metamask/metamask/delegation-framework",
+      "to": "library:pkg:github/get-smooth/crypto-lib",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "afc7b8a298a7cf001456f08f51a7007872acbb398cdf4df09c8debac4385b8de",
       "repo_id": "fluent/fluentlabs-xyz/fluent-stf",
       "package_purl": "pkg:cargo/alloy-primitives",
@@ -578973,6 +581293,22 @@
       "is_vendored": 0,
       "from": "repository:solana/anza-xyz/solana-sdk",
       "to": "library:pkg:cargo/solana-bls12-381-syscall",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "afeeded88094fd61d642bbf38295ec1b7e29539cc124f454d602651b23b9a294",
+      "repo_id": "butter-network/butternetwork/butter-router-contracts",
+      "package_purl": "pkg:npm/libp2p-crypto-secp256k1",
+      "version": "0.2.3",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "ad8ab1beae0c87090a98d5e908f5ee1e768515e8",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:butter-network/butternetwork/butter-router-contracts",
+      "to": "library:pkg:npm/libp2p-crypto-secp256k1",
       "type": "observed_dependency"
     },
     {
@@ -585584,6 +587920,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "b1ef67d7e81a7b0f8dd1d2d60735c14cfff14e54cb74e47cf99a9f2cea8d938c",
+      "repo_id": "imtoken/consenlabs/token-core-monorepo",
+      "package_purl": "pkg:cargo/forest_crypto",
+      "version": "0.5.3",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "token-core/tcx-filecoin/Cargo.toml",
+      "scanned_commit_sha": "71d7b808058915bc40eda4a40f090ab282b5f66e",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:imtoken/consenlabs/token-core-monorepo",
+      "to": "library:pkg:cargo/forest_crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "b1f0470c5623ee9f2715e3a4fac809f259b62e1e0d889690431cdd4c53e5fcc4",
       "repo_id": "arbitrum-nova/offchainlabs/nitro",
       "package_purl": "pkg:cargo/sha2",
@@ -586941,6 +589293,22 @@
       "is_vendored": 0,
       "from": "repository:wanchain/wanchain/smoot_bridge",
       "to": "library:pkg:npm/ethereum-cryptography",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "b26269960a730d3124f81ba83f8383f846a7b3fe7e642aa09534cd459bffccb5",
+      "repo_id": "zcash-via-near-intents/chainapsis/vizor-wallet",
+      "package_purl": "pkg:cargo/zakura-sapling-crypto",
+      "version": "=5.4.0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "rust/Cargo.toml",
+      "scanned_commit_sha": "dd518bc4019f14a99858158efd349ad7dcfa90f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:zcash-via-near-intents/chainapsis/vizor-wallet",
+      "to": "library:pkg:cargo/zakura-sapling-crypto",
       "type": "observed_dependency"
     },
     {
@@ -591824,6 +594192,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "b3da9eefb7b41f9dbafbe3b663b118ef5ec5a1d9a346269b67a5575f0ce084fc",
+      "repo_id": "taiko/taikoxyz/raiko2",
+      "package_purl": "pkg:github/taikoxyz/kzg-rs",
+      "version": "1958b98f83a2be3eff4ab3e174d4e9a526f60958",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "crates/primitives/Cargo.toml",
+      "scanned_commit_sha": "837df75b624cf97129bb775d9778f46a2a052f5a",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:taiko/taikoxyz/raiko2",
+      "to": "library:pkg:github/taikoxyz/kzg-rs",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "b3daa7500d2b35c0eb6ffe3fed5718919863ed6e9f78ede44063c7948b5fb59f",
       "repo_id": "zk-email/zkemail/zk-email-verify",
       "package_purl": "pkg:cargo/ark-bn254",
@@ -593168,6 +595552,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "b440102234b677aa94f37b31a841cad81ca6a43a13f46f7f95c5904a4ddd6e91",
+      "repo_id": "eigen-network/0xeigenlabs/eigen-zkvm",
+      "package_purl": "pkg:github/matter-labs/franklin-crypto",
+      "version": "0.0.5",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "fields/Cargo.toml",
+      "scanned_commit_sha": "9f4ded23d817666f9131b734afd5be5afbc412b4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:eigen-network/0xeigenlabs/eigen-zkvm",
+      "to": "library:pkg:github/matter-labs/franklin-crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "b44157af2b331679fca480026b9d5c223ad84e2ed3060dd78b56102cd27134cf",
       "repo_id": "the-interfold/theinterfold/interfold",
       "package_purl": "pkg:npm/bcrypt-pbkdf",
@@ -593469,6 +595869,22 @@
       "is_vendored": 0,
       "from": "repository:the-interfold/theinterfold/crisp",
       "to": "library:pkg:cargo/tiny-keccak",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "b459ca53de26e48e7c0e66db9a029116e91f90b203c9cf164d658960c5dd131c",
+      "repo_id": "dash/dashpay/platform",
+      "package_purl": "pkg:cargo/bip324",
+      "version": "0.11.1",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "d53bf84139930f8dc76509ee89250777740625fd",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:dash/dashpay/platform",
+      "to": "library:pkg:cargo/bip324",
       "type": "observed_dependency"
     },
     {
@@ -600896,6 +603312,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "b681dd32786f8e2987698876662a714b152d9cb254fb9120d1ce47a2d88d2c59",
+      "repo_id": "scroll/scroll-tech/ceno",
+      "package_purl": "pkg:github/scroll-tech/elliptic-curves",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "examples/Cargo.toml",
+      "scanned_commit_sha": "7c58fdd4a76ae4d2002e8683f6868d57a178c2df",
+      "scanned_at": null,
+      "scope": "docs",
+      "is_vendored": 0,
+      "from": "repository:scroll/scroll-tech/ceno",
+      "to": "library:pkg:github/scroll-tech/elliptic-curves",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "b6825e23190bdc8a58e7cca471e0c4205a3c0fe70718b507582eb9ed21095f52",
       "repo_id": "iota/iotaledger/wasp",
       "package_purl": "pkg:golang/github.com/ethereum/c-kzg-4844/v2",
@@ -607024,6 +609456,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "b85b6d6d9717c44c71c74ab4758972f27ec757df9f3ca4af96c5b95735d715d2",
+      "repo_id": "cardano/intersectmbo/mithril",
+      "package_purl": "pkg:cargo/kes-summed-ed25519",
+      "version": "0.2.1",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "03627f817214b7cdac04121df03288c84aebbdb3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cardano/intersectmbo/mithril",
+      "to": "library:pkg:cargo/kes-summed-ed25519",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "b85d0b8539b169ba9f55b0ef539b5192dc381211810c3be9be06e0cb9671625a",
       "repo_id": "tezos/tezos/tezos-mirror",
       "package_purl": "pkg:cargo/rand_chacha",
@@ -607933,6 +610381,22 @@
       "is_vendored": 0,
       "from": "repository:scroll/scroll-tech/ceno",
       "to": "library:pkg:cargo/sha2",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "b89d7a0cf4a29ae43d09f05370452991f6262862e9d89ee56dfbfad34843d4db",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 1,
+      "manifest_path": "basic_macro/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
       "type": "observed_dependency"
     },
     {
@@ -614672,6 +617136,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "bacea802f2038cb216b50e54b65280aaf51f8d150990e54c84ea185f9f50ee14",
+      "repo_id": "multichain/anyswap/crosschain-router",
+      "package_purl": "pkg:golang/github.com/onflow/flow-go/crypto",
+      "version": "v0.24.7",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "go.sum",
+      "scanned_commit_sha": "75493d931d814b7ea1cf2f785733cd2f21fdccd9",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:multichain/anyswap/crosschain-router",
+      "to": "library:pkg:golang/github.com/onflow/flow-go/crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "bacf0edff95f3b465c4d4d39f52071f13b4e9beb06588f44b08cf31df3b0746d",
       "repo_id": "scroll/scroll-tech/scroll-contracts",
       "package_purl": "pkg:npm/%40noble/secp256k1",
@@ -618448,6 +620928,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "bc045f868bc5a66a7e3ae64520ead0db8cc64de27e88a5bda5dd2c0076c3d37c",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "2.1.0-dev.19",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "cross-chain/sui/yarn.lock",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "bc05d2e955dfe42efac0a60254edc0567133b649111311892d0965edfe012cdf",
       "repo_id": "ethereum-lighthouse",
       "package_purl": "pkg:cargo/rand_chacha",
@@ -619085,6 +621581,22 @@
       "is_vendored": 0,
       "from": "repository:gasp/gasp-xyz/gasp-monorepo",
       "to": "library:pkg:golang/github.com/ethereum/c-kzg-4844",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "bc35028aabf7daa551b67a87557176ea13211cdf6f28e86788688346f74923a6",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "development",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "cross-chain/starknet/package.json",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
       "type": "observed_dependency"
     },
     {
@@ -620912,6 +623424,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "bccef7d952cbff02fa34b32eeea9a51fccfbfee56aba2f5d099f7046c5da23c9",
+      "repo_id": "vechain/vechain/veworld-mobile",
+      "package_purl": "pkg:npm/react-native-scrypt",
+      "version": "1.2.1",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "package.json",
+      "scanned_commit_sha": "b77328c4f6230d467dd8521595df5d7ed158b842",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:vechain/vechain/veworld-mobile",
+      "to": "library:pkg:npm/react-native-scrypt",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "bccf2195a0f55490f192871e08a49cfc2696e897597f910860d8838cd9f59c99",
       "repo_id": "ethereum-lighthouse",
       "package_purl": "pkg:cargo/tree_hash",
@@ -622093,6 +624621,22 @@
       "is_vendored": 0,
       "from": "repository:aave-v3/aave/aave-sdk",
       "to": "library:pkg:npm/%40scure/bip32",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "bd356645a3b4ac519904e2c9c7b0b14f03feaca1c461caf37980793b35e44f16",
+      "repo_id": "scroll/scroll-tech/go-ethereum",
+      "package_purl": "pkg:golang/github.com/ethereum/c-kzg-4844/bindings/go",
+      "version": "v0.0.0-20230126171313-363c7d7593b4",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "rollup/missing_header_fields/export-headers-toolkit/go.sum",
+      "scanned_commit_sha": "c06c4243c1397b88bb162675385373a0e010c79f",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:scroll/scroll-tech/go-ethereum",
+      "to": "library:pkg:golang/github.com/ethereum/c-kzg-4844/bindings/go",
       "type": "observed_dependency"
     },
     {
@@ -624669,6 +627213,22 @@
       "is_vendored": 0,
       "from": "repository:evmos/evmos/os",
       "to": "library:pkg:golang/github.com/btcsuite/btcd/btcec/v2",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "be101c2f612e4e3c2fefe555e537558ad3b2a19396fe66c8cb8fad6ccdcf9fe7",
+      "repo_id": "zerion-wallet/zeriontech/wdk-protocol-swidge-zerion",
+      "package_purl": "pkg:npm/sodium-universal",
+      "version": "5.0.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "ff8277318d6310549142df7d65e7877f05e7163b",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:zerion-wallet/zeriontech/wdk-protocol-swidge-zerion",
+      "to": "library:pkg:npm/sodium-universal",
       "type": "observed_dependency"
     },
     {
@@ -632592,6 +635152,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "c09f94a0a40587a54b5dc014a79e0429c5ac8704caafb3051d17be4155573428",
+      "repo_id": "streaming-fast/streamingfast/firehose-ethereum",
+      "package_purl": "pkg:golang/github.com/lestrrat-go/dsig-secp256k1",
+      "version": "v1.0.0",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "go.mod",
+      "scanned_commit_sha": "cb8e1da92471c6ac01df0a156513a649d328022a",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:streaming-fast/streamingfast/firehose-ethereum",
+      "to": "library:pkg:golang/github.com/lestrrat-go/dsig-secp256k1",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "c0a099867e063f1c4954845336eaa3582d801c08f5d07bdf4be88993c28a181b",
       "repo_id": "umbra/scopelift/umbra-protocol",
       "package_purl": "pkg:npm/ethereumjs-util",
@@ -632733,6 +635309,22 @@
       "is_vendored": 0,
       "from": "repository:polkadot/paritytech/polkadot-sdk",
       "to": "library:pkg:cargo/w3f-plonk-common",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "c0abdb0fd7d4b6463ef79520ef5c09fb224ae0321123de685ab9f01bac6caaa5",
+      "repo_id": "zcash-via-near-intents/chainapsis/vizor-wallet",
+      "package_purl": "pkg:cargo/zakura-pairing",
+      "version": "2.0.0",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "rust/examples/regtest-orchard-funder/Cargo.lock",
+      "scanned_commit_sha": "dd518bc4019f14a99858158efd349ad7dcfa90f3",
+      "scanned_at": null,
+      "scope": "docs",
+      "is_vendored": 0,
+      "from": "repository:zcash-via-near-intents/chainapsis/vizor-wallet",
+      "to": "library:pkg:cargo/zakura-pairing",
       "type": "observed_dependency"
     },
     {
@@ -637904,6 +640496,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "c2522193a7826b09c4bc6a5ef34c69a13b9039457c7d4b824f887d4816a8bb04",
+      "repo_id": "the-interfold/theinterfold/crisp",
+      "package_purl": "pkg:npm/%40crate-crypto/node-eth-kzg",
+      "version": "0.10.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "pnpm-lock.yaml",
+      "scanned_commit_sha": "bc32d4822bc668e42618d34d882c53dd09e4d799",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:the-interfold/theinterfold/crisp",
+      "to": "library:pkg:npm/%40crate-crypto/node-eth-kzg",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "c25515d9e0ab71adf8f2935ac6257e742d1056de08b223ce391ec172b565976c",
       "repo_id": "portal/wormhole-foundation/wormhole",
       "package_purl": "pkg:cargo/keccak",
@@ -640816,6 +643424,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "c3490e795519d33702a06acf85e3fe896faec24b15160fb25c660e61c2f8b277",
+      "repo_id": "compound-v2/compound-finance/compound-protocol",
+      "package_purl": "pkg:npm/scrypt.js",
+      "version": "0.6.3",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "yarn.lock",
+      "scanned_commit_sha": "a3214f67b73310d547e00fc578e8355911c9d376",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:compound-v2/compound-finance/compound-protocol",
+      "to": "library:pkg:npm/scrypt.js",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "c3494c64e404a242f65f29d8547d9d92041c422feee0b37e955608f0c204df06",
       "repo_id": "tac/tacbuild/tacchain",
       "package_purl": "pkg:golang/github.com/hdevalence/ed25519consensus",
@@ -642125,6 +644749,22 @@
       "is_vendored": 0,
       "from": "repository:gnosis/gnosischain/go-ethereum",
       "to": "library:pkg:golang/github.com/supranational/blst",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "c3b2bf8e3d186669f6f6079bee96055732b87d1d54c71d4470856af789c3871e",
+      "repo_id": "status/status-im/nimbus-eth1",
+      "package_purl": "pkg:github/status-im/nim-kzg4844",
+      "version": null,
+      "dep_type": "submodule",
+      "is_dev_dep": null,
+      "manifest_path": ".gitmodules",
+      "scanned_commit_sha": "e42269bfd1c6032233634a23b269af1412d91608",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 1,
+      "from": "repository:status/status-im/nimbus-eth1",
+      "to": "library:pkg:github/status-im/nim-kzg4844",
       "type": "observed_dependency"
     },
     {
@@ -650880,6 +653520,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "c65aaf24a2de063620539ca8be21a7aed05adb2593fe7435148b2c3c1566f9ab",
+      "repo_id": "ambire-wallet/ambiretech/extension",
+      "package_purl": "pkg:npm/%40borislav.itskov/schnorrkel.js",
+      "version": "2.0.85",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "yarn.lock",
+      "scanned_commit_sha": "11b9656f1e4dc62b03e359341ca618756132a6e7",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ambire-wallet/ambiretech/extension",
+      "to": "library:pkg:npm/%40borislav.itskov/schnorrkel.js",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "c65c25bf55193f254839c54e603f529fbf26e5284270d8a77939fcee52ca1dc0",
       "repo_id": "flare/flare-foundation/go-flare",
       "package_purl": "pkg:golang/github.com/decred/dcrd/crypto/blake256",
@@ -652413,6 +655069,22 @@
       "is_vendored": 0,
       "from": "repository:xai/offchainlabs/nitro",
       "to": "library:pkg:cargo/sha3",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "c6c66b9fac868aca167aab23b2632af137ce29cec881b832c17ef8abb66e95f2",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "version": "v0.0.0-20251001162450-d572d7955f11",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "tools/cluster/go.sum",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
       "type": "observed_dependency"
     },
     {
@@ -657584,6 +660256,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "c86d7cc93496a556b6caec8165ec4f5b7a89f0295b450fd2bea7a001d8ca9fcd",
+      "repo_id": "hedera/hiero-ledger/hiero-contracts",
+      "package_purl": "pkg:npm/forge-light",
+      "version": "1.1.4",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "55943b67d8aaba28b7f41feb69ddf4177987cfd4",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:hedera/hiero-ledger/hiero-contracts",
+      "to": "library:pkg:npm/forge-light",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "c86e28edb057b62e1fea29272f196ff475599e1164bb151ab053d5834c682b06",
       "repo_id": "linea-prover/consensys-incorporated/gnark-crypto",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -659357,6 +662045,22 @@
       "is_vendored": 0,
       "from": "repository:band-protocol/bandprotocol/chain",
       "to": "library:pkg:golang/github.com/decred/dcrd/dcrec/secp256k1/v4",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "c8eda21790a50c5694612dfa71256783c5b60774caea16c3f67ec48ebff1dd70",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/kape1395/kyber/v3",
+      "version": "v3.0.14-0.20230124095845-ec682ff08c93",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "tools/wasp-cli/go.mod",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/kape1395/kyber/v3",
       "type": "observed_dependency"
     },
     {
@@ -662381,6 +665085,22 @@
       "is_vendored": 0,
       "from": "repository:base/base/base",
       "to": "library:pkg:cargo/alloy-primitives",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "c9d5d3c946e206feb2de6f7e93109dfc0f03a7f24f7fcac2c3c8f022c1dea52e",
+      "repo_id": "injective/injectivelabs/injective-ts",
+      "package_purl": "pkg:npm/%40mapped/elliptic",
+      "version": "6.6.5",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "pnpm-lock.yaml",
+      "scanned_commit_sha": "965cea333b5f20ea22012fc4981bb5545804188b",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:injective/injectivelabs/injective-ts",
+      "to": "library:pkg:npm/%40mapped/elliptic",
       "type": "observed_dependency"
     },
     {
@@ -668928,6 +671648,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "cbf6a37fb812a704bd132a89ddea69bd02ce121c774816285374cbbd18aaa276",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/kape1395/kyber/v3",
+      "version": "v3.0.14-0.20230124095845-ec682ff08c93",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "tools/gendoc/go.mod",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/kape1395/kyber/v3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "cbf6d61f7c9e344c59bb7d102a2bde4d700a2384853b68000f7d591c05279fb4",
       "repo_id": "the-interfold/theinterfold/crisp",
       "package_purl": "pkg:npm/%40coinbase/wallet-sdk",
@@ -674864,6 +677600,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "cdfb58d936bbccdf950052d31a1d0afebccce80f5c79874b4d406a047ab19409",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "2.1.0-dev.19",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "cross-chain/base/yarn.lock",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "cdfc070a68290f6021089127a83036545382d70d964f5ddc2bf4ba1d2fa668a8",
       "repo_id": "ssv-network/ssvlabs/ssv-dkg",
       "package_purl": "pkg:npm/elliptic",
@@ -675677,6 +678429,22 @@
       "is_vendored": 0,
       "from": "repository:scroll/scroll-tech/go-ethereum",
       "to": "library:pkg:golang/github.com/crate-crypto/go-kzg-4844",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "ce49863449ac87d127eeb00977e277b2f5b4c2d9a085242402f3b7c333f2aeed",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "static_data/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
       "type": "observed_dependency"
     },
     {
@@ -676509,6 +679277,22 @@
       "is_vendored": 0,
       "from": "repository:rosen-bridge/rosen-bridge/rosen-sdk",
       "to": "library:pkg:npm/bitcoinjs-lib",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "ce916d2f7ea8896ccd79e11b5c74b3b3fe674754cfa94313f64ca7fb3af8a018",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "development",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "solidity/package.json",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
       "type": "observed_dependency"
     },
     {
@@ -689488,6 +692272,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "d2a0d1d3f7db3f31246920ddf1870b45836e7b0e44e4d5cabc9d26dce5a8567a",
+      "repo_id": "cronos-zkevm/cronos-labs/cronos-zkevm",
+      "package_purl": "pkg:cargo/zksync_kzg",
+      "version": "=0.153.12",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "core/node/genesis/Cargo.toml",
+      "scanned_commit_sha": "2200a667ec9dbee0b222f3e0184a2ade100d0f3e",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cronos-zkevm/cronos-labs/cronos-zkevm",
+      "to": "library:pkg:cargo/zksync_kzg",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "d2a0e8bc642a0ce5e4917171f71890aea7f5020c73f923c5497a56aca6468952",
       "repo_id": "ceramic-network/ceramicnetwork/rust-ceramic",
       "package_purl": "pkg:cargo/ring",
@@ -694112,6 +696912,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "d40dcd76e2f24192fab1ade98c0b0eb29b54f814a324435febcea598f6aca9db",
+      "repo_id": "risc-zero/risc0/risc0",
+      "package_purl": "pkg:github/risc0/c-kzg-4844",
+      "version": "304eacb4f5fec09e837936e4ada6705ecac581f0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "examples/c-kzg/methods/Cargo.toml",
+      "scanned_commit_sha": "6b4b78dca096e7689b38faebec56f19c48afdf29",
+      "scanned_at": null,
+      "scope": "docs",
+      "is_vendored": 0,
+      "from": "repository:risc-zero/risc0/risc0",
+      "to": "library:pkg:github/risc0/c-kzg-4844",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "d40f82185ba9926e0ef0197cb29d20adcd3112a2a331cc0b06ec2b3d6ac9fc9c",
       "repo_id": "zksync-era/matter-labs/zksync-era",
       "package_purl": "pkg:cargo/secp256k1-sys",
@@ -697136,6 +699952,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "d50da9ffa92c7fc7da687700d054d17a61df4cd11102f8172a4973129aaa65c1",
+      "repo_id": "zokrates/zokrates/zokrates",
+      "package_purl": "pkg:cargo/sapling-crypto_ce",
+      "version": "0.1.3",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "zokrates_js/Cargo.lock",
+      "scanned_commit_sha": "8699128ad0034f2f60d7de60d397ae7986bb23fe",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:zokrates/zokrates/zokrates",
+      "to": "library:pkg:cargo/sapling-crypto_ce",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "d50f1905855cb3f4f589754a9b2460a8f8035e128591c9e1083a0216a2ab55cb",
       "repo_id": "fraxtal/fraxfinance/fraxtal-contracts",
       "package_purl": "pkg:npm/node-forge",
@@ -698893,6 +701725,22 @@
       "is_vendored": 0,
       "from": "repository:ethereum-lighthouse",
       "to": "library:pkg:cargo/blst",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "d59c70adb8ccf6fd4914c58e2d453ce457532e81cdbd82fbebfb7682171ea348",
+      "repo_id": "valida/delendum-xyz/valida",
+      "package_purl": "pkg:github/valida-xyz/plonky3",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "alu_u32/Cargo.toml",
+      "scanned_commit_sha": "5058de8573e239eb1985c8ee8a1cf1b0d0f873c2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:valida/delendum-xyz/valida",
+      "to": "library:pkg:github/valida-xyz/plonky3",
       "type": "observed_dependency"
     },
     {
@@ -702016,6 +704864,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "d69f162e76ff3926a2e1f39575bf8fa88af8f4851a891afc0e9a1612e0734244",
+      "repo_id": "babylon-protocol/babylonlabs-io/babylon-toolkit",
+      "package_purl": "pkg:cargo/bip322",
+      "version": "0.0.12",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "packages/babylon-ts-sdk/src/tbv/core/services/delegated-claim/__tests__/fixtures/watchtowerArtifacts/generator/Cargo.lock",
+      "scanned_commit_sha": "b6c322e175c8d30a47fcebfd09655417ff5cb780",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:babylon-protocol/babylonlabs-io/babylon-toolkit",
+      "to": "library:pkg:cargo/bip322",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "d6a02fe1a9b555b63dddcdc97cadb1775f26cd1d8e7e39fe0243b04fb38a0faa",
       "repo_id": "the-graph/graphprotocol/contracts",
       "package_purl": "pkg:npm/%40ethersproject/sha2",
@@ -705069,6 +707933,22 @@
       "is_vendored": 0,
       "from": "repository:arbitrum/offchainlabs/nitro",
       "to": "library:pkg:cargo/sha2",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "d79b501be9232e53aef7a5b76b12fd0834afb4a68992e2f2af9977981e2a593b",
+      "repo_id": "taiko/taikoxyz/raiko2",
+      "package_purl": "pkg:cargo/risc0-crypto-evm",
+      "version": "=0.1.0-rc.1",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "guests/risc0/Cargo.toml",
+      "scanned_commit_sha": "837df75b624cf97129bb775d9778f46a2a052f5a",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:taiko/taikoxyz/raiko2",
+      "to": "library:pkg:cargo/risc0-crypto-evm",
       "type": "observed_dependency"
     },
     {
@@ -712112,6 +714992,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "d9cd9dd27a89ca85017b71bd49191c7af980b400c0227d0c20419468decebe2d",
+      "repo_id": "zcash-via-near-intents/chainapsis/vizor-wallet",
+      "package_purl": "pkg:cargo/zakura-tor-llcrypto",
+      "version": "0.47.0-zakura.1",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "rust/Cargo.lock",
+      "scanned_commit_sha": "dd518bc4019f14a99858158efd349ad7dcfa90f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:zcash-via-near-intents/chainapsis/vizor-wallet",
+      "to": "library:pkg:cargo/zakura-tor-llcrypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "d9cfb7860d2c34080f2e8e0e12c80f8001e572ce1d6c6fc35136f21ac9d4313f",
       "repo_id": "rainbow-wallet/rainbow-me/rainbow",
       "package_purl": "pkg:npm/%40walletconnect/core",
@@ -714944,6 +717840,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "daac0b4271e099faee10f1faf23b69364567d1789614c33c1cd0612b03380c7b",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/kape1395/kyber/v3",
+      "version": "v3.0.14-0.20230124095845-ec682ff08c93",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "tools/cluster/go.mod",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/kape1395/kyber/v3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "daae5838322961e75c5a6dd08e14a05869571cfb03fb5999ec034f2fdd639c36",
       "repo_id": "fluent/fluentlabs-xyz/fluent-stf",
       "package_purl": "pkg:cargo/slop-merkle-tree",
@@ -715453,6 +718365,22 @@
       "is_vendored": 0,
       "from": "repository:frame/floating/frame",
       "to": "library:pkg:npm/js-sha3",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "dadddbdebe92faa6cd1c3d4fdd96a484d575d18dfee10a54051d49831c57a46b",
+      "repo_id": "imtoken/consenlabs/token-core-monorepo",
+      "package_purl": "pkg:cargo/forest_crypto",
+      "version": "=0.5.3",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "imkey-core/ikc-wallet/coin-filecoin/Cargo.toml",
+      "scanned_commit_sha": "71d7b808058915bc40eda4a40f090ab282b5f66e",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:imtoken/consenlabs/token-core-monorepo",
+      "to": "library:pkg:cargo/forest_crypto",
       "type": "observed_dependency"
     },
     {
@@ -717021,6 +719949,22 @@
       "is_vendored": 0,
       "from": "repository:zerion-wallet/zeriontech/defi-sdk",
       "to": "library:pkg:npm/bs58check",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "db608dc4707341947e49722c09ae514942949c56220e08c3846a668a5f4eb2d4",
+      "repo_id": "reclaim-protocol/reclaimprotocol/attestor-core",
+      "package_purl": "pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
+      "version": "5.1.7",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "9ad33453b8cb94302085f119d50be4206f95b438",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:reclaim-protocol/reclaimprotocol/attestor-core",
+      "to": "library:pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
       "type": "observed_dependency"
     },
     {
@@ -720685,6 +723629,22 @@
       "is_vendored": 0,
       "from": "repository:base/base/base",
       "to": "library:pkg:cargo/keccak",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "dc91dfb2f4f7632af01cd178f05e652448de73d884e5d62935b8961021f8d492",
+      "repo_id": "ethereum-lighthouse",
+      "package_purl": "pkg:cargo/milhouse",
+      "version": "0.9",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "consensus/state_processing/Cargo.toml",
+      "scanned_commit_sha": "57c2abc13078bf949e4d19df6178a644b064c32c",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ethereum-lighthouse",
+      "to": "library:pkg:cargo/milhouse",
       "type": "observed_dependency"
     },
     {
@@ -725245,6 +728205,22 @@
       "is_vendored": 0,
       "from": "repository:agoric/agoric/dapp-offer-up",
       "to": "library:pkg:npm/elliptic",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "ddff0f5d82e6d7882974372b418bb3457894371e6ca1ec61382bcd096a90a02c",
+      "repo_id": "taiko/taikoxyz/raiko2",
+      "package_purl": "pkg:github/risc0/rustcrypto-elliptic-curves",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "guests/risc0/Cargo.toml",
+      "scanned_commit_sha": "837df75b624cf97129bb775d9778f46a2a052f5a",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:taiko/taikoxyz/raiko2",
+      "to": "library:pkg:github/risc0/rustcrypto-elliptic-curves",
       "type": "observed_dependency"
     },
     {
@@ -731280,6 +734256,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "dfe010c09f2d70eaa54c1f24b5925fb1cb0d75d714ee390252826e8098ce4989",
+      "repo_id": "zcash-via-near-intents/chainapsis/vizor-wallet",
+      "package_purl": "pkg:cargo/zakura-tor-hscrypto",
+      "version": "0.47.0-zakura.1",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "rust/Cargo.lock",
+      "scanned_commit_sha": "dd518bc4019f14a99858158efd349ad7dcfa90f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:zcash-via-near-intents/chainapsis/vizor-wallet",
+      "to": "library:pkg:cargo/zakura-tor-hscrypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "dfe39dcbe11cdc0abfce625d3a66f2dab45f9130ba7d160b236c18ef6d8ebee5",
       "repo_id": "hardhat/nomicfoundation/edr",
       "package_purl": "pkg:cargo/alloy-primitives",
@@ -731645,6 +734637,22 @@
       "is_vendored": 0,
       "from": "repository:xion/burnt-labs/xion",
       "to": "library:pkg:golang/github.com/hdevalence/ed25519consensus",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "dffa9b319e0047fce43a656725809e72ede6f535b9f808b99b9a4af575caabf8",
+      "repo_id": "ceramic-network/ceramicnetwork/rust-ceramic",
+      "package_purl": "pkg:npm/%40didtools/key-webcrypto",
+      "version": "0.2.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "sdk/pnpm-lock.yaml",
+      "scanned_commit_sha": "931d6817af7c015f30c1c65f70a3dbefe999e5f2",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ceramic-network/ceramicnetwork/rust-ceramic",
+      "to": "library:pkg:npm/%40didtools/key-webcrypto",
       "type": "observed_dependency"
     },
     {
@@ -732381,6 +735389,22 @@
       "is_vendored": 0,
       "from": "repository:noir/noir-lang/noir",
       "to": "library:pkg:cargo/ark-bn254",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "e045f2ccf134bf257b1017e05be09fd44fdb1ed2f3c3b295014f9b4582bc16f3",
+      "repo_id": "solana/anza-xyz/cryptography",
+      "package_purl": "pkg:cargo/agave-bls12-381",
+      "version": "4.0.0",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "experimental/private-tx/e2e/Cargo.lock",
+      "scanned_commit_sha": "6b4630be7045243c1ada48e2982e510579ae9359",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:solana/anza-xyz/cryptography",
+      "to": "library:pkg:cargo/agave-bls12-381",
       "type": "observed_dependency"
     },
     {
@@ -733981,6 +737005,22 @@
       "is_vendored": 0,
       "from": "repository:mantle/mantlenetworkio/mantle",
       "to": "library:pkg:npm/md5.js",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "e0cfc89599782a9639a815a11cec33012109dcbeb16c78e9d0f5ab4a38562285",
+      "repo_id": "cheqd/cheqd/did-provider-cheqd",
+      "package_purl": "pkg:npm/%40lit-protocol/nacl",
+      "version": "6.11.5",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "e2b1e11ddefa16a0191bfc136aa0f550f48784f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cheqd/cheqd/did-provider-cheqd",
+      "to": "library:pkg:npm/%40lit-protocol/nacl",
       "type": "observed_dependency"
     },
     {
@@ -736576,6 +739616,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "e18cfdae2cbfed0f426c0260184ab6a00a42804417c802a6de72e9a37cebac47",
+      "repo_id": "cheqd/cheqd/did-provider-cheqd",
+      "package_purl": "pkg:npm/%40lit-protocol/ecdsa-sdk",
+      "version": "6.11.5",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "e2b1e11ddefa16a0191bfc136aa0f550f48784f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cheqd/cheqd/did-provider-cheqd",
+      "to": "library:pkg:npm/%40lit-protocol/ecdsa-sdk",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "e18dc3a74480fdff5c1667848f87821dc21278dce0aa334b38f8d97393eb59ff",
       "repo_id": "likecoin/likecoin/likecoin-op",
       "package_purl": "pkg:golang/filippo.io/edwards25519",
@@ -738912,6 +741968,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "e2357a2b3313026a078a02c1231e929513891d2772e220f95f83c52231d1bab8",
+      "repo_id": "imtoken/consenlabs/token-core-monorepo",
+      "package_purl": "pkg:cargo/forest_crypto",
+      "version": "0.5.3",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "71d7b808058915bc40eda4a40f090ab282b5f66e",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:imtoken/consenlabs/token-core-monorepo",
+      "to": "library:pkg:cargo/forest_crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "e238039ea2f6b864382b744bd03055f392728b5a74c934117c40a05b41c4cf0e",
       "repo_id": "portal/wormhole-foundation/wormhole",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -741200,6 +744272,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "e2edde6b713c8c9fef3afac1624c9c6ecbba1efd4e9586e8096b7a4c97e2e0e3",
+      "repo_id": "cheqd/cheqd/did-provider-cheqd",
+      "package_purl": "pkg:npm/%40lit-protocol/nacl",
+      "version": "3.1.4",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "e2b1e11ddefa16a0191bfc136aa0f550f48784f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cheqd/cheqd/did-provider-cheqd",
+      "to": "library:pkg:npm/%40lit-protocol/nacl",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "e2edf9ddba32643e3e856a75bb9534aaad30543e8bda1dd1e7755690b0f0189f",
       "repo_id": "superseed/ethereum-optimism/optimism",
       "package_purl": "pkg:golang/github.com/btcsuite/btcd/btcec/v2",
@@ -741821,6 +744909,22 @@
       "is_vendored": 0,
       "from": "repository:base/base/base",
       "to": "library:pkg:cargo/alloy-primitives",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "e320ac8fb3e40e588836b869a45e8c101dfdef4ea620b7a182f81d4df94b5dd1",
+      "repo_id": "supra/entropy-foundation/bls-miracl-mcl",
+      "package_purl": "pkg:cargo/miracl_core_bls12381",
+      "version": "4.2.2",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "732ab4d276a5bc19bec9322cd74bae6ad85d9427",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:supra/entropy-foundation/bls-miracl-mcl",
+      "to": "library:pkg:cargo/miracl_core_bls12381",
       "type": "observed_dependency"
     },
     {
@@ -743584,6 +746688,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "e3b61ed181d63d4e00671c24cb0aa90ed1adb5c2b2ac1df40e58b98e5c60ab7c",
+      "repo_id": "cronos-zkevm/cronos-labs/cronos-zkevm",
+      "package_purl": "pkg:cargo/zksync_kzg",
+      "version": "0.153.12",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "core/Cargo.lock",
+      "scanned_commit_sha": "2200a667ec9dbee0b222f3e0184a2ade100d0f3e",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cronos-zkevm/cronos-labs/cronos-zkevm",
+      "to": "library:pkg:cargo/zksync_kzg",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "e3b6863426bb2af1f14d282a53fc530c832b307f065285f529cf3f672ea5787e",
       "repo_id": "zksync-era/matter-labs/zksync-era",
       "package_purl": "pkg:cargo/sha3-asm",
@@ -744045,6 +747165,22 @@
       "is_vendored": 0,
       "from": "repository:filecoin/filecoin-project/venus",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "e3d77b51d162cf657f39bfcc6617688370911b6f6960a0904a4dabb2380e3a23",
+      "repo_id": "ambire-wallet/ambiretech/extension",
+      "package_purl": "pkg:npm/%40kohaku-eth/poseidon-lean-imt",
+      "version": "0.0.1-alpha.2",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "yarn.lock",
+      "scanned_commit_sha": "11b9656f1e4dc62b03e359341ca618756132a6e7",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:ambire-wallet/ambiretech/extension",
+      "to": "library:pkg:npm/%40kohaku-eth/poseidon-lean-imt",
       "type": "observed_dependency"
     },
     {
@@ -747725,6 +750861,22 @@
       "is_vendored": 0,
       "from": "repository:desmos/desmos-labs/desmos",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "e4f5322c877eba5ec297acb479d0b4f5588eff40771db2b29e0f3dc140284983",
+      "repo_id": "powdr-labs/powdr-labs/powdr",
+      "package_purl": "pkg:github/powdr-labs/elliptic-curves-k256",
+      "version": "0c5ad17",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "openvm-riscv/guest-ecrecover/Cargo.toml",
+      "scanned_commit_sha": "e21205e3a1cf6d92de5467b89edc2d05d8fdb2aa",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:powdr-labs/powdr-labs/powdr",
+      "to": "library:pkg:github/powdr-labs/elliptic-curves-k256",
       "type": "observed_dependency"
     },
     {
@@ -751760,6 +754912,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "e665c5db94a36adf89a3a75981c82cedc7394ba6abdcf05147b6016d0f12701c",
+      "repo_id": "scroll/scroll-tech/ceno",
+      "package_purl": "pkg:github/scroll-tech/elliptic-curves",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "guest_libs/crypto/Cargo.toml",
+      "scanned_commit_sha": "7c58fdd4a76ae4d2002e8683f6868d57a178c2df",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:scroll/scroll-tech/ceno",
+      "to": "library:pkg:github/scroll-tech/elliptic-curves",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "e665f8bd17bde60e7f9a08e3a482ae1f4ac14442eb21cb72b4f2253cdf445eda",
       "repo_id": "base/base/withdrawer",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -754157,6 +757325,22 @@
       "is_vendored": 0,
       "from": "repository:symbiotic/symbioticfi/cosmos-relay-sdk",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "e72e82fad28aaf8662905d2302dfa901305fea05e2fd108592ac65a26d6a072c",
+      "repo_id": "internet-computer/dfinity/oisy-wallet",
+      "package_purl": "pkg:cargo/ic-secp256k1",
+      "version": "0.3.0",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "ea394663b6cc2aeab3e1c28d5052d56f0ab36ac9",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:internet-computer/dfinity/oisy-wallet",
+      "to": "library:pkg:cargo/ic-secp256k1",
       "type": "observed_dependency"
     },
     {
@@ -756573,6 +759757,22 @@
       "is_vendored": 0,
       "from": "repository:likecoin/likecoin/likecoin-wallet-connector",
       "to": "library:pkg:npm/md5.js",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "e7f37d68f295985e87d0720f0a4834afa16ddbeb50e6f86d12f4eb14385330c4",
+      "repo_id": "hemi/hemilabs/heminetwork",
+      "package_purl": "pkg:golang/github.com/decred/dcrd/crypto/rand",
+      "version": "v1.0.1",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "go.mod",
+      "scanned_commit_sha": "8ae24281757011562d596cfa7d2afa982138d138",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:hemi/hemilabs/heminetwork",
+      "to": "library:pkg:golang/github.com/decred/dcrd/crypto/rand",
       "type": "observed_dependency"
     },
     {
@@ -759453,6 +762653,22 @@
       "is_vendored": 0,
       "from": "repository:linea-prover/consensys/linea-monorepo",
       "to": "library:pkg:npm/aes-js",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "e8d21aba9a47a8eaf5c1acfd715fe815cc682d594a56473397fd56b785b96cbd",
+      "repo_id": "tbtc/threshold-network/tbtc-v2",
+      "package_purl": "pkg:npm/%40keep-network/ecdsa",
+      "version": "2.1.0-dev.19",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "cross-chain/bob/yarn.lock",
+      "scanned_commit_sha": "4a06aa25df3e6b5a80c4f94b340cdcd710882ab4",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:tbtc/threshold-network/tbtc-v2",
+      "to": "library:pkg:npm/%40keep-network/ecdsa",
       "type": "observed_dependency"
     },
     {
@@ -766352,6 +769568,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "eb13bb594b737a8d5de9707cf0f9125689a19b8b4dfc912b0bada1a16e727bf9",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "version": "v0.0.0-20251001162450-d572d7955f11",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "tools/gendoc/go.sum",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "eb14ecec05d1cce45431be348acad90adf229a00175093a48875ed828754a731",
       "repo_id": "cosmoshub/cosmos/cosmos-sdk",
       "package_purl": "pkg:golang/github.com/minio/sha256-simd",
@@ -769021,6 +772253,22 @@
       "is_vendored": 0,
       "from": "repository:eigencloud/layr-labs/eigenlayer-contracts",
       "to": "library:pkg:golang/github.com/ethereum/c-kzg-4844",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "ebf447128c8ecbb89ef9c90f0222d03682fdc8001bb8e0d3445ef74c5b7da9b3",
+      "repo_id": "ceramic-network/ceramicnetwork/rust-ceramic",
+      "package_purl": "pkg:npm/%40didtools/key-webcrypto",
+      "version": "^0.2.0",
+      "dep_type": "direct",
+      "is_dev_dep": 1,
+      "manifest_path": "sdk/packages/test-vectors/package.json",
+      "scanned_commit_sha": "931d6817af7c015f30c1c65f70a3dbefe999e5f2",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:ceramic-network/ceramicnetwork/rust-ceramic",
+      "to": "library:pkg:npm/%40didtools/key-webcrypto",
       "type": "observed_dependency"
     },
     {
@@ -775200,6 +778448,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "edd7ae30024ac836f0c4f829fa5b685058e9a34ede6ecec074dc0dad70541dac",
+      "repo_id": "scroll/scroll-tech/go-ethereum",
+      "package_purl": "pkg:golang/github.com/ethereum/c-kzg-4844/bindings/go",
+      "version": "v0.0.0-20230126171313-363c7d7593b4",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "rollup/missing_header_fields/export-headers-toolkit/go.mod",
+      "scanned_commit_sha": "c06c4243c1397b88bb162675385373a0e010c79f",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:scroll/scroll-tech/go-ethereum",
+      "to": "library:pkg:golang/github.com/ethereum/c-kzg-4844/bindings/go",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "eddc75354455534e76444368c231166a91baeb3731be26b3cf5d591751fc21d3",
       "repo_id": "starknet/software-mansion/pathfinder",
       "package_purl": "pkg:cargo/sha3",
@@ -775709,6 +778973,22 @@
       "is_vendored": 0,
       "from": "repository:sei/sei-protocol/sei-chain",
       "to": "library:pkg:npm/keccak",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "edf83bd65e462ef1ecc4b6c154f82ff7695a764a0835e56e904c1beb03d4d203",
+      "repo_id": "cheqd/cheqd/did-provider-cheqd",
+      "package_purl": "pkg:npm/%40lit-protocol/crypto",
+      "version": "2.2.63",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "e2b1e11ddefa16a0191bfc136aa0f550f48784f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cheqd/cheqd/did-provider-cheqd",
+      "to": "library:pkg:npm/%40lit-protocol/crypto",
       "type": "observed_dependency"
     },
     {
@@ -778704,6 +781984,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "eef727a2f33466303ee595a6b2ebcbe06cf8d9aee2f1430b258e1c9c1139aeb9",
+      "repo_id": "imtoken/consenlabs/imkey-core",
+      "package_purl": "pkg:cargo/sha2ni",
+      "version": "0.8.5",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "Cargo.lock",
+      "scanned_commit_sha": "80ddae20a2ece117bd443803e9bc6d5de519e575",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:imtoken/consenlabs/imkey-core",
+      "to": "library:pkg:cargo/sha2ni",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "eef74fb7eebde8caf04dc6ec4cd7124fc152a4e96962bdde0b0837a8de5d3cf0",
       "repo_id": "flare/flare-foundation/go-flare",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -780045,6 +783341,22 @@
       "is_vendored": 0,
       "from": "repository:celestia/celestiaorg/celestia-core",
       "to": "library:pkg:golang/github.com/ProtonMail/go-crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "ef748ddaedf3d8db81c8d236e5489d1781dd5275988f302334e24ec794bcbc7e",
+      "repo_id": "hedera/hiero-ledger/hiero-sdk-js",
+      "package_purl": "pkg:npm/forge-light",
+      "version": "1.1.4",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "common_js_test/pnpm-lock.yaml",
+      "scanned_commit_sha": "96e5955fd3b4f5912315f85e6d40cf040a4bacaf",
+      "scanned_at": null,
+      "scope": "test",
+      "is_vendored": 0,
+      "from": "repository:hedera/hiero-ledger/hiero-sdk-js",
+      "to": "library:pkg:npm/forge-light",
       "type": "observed_dependency"
     },
     {
@@ -791376,6 +794688,38 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "f3091bac7aa4d81c6ff20728f53aa487143dd69ddf0341468247f62ee1b118b1",
+      "repo_id": "celo/celo-org/developer-tooling",
+      "package_purl": "pkg:npm/%40celo/bls12377js",
+      "version": "0.1.1",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "packages/sdk/cryptographic-utils/package.json",
+      "scanned_commit_sha": "cfa6cbed8b3cf518799ccfe459514b79292e655f",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:celo/celo-org/developer-tooling",
+      "to": "library:pkg:npm/%40celo/bls12377js",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "f30bd2f7c0bc4518bf5d59d1de08868ec964c7ad2d5864a8e290f911f08705b5",
+      "repo_id": "solana/anza-xyz/cryptography",
+      "package_purl": "pkg:golang/github.com/vocdoni/gnark-crypto-primitives",
+      "version": "v0.0.6",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "experimental/private-tx/circuits/go.sum",
+      "scanned_commit_sha": "6b4630be7045243c1ada48e2982e510579ae9359",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:solana/anza-xyz/cryptography",
+      "to": "library:pkg:golang/github.com/vocdoni/gnark-crypto-primitives",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "f30bdb84233a07ebf233539709240453b37936e72797a4c50e47d21fda79e58d",
       "repo_id": "taiko/taikoxyz/raiko2",
       "package_purl": "pkg:cargo/sha2",
@@ -792317,6 +795661,22 @@
       "is_vendored": 0,
       "from": "repository:celo/celo-org/developer-tooling",
       "to": "library:pkg:npm/secp256k1",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "f35c546207bf46e43c59b8bd3d0cc6d28d1d15ce9c09045e7020233896c1c412",
+      "repo_id": "risc-zero/risc0/risc0",
+      "package_purl": "pkg:golang/github.com/risc0/gnark",
+      "version": "v0.12.0-risczero.0",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "groth16_proof/circom-compat/go.mod",
+      "scanned_commit_sha": "6b4b78dca096e7689b38faebec56f19c48afdf29",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:risc-zero/risc0/risc0",
+      "to": "library:pkg:golang/github.com/risc0/gnark",
       "type": "observed_dependency"
     },
     {
@@ -793277,6 +796637,22 @@
       "is_vendored": 0,
       "from": "repository:iota/iotaledger/firefly",
       "to": "library:pkg:npm/sha3",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "f3b3b8669d65db65154a1e3834e07a1182a902def683999730b7b90131f3af46",
+      "repo_id": "reclaim-protocol/reclaimprotocol/attestor-contracts",
+      "package_purl": "pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
+      "version": "3.0.5",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "examples/zkfetch/package-lock.json",
+      "scanned_commit_sha": "86602dbd60129fd1fe95a93b96efad0db6c5fd90",
+      "scanned_at": null,
+      "scope": "docs",
+      "is_vendored": 0,
+      "from": "repository:reclaim-protocol/reclaimprotocol/attestor-contracts",
+      "to": "library:pkg:npm/%40reclaimprotocol/zk-symmetric-crypto",
       "type": "observed_dependency"
     },
     {
@@ -795197,6 +798573,22 @@
       "is_vendored": 0,
       "from": "repository:ssv-network/ssvlabs/ssv",
       "to": "library:pkg:golang/github.com/wealdtech/go-eth2-wallet-encryptor-keystorev4",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "f455fb069918fb6af1b4c0eaad09b08742e39cb4dc2c90ba4644c068327b5070",
+      "repo_id": "xp-network/xp-network/bridge-interface",
+      "package_purl": "pkg:npm/simple-crypto-js",
+      "version": "3.0.1",
+      "dep_type": "unresolved",
+      "is_dev_dep": null,
+      "manifest_path": "yarn.lock",
+      "scanned_commit_sha": "17e8b7589a245e54fe1c0a14c79fb6af51c468ac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:xp-network/xp-network/bridge-interface",
+      "to": "library:pkg:npm/simple-crypto-js",
       "type": "observed_dependency"
     },
     {
@@ -798352,6 +801744,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "f56b05784bff59ef76668aaf423b353df50ba9287f5f9f5500de5b9a19f919fe",
+      "repo_id": "cardano/intersectmbo/mithril",
+      "package_purl": "pkg:cargo/kes-summed-ed25519",
+      "version": "0.2.1",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "mithril-common/Cargo.toml",
+      "scanned_commit_sha": "03627f817214b7cdac04121df03288c84aebbdb3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cardano/intersectmbo/mithril",
+      "to": "library:pkg:cargo/kes-summed-ed25519",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "f56b86f262c0c572af438ae2d0dd4b6d844bae6d7c5f60a7d698cc67756befc2",
       "repo_id": "celestia/celestiaorg/celestia-core",
       "package_purl": "pkg:golang/golang.org/x/crypto",
@@ -798509,6 +801917,22 @@
       "is_vendored": 0,
       "from": "repository:fantom/fantom-foundation/opera-sfc",
       "to": "library:pkg:npm/js-sha3",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "f57ef802757aa2755bcf34d52f1f773bf404cce825c724b3030f6cb21c49edbe",
+      "repo_id": "cheqd/cheqd/did-provider-cheqd",
+      "package_purl": "pkg:npm/%40lit-protocol/ecdsa-sdk",
+      "version": "3.1.4",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "e2b1e11ddefa16a0191bfc136aa0f550f48784f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cheqd/cheqd/did-provider-cheqd",
+      "to": "library:pkg:npm/%40lit-protocol/ecdsa-sdk",
       "type": "observed_dependency"
     },
     {
@@ -805888,6 +809312,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "f7b350ad480321d05550f5208f2ab7e71475a48c901d12d606cde5f3b30249aa",
+      "repo_id": "taiko/taikoxyz/raiko2",
+      "package_purl": "pkg:github/sp1-patches/rustcrypto-hashes",
+      "version": null,
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "guests/sp1/Cargo.toml",
+      "scanned_commit_sha": "837df75b624cf97129bb775d9778f46a2a052f5a",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:taiko/taikoxyz/raiko2",
+      "to": "library:pkg:github/sp1-patches/rustcrypto-hashes",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "f7b478acad8bd646fa8b3fc207c662bf691438115d0bdd445c8e8dd8a5490901",
       "repo_id": "risc-zero/risc0/risc0",
       "package_purl": "pkg:cargo/rand_chacha",
@@ -805917,6 +809357,22 @@
       "is_vendored": 0,
       "from": "repository:monad/category-labs/monad-bft",
       "to": "library:pkg:cargo/secp256k1",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "f7b5c179fcc2c23217655499e2f4eab5e713771b60e5b60723396df6a0c8119a",
+      "repo_id": "cheqd/cheqd/did-provider-cheqd",
+      "package_purl": "pkg:npm/%40lit-protocol/nacl",
+      "version": "2.2.63",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "e2b1e11ddefa16a0191bfc136aa0f550f48784f3",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:cheqd/cheqd/did-provider-cheqd",
+      "to": "library:pkg:npm/%40lit-protocol/nacl",
       "type": "observed_dependency"
     },
     {
@@ -819920,6 +823376,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "fc23e82a057d892cb1e973bede78dd5b44f860f6be28445f04d63e01af1272bb",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "version": "v0.0.0-20251001162450-d572d7955f11",
+      "dep_type": "direct",
+      "is_dev_dep": null,
+      "manifest_path": "tools/wasp-cli/go.mod",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "fc2426503cd21e98f2f0dd743dc0d49f18de3a6b18ecb0076c4af8e75d2f395d",
       "repo_id": "privacy-pools-v1/0xbow-io/privacy-pools-core",
       "package_purl": "pkg:npm/%40ethersproject/keccak256",
@@ -820973,6 +824445,22 @@
       "is_vendored": 0,
       "from": "repository:evmos/evmos/evmos",
       "to": "library:pkg:npm/%40noble/hashes",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "fc7cbbb75544ead6ba713b938e29cf9e34f8f4d48444004c2b0c2334a535d4c0",
+      "repo_id": "iota/iotaledger/wasp",
+      "package_purl": "pkg:golang/github.com/iotaledger/hive.go/crypto",
+      "version": "v0.0.0-20251001162450-d572d7955f11",
+      "dep_type": "transitive",
+      "is_dev_dep": null,
+      "manifest_path": "tools/evm/evmemulator/go.mod",
+      "scanned_commit_sha": "573c51a372775660445174417c0cb89c861cabb0",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:iota/iotaledger/wasp",
+      "to": "library:pkg:golang/github.com/iotaledger/hive.go/crypto",
       "type": "observed_dependency"
     },
     {
@@ -826128,6 +829616,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "fe17781e683c218d73ebedacf0eb8758b22fec7d626a34c2b737ad46543107bf",
+      "repo_id": "risc-zero/risc0/risc0",
+      "package_purl": "pkg:github/risc0/c-kzg-4844",
+      "version": "304eacb4f5fec09e837936e4ada6705ecac581f0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "examples/c-kzg/methods/guest/Cargo.toml",
+      "scanned_commit_sha": "6b4b78dca096e7689b38faebec56f19c48afdf29",
+      "scanned_at": null,
+      "scope": "docs",
+      "is_vendored": 0,
+      "from": "repository:risc-zero/risc0/risc0",
+      "to": "library:pkg:github/risc0/c-kzg-4844",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "fe1a168730e0ea7e82ef73eb599e321ece94930d02175fb5521caca0f8e75d74",
       "repo_id": "likecoin/likecoin/likecoin-op",
       "package_purl": "pkg:npm/%40ethersproject/signing-key",
@@ -829053,6 +832557,22 @@
       "is_vendored": 0,
       "from": "repository:aptos/aptos-labs/aptos-core",
       "to": "library:pkg:cargo/hkdf",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "ff286377af62c2670d025325eecd5efc957262de21bde4ce8b8e8a5ecd41ed3c",
+      "repo_id": "status/status-im/nimbus-eth1",
+      "package_purl": "pkg:github/cheatfate/nimcrypto",
+      "version": null,
+      "dep_type": "submodule",
+      "is_dev_dep": null,
+      "manifest_path": ".gitmodules",
+      "scanned_commit_sha": "e42269bfd1c6032233634a23b269af1412d91608",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 1,
+      "from": "repository:status/status-im/nimbus-eth1",
+      "to": "library:pkg:github/cheatfate/nimcrypto",
       "type": "observed_dependency"
     },
     {

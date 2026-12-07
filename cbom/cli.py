@@ -48,6 +48,7 @@ def main(argv=None):
     cdx.add_argument("--project", action="append", metavar="ID", help="a project id (repeatable; default all)")
     cdx.add_argument("--out", help="output directory (default: dist/cyclonedx)")
 
+    layers.add_parser("seed-deps", help="seed the manifest scanner cache from local snapshots (no network)")
     reach = layers.add_parser("reach", help="L4: crate / package reachability of confirmed findings (Rust, Go)")
     _selection(reach)
 
@@ -75,6 +76,9 @@ def main(argv=None):
         if args.command == "export" and args.target == "site":
             from cbom import site
             return site.run(args)
+        if args.command == "scan" and args.layer == "seed-deps":
+            from cbom import seed_deps
+            return seed_deps.run(args)
         if args.command == "scan" and args.layer == "reach":
             from cbom import reach as module
             return module.run(args)

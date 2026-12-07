@@ -17,7 +17,7 @@
 <!-- AUTO_PREVIEW_START -->
 <img alt="Projects: 234" src="https://img.shields.io/badge/Projects-234-087e78">
 <img alt="Repos: 587" src="https://img.shields.io/badge/Repos-587-087e78">
-<img alt="Crypto Libs: 777" src="https://img.shields.io/badge/Crypto%20Libs-777-087e78">
+<img alt="Crypto Libs: 872" src="https://img.shields.io/badge/Crypto%20Libs-872-087e78">
 <img alt="Primitives: 135" src="https://img.shields.io/badge/Primitives-135-087e78">
 <!-- AUTO_PREVIEW_END -->
 <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-263a5e">
@@ -35,20 +35,22 @@
 
 </div>
 
-## Dataset release · 2026-12-07
+## Dataset release · 2026-12-08 (v2)
 
-The six public sources cover **16,506 distinct entities** after deduplication. Of these, 773 projects have an identified repository and website and appear in `project_catalog`. The formal CBOM tracks 234 core projects and 587 repository records. [Universe report](reports/universe/2026-12-06/UNIVERSE_REPORT.md)
+Version 2 adds code-layer and on-chain evidence to the dependency scan. Every repository was downloaded at its pinned commit and scanned for crypto API calls, algorithm constants and file paths; 20 projects also have their deployed EVM contracts and Solana programs analysed.
 
-| Scan metric | Result |
+| Evidence | Result |
 | --- | --- |
-| Repository records with fully parsed manifests | 532 of 587 (90.63%), including 29 with zero mapped hits |
-| Remaining records | 41 with no supported manifest, 2 partially parsed, 12 returning HTTP 404 |
-| Repository → mapped crypto library | 50,141 dependency observations |
-| Package → package | 48,176 lockfile edge observations covering 8,395 distinct parent–child pairs, plus 128 direct submodule links |
+| Projects · repositories | 234 core projects, 587 repository records; 571 distinct snapshots downloaded |
+| Dependencies | 50,361 repository → crypto library observations (872 mapped libraries) and 47,413 lockfile edges |
+| Source code | 61,331 code findings; confirmed (outside comments) source evidence for 218 projects in 522 repositories |
+| Reachability | 12,381 Rust and Go findings checked against the crate and import graphs; 1,077 sit in code no entry point reaches |
+| On chain | 30 registered targets (21 Ethereum contracts, 9 Solana programs) with 114 findings |
+| Benchmark | 51 projects with 561 reviewed positive and 211 reviewed negative labels |
 
-Download `crypto_cbom.duckdb` or `crypto_cbom.sqlite` to query core projects, repository lineage and dependency edges. Use `universe.duckdb` for the six-source project pool. The sync manifest records fetch times and checksums for the locally retained raw snapshots. [Database downloads](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-mappings-2026-12-07) · [Sync manifest](reports/universe/2026-12-06/snapshot_manifest.json) · [Review of the previous top 150](data/reviewed/unmapped_top150_2026-12-06.tsv) · [Remaining candidates](reports/unmapped_crypto_libs_2026-12-07.yaml)
+Source scanning finds 634 project–primitive pairs that no production dependency explains, such as vendored C libraries, circuits and Solidity precompile calls. On the benchmark, confirmed source matches reach 99.5% recall at 90.1% precision, compared with 87.0% and 76.5% for production dependencies. Labels were reviewed starting from scanner output, so source recall is probably overstated. [Benchmark report](reports/bench/v2-release.md) · [Label format and review](data/bench/README.md)
 
-Of the previous 150 candidates, 105 received primitive mappings and 45 have documented exclusions. All 524 identified crypto packages observed in at least three core projects have a primitive mapping. Mappings describe capabilities documented for a package version or module. Confirming use in a project requires checking the installed version, enabled features and call path.
+Download `crypto_cbom.duckdb`, `crypto_cbom.sqlite` and the per-project CycloneDX 1.6 CBOMs from the [release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v2-2026-12-08). Mappings describe what a library or code path can do; whether a given execution path calls it still depends on versions, features and call paths.
 
 ## Who is it for?
 
@@ -59,113 +61,70 @@ Of the previous 150 candidates, 105 received primitive mappings and 45 have docu
 
 ## Quick start
 
-From the repository root, use Python 3.11+, Make, Node.js 22.12+ and npm. The checked-in data is enough to build the graph locally.
+From the repository root, use Python 3.11+, Make, ripgrep, Node.js 22.12+ and npm. The checked-in evidence is enough to build the database and the site.
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install .
-make validate build-db export-graph
+python3 -m venv .venv && . .venv/bin/activate
+python -m pip install '.[test]'
+make validate build-db
+cbom export site
 
-cd web
-npm ci
-npm run dev
+cd web && npm ci && npm run dev
 ```
 
-Open the address Vite prints. To preview a production build, run `npm run build` and then `npm run preview` in `web/`.
+To rescan, set `CBOM_CACHE` to a large disk and run `cbom fetch --all`, `cbom scan code --all --tiers t0,t2`, `cbom scan reach --all` and `cbom bench --confirmed-only`.
 
 ## How it fits together
 
-
 ```mermaid
 flowchart LR
-  P[Projects] --> R[Repositories] --> L["Crypto Libraries (PURL)"] --> A[Primitives]
+  P[Projects] --> R[Repositories & deployments] --> C["Components: libraries (PURL), source, precompiles"] --> A[Primitives] --> F[Families]
   P -. official claims .-> A
 ```
 
-**Build path** · YAML / JSONL → Schema validation → DuckDB / SQLite → Static JSON & Web Explorer
+| Level | Evidence | Command |
+| --- | --- | --- |
+| L0 | Official claims from documentation and specifications | recorded in `data/projects/*.yaml` |
+| L1/L2 | Manifests and lockfiles at a pinned commit, tagged production, dev, test, docs or build | `python pipelines/scan_deps.py --all --cached` |
+| L3 | T0 path rules, T2 source matches and T3 comment-aware confirmation; on-chain bytecode, verified source and Solana syscalls | `cbom scan code`, `cbom scan onchain` |
+| L4 | Crate and package reachability from entry points (Rust, Go) | `cbom scan reach` |
 
-The explorer folds repositories into project cards. Each observation keeps its own edge, so one connection in the preview can represent several records. [Explorer graph](web/public/data/graph.json) · [Four-layer graph](dist/graph.json)
+Rules and mappings live in one knowledge base: [API rules](data/kb/api_rules.yaml), [constants](data/kb/constants.yaml), [path rules](data/kb/paths.yaml), [on-chain features](data/kb/onchain.yaml) and [library mappings](data/libs/). New long-tail libraries go through `cbom kb candidates`, a human review in [kb_decisions.tsv](data/reviewed/kb_decisions.tsv), and `cbom kb promote`.
 
-Exporting the graph from this release database gives the following counts.
+**Build path** · YAML / JSONL → schema validation → DuckDB / SQLite → `cbom export site` (sharded JSON) and `cbom export cyclonedx` → web explorer
 
 <!-- SNAPSHOT_START -->
-The explorer has **1,146 nodes and 51,429 edges**, including 50,141 dependency observations, 1,269 implementation mappings and 19 official claims. Expanding the repository layer gives **1,733 nodes and 52,016 edges**.
 <!-- SNAPSHOT_END -->
 
 ## What it does
 
-### Dual-evidence pipeline
+### Evidence atlas
 
-Ethereum documents BLS signatures for validators. Compare that claim with libraries found in its clients’ manifests. A package match establishes a capability; confirming use on a particular runtime path requires inspecting the code. [Ethereum record](data/projects/ethereum.yaml) · [Evidence comparison report](reports/claim_vs_detected.md)
+The [explorer](https://thelablens.github.io/crypto-cbom/) draws every family, primitive, library and project as concentric rings in WebGL. Node size follows weight, edges carry the evidence kind, and selecting a node lights up its neighbourhood. Sixteen further pages cover the project × primitive matrix, evidence flow, quantum risk, shared dependencies, on-chain deployments, lenses and the benchmark, in Chinese and English.
 
-```sql
-SELECT algo_id, status
-FROM v_claim_vs_detected
-WHERE project_id = 'ethereum'
-ORDER BY algo_id;
-```
-
-| Evidence | What you can inspect |
-| --- | --- |
-| Code scan | Repository commit, manifest path, package version and mapped primitive |
-| Official claim | Source URL, usage context and a quotation where available |
-
-### Pluggable SQL lenses
-
-A lens selects seed nodes and explains each match. The exporter follows their upstream and downstream connections and writes the highlights to the [lens snapshot](web/public/data/lenses.json).
-
-| Built-in lens | What it selects | Distinct seed nodes |
-| --- | --- | ---: |
-| [AI math watch](queries/lenses/ai_math_watch.sql) | Mathematical assumptions or tags for lattices, pairings and algebraic hashes | 20 |
-| [Claim vs. code gap](queries/lenses/claim_vs_code_gap.sql) | Project–primitive pairs supported by only one evidence track | 339 |
-| [Shor exposure](queries/lenses/quantum_shor.sql) | Primitives tagged `vulnerable_shor` | 46 |
-| [Shared library dependencies](queries/lenses/single_point_libs.sql) | Libraries observed in at least five distinct projects | 407 |
-
-Add a file such as `queries/lenses/hash_family.sql` with a unique lens ID. Run `make export-graph` and refresh the explorer to see the new lens automatically. Rebuild the frontend for static deployment.
+### Queryable database
 
 ```sql
--- lens_id: hash_family
--- title: Hash primitives
--- description: Trace projects and packages connected to hash primitives.
--- theme: info
-SELECT 'algorithm' AS node_type, algo_id AS node_id, family AS reason
-FROM algorithms
-WHERE family = 'Hash-based';
-```
-
-### Interactive 3-column explorer
-
-Search for a primitive such as `Ed25519` to see its lineage across all three columns. Select a card and choose **单点聚焦** (focus) to keep its connected nodes in view.
-
-```text
-Projects  ── uses ──▶  Crypto libraries  ── implement ──▶  Primitives
-```
-
-| Start from | Follow the evidence |
-| --- | --- |
-| Project | Inspect its repositories, dependencies and documented primitives. |
-| Primitive | Trace implementing libraries and the projects connected to it. |
-
-### Git-first & queryable database
-
-Review changes to source records in Git, then query the same evidence locally in DuckDB or SQLite. For example, open the SQLite build to compare evidence coverage by status. [Full schema and views](schema/schema.sql)
-
-```sh
-sqlite3 dist/crypto_cbom.sqlite 'SELECT status, COUNT(*) FROM v_claim_vs_detected GROUP BY status;'
+-- Primitives that Ethereum's code uses but no production dependency explains
+SELECT algo_id FROM v_code_detected_algos WHERE project_id = 'ethereum' AND tier = 'T3'
+EXCEPT
+SELECT algo_id FROM v_project_detected_algos_prod WHERE project_id = 'ethereum';
 ```
 
 | Core tables | Keys and relationships |
 | --- | --- |
 | `projects` · `repositories` | `project_id` groups repositories identified by `repo_id`. |
-| `crypto_libs` · `algorithms` | `lib_id` identifies a package by PURL (Package URL). `algo_id` identifies a primitive. |
-| `repo_lib_deps` | Joins a repository to a `package_purl` at a scanned commit. |
-| `lib_algorithm_map` | Maps a library to an algorithm, optionally by module or feature. |
-| `project_algo_claims` | Links a project to an algorithm and the document supporting the claim. |
-| `project_catalog` | Projects with a website and repository, with formal membership in `in_formal_cbom`. |
-| `scan_snapshots` | Per-repository scan outcomes, including partial scans, missing manifests and fetch failures. |
-| `repo_relations` | Repository fork lineage with links to source evidence. |
-| `dep_chain_edges` | Parent and child package PURLs traced to a repository, commit and manifest path. |
+| `crypto_libs` · `lib_algorithm_map` · `algorithms` | Libraries by PURL, mapped to primitives by `algo_id`. |
+| `repo_lib_deps` · `dep_chain_edges` | Dependency observations and lockfile edges at a scanned commit, with `scope`. |
+| `code_findings` | Path rules, source matches and confirmations with commit, path, line and rule. |
+| `reach_findings` | Whether the crate or package of a confirmed finding is reachable. |
+| `onchain_targets` · `onchain_findings` | Registered contracts and programs and what their code contains. |
+| `project_algo_claims` | Official claims with source URL and quotation. |
+| `bench_labels` | Reviewed ground truth for the benchmark. |
+
+### Pluggable SQL lenses
+
+A lens is a SQL file in [queries/lenses/](queries/lenses/) that selects projects, libraries or primitives and explains each match. `cbom export site` runs every lens and the explorer shows it in the atlas and on its own page.
 
 ## Repository layout
 
@@ -185,7 +144,7 @@ Start with a [project record](data/projects/solana.yaml), a [library mapping](da
 
 - Give projects, repositories and claims stable IDs. Include the source URL and usage context for claims, and the manifest path and commit for scans.
 - Identify libraries by versionless PURL. Register new primitives in the [algorithm catalog](data/algorithms.yaml) and name the module or feature when a mapping depends on it.
-- Run `make validate build-db export-graph update-preview` from the root, then `npm run build` in `web/`. Include updated snapshots with the source changes.
+- Run `make validate build-db export-graph update-preview && cbom bench --confirmed-only` from the root, then `npm run build` in `web/`. Include updated snapshots with the source changes.
 
 </details>
 
