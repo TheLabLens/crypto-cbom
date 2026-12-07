@@ -2,7 +2,20 @@
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+
+
+def find_root() -> Path:
+    """The dataset checkout: CBOM_ROOT, else the nearest parent of the working directory
+    that holds data/algorithms.yaml, else the source tree this module lives in."""
+    if os.environ.get("CBOM_ROOT"):
+        return Path(os.environ["CBOM_ROOT"]).resolve()
+    for folder in (Path.cwd(), *Path.cwd().parents):
+        if (folder / "data" / "algorithms.yaml").is_file():
+            return folder
+    return Path(__file__).resolve().parents[1]
+
+
+ROOT = find_root()
 DATA = ROOT / "data"
 SCHEMA = ROOT / "schema"
 DIST = ROOT / "dist"
