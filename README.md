@@ -36,7 +36,7 @@
 
 ## Dataset release · 2026-12-07
 
-The six public sources cover **16,506 distinct entities** after deduplication. Of these, 773 projects have an identified repository and website and appear in `project_catalog`. The formal CBOM tracks 234 core projects and 587 repository records. [Universe report](data/staging/universe/UNIVERSE_REPORT.md)
+The six public sources cover **16,506 distinct entities** after deduplication. Of these, 773 projects have an identified repository and website and appear in `project_catalog`. The formal CBOM tracks 234 core projects and 587 repository records. [Universe report](reports/universe/2026-12-06/UNIVERSE_REPORT.md)
 
 | Scan metric | Result |
 | --- | --- |
@@ -45,7 +45,7 @@ The six public sources cover **16,506 distinct entities** after deduplication. O
 | Repository → mapped crypto library | 50,141 dependency observations |
 | Package → package | 48,176 lockfile edge observations covering 8,395 distinct parent–child pairs, plus 128 direct submodule links |
 
-Download `crypto_cbom.duckdb` or `crypto_cbom.sqlite` to query core projects, repository lineage and dependency edges. Use `universe.duckdb` for the six-source project pool. The sync manifest records fetch times and checksums for the locally retained raw snapshots. [Database downloads](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-mappings-2026-12-07) · [Sync manifest](data/staging/universe/snapshot_manifest.json) · [Review of the previous top 150](data/reviewed/unmapped_top150_2026-12-06.tsv) · [Remaining candidates](data/staging/unmapped_crypto_libs.yaml)
+Download `crypto_cbom.duckdb` or `crypto_cbom.sqlite` to query core projects, repository lineage and dependency edges. Use `universe.duckdb` for the six-source project pool. The sync manifest records fetch times and checksums for the locally retained raw snapshots. [Database downloads](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-mappings-2026-12-07) · [Sync manifest](reports/universe/2026-12-06/snapshot_manifest.json) · [Review of the previous top 150](data/reviewed/unmapped_top150_2026-12-06.tsv) · [Remaining candidates](reports/unmapped_crypto_libs_2026-12-07.yaml)
 
 Of the previous 150 candidates, 105 received primitive mappings and 45 have documented exclusions. All 524 identified crypto packages observed in at least three core projects have a primitive mapping. Mappings describe capabilities documented for a package version or module. Confirming use in a project requires checking the installed version, enabled features and call path.
 

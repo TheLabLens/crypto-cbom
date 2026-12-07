@@ -36,7 +36,7 @@
 
 ## 2026-12-07 数据发布
 
-六个公开来源合并后得到 **16,506 个实体**。其中 773 个项目有明确的仓库和官网，已进入 `project_catalog`。正式 CBOM 收录 234 个核心项目及其 587 条仓库记录。[项目池摸底报告](data/staging/universe/UNIVERSE_REPORT.md)
+六个公开来源合并后得到 **16,506 个实体**。其中 773 个项目有明确的仓库和官网，已进入 `project_catalog`。正式 CBOM 收录 234 个核心项目及其 587 条仓库记录。[项目池摸底报告](reports/universe/2026-12-06/UNIVERSE_REPORT.md)
 
 | 扫描指标 | 结果 |
 | --- | --- |
@@ -45,7 +45,7 @@
 | 仓库 → 已映射加密库 | 50,141 条依赖观测 |
 | 包 → 包 | 48,176 条锁文件依赖边观测，涉及 8,395 对不同的父包与子包，另有 128 条直接子模块关系 |
 
-下载 `crypto_cbom.duckdb` 或 `crypto_cbom.sqlite` 可查询正式项目、仓库血缘和依赖边。下载 `universe.duckdb` 可查询六源项目池。各源原始快照保存在本地，同步清单记录拉取时间和校验值。[数据库下载](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-mappings-2026-12-07) · [同步清单](data/staging/universe/snapshot_manifest.json) · [上轮 Top 150 的逐项审核](data/reviewed/unmapped_top150_2026-12-06.tsv) · [本轮剩余候选库](data/staging/unmapped_crypto_libs.yaml)
+下载 `crypto_cbom.duckdb` 或 `crypto_cbom.sqlite` 可查询正式项目、仓库血缘和依赖边。下载 `universe.duckdb` 可查询六源项目池。各源原始快照保存在本地，同步清单记录拉取时间和校验值。[数据库下载](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-mappings-2026-12-07) · [同步清单](reports/universe/2026-12-06/snapshot_manifest.json) · [上轮 Top 150 的逐项审核](data/reviewed/unmapped_top150_2026-12-06.tsv) · [本轮剩余候选库](reports/unmapped_crypto_libs_2026-12-07.yaml)
 
 上轮 150 个候选中，105 个已映射到原语，45 个已记录排除理由。本轮识别到 524 个被至少 3 个核心项目依赖的加密库，全部有映射。映射记录了具体版本或模块提供的算法能力。判断某个项目实际使用了哪个算法，还需核对依赖版本、启用的功能和调用路径。
 
