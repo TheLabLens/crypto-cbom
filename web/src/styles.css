@@ -420,6 +420,12 @@ a.bar-row:hover .label { color: var(--accent); }
   .atlas-drawer { left: 18px; width: auto; top: auto; max-height: 55%; }
   .hero-gl { inset: 30% -30% 0 -30%; }
 }
+@media (max-width: 480px) {
+  .header { gap: 8px; padding-inline: 10px; }
+  .header-tools { gap: 4px; }
+  .search-btn { width: 34px; padding: 0; justify-content: center; }
+  .search-btn kbd { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }

@@ -16,6 +16,7 @@ const zh = {
   'page.shared.d': '被多个项目共同依赖的单点库', 'page.gaps.d': '只有一条证据支持的项目与原语组合',
   'page.lenses.d': '用 SQL 定义的筛选视图', 'page.onchain.d': 'EVM 合约与 Solana 程序的字节码证据',
   'page.method.d': '证据层级、扫描范围与基准评测', 'page.data.d': '数据库下载与 cbom 命令行',
+  'nav.github': '在新标签页打开 GitHub 仓库',
   'nav.search': '搜索', 'nav.searchHint': '搜索项目、原语、库或页面', 'nav.theme': '切换主题', 'nav.lang': 'EN',
   'nav.go': '前往', 'nav.entities': '条目', 'nav.pages': '页面',
   // home
@@ -108,6 +109,7 @@ const en: typeof zh = {
   'page.shared.d': 'Libraries that many projects share', 'page.gaps.d': 'Project and primitive pairs backed by one evidence track only',
   'page.lenses.d': 'Filtered views defined in SQL', 'page.onchain.d': 'Bytecode evidence from EVM contracts and Solana programs',
   'page.method.d': 'Evidence levels, scan scope and benchmark', 'page.data.d': 'Database downloads and the cbom CLI',
+  'nav.github': 'Open GitHub repository in a new tab',
   'nav.search': 'Search', 'nav.searchHint': 'Search projects, primitives, libraries or pages', 'nav.theme': 'Toggle theme', 'nav.lang': '中文',
   'nav.go': 'Go to', 'nav.entities': 'Entries', 'nav.pages': 'Pages',
   'hero.kicker': 'WEB3 CRYPTOGRAPHIC BILL OF MATERIALS',
