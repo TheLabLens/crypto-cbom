@@ -14,7 +14,8 @@ export function Header() {
     setLang(next)
     navigate(location.hash.replace(/^#\/(zh|en)/, `#/${next}`), true)
   }
-  const active = (page: string, id?: string) => route.page === page && (!id || route.id === id)
+  const active = (page: string, id?: string) =>
+    (page === 'lenses' && route.page === 'lens') || (route.page === page && (!id || route.id === id))
   return (
     <header className="header">
       <a className="brand" href={href(lang)}>
@@ -28,7 +29,7 @@ export function Header() {
                 {t(g.key)}<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
               </NM.Trigger>
               <NM.Content className="nm-content">
-                <ul className="nm-grid">
+                <ul className={g.key === 'nav.risk' ? 'nm-grid nm-risk' : 'nm-grid'}>
                   {g.pages.map((pg) => (
                     <li key={pg.key}>
                       <NM.Link asChild active={active(pg.page, pg.id)}>
