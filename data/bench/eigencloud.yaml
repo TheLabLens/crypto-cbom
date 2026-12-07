@@ -1,0 +1,77 @@
+project_id: eigencloud
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: bls-bn254-signature
+  present: true
+  status: candidate
+  usage:
+  - attestation_signature
+  surface:
+  - contract
+  - sdk
+  also_matches:
+  - bn254-pairing
+  evidence:
+  - kind: code
+    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/script/utils/ExistingDeploymentParser.sol#L27
+    note: 'matches bn254-pairing: import "../../src/contracts/multichain/BN254CertificateVerifier.sol";'
+  - kind: code
+    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/script/operations/update-generator/1-updateGenerator.s.sol#L11
+    note: 'matches bn254-pairing: import "src/contracts/libraries/BN254.sol";'
+- algo_id: bn254-pairing
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/script/utils/ExistingDeploymentParser.sol#L27
+    note: 'matches bn254-pairing: import "../../src/contracts/multichain/BN254CertificateVerifier.sol";'
+  - kind: code
+    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/script/operations/update-generator/1-updateGenerator.s.sol#L11
+    note: 'matches bn254-pairing: import "src/contracts/libraries/BN254.sol";'
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/src/contracts/permissions/KeyRegistrar.sol#L26
+    note: 'matches keccak-256: keccak256("ECDSAKeyRegistration(address operator,address avs,uint32 operatorSetId,address keyAddress)");'
+  - kind: code
+    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/src/contracts/pods/EigenPodManager.sol#L336
+    note: 'matches keccak-256: keccak256(abi.encodePacked(beaconProxyBytecode, abi.encode(eigenPodBeacon, ""))) //bytecode'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/src/contracts/libraries/BeaconChainProofs.sol#L124
+    note: 'matches sha-256: Merkle.verifyInclusionSha256({'
+  - kind: code
+    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/src/contracts/libraries/Merkle.sol#L14
+    note: 'matches sha-256: /// @notice Thrown when the provided proof was not a multiple of 32, or was empty for SHA256.'
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/src/contracts/libraries/Merkle.sol#L2
+    note: 'matches merkle-tree: // Adapted from OpenZeppelin Contracts (last updated v4.8.0) (utils/cryptography/MerkleProof.sol)'
+  - kind: code
+    url: https://github.com/layr-labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/src/contracts/libraries/BN254.sol#L97
+    note: 'matches merkle-tree: bytes32 internal constant powersOfTauMerkleRoot ='

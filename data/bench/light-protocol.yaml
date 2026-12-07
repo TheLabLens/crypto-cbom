@@ -1,0 +1,106 @@
+project_id: light-protocol
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: poseidon
+  present: true
+  status: candidate
+  usage:
+  - zk_circuit_primitive
+  - state_commitment
+  surface:
+  - circuit
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/sdk/src/merkle_tree.rs#L8
+    note: 'matches poseidon: use light_hasher::Poseidon;'
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/macros/src/hasher/data_hasher.rs#L42
+    note: 'matches poseidon: // Apply field size truncation for non-Poseidon hashers'
+- algo_id: groth16
+  present: true
+  status: candidate
+  usage:
+  - zk_proof_system
+  - proof_verification
+  surface:
+  - circuit
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/xtask/src/create_vkeyrs_from_gnark_key.rs#L8
+    note: 'matches groth16: use groth16_solana::groth16::Groth16Verifyingkey;'
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/prover/server/prover/common/circuit_utils.go#L7
+    note: 'matches groth16: "github.com/consensys/gnark/backend/groth16"'
+- algo_id: bn254-pairing
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/xtask/src/hash_set.rs#L1
+    note: 'matches bn254-pairing: use ark_bn254::Fr;'
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/stateless.js/src/rpc-interface.ts#L30
+    note: 'matches bn254-pairing: BN254,'
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/xtask/src/create_state_tree.rs#L3
+    note: 'matches merkle-tree: use account_compression::{NullifierQueueConfig, StateMerkleTreeConfig};'
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/prover/server/main.go#L126
+    note: 'matches merkle-tree: var system *common.MerkleProofSystem'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/xtask/src/zero_indexed_leaf.rs#L4
+    note: 'matches sha-256: use light_hasher::{Hasher, Keccak, Poseidon, Sha256};'
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/xtask/src/zero_bytes.rs#L4
+    note: 'matches sha-256: use light_hasher::{Hasher, Keccak, Poseidon, Sha256};'
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/compressed-token-sdk/src/compressed_token/v2/token_metadata_ui.rs#L17
+    note: 'matches keccak-256: /// 0: Poseidon, 1: Sha256, 2: Keccak256, 3: Sha256Flat'
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/macros/src/hasher/light_hasher.rs#L20
+    note: 'matches keccak-256: ///        hash to bn254 field size (less than 254 bit), hash with keccak256 and truncate to
+      31 bytes'
+- algo_id: ed25519
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/program-libs/account-checks/src/account_info/pinocchio.rs#L255
+    note: 'matches ed25519: // which can fail if the result happens to land on the ed25519 curve.'
+  - kind: code
+    url: https://github.com/lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/program-libs/account-checks/src/account_info/solana.rs#L176
+    note: 'matches ed25519: // which can fail if the result happens to land on the ed25519 curve.'

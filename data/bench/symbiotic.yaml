@@ -1,0 +1,79 @@
+project_id: symbiotic
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/core/blob/c2735041d43b6139516314ff1c55b1c61632d41d/script/utils/CreateXWrapper.sol#L156
+    note: 'matches keccak-256: return keccak256(abi.encodePacked(bytes32(uint256(uint160(deployer))), salt));'
+  - kind: code
+    url: https://github.com/symbioticfi/core/blob/c2735041d43b6139516314ff1c55b1c61632d41d/src/interfaces/delegator/IUniversalDelegator.sol#L13
+    note: 'matches keccak-256: // keccak256("ALLOCATE_ROLE")'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - attestation_signature
+  surface:
+  - contract
+  - sdk
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/libraries/keys/KeyEcdsaSecp256k1.sol#L5
+    note: 'matches ecdsa-secp256k1: * @title KeyEcdsaSecp256k1'
+  - kind: code
+    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/libraries/sigs/SigEcdsaSecp256k1.sol#L4
+    note: 'matches ecdsa-secp256k1: import {KeyEcdsaSecp256k1} from "../keys/KeyEcdsaSecp256k1.sol";'
+- algo_id: bls-bn254-signature
+  present: true
+  status: candidate
+  usage:
+  - attestation_signature
+  surface:
+  - contract
+  also_matches:
+  - bn254-pairing
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/libraries/utils/BN254.sol#L2
+    note: 'matches bn254-pairing: // Original code: https://github.com/Layr-Labs/eigenlayer-middleware/blob/mainnet/src/libraries/BN254.sol'
+  - kind: code
+    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/interfaces/modules/settlement/sig-verifiers/ISigVerifierBlsBn254ZK.sol#L7
+    note: 'matches bn254-pairing: * @title ISigVerifierBlsBn254ZK'
+- algo_id: ed25519
+  present: true
+  status: candidate
+  usage:
+  - attestation_signature
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/x/symslashing/autocli.go#L27
+    note: 'matches ed25519: Example:   fmt.Sprintf(`%s query symslashing signing-info ''{"@type":"/cosmos.crypto.ed25519.PubKey","key":"Oau'
+  - kind: code
+    url: https://github.com/symbioticfi/cosmos-relay-sdk/blob/0ace356e7c52bfb5b99b619915c5078a0ddbd8e8/x/staking/autocli.go#L7
+    note: 'matches ed25519: _ "cosmossdk.io/api/cosmos/crypto/ed25519" // register to that it shows up in protoregistry.GlobalTypes'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/libraries/utils/ValSetVerifier.sol#L108
+    note: 'matches sha-256: /// @dev The precompile address for SHA-256'
+  - kind: code
+    url: https://github.com/symbioticfi/relay-contracts/blob/668d587c9709ad8e3c6e2197677dfed015edfbc3/src/libraries/utils/BLS12381.sol#L287
+    note: 'matches sha-256: bytes memory uniform_bytes = expandMsg("BLS_SIG_BLS12381G1_XMD:SHA-256_SSWU_RO_NUL_", message,
+      0x80);'

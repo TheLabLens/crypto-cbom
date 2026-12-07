@@ -1,0 +1,190 @@
+project_id: tornado-cash
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: mimc
+  present: true
+  status: candidate
+  usage:
+  - zk_circuit_primitive
+  - state_commitment
+  surface:
+  - circuit
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/tornadocash/tornado-core/blob/1ef6a263ac6a0e476d063fcb269a9df65a1bd56a/contracts/MerkleTreeWithHistory.sol#L16
+    note: 'matches mimc-sponge: function MiMCSponge(uint256 in_xL, uint256 in_xR) external pure returns (uint256 xL, uint256
+      xR);'
+  - kind: code
+    url: https://github.com/tornadocash/tornado-core/blob/1ef6a263ac6a0e476d063fcb269a9df65a1bd56a/circuits/merkleTree.circom#L1
+    note: 'matches mimc-sponge: include "../node_modules/circomlib/circuits/mimcsponge.circom";'
+- algo_id: pedersen-hash
+  present: true
+  status: candidate
+  usage:
+  - zk_circuit_primitive
+  surface:
+  - circuit
+  evidence:
+  - kind: code
+    url: https://github.com/tornadocash/tornado-core/blob/1ef6a263ac6a0e476d063fcb269a9df65a1bd56a/src/cli.js#L31
+    note: 'matches pedersen-hash: /** Compute pedersen hash */'
+  - kind: code
+    url: https://github.com/tornadocash/tornado-core/blob/1ef6a263ac6a0e476d063fcb269a9df65a1bd56a/src/minimal-demo.js#L23
+    note: 'matches pedersen-hash: /** Compute pedersen hash */'
+- algo_id: groth16
+  present: true
+  status: candidate
+  usage:
+  - zk_proof_system
+  - proof_verification
+  surface:
+  - circuit
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/tornadocash/tornado-core/blob/1ef6a263ac6a0e476d063fcb269a9df65a1bd56a/src/minimal-demo.js#L8
+    note: 'matches groth16: const buildGroth16 = require(''websnark/src/groth16'')'
+  - kind: code
+    url: https://github.com/tornadocash/tornado-core/blob/1ef6a263ac6a0e476d063fcb269a9df65a1bd56a/src/cli.js#L15
+    note: 'matches groth16: const buildGroth16 = require(''websnark/src/groth16'')'
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - contract
+  - circuit
+  evidence:
+  - kind: code
+    url: https://github.com/tornadocash/tornado-core/blob/1ef6a263ac6a0e476d063fcb269a9df65a1bd56a/src/minimal-demo.js#L89
+    note: 'matches merkle-tree: async function generateMerkleProof(deposit) {'
+  - kind: code
+    url: https://github.com/tornadocash/tornado-core/blob/1ef6a263ac6a0e476d063fcb269a9df65a1bd56a/src/cli.js#L115
+    note: 'matches merkle-tree: async function generateMerkleProof(deposit) {'
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/tornadocash/tornado-core/blob/1ef6a263ac6a0e476d063fcb269a9df65a1bd56a/contracts/MerkleTreeWithHistory.sol#L21
+    note: 'matches keccak-256: uint256 public constant ZERO_VALUE = 2166383900441693294538235590879059922526650182290791145750497851557825542'
+- algo_id: aes
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bcrypt-pbkdf
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bip39
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: blake2s
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: des
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: ecdh-p256
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: ed25519
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: finite-field-dh
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: hmac-drbg
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: md5
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: poly1305
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: rsa
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: rsa-encryption
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: salsa20
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: scrypt
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: sha-1
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: sha3-256
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: x25519
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: xsalsa20-poly1305
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference

@@ -1,0 +1,357 @@
+project_id: ethereum
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - address_derivation
+  - state_commitment
+  surface:
+  - node
+  - sdk
+  also_matches:
+  - keccak-f1600
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/triedb/generate_assembly.go#L48
+    note: 'matches keccak-256: onNode([]byte{byte(last)}, crypto.Keccak256Hash(child), child)'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/triedb/pathdb/database.go#L97
+    note: 'matches keccak-256: return crypto.Keccak256Hash(blob), nil'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - node
+  - sdk
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/build/update-license.go#L81
+    note: 'matches ecdsa-secp256k1: "crypto/secp256k1", // Relicensed to BSD-3 via https://github.com/ethereum/go-ethereum/pull/17225'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/p2p/transport.go#L193
+    note: 'matches ecdsa-secp256k1: ID         []byte // secp256k1 public key'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/accounts/keystore/presale.go#L22
+    note: 'matches sha-256: "crypto/sha256"'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/accounts/keystore/passphrase.go#L32
+    note: 'matches sha-256: "crypto/sha256"'
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/beacon/light/test_helpers.go#L42
+    note: 'matches merkle-tree: *update.FinalizedHeader, update.NextSyncCommitteeBranch = makeTestHeaderWithMerkleProof(types.SyncPeriodStart('
+  - kind: code
+    url: https://github.com/sigp/lighthouse/blob/57c2abc13078bf949e4d19df6178a644b064c32c/consensus/types/src/kzg_ext/mod.rs#L7
+    note: 'matches merkle-tree: use merkle_proof::{MerkleTree, MerkleTreeError};'
+- algo_id: merkle-patricia-trie
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/trie/proof.go#L104
+    note: 'matches merkle-patricia-trie: func (t *StateTrie) Prove(key []byte, proofDb ethdb.KeyValueWriter) error {'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/trie/trie_id.go#L28
+    note: 'matches merkle-patricia-trie: // StateTrieID constructs an identifier for state trie with the provided state root.'
+- algo_id: bls12-381-signature
+  present: true
+  status: candidate
+  usage:
+  - consensus_signature
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/params/protocol_params.go#L184
+    note: 'matches bls12-381-signature: Bls12381G1AddGas          uint64 = 375   // Price for BLS12-381 elliptic curve G1
+      point addition'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/crypto/kzg4844/kzg4844.go#L297
+    note: 'matches bls12-381-signature: // Field modulus of the BLS12-381 scalar field as big-endian 64-bit limbs,'
+  - kind: doc
+    url: https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/keys/
+    note: official claim recorded in data/projects
+- algo_id: bls12-381-pairing
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/params/protocol_params.go#L184
+    note: 'matches bls12-381-signature: Bls12381G1AddGas          uint64 = 375   // Price for BLS12-381 elliptic curve G1
+      point addition'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/crypto/kzg4844/kzg4844.go#L297
+    note: 'matches bls12-381-signature: // Field modulus of the BLS12-381 scalar field as big-endian 64-bit limbs,'
+- algo_id: kzg
+  present: true
+  status: candidate
+  usage:
+  - data_availability
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/params/protocol_params.go#L204
+    note: 'matches kzg: BlobTxPointEvaluationPrecompileGas = 50000   // Gas price for the point evaluation precompile.'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/internal/traceapi/api.go#L36
+    note: 'matches kzg: "github.com/ethereum/go-ethereum/crypto/kzg4844"'
+  - kind: doc
+    url: https://ethereum.org/roadmap/security/
+    note: official claim recorded in data/projects
+- algo_id: bn254-pairing
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/core/vm/contracts.go#L39
+    note: 'matches bn254-pairing: "github.com/ethereum/go-ethereum/crypto/bn256"'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/crypto/bn256/bn256_fast.go#L8
+    note: 'matches bn254-pairing: // Package bn256 implements the Optimal Ate pairing over a 256-bit Barreto-Naehrig curve.'
+- algo_id: ripemd-160
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/params/protocol_params.go#L170
+    note: 'matches ripemd-160: Ripemd160BaseGas    uint64 = 600  // Base price for a RIPEMD160 operation'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/internal/jsre/deps/web3.js#L8932
+    note: 'matches ripemd-160: module.exports = exports = factory(require("./core"), require("./x64-core"), require("./lib-typedarrays"),
+      req'
+- algo_id: blake2b
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  also_matches:
+  - blake2b-256
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/build/update-license.go#L69
+    note: 'matches blake2b: "crypto/blake2b/",'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/core/genesis.go#L710
+    note: 'matches blake2b: common.BytesToAddress([]byte{0x09}):    {Balance: big.NewInt(1)}, // BLAKE2b'
+- algo_id: ecdsa-p256
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/params/protocol_params.go#L193
+    note: 'matches ecdsa-p256: P256VerifyGas uint64 = 6900 // secp256r1 elliptic curve signature verifier gas price'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/p2p/quic/cert.go#L161
+    note: 'matches ecdsa-p256: key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)'
+- algo_id: ecies
+  present: true
+  status: candidate
+  usage:
+  - transport_security
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/p2p/rlpx/rlpx.go#L38
+    note: 'matches ecies: "github.com/ethereum/go-ethereum/crypto/ecies"'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/crypto/ecies/params.go#L30
+    note: 'matches ecies: package ecies'
+- algo_id: ecdh-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - transport_security
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/p2p/rlpx/rlpx.go#L382
+    note: 'matches ecdh-secp256k1: randomPrivKey        *ecies.PrivateKey // ecdhe-random'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/p2p/discover/v5wire/crypto.go#L124
+    note: 'matches ecdh-secp256k1: eph := ecdh(priv, pub)'
+- algo_id: aes
+  present: true
+  status: candidate
+  usage:
+  - transport_security
+  - keystore_encryption
+  surface:
+  - node
+  - sdk
+  also_matches:
+  - ctr
+  - aes-gcm
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/signer/storage/aes_gcm_storage.go#L20
+    note: 'matches aes: "crypto/aes"'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/p2p/rlpx/rlpx.go#L22
+    note: 'matches aes: "crypto/aes"'
+- algo_id: aes-gcm
+  present: true
+  status: candidate
+  usage:
+  - transport_security
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/p2p/discover/v5wire/crypto.go#L148
+    note: 'matches aes-gcm: // encryptGCM encrypts pt using AES-GCM with the given key and nonce. The ciphertext is'
+- algo_id: hmac
+  present: true
+  status: candidate
+  usage:
+  - transport_security
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/p2p/rlpx/rlpx.go#L25
+    note: 'matches hmac: "crypto/hmac"'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/crypto/ecies/ecies.go#L36
+    note: 'matches hmac: "crypto/hmac"'
+- algo_id: hkdf
+  present: true
+  status: candidate
+  usage:
+  - transport_security
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/p2p/discover/v5wire/crypto.go#L31
+    note: 'matches hkdf: "golang.org/x/crypto/hkdf"'
+  - kind: code
+    url: https://github.com/sigp/lighthouse/blob/57c2abc13078bf949e4d19df6178a644b064c32c/crypto/eth2_key_derivation/src/derived_key.rs#L3
+    note: 'matches hkdf: use ring::hkdf::{HKDF_SHA256, KeyType, Prk, Salt};'
+- algo_id: scrypt
+  present: true
+  status: candidate
+  usage:
+  - keystore_encryption
+  surface:
+  - node
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/node/config.go#L83
+    note: 'matches scrypt: // scrypt KDF at the expense of security.'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/cmd/ethkey/generate.go#L44
+    note: 'matches scrypt: Usage: "use less secure scrypt parameters",'
+- algo_id: pbkdf2
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/internal/jsre/deps/web3.js#L8932
+    note: 'matches pbkdf2: module.exports = exports = factory(require("./core"), require("./x64-core"), require("./lib-typedarrays"),
+      req'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/accounts/scwallet/securechannel.go#L31
+    note: 'matches pbkdf2: "golang.org/x/crypto/pbkdf2"'
+- algo_id: bip32
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/crypto/secp256k1/libsecp256k1/include/secp256k1_ellswift.h#L11
+    note: 'matches bip32: * version of x-only ECDH using it (including compatibility with BIP324).'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/crypto/secp256k1/libsecp256k1/src/ctime_tests.c#L255
+    note: 'matches bip32: ret = secp256k1_ellswift_xdh(ctx, msg, ellswift, ellswift, key, i, secp256k1_ellswift_xdh_hash_function_bip324'
+  - kind: doc
+    url: https://ercs.ethereum.org/ERCS/erc-2333
+    note: official claim recorded in data/projects
+- algo_id: bip39
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/sigp/lighthouse/blob/57c2abc13078bf949e4d19df6178a644b064c32c/validator_client/http_api/src/create_validator.rs#L4
+    note: 'matches bip39: eth2_wallet::{WalletBuilder, bip39::Mnemonic},'
+  - kind: code
+    url: https://github.com/sigp/lighthouse/blob/57c2abc13078bf949e4d19df6178a644b064c32c/common/account_utils/src/lib.rs#L7
+    note: 'matches bip39: bip39::{Language, Mnemonic, MnemonicType},'
+- algo_id: sha-512
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/crypto/ecies/params.go#L41
+    note: 'matches sha-512: "crypto/sha512"'
+  - kind: code
+    url: https://github.com/ethereum/go-ethereum/blob/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1/internal/jsre/deps/web3.js#L8932
+    note: 'matches sha-512: module.exports = exports = factory(require("./core"), require("./x64-core"), require("./lib-typedarrays"),
+      req'

@@ -1,0 +1,262 @@
+project_id: 1inch
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/wasm/src/keystore/default-impl.ts#L93
+    note: 'matches ecdsa-secp256k1: !PrivateKey.isValid(key, Curve.secp256k1) ||'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/curves.c#L26
+    note: 'matches ecdsa-secp256k1: const char SECP256K1_NAME[] = "secp256k1";'
+- algo_id: ed25519
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  also_matches:
+  - edwards25519
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/wasm/src/keystore/default-impl.ts#L94
+    note: 'matches ed25519: !PrivateKey.isValid(key, Curve.ed25519)'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/Cardano/AddressV3.cpp#L178
+    note: 'matches ed25519: if (publicKey.type != TWPublicKeyTypeED25519Cardano || publicKey.bytes.size() != PublicKey::cardanoKeySize)
+      {'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - address_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/interface/TWPBKDF2.cpp#L13
+    note: 'matches sha-256: TWData* _Nullable TWPBKDF2HmacSha256(TWData* _Nonnull password, TWData* _Nonnull salt,'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/interface/TWHash.cpp#L24
+    note: 'matches sha-256: TWData* _Nonnull TWHashSHA256(TWData* _Nonnull data) {'
+- algo_id: sha-512
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/sha2.h#L47
+    note: "matches sha-512: #define SHA512_BLOCK_LENGTH\t\t128"
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/pbkdf2.h#L42
+    note: 'matches sha-512: typedef struct _PBKDF2_HMAC_SHA512_CTX {'
+- algo_id: blake2b
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - address_derivation
+  surface:
+  - wallet
+  also_matches:
+  - blake2b-256
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/FullSS58Address.h#L64
+    note: 'matches blake2b: auto hash = Hash::blake2b(prefix, 64);'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/Filecoin/Signer.cpp#L49
+    note: 'matches blake2b: Data toSign = Hash::blake2b(transaction.cid(), 32);'
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - address_derivation
+  surface:
+  - wallet
+  also_matches:
+  - keccak-f1600
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/Bech32Address.cpp#L60
+    note: 'matches keccak-256: if (publicKey.type == TWPublicKeyTypeSECP256k1Extended || hasher == Hash::HasherKeccak256)
+      {'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/Filecoin/Address.cpp#L236
+    note: 'matches keccak-256: const auto data = publicKey.hash({}, Hash::HasherKeccak256, true);'
+- algo_id: sha3-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/sha3.c#L71
+    note: 'matches sha3-256: void sha3_256_Init(SHA3_CTX *ctx)'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/sha3.h#L31
+    note: 'matches sha3-256: #define sha3_256_hash_size  32'
+- algo_id: ripemd-160
+  present: true
+  status: candidate
+  usage:
+  - address_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/EOS/Transaction.cpp#L9
+    note: 'matches ripemd-160: #include <TrezorCrypto/ripemd160.h>'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/interface/TWHash.cpp#L11
+    note: 'matches ripemd-160: #include <TrezorCrypto/ripemd160.h>'
+- algo_id: hmac
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/TrezorCrypto.h#L19
+    note: 'matches hmac: #include <TrezorCrypto/hmac.h>'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/hmac_drbg.c#L23
+    note: 'matches hmac: #include <TrezorCrypto/hmac_drbg.h>'
+- algo_id: pbkdf2
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/interface/TWPBKDF2.cpp#L6
+    note: 'matches pbkdf2: #include <TrezorCrypto/pbkdf2.h>'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/Keystore/EncryptionParameters.cpp#L10
+    note: 'matches pbkdf2: #include <TrezorCrypto/pbkdf2.h>'
+- algo_id: bip32
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  also_matches:
+  - slip10
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/HDWallet.cpp#L21
+    note: 'matches bip32: #include <TrezorCrypto/bip32.h>'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/ImmutableX/StarkKey.cpp#L35
+    note: 'matches bip32: auto key = HDWallet<32>::bip32DeriveRawSeed(TWCoinTypeEthereum, seed, path);'
+- algo_id: bip39
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/TrezorCrypto.h#L12
+    note: 'matches bip39: #include <TrezorCrypto/bip39.h>'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/bip39.h#L24
+    note: 'matches bip39: #ifndef __BIP39_H__'
+- algo_id: bip340
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_keypair/src/schnorr/keypair.rs#L5
+    note: 'matches bip340: use crate::schnorr::private::PrivateKey;'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_keypair/src/schnorr/public.rs#L1
+    note: 'matches bip340: use crate::schnorr::{bitcoin_tweak, Signature};'
+- algo_id: aes
+  present: true
+  status: candidate
+  usage:
+  - keystore_encryption
+  surface:
+  - wallet
+  also_matches:
+  - ctr
+  - cbc
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/aes.h#L20
+    note: 'matches aes: This file contains the definitions required to use AES in C. See aesopt.h'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/aes/aestab.h#L21
+    note: 'matches aes: AES. The file aesopt.h is assumed to be included before this header file.'
+- algo_id: scrypt
+  present: true
+  status: candidate
+  usage:
+  - keystore_encryption
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/crypto/scrypt.c#L30
+    note: 'matches scrypt: #include <TrezorCrypto/scrypt.h>'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/trezor-crypto/include/TrezorCrypto/scrypt.h#L30
+    note: 'matches scrypt: #ifndef _SCRYPT_H_'
+- algo_id: ecdsa-p256
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/interface/TWWebAuthn.cpp#L5
+    note: 'matches ecdsa-p256: #include <TrustWalletCore/TWWebAuthn.h>'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/src/WebAuthn.h#L11
+    note: 'matches ecdsa-p256: namespace TW::WebAuthn {'
+- algo_id: rfc6979
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_keypair/src/starkex/private.rs#L11
+    note: 'matches rfc6979: get_public_key, rfc6979_generate_k, sign, SignError, Signature as EcdsaSignature,'
+  - kind: code
+    url: https://github.com/1inch/wallet-core/blob/b6aa6bacf49e20eacd1c30b8e165021f483c0b3b/rust/tw_keypair/src/ecdsa/canonical.rs#L25
+    note: 'matches rfc6979: use rfc6979::{ByteArray, HmacDrbg};'

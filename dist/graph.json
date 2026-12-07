@@ -19523,6 +19523,19 @@
       "type": "algorithm"
     },
     {
+      "algo_id": "mimc",
+      "name": "MiMC hash family",
+      "family": "Other",
+      "primitive": "Hash",
+      "curve_or_params": "MiMC-Feistel sponge over BN254 (circomlib) or MiMC Miyaguchi-Preneel (gnark)",
+      "quantum_status": "unknown",
+      "math_assumption": "Algebraic-hash permutation security over a prime field",
+      "risk_tags": "algebraic_hash,parameter_sensitive",
+      "standard_ref": "https://eprint.iacr.org/2016/492",
+      "id": "algorithm:mimc",
+      "type": "algorithm"
+    },
+    {
       "algo_id": "ml-dsa-44",
       "name": "ML-DSA-44",
       "family": "Lattice",
@@ -19624,6 +19637,19 @@
       "risk_tags": "offline_guessing,work_factor",
       "standard_ref": "https://www.rfc-editor.org/rfc/rfc8018",
       "id": "algorithm:pbkdf2",
+      "type": "algorithm"
+    },
+    {
+      "algo_id": "pedersen-hash",
+      "name": "Pedersen hash over a twisted Edwards curve",
+      "family": "ECC",
+      "primitive": "Hash",
+      "curve_or_params": "Baby Jubjub or Jubjub, windowed generators",
+      "quantum_status": "vulnerable_shor",
+      "math_assumption": "Discrete logarithm hardness on the embedded curve",
+      "risk_tags": "shor_vulnerable,algebraic_hash",
+      "standard_ref": "https://zips.z.cash/protocol/protocol.pdf",
+      "id": "algorithm:pedersen-hash",
       "type": "algorithm"
     },
     {

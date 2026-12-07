@@ -1,0 +1,86 @@
+project_id: compound-v3
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/compound-finance/comet/blob/f766f51583c23acc33b2a7824654ef2029a96804/contracts/vendor/proxy/transparent/ProxyAdmin.sol#L29
+    note: 'matches keccak-256: // bytes4(keccak256("implementation()")) == 0x5c60da1b'
+  - kind: code
+    url: https://github.com/compound-finance/comet/blob/f766f51583c23acc33b2a7824654ef2029a96804/contracts/vendor/proxy/ERC1967/ERC1967Upgrade.sol#L140
+    note: 'matches keccak-256: * This is bytes32(uint256(keccak256(''eip1967.proxy.beacon'')) - 1)) and is validated in the
+      constructor.'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - authorization_signature
+  surface:
+  - contract
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/compound-finance/comet/blob/f766f51583c23acc33b2a7824654ef2029a96804/contracts/CometExt.sol#L20
+    note: 'matches ecdsa-secp256k1: /// @dev The highest valid value for s in an ECDSA signature pair (0 < s < secp256k1n
+      ÷ 2 + 1)'
+- algo_id: aes
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bip32
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bip39
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: blake2s
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: hmac-drbg
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: md5
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: scrypt
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: sha-1
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: sha3-256
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference

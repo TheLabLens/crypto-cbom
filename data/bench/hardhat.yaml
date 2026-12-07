@@ -1,0 +1,134 @@
+project_id: hardhat
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-ethers/src/internal/native-secp256k1.ts#L14
+    note: 'matches keccak-256: * keccak256.'
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-ethers/src/internal/native-keccak256.ts#L2
+    note: 'matches keccak-256: import { keccak256 } from "ethers";'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - tooling
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-utils/src/eth.ts#L62
+    note: 'matches ecdsa-secp256k1: const SECP256K1_ORDER ='
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat/src/internal/edr/exports.ts#L3
+    note: 'matches ecdsa-secp256k1: secp256k1PublicKeyFromSecretKey,'
+- algo_id: bip32
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat/src/internal/builtin-plugins/network-manager/accounts/derive-private-keys.ts#L2
+    note: 'matches bip32: import type { HDKey as HDKeyT } from "ethereum-cryptography/hdkey";'
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-ledger/src/internal/handler.ts#L219
+    note: 'matches bip32: const path = await this.#derivePath(address);'
+- algo_id: bip39
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat/src/internal/cli/telemetry/sentry/anonymizer.ts#L14
+    note: 'matches bip39: import * as czech from "ethereum-cryptography/bip39/wordlists/czech.js";'
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat/src/internal/builtin-plugins/network-manager/accounts/derive-private-keys.ts#L1
+    note: 'matches bip39: import type * as Bip39T from "ethereum-cryptography/bip39";'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat/src/internal/builtin-plugins/solidity/build-system/compiler/downloader.ts#L14
+    note: 'matches sha-256: import { sha256 } from "@nomicfoundation/hardhat-utils/crypto";'
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-slang-solx/src/internal/downloader.ts#L10
+    note: 'matches sha-256: import { sha256 } from "@nomicfoundation/hardhat-utils/crypto";'
+- algo_id: ripemd-160
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/NomicFoundation/hardhat-vscode/blob/80f4b2944d9b70ab35a9cdd48cec1b6f96369017/server/src/services/completion/defaultCompletion.ts#L171
+    note: 'matches ripemd-160: "ripemd160",'
+  - kind: code
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/core/src/precompiles.rs#L9
+    note: 'matches ripemd-160: /// The RIPEMD-160 precompile address.'
+- algo_id: kzg
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/nomicfoundation/hardhat/blob/a2bc2c1827b8b6aabf70770224b945a1815b0fe5/packages/hardhat-ethers/src/internal/ethers-utils/ethers-utils.ts#L114
+    note: 'matches kzg: // The kzg library and the wrapper version are only used when signing'
+  - kind: code
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/core/src/precompiles.rs#L30
+    note: 'matches kzg: /// The `PointEvaluation` precompile address.'
+- algo_id: ecdsa-p256
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - tooling
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/precompile/src/lib.rs#L13
+    note: 'matches ecdsa-p256: secp256r1, u64_to_address, Precompile, PrecompileError, PrecompileFn, PrecompileResult,'
+  - kind: code
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/foundry/evm/traces/src/decoder/precompiles.rs#L138
+    note: 'matches ecdsa-p256: &P256Verify,'
+- algo_id: merkle-patricia-trie
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/state/fork/src/lib.rs#L14
+    note: 'matches merkle-patricia-trie: use edr_state_persistent_trie::PersistentStateTrie;'
+  - kind: code
+    url: https://github.com/NomicFoundation/edr/blob/3b3c859ccec89500c8e3ff733a04acc7a5f35d28/crates/state/persistent_trie/src/query.rs#L7
+    note: 'matches merkle-patricia-trie: use cita_trie::{PatriciaTrie, Trie};'

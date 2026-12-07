@@ -1,0 +1,75 @@
+project_id: polygon-zkevm
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/0xpolygon/zkevm-node/blob/4a2a00835db89f699c08fb35e6e769ece8f087e4/state/l2block.go#L36
+    note: 'matches keccak-256: // Hash returns the block hash of the header, which is simply the keccak256 hash of its'
+  - kind: code
+    url: https://github.com/0xpolygon/zkevm-node/blob/4a2a00835db89f699c08fb35e6e769ece8f087e4/state/runtime/fakevm/contracts.go#L193
+    note: 'matches keccak-256: return common.LeftPadBytes(crypto.Keccak256(pubKey[1:])[12:], 32), nil'
+- algo_id: poseidon
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/0xpolygon/zkevm-node/blob/4a2a00835db89f699c08fb35e6e769ece8f087e4/tools/executor/main.go#L130
+    note: 'matches poseidon: log.Infof("CntPoseidonHashes: %v", res.CntPoseidonHashes)'
+  - kind: code
+    url: https://github.com/0xpolygon/zkevm-node/blob/4a2a00835db89f699c08fb35e6e769ece8f087e4/state/config.go#L67
+    note: 'matches poseidon: MaxPoseidonHashes    uint32 `mapstructure:"MaxPoseidonHashes"`'
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - node
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/0xpolygon/zkevm-node/blob/4a2a00835db89f699c08fb35e6e769ece8f087e4/tools/datastreamer/main.go#L257
+    note: 'matches merkle-tree: if c.MerkleTree.MaxThreads > 0 && c.Offline.UpgradeEtrogBatchNumber == 0 {'
+  - kind: code
+    url: https://github.com/0xpolygon/zkevm-node/blob/4a2a00835db89f699c08fb35e6e769ece8f087e4/synchronizer/l2_sync/l2_sync_incaberry/sync_trusted_state.go#L35
+    note: 'matches merkle-tree: ProcessBatch(ctx context.Context, request state.ProcessRequest, updateMerkleTree bool) (*state.ProcessBatchRes'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/0xpolygon/zkevm-node/blob/4a2a00835db89f699c08fb35e6e769ece8f087e4/state/convertersV2.go#L302
+    note: 'matches sha-256: Sha256Hashes_V2:  resp.CntSha256Hashes,'
+  - kind: code
+    url: https://github.com/0xpolygon/zkevm-node/blob/4a2a00835db89f699c08fb35e6e769ece8f087e4/state/types.go#L184
+    note: 'matches sha-256: Sha256Hashes_V2  uint32'
+- algo_id: plonk
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/0xPolygon/cdk-contracts-tooling/blob/f5141ea76d3101fcaf556074936e09b92bdedad3/contracts/aggchain-multisig/plonkverifier/plonkverifier.go#L4
+    note: 'matches plonk: package plonkverifier'
+  - kind: code
+    url: https://github.com/0xPolygon/cdk-contracts-tooling/blob/f5141ea76d3101fcaf556074936e09b92bdedad3/contracts/aggchain-multisig/fflonkverifier_13/fflonkverifier_13.go#L4
+    note: 'matches plonk: package fflonkverifier_13'

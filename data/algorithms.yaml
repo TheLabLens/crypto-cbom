@@ -1029,3 +1029,21 @@
   math_assumption: Discrete logarithm in the Pallas group for the Sinsemilla hash construction
   risk_tags: shor_vulnerable,domain_separation
   standard_ref: https://zips.z.cash/protocol/protocol.pdf
+- algo_id: mimc
+  name: MiMC hash family
+  family: Other
+  primitive: Hash
+  curve_or_params: MiMC-Feistel sponge over BN254 (circomlib) or MiMC Miyaguchi-Preneel (gnark)
+  quantum_status: unknown
+  standard_ref: https://eprint.iacr.org/2016/492
+  math_assumption: Algebraic-hash permutation security over a prime field
+  risk_tags: algebraic_hash,parameter_sensitive
+- algo_id: pedersen-hash
+  name: Pedersen hash over a twisted Edwards curve
+  family: ECC
+  primitive: Hash
+  curve_or_params: Baby Jubjub or Jubjub, windowed generators
+  quantum_status: vulnerable_shor
+  standard_ref: https://zips.z.cash/protocol/protocol.pdf
+  math_assumption: Discrete logarithm hardness on the embedded curve
+  risk_tags: shor_vulnerable,algebraic_hash

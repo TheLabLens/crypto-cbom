@@ -1,0 +1,176 @@
+project_id: foundry
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/script/src/broadcast.rs#L28
+    note: 'matches keccak-256: Address, Bytes, TxHash, TxKind, U256, keccak256,'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cheatcodes/src/script.rs#L6
+    note: 'matches keccak-256: use alloy_primitives::{Address, B256, KECCAK256_EMPTY, U256};'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - tooling
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/chisel/src/executor.rs#L971
+    note: 'matches ecdsa-secp256k1: ("ecrecover(bytes32(0), 0, bytes32(0), bytes32(0))", Address),'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/traces/src/decoder/precompiles.rs#L33
+    note: 'matches ecdsa-secp256k1: /* 0x01 */ function ecrecover(bytes32 hash, uint8 v, uint256 r, uint256 s) returns (address
+      publicAddress);'
+- algo_id: bip32
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/common/src/wallet.rs#L11
+    note: 'matches bip32: pub const BIP32_HARDEN: u32 = 0x8000_0000;'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cheatcodes/src/crypto.rs#L47
+    note: 'matches bip32: /// The BIP32 default derivation path prefix.'
+- algo_id: bip39
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/lib.rs#L15
+    note: 'matches bip39: coins_bip39::{English, Wordlist},'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/common/src/wallet.rs#L4
+    note: 'matches bip39: coins_bip39::{'
+- algo_id: scrypt
+  present: true
+  status: candidate
+  usage:
+  - keystore_encryption
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry-core/blob/5f8a8d499a85512e6c6b5a4172f96955bdcbef34/crates/wallets/src/touch_id/mod.rs#L419
+    note: 'matches scrypt: "kdf": "scrypt",'
+- algo_id: aes
+  present: true
+  status: candidate
+  usage:
+  - keystore_encryption
+  surface:
+  - tooling
+  also_matches:
+  - ctr
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/common/src/tempo/configurable_account.rs#L1560
+    note: 'matches aes: let other = r#"{"version":3,"id":"x","crypto":{"cipher":"aes-128-ctr"}}"#;'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/cast/src/cmd/tempo/zone/encryption.rs#L6
+    note: 'matches aes: use aes_gcm::{Aes256Gcm, KeyInit, Nonce, aead::Aead};'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/lint/src/sol/gas/immutable.rs#L206
+    note: 'matches sha-256: | sym::sha256'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/forge/src/cmd/properties/matcher.rs#L40
+    note: 'matches sha-256: Regex::new(r"^(?:require|assert|revert|keccak256|sha256|ecrecover|encode\w*|decode|call|delegatecall|staticcal'
+- algo_id: ripemd-160
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/chisel/src/executor.rs#L970
+    note: 'matches ripemd-160: ("ripemd160(bytes(\"\"))", FixedBytes(20)),'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/lint/src/sol/gas/immutable.rs#L207
+    note: 'matches ripemd-160: | sym::ripemd160'
+- algo_id: bn254-pairing
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/traces/src/decoder/precompiles.rs#L40
+    note: 'matches bn254-pairing: /* 0x08 */ function ecpairing(EcPairingInput[] input) returns (bool success);'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/lib.rs#L25
+    note: 'matches bn254-pairing: Precompiles, blake2, bls12_381, bn254, hash, identity, kzg_point_evaluation, modexp,'
+- algo_id: kzg
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/traces/src/decoder/precompiles.rs#L85
+    note: 'matches kzg: &PointEvaluation,'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/runtime/precompiles.rs#L82
+    note: 'matches kzg: 0x0a => kzg_point_evaluation::run,'
+- algo_id: bls12-381-pairing
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - tooling
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/lib.rs#L25
+    note: 'matches bls12-381-signature: Precompiles, blake2, bls12_381, bn254, hash, identity, kzg_point_evaluation, modexp,'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/runtime/precompiles.rs#L83
+    note: 'matches bls12-381-signature: 0x0b => bls12_381::g1_add::run,'
+- algo_id: ecdsa-p256
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - tooling
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/traces/src/decoder/precompiles.rs#L93
+    note: 'matches ecdsa-p256: &P256Verify,'
+  - kind: code
+    url: https://github.com/foundry-rs/foundry/blob/288a331648e7e5e330927cecdbdd4e22ed4eacb0/crates/evm/symbolic/src/runtime/precompiles.rs#L90
+    note: 'matches ecdsa-p256: 0x100 => secp256r1::run_osaka,'

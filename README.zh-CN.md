@@ -17,7 +17,7 @@
 <img alt="Projects: 234" src="https://img.shields.io/badge/Projects-234-087e78">
 <img alt="Repos: 587" src="https://img.shields.io/badge/Repos-587-087e78">
 <img alt="Crypto Libs: 777" src="https://img.shields.io/badge/Crypto%20Libs-777-087e78">
-<img alt="Primitives: 133" src="https://img.shields.io/badge/Primitives-133-087e78">
+<img alt="Primitives: 135" src="https://img.shields.io/badge/Primitives-135-087e78">
 <!-- AUTO_PREVIEW_END -->
 <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-263a5e">
 <img alt="SQLite" src="https://img.shields.io/badge/SQLite-263a5e">
@@ -89,7 +89,7 @@ flowchart LR
 从本次发布的数据库重新导出图谱，可得到以下规模。
 
 <!-- SNAPSHOT_START -->
-三列图有 **1,144 个节点、51,429 条边**，其中有 50,141 条依赖观测、1,269 条实现映射、19 条官方声明。展开仓库层后，完整图有 **1,731 个节点、52,016 条边**。
+三列图有 **1,146 个节点、51,429 条边**，其中有 50,141 条依赖观测、1,269 条实现映射、19 条官方声明。展开仓库层后，完整图有 **1,733 个节点、52,016 条边**。
 <!-- SNAPSHOT_END -->
 
 ## 核心能力

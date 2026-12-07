@@ -13,6 +13,7 @@ node_modules/
 # Downloaded evidence, transient files, and reproducible databases
 /data/staging/
 raw_cache/
+/.cache/
 *.tmp
 *.log
 *.bak

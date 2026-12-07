@@ -1,0 +1,80 @@
+project_id: pyth-network
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/contracts/sources/merkle_tree.move#L5
+    note: 'matches keccak-256: use sui::hash::{keccak256};'
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/vendor/wormhole_simple_majority/wormhole/sources/vaa.move#L26
+    note: 'matches keccak-256: use sui::hash::{keccak256};'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - attestation_signature
+  surface:
+  - contract
+  - onchain_program
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/vendor/wormhole_movement_m2_devnet/wormhole/sources/resources/guardian.move#L37
+    note: 'matches ecdsa-secp256k1: /// Verify that the recovered public key (using `ecrecover`) equals the one'
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/vendor/wormhole_simple_majority/wormhole/sources/resources/guardian.move#L37
+    note: 'matches ecdsa-secp256k1: /// Verify that the recovered public key (using `ecrecover`) equals the one'
+- algo_id: ed25519
+  present: true
+  status: candidate
+  usage:
+  - attestation_signature
+  surface:
+  - onchain_program
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/cli/src/pyth_deploy.ts#L7
+    note: 'matches ed25519: import type { Ed25519Keypair } from "@mysten/sui/keypairs/ed25519";'
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/cli-iota/src/pyth_deploy.ts#L4
+    note: 'matches ed25519: import type { Ed25519Keypair } from "@iota/iota-sdk/keypairs/ed25519";'
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/sui/contracts/sources/merkle_tree.move#L240
+    note: 'matches merkle-tree: fun testMerkleTreeDepth1(){'
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/stylus/contracts/pyth-receiver/src/lib.rs#L36
+    note: 'matches merkle-tree: accumulators::merkle::{MerklePath, MerkleRoot},'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/cosmwasm/deploy-scripts/src/instantiate-pyth.ts#L1
+    note: 'matches sha-256: import { sha256 } from "@cosmjs/crypto";'
+  - kind: code
+    url: https://github.com/pyth-network/pyth-crosschain/blob/511def93bb69c1c0835660effb3676c90233e1ab/target_chains/solana/sdk/js/pyth_solana_receiver/src/vaa.ts#L5
+    note: 'matches sha-256: import { sha256 } from "@noble/hashes/sha256";'

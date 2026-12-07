@@ -13,7 +13,7 @@ from validate import ROOT, SCHEMA, compile_catalogue
 
 TABLES = ("projects", "repositories", "algorithms", "crypto_libs", "lib_algorithm_map",
           "repo_lib_deps", "project_algo_claims", "scan_snapshots", "scan_candidates",
-          "project_catalog", "repo_relations", "dep_chain_edges")
+          "project_catalog", "repo_relations", "dep_chain_edges", "bench_labels")
 
 
 def load_project_catalog(source):

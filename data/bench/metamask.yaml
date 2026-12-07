@@ -1,0 +1,151 @@
+project_id: metamask
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - address_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/metamask/metamask-extension/blob/a08f9fa407250a966c4e1346ad72a4108ab682b5/ui/pages/confirmations/utils/money-account-withdraw.ts#L15
+    note: 'matches keccak-256: * ERC-20 `transfer(address,uint256)` 4-byte selector (`keccak256("transfer(address,uint256)").slice(0,
+      4)`).'
+  - kind: code
+    url: https://github.com/metamask/metamask-extension/blob/a08f9fa407250a966c4e1346ad72a4108ab682b5/shared/lib/generate-metametrics-id.ts#L2
+    note: 'matches keccak-256: import { keccak256 } from ''ethereum-cryptography/keccak'';'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/MetaMask/torus-utils-swift/blob/c2c10c7e499e1c6f3b07bd9e7655be56d9153883/Package.swift#L25
+    note: 'matches ecdsa-secp256k1: .product(name: "curveSecp256k1", package: "curvelib.swift"),'
+  - kind: code
+    url: https://github.com/MetaMask/torus-utils-swift/blob/c2c10c7e499e1c6f3b07bd9e7655be56d9153883/Sources/TorusUtils/Point.swift#L4
+    note: 'matches ecdsa-secp256k1: #if canImport(curveSecp256k1)'
+- algo_id: ecdsa-p256
+  present: true
+  status: candidate
+  usage:
+  - authorization_signature
+  surface:
+  - contract
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/metamask/metamask-extension/blob/a08f9fa407250a966c4e1346ad72a4108ab682b5/ui/pages/unlock-page/unlock-page.component.tsx#L224
+    note: 'matches ecdsa-p256: * When true, do not auto-start WebAuthn (after UI-initiated lock; background + timer).'
+  - kind: code
+    url: https://github.com/metamask/metamask-extension/blob/a08f9fa407250a966c4e1346ad72a4108ab682b5/ui/pages/settings/security-and-password-tab/passkey-register-sub-page.tsx#L67
+    note: 'matches ecdsa-p256: /** Default row status before enrollment starts or after the user silently dismisses WebAuthn.
+      */'
+- algo_id: bip32
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/metamask/metamask-extension/blob/a08f9fa407250a966c4e1346ad72a4108ab682b5/ui/helpers/utils/permission.js#L108
+    note: 'matches bip32: id: `public-key-access-bip32-${path'
+  - kind: code
+    url: https://github.com/metamask/metamask-extension/blob/a08f9fa407250a966c4e1346ad72a4108ab682b5/shared/constants/keyring.ts#L48
+    note: 'matches bip32: * `KEYRING_TYPES_SUPPORTING_7702`, which includes `ExtendedKeyringTypes.money`'
+- algo_id: bip39
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/metamask/metamask-extension/blob/a08f9fa407250a966c4e1346ad72a4108ab682b5/ui/components/app/srp-input-import/srp-input-import.tsx#L9
+    note: 'matches bip39: import { wordlist } from ''@metamask/scure-bip39/dist/wordlists/english'';'
+  - kind: code
+    url: https://github.com/MetaMask/metamask-mobile/blob/d2794c6e6ed039d4ea0cab92e6a82bce1cb65870/app/util/srp/srpInputUtils.ts#L1
+    note: 'matches bip39: import { wordlist } from ''@metamask/scure-bip39/dist/wordlists/english'';'
+- algo_id: pbkdf2
+  present: true
+  status: candidate
+  usage:
+  - keystore_encryption
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/MetaMask/metamask-mobile/blob/d2794c6e6ed039d4ea0cab92e6a82bce1cb65870/knip.config.ts#L141
+    note: 'matches pbkdf2: ''pbkdf2'','
+  - kind: code
+    url: https://github.com/MetaMask/metamask-mobile/blob/d2794c6e6ed039d4ea0cab92e6a82bce1cb65870/app/core/Snaps/permissions/specifications.ts#L30
+    note: 'matches pbkdf2: import { pbkdf2 } from ''../../Encryptor'';'
+- algo_id: aes-gcm
+  present: true
+  status: candidate
+  usage:
+  - keystore_encryption
+  surface:
+  - wallet
+  also_matches:
+  - aes
+  evidence:
+  - kind: code
+    url: https://github.com/MetaMask/metamask-mobile/blob/d2794c6e6ed039d4ea0cab92e6a82bce1cb65870/package.json
+    note: declares pkg:npm/%40metamask/cryptography
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/metamask/metamask-extension/blob/a08f9fa407250a966c4e1346ad72a4108ab682b5/ui/pages/bridge/utils/cache.ts#L24
+    note: 'matches sha-256: return createHash(''sha256'').update(JSON.stringify(body)).digest(''hex'');'
+  - kind: code
+    url: https://github.com/metamask/metamask-extension/blob/a08f9fa407250a966c4e1346ad72a4108ab682b5/ui/components/app/snaps/snap-ui-renderer/utils.ts#L4
+    note: 'matches sha-256: import { sha256 } from ''@noble/hashes/sha256'';'
+- algo_id: ed25519
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/MetaMask/torus-utils-swift/blob/c2c10c7e499e1c6f3b07bd9e7655be56d9153883/Sources/TorusUtils/TorusUtils.swift#L40
+    note: 'matches ed25519: if params.keyType == .ed25519, params.network.isLegacy {'
+  - kind: code
+    url: https://github.com/MetaMask/torus-utils-swift/blob/c2c10c7e499e1c6f3b07bd9e7655be56d9153883/Sources/TorusUtils/Helpers/Ed25519Utils.swift#L9
+    note: 'matches ed25519: internal enum Ed25519Utils {'
+- algo_id: ecies
+  present: true
+  status: candidate
+  usage:
+  - message_encryption
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/MetaMask/torus-utils-swift/blob/c2c10c7e499e1c6f3b07bd9e7655be56d9153883/Sources/TorusUtils/Helpers/KeyUtils.swift#L182
+    note: 'matches ecies: let metadata: EciesHexOmitCiphertext'
+  - kind: code
+    url: https://github.com/MetaMask/torus-utils-swift/blob/c2c10c7e499e1c6f3b07bd9e7655be56d9153883/Sources/TorusUtils/Helpers/MetadataUtils.swift#L10
+    note: 'matches ecies: public static func decryptNodeData(eciesData: EciesHexOmitCiphertext, ciphertextHex: String, privKey:
+      String) '

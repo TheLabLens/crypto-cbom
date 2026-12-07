@@ -17,7 +17,7 @@
 <img alt="Projects: 234" src="https://img.shields.io/badge/Projects-234-087e78">
 <img alt="Repos: 587" src="https://img.shields.io/badge/Repos-587-087e78">
 <img alt="Crypto Libs: 777" src="https://img.shields.io/badge/Crypto%20Libs-777-087e78">
-<img alt="Primitives: 133" src="https://img.shields.io/badge/Primitives-133-087e78">
+<img alt="Primitives: 135" src="https://img.shields.io/badge/Primitives-135-087e78">
 <!-- AUTO_PREVIEW_END -->
 <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-263a5e">
 <img alt="SQLite" src="https://img.shields.io/badge/SQLite-263a5e">
@@ -89,7 +89,7 @@ The explorer folds repositories into project cards. Each observation keeps its o
 Exporting the graph from this release database gives the following counts.
 
 <!-- SNAPSHOT_START -->
-The explorer has **1,144 nodes and 51,429 edges**, including 50,141 dependency observations, 1,269 implementation mappings and 19 official claims. Expanding the repository layer gives **1,731 nodes and 52,016 edges**.
+The explorer has **1,146 nodes and 51,429 edges**, including 50,141 dependency observations, 1,269 implementation mappings and 19 official claims. Expanding the repository layer gives **1,733 nodes and 52,016 edges**.
 <!-- SNAPSHOT_END -->
 
 ## What it does

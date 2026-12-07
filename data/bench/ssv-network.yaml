@@ -1,0 +1,164 @@
+project_id: ssv-network
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: bls12-381-signature
+  present: true
+  status: candidate
+  usage:
+  - consensus_signature
+  surface:
+  - node
+  also_matches:
+  - bls12-381-pairing
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/utils/threshold/testutils.go#L15
+    note: 'matches bls12-381-signature: _ = bls.Init(bls.BLS12_381)'
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/utils/blskeygen/blskeygen.go#L7
+    note: 'matches bls12-381-signature: _ = bls.Init(bls.BLS12_381)'
+- algo_id: rsa
+  present: true
+  status: candidate
+  usage:
+  - message_encryption
+  - attestation_signature
+  surface:
+  - node
+  - contract
+  also_matches:
+  - rsa-encryption
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/keys/rsa_linux.go#L7
+    note: 'matches rsa: "crypto/rsa"'
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/keys/rsatesting/rsatesting.go#L5
+    note: 'matches rsa: // #nosec G101 (Potential hardcoded credentials: RSA private key)'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/tls/tls.go#L5
+    note: 'matches sha-256: "crypto/sha256"'
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/keys/rsaencryption/rsa_encryption.go#L6
+    note: 'matches sha-256: "crypto/sha256"'
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/protocol/v2/types/ssvshare.go#L250
+    note: 'matches keccak-256: // Hash the data using keccak256'
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/eth/eventhandler/validation.go#L54
+    note: 'matches keccak-256: hash := crypto.Keccak256([]byte(data))'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - p2p_identity
+  - authorization_signature
+  surface:
+  - node
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/utils/keys.go#L24
+    note: 'matches ecdsa-secp256k1: unmarshalledKey, err := crypto.UnmarshalSecp256k1PrivateKey(dst)'
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/identity/store.go#L69
+    note: 'matches ecdsa-secp256k1: pk.Curve = gcrypto.S256() // temporary hack, so libp2p Secp256k1 is recognized as geth
+      Secp256k1 in disc v5.1'
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/eth/contract/contract.go#L55
+    note: 'matches merkle-tree: ABI: "[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalTyp'
+  - kind: code
+    url: https://github.com/ssvlabs/ssv-network/blob/27c9d572ae974d5865f34821286e7eee099c492c/contracts/SSVNetwork.sol#L384
+    note: 'matches merkle-tree: function commitRoot(bytes32 merkleRoot, uint64 blockNum) external override {'
+- algo_id: scrypt
+  present: true
+  status: candidate
+  usage:
+  - keystore_encryption
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/decryptor.go#L13
+    note: 'matches scrypt: "golang.org/x/crypto/scrypt"'
+  - kind: code
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/encryptor.go#L13
+    note: 'matches scrypt: "golang.org/x/crypto/scrypt"'
+- algo_id: pbkdf2
+  present: true
+  status: candidate
+  usage:
+  - keystore_encryption
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/core/mnemonic.go#L26
+    note: 'matches pbkdf2: // The seed is the product of applying a key derivation algo (PBKDF2) on the mnemonic (as the entropy)'
+  - kind: code
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/decryptor.go#L12
+    note: 'matches pbkdf2: "golang.org/x/crypto/pbkdf2"'
+- algo_id: aes
+  present: true
+  status: candidate
+  usage:
+  - keystore_encryption
+  surface:
+  - node
+  also_matches:
+  - ctr
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/keys/aes.go#L4
+    note: 'matches aes: "crypto/aes"'
+  - kind: code
+    url: https://github.com/ssvlabs/eth2-key-manager/blob/7212134d877f47d616a50e454a6b17dea582be29/encryptor/keystorev4/encryptor.go#L4
+    note: 'matches aes: "crypto/aes"'
+- algo_id: hkdf
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/ssvsigner/keys/keys.go#L11
+    note: 'matches hkdf: "golang.org/x/crypto/hkdf"'
+  - kind: code
+    url: https://github.com/ssvlabs/ssv/blob/304ef0aff06a1fa2d23b4a647b9c3348dc86aa56/migrations/migration_7_derive_signer_key_with_hkdf.go#L49
+    note: 'matches hkdf: logger.Info("re-encrypted accounts with HKDF-derived key", zap.Int("count", len(accounts)))'
+- algo_id: ml-kem
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: '"kyber" here is the dedis/drand kyber library used for BLS DKG, not ML-KEM'

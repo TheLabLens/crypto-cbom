@@ -1,0 +1,14 @@
+project_id: unichain
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/Uniswap/unichain-contracts/blob/d5557a763caf74451a70aaa47af6ce0b568848ae/src/FeeSplitter/FeeSplitter.sol#L13
+    note: 'matches keccak-256: // bytes32(uint256(keccak256(''lock'')) - 1);'

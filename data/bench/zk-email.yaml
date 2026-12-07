@@ -1,0 +1,89 @@
+project_id: zk-email
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: rsa
+  present: true
+  status: candidate
+  usage:
+  - zk_circuit_primitive
+  surface:
+  - circuit
+  evidence:
+  - kind: code
+    url: https://github.com/zkemail/zk-email-verify/blob/066c8742a5e60519597697e579333b703ffa6ad2/packages/circuits/lib/rsa.circom#L7
+    note: 'matches rsa: /// @notice Verifies an RSA signature with exponent 65537.'
+  - kind: code
+    url: https://github.com/zkemail/zk-email-verify/blob/066c8742a5e60519597697e579333b703ffa6ad2/packages/circuits/utils/bytes.circom#L119
+    note: 'matches rsa: /// @notice useful for casting a message or modulus before RSA verification'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - zk_circuit_primitive
+  surface:
+  - circuit
+  evidence:
+  - kind: code
+    url: https://github.com/zkemail/zk-email-verify/blob/066c8742a5e60519597697e579333b703ffa6ad2/packages/circuits/lib/sha.circom#L4
+    note: 'matches sha-256: include "circomlib/circuits/sha256/constants.circom";'
+  - kind: code
+    url: https://github.com/zkemail/zk-email-verify/blob/066c8742a5e60519597697e579333b703ffa6ad2/packages/circuits/email-verifier.circom#L19
+    note: 'matches sha-256: /// @notice This cicuit only verifies signature as per `rsa-sha256` algorithm.'
+- algo_id: poseidon
+  present: true
+  status: candidate
+  usage:
+  - zk_circuit_primitive
+  surface:
+  - circuit
+  evidence:
+  - kind: code
+    url: https://github.com/zkemail/zk-email-verify/blob/066c8742a5e60519597697e579333b703ffa6ad2/packages/helpers/src/hash.ts#L1
+    note: 'matches poseidon: import { buildPoseidon } from ''circomlibjs'';'
+  - kind: code
+    url: https://github.com/zkemail/zk-email-verify/blob/066c8742a5e60519597697e579333b703ffa6ad2/packages/contracts/DKIMRegistry.sol#L9
+    note: 'matches poseidon: The hash is calculated by taking Poseidon of DKIM key split into 9 chunks of 242 bits each'
+- algo_id: groth16
+  present: true
+  status: candidate
+  usage:
+  - zk_proof_system
+  - proof_verification
+  surface:
+  - circuit
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/zkemail/zk-email-verify/blob/066c8742a5e60519597697e579333b703ffa6ad2/packages/helpers/src/chunked-zkey.ts#L80
+    note: 'matches groth16: const { proof, publicSignals } = await snarkjs.groth16.fullProve('
+  - kind: code
+    url: https://github.com/zkemail/zk-email-verify/blob/066c8742a5e60519597697e579333b703ffa6ad2/packages/rust-verifier/src/verifier_utils.rs#L11
+    note: 'matches groth16: use ark_groth16::Groth16;'
+- algo_id: bn254-pairing
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/zkemail/zk-email-verify/blob/066c8742a5e60519597697e579333b703ffa6ad2/packages/rust-verifier/src/verifier_utils.rs#L1
+    note: 'matches bn254-pairing: use ark_bn254::Bn254;'
+  - kind: code
+    url: https://github.com/zkemail/zk-email-verify/blob/066c8742a5e60519597697e579333b703ffa6ad2/packages/rust-verifier/src/verifier_template.rs#L1
+    note: 'matches bn254-pairing: use ark_bn254::Bn254;'
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/zkemail/zk-email-verify/blob/066c8742a5e60519597697e579333b703ffa6ad2/packages/contracts/ECDSAOwnedDKIMRegistry.sol#L32
+    note: 'matches keccak-256: /// @param domainHash The keccak256 hash of the lowercase domain name.'
+  - kind: code
+    url: https://github.com/zkemail/zk-email-verify/blob/066c8742a5e60519597697e579333b703ffa6ad2/packages/contracts/UserOverrideableDKIMRegistry.sol#L149
+    note: 'matches keccak-256: bytes32 domainNameHash = keccak256(bytes(domainName));'

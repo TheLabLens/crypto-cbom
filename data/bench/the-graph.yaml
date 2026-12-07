@@ -1,0 +1,50 @@
+project_id: the-graph
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/chain/ethereum/src/protobuf/sf.ethereum.r%23type.v2.rs#L233
+    note: 'matches keccak-256: /// Keccak256(rlp(\['
+  - kind: code
+    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/chain/ethereum/src/data_source.rs#L24
+    note: 'matches keccak-256: use graph::prelude::alloy::primitives::keccak256;'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - attestation_signature
+  surface:
+  - contract
+  - node
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/chain/ethereum/src/protobuf/sf.ethereum.r%23type.v2.rs#L608
+    note: 'matches ecdsa-secp256k1: /// `authority = ecrecover(keccak(MAGIC || rlp(\[chain_id, address, nonce\])), y_parity,
+      r, s)`'
+  - kind: code
+    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/chain/near/src/protobuf/sf.near.codec.v1.rs#L881
+    note: 'matches ecdsa-secp256k1: Secp256k1 = 1,'
+- algo_id: blake3
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/store/postgres/src/chain_store.rs#L1594
+    note: 'matches blake3: blake3_id: row.0,'
+  - kind: code
+    url: https://github.com/graphprotocol/graph-node/blob/b87b4c0c303f662b3380fc80ee5286e05565254a/server/index-node/src/auth.rs#L33
+    note: 'matches blake3: // convoluted. Instead, we''ll compare the BLAKE3 hashes of the'

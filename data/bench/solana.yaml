@@ -1,0 +1,165 @@
+project_id: solana
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: ed25519
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  - precompile
+  surface:
+  - node
+  - onchain_program
+  also_matches:
+  - edwards25519
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/votor-transport/src/error.rs#L81
+    note: 'matches ed25519: /// solana ed25519 pubkey. The connection is closed by the caller.'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/tls-utils/src/tls_certificates.rs#L12
+    note: 'matches ed25519: // Unfortunately, rustls does not accept a "raw" Ed25519 key.'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - precompile
+  surface:
+  - node
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/syscalls/src/lib.rs#L187
+    note: 'matches sha-256: pub struct Sha256Hasher(Hasher);'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/programs/sbf/c/src/tuner/tuner.c#L29
+    note: 'matches sha-256: // // Uncomment for SHA256 syscall'
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/syscalls/src/lib.rs#L189
+    note: 'matches keccak-256: pub struct Keccak256Hasher(keccak::Hasher);'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/programs/sbf/c/src/sha/sha.c#L45
+    note: 'matches keccak-256: sol_keccak256(bytes, SOL_ARRAY_SIZE(bytes), result);'
+  - kind: doc
+    url: https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/core/programs/syscall-reference.mdx
+    note: official claim recorded in data/projects
+- algo_id: blake3
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - precompile
+  surface:
+  - node
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/svm-feature-set/src/lib.rs#L9
+    note: 'matches blake3: pub blake3_syscall_enabled: bool,'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/syscalls/src/lib.rs#L17
+    note: 'matches blake3: solana_blake3_hasher as blake3,'
+  - kind: doc
+    url: https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/core/programs/syscall-reference.mdx
+    note: official claim recorded in data/projects
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - onchain_program
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/program-runtime/src/execution_budget.rs#L112
+    note: 'matches ecdsa-secp256k1: /// Number of compute units consumed to call secp256k1_recover'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/program-runtime/src/invoke_context.rs#L1156
+    note: 'matches ecdsa-secp256k1: solana_sdk_ids::{ed25519_program, secp256k1_program, system_program},'
+- algo_id: ecdsa-p256
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - onchain_program
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/runtime-transaction/src/signature_details.rs#L8
+    note: 'matches ecdsa-p256: pub num_secp256r1_instruction_signatures: u64,'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/runtime-transaction/src/runtime_transaction.rs#L99
+    note: 'matches ecdsa-p256: fn num_secp256r1_signatures(&self) -> u64 {'
+- algo_id: poseidon
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/svm-feature-set/src/lib.rs#L17
+    note: 'matches poseidon: pub enable_poseidon_syscall: bool,'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/syscalls/src/lib.rs#L23
+    note: 'matches poseidon: solana_keccak_hasher as keccak, solana_poseidon as poseidon,'
+  - kind: doc
+    url: https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/core/programs/syscall-reference.mdx
+    note: official claim recorded in data/projects
+- algo_id: bn254-pairing
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - onchain_program
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/syscalls/src/lib.rs#L319
+    note: 'matches bn254-pairing: let enable_alt_bn128_syscall = feature_set.enable_alt_bn128_syscall;'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/svm-feature-set/src/lib.rs#L13
+    note: 'matches bn254-pairing: pub enable_alt_bn128_compression_syscall: bool,'
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/turbine/src/sigverify_shreds.rs#L163
+    note: 'matches merkle-tree: let Some(merkle_root) ='
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/turbine/src/retransmit_stage.rs#L798
+    note: 'matches merkle-tree: // chained_merkle_root'
+- algo_id: bip39
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/keygen/src/keygen.rs#L4
+    note: 'matches bip39: bip39::{Language, Mnemonic},'
+  - kind: code
+    url: https://github.com/anza-xyz/agave/blob/1e809a7adad6b413f70c3e2171ab7a89b4fa9e87/clap-utils/src/keypair.rs#L18
+    note: 'matches bip39: bip39::{Language, Mnemonic},'

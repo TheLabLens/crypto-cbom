@@ -1,0 +1,49 @@
+project_id: umbra
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: ecdh-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - stealth_address
+  surface:
+  - sdk
+  also_matches:
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/utils/sharedSecret.ts#L75
+    note: 'matches ecdh-secp256k1: * @returns 32-byte sha256 hash of the ECDH shared secret'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - sdk
+  - contract
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/utils/sharedSecret.ts#L2
+    note: 'matches ecdsa-secp256k1: * Shared secp256k1 helpers for encryption/decryption paths.'
+  - kind: code
+    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/utils/utils.ts#L22
+    note: 'matches ecdsa-secp256k1: import { Point, Signature, utils as nobleUtils } from ''@noble/secp256k1'';'
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - stealth_address
+  surface:
+  - sdk
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/utils/utils.ts#L14
+    note: 'matches keccak-256: keccak256,'
+  - kind: code
+    url: https://github.com/scopelift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/ethers.ts#L14
+    note: 'matches keccak-256: export { keccak256 } from ''@ethersproject/keccak256'';'

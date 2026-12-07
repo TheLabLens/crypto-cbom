@@ -1,0 +1,183 @@
+project_id: op-mainnet
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - state_commitment
+  surface:
+  - node
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-revm/src/handler.rs#L587
+    note: 'matches keccak-256: Address, B256, Bytes, bytes, eip7825::TX_GAS_LIMIT_CAP, hardfork::SpecId, keccak256,'
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/kona/sp1/programs/super-range/src/main.rs#L9
+    note: 'matches keccak-256: use alloy_primitives::Keccak256;'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - node
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-alloy/crates/consensus/src/transaction/envelope.rs#L553
+    note: 'matches ecdsa-secp256k1: alloy_consensus::crypto::secp256k1::recover_signer(signature, signature_hash)'
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-alloy/crates/consensus/src/transaction/pooled.rs#L180
+    note: 'matches ecdsa-secp256k1: alloy_consensus::crypto::secp256k1::recover_signer(self.signature(), signature_hash)'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/packages/contracts-bedrock/src/cannon/PreimageOracle.sol#L247
+    note: 'matches sha-256: /// @notice Prepares a preimage to be read by sha256 key, starting at the given offset and up
+      to 32 bytes'
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/packages/contracts-bedrock/interfaces/cannon/IPreimageOracle.sol#L88
+    note: 'matches sha-256: function loadSha256PreimagePart(uint256 _partOffset, bytes memory _preimage) external;'
+- algo_id: kzg
+  present: true
+  status: candidate
+  usage:
+  - data_availability
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-reth/crates/txpool/src/transaction.rs#L17
+    note: 'matches kzg: use c_kzg::KzgSettings;'
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-reth/crates/cli/src/lib.rs#L96
+    note: 'matches kzg: ("node", "lazy_kzg_settings", LAZY_KZG_SETTINGS_NO_EFFECT_HELP),'
+- algo_id: bn254-pairing
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-revm/src/precompiles.rs#L9
+    note: 'matches bn254-pairing: self, EthPrecompileResult, Precompile, PrecompileHalt, PrecompileId, Precompiles, bn254,'
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/kona/bin/host/src/eth/precompiles.rs#L10
+    note: 'matches bn254-pairing: precompile::bn254::pair::ISTANBUL,         // ecPairing'
+- algo_id: merkle-patricia-trie
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-reth/crates/trie/src/error.rs#L115
+    note: 'matches merkle-patricia-trie: InitializeSourceStateTrieLagging {'
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-reth/crates/trie/src/initialize.rs#L459
+    note: 'matches merkle-patricia-trie: return Err(OpProofsStorageError::InitializeSourceStateTrieUnwindPending);'
+- algo_id: ecdsa-p256
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-revm/src/precompiles.rs#L10
+    note: 'matches ecdsa-p256: eth_precompile_fn, modexp, secp256r1,'
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/kona/sp1/crates/client/src/precompiles/mod.rs#L36
+    note: 'matches ecdsa-p256: /// P256 verify tracker name.'
+- algo_id: blake2b
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/kona/bin/client/src/fpvm_evm/precompiles/provider.rs#L566
+    note: 'matches blake2b: // when the call forwards none; blake2f (0x09) rejects any input that is not exactly 213'
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/core/genesis.go#L877
+    note: 'matches blake2b: common.BytesToAddress([]byte{0x09}):    {Balance: big.NewInt(1)}, // BLAKE2b'
+- algo_id: ripemd-160
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/kona/sp1/crates/client/src/precompiles/custom.rs#L33
+    note: 'matches ripemd-160: fn ripemd160(&self, input: &[u8]) -> [u8; 32] {'
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/params/protocol_params.go#L158
+    note: 'matches ripemd-160: Ripemd160BaseGas    uint64 = 600  // Base price for a RIPEMD160 operation'
+- algo_id: bls12-381-pairing
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/op-revm/src/precompiles.rs#L90
+    note: 'matches bls12-381-signature: precompiles.extend(precompile::bls12_381::precompiles());'
+  - kind: code
+    url: https://github.com/ethereum-optimism/optimism/blob/105fc9e5b0c3b8e7e763a2ae38e72efbcce743cd/rust/kona/sp1/crates/client/src/precompiles/mod.rs#L17
+    note: 'matches bls12-381-signature: mod bls12_381;'
+- algo_id: ecies
+  present: true
+  status: candidate
+  usage:
+  - transport_security
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/p2p/rlpx/rlpx.go#L38
+    note: 'matches ecies: "github.com/ethereum/go-ethereum/crypto/ecies"'
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/crypto/ecies/params.go#L30
+    note: 'matches ecies: package ecies'
+- algo_id: aes
+  present: true
+  status: candidate
+  usage:
+  - transport_security
+  surface:
+  - node
+  also_matches:
+  - ctr
+  - aes-gcm
+  evidence:
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/p2p/rlpx/rlpx.go#L22
+    note: 'matches aes: "crypto/aes"'
+  - kind: code
+    url: https://github.com/ethereum-optimism/op-geth/blob/79e9d244748a1201fe686ca8a882b5fe7e173348/p2p/discover/v5wire/encoding.go#L21
+    note: 'matches aes: "crypto/aes"'

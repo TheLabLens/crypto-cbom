@@ -1,0 +1,123 @@
+project_id: taiko
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - state_commitment
+  surface:
+  - node
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/taiko-client/internal/testutils/helper.go#L449
+    note: 'matches keccak-256: txListHash := crypto.Keccak256Hash(txListBytes)'
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/bridge-ui/src/libs/proof/BridgeProver.ts#L11
+    note: 'matches keccak-256: keccak256,'
+- algo_id: kzg
+  present: true
+  status: candidate
+  usage:
+  - data_availability
+  surface:
+  - node
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/taiko-client/pkg/rpc/beaconclient.go#L188
+    note: 'matches kzg: // slot of the given timestamp. Beacon nodes return blobs without their KZG commitments, in block
+      order per th'
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/taiko-client/pkg/rpc/blob_datasource.go#L15
+    note: 'matches kzg: "github.com/ethereum/go-ethereum/crypto/kzg4844"'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/taiko-client/driver/preconf_blocks/util.go#L5
+    note: 'matches sha-256: "crypto/sha256"'
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/taiko-client/pkg/rpc/blob_datasource.go#L5
+    note: 'matches sha-256: "crypto/sha256"'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - node
+  - contract
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/protocol/contracts/shared/vault/ERC20Vault.sol#L357
+    note: 'matches ecdsa-secp256k1: /// `isValidSignature` instead of `ecrecover`. Helpers that take a split `(v, r, s)` cannot'
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/protocol/contracts/layer1/verifiers/SgxVerifier.sol#L479
+    note: 'matches ecdsa-secp256k1: require(instance == ECDSA.recover(signatureHash, signature), SGX_INVALID_PROOF());'
+- algo_id: bn254-pairing
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/protocol/script/layer1/core/DeployProtocolOnL1.s.sol#L449
+    note: 'matches bn254-pairing: new RiscZeroGroth16Verifier(ControlID.CONTROL_ROOT, ControlID.BN254_CONTROL_ID);'
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/protocol/script/layer1/proposals/Proposal0010.s.sol#L22
+    note: 'matches bn254-pairing: bytes32 public constant SP1_BATCH_PROGRAM_VKEY_BN256 ='
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/nfts/script/snaefell/js/generate-merkle-tree.js#L1
+    note: 'matches merkle-tree: const { StandardMerkleTree } = require("@openzeppelin/merkle-tree");'
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/nfts/script/trailblazers-airdrop/Deploy.s.sol#L28
+    note: 'matches merkle-tree: bytes32 public merkleRoot = 0xbe8ec647626f95185f551887b3eee43ea9e8965c7baf558a9f8cb22b020597f0;'
+- algo_id: plonk
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/protocol/script/layer1/core/DeployShastaMainnet.s.sol#L28
+    note: 'matches plonk: config.sp1PlonkVerifier = 0x3B6041173B80E77f038f3F2C0f9744f04837185e;'
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/protocol/script/layer1/core/DeployShastaHoodi.s.sol#L33
+    note: 'matches plonk: config.sp1PlonkVerifier = 0x2a5A70409Ee9F057503a50E0F4614A6d8CcBb462;'
+- algo_id: groth16
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/protocol/script/layer1/core/DeployProtocolOnL1.s.sol#L4
+    note: 'matches groth16: import "@risc0/contracts/groth16/RiscZeroGroth16Verifier.sol";'
+  - kind: code
+    url: https://github.com/taikoxyz/taiko-mono/blob/5d4f33e88b8843d208172077f93d24ff46d7f852/packages/protocol/script/layer1/core/DeployShastaHoodi.s.sol#L29
+    note: 'matches groth16: config.r0Groth16Verifier = 0x32Db7dc407AC886807277636a1633A1381748DD8;'

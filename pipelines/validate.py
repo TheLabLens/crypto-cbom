@@ -110,7 +110,7 @@ def compile_catalogue(db, data_dir=DATA):
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript((SCHEMA / "schema.sql").read_text())
     checks = {}
-    for kind in ("algorithms", "libs", "project", "scan"):
+    for kind in ("algorithms", "libs", "project", "scan", "bench"):
         schema = json.loads((SCHEMA / f"{kind}.schema.json").read_text())
         Draft202012Validator.check_schema(schema)
         checks[kind] = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -166,6 +166,27 @@ def compile_catalogue(db, data_dir=DATA):
             reference("algorithms", "algo_id", "algo_id", row)
             insert(db, "project_algo_claims", dict(row, project_id=pid), path, marks, parts)
 
+    for path in sorted((data_dir / "bench").glob("*.yaml")):
+        bench, marks = read_yaml(path)
+        check(checks["bench"], bench, marks, path)
+        parts = ()
+        pid = bench["project_id"]
+        require(pid == path.stem, "project_id", "must match filename")
+        reference("projects", "project_id", "project_id", bench)
+        for i, row in enumerate(bench["labels"]):
+            parts = ("labels", i)
+            reference("algorithms", "algo_id", "algo_id", row)
+            for j, other in enumerate(row.get("also_matches", [])):
+                found = db.execute("SELECT 1 FROM algorithms WHERE algo_id = ?", (other,)).fetchone()
+                require(found and other != row["algo_id"], "also_matches", f"unknown or self algo_id {other!r}")
+            require(not row["present"] or (row["evidence"] and row["usage"]), "evidence",
+                    "evidence and usage are required when present is true")
+            insert(db, "bench_labels", dict(
+                project_id=pid, algo_id=row["algo_id"], present=int(row["present"]), status=row["status"],
+                usage=json.dumps(row["usage"]), surface=json.dumps(row.get("surface", [])),
+                also_matches=json.dumps(row.get("also_matches", [])),
+                evidence=json.dumps(row["evidence"], ensure_ascii=False), notes=row.get("notes"),
+            ), path, marks, parts)
     load_repo_relations(db, data_dir / "scans")
     for path in sorted((data_dir / "scans").glob("*.jsonl")):
         if path.name in {"repo_relations.jsonl", "repository_evidence.jsonl", "dep_chain_edges.jsonl"}:

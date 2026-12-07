@@ -1,0 +1,122 @@
+project_id: ambire-wallet
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/benzin/screens/BenzinScreen/hooks/useSteps/useSteps.ts#L7
+    note: 'matches keccak-256: keccak256,'
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/benzin/screens/BenzinScreen/hooks/useSteps/utils/reproduceCalls.ts#L5
+    note: 'matches keccak-256: keccak256,'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/lavamoat/loaders/noble-frost-stub-loader.js#L4
+    note: 'matches ecdsa-secp256k1: * ed25519.js, secp256k1.js, nist.js and ed448.js call `createFROST` on load, so it can''t
+      be'
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/hardware-wallet/libs/ledgerAppInstall/ledgerScp.ts#L13
+    note: 'matches ecdsa-secp256k1: * vectors. Uses only existing deps: ethers (secp256k1), @noble/hashes (SHA256),'
+- algo_id: bip32
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/mobile/services/nfc/keycard/keycardNfcService.ts#L4
+    note: 'matches bip32: import { BIP32KeyPair } from ''keycard-sdk/dist/bip32key'''
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/hardware-wallets/libs/qrKeyIterator/qrKeyIterator.ts#L1
+    note: 'matches bip32: import { HDNodeWallet } from ''ethers'''
+- algo_id: bip39
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/recovery-phrase-backup/hooks/useRecoveryPhraseBackup/useRecoveryPhraseBackup.ts#L1
+    note: 'matches bip39: import { wordlists } from ''bip39'''
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/auth/utils/seedPhrase.ts#L3
+    note: 'matches bip39: const BIP39_WORDLIST_LENGTH = 2048'
+- algo_id: scrypt
+  present: true
+  status: candidate
+  usage:
+  - keystore_encryption
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/shim.js#L22
+    note: 'matches scrypt: // Every secret the wallet generates - the keystore main key, seed phrases, scrypt salts, AES IVs
+      -'
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/mobile/modules/webview/services/webpack.webview.config.js#L88
+    note: 'matches scrypt: ''scrypt-js'': path.resolve(ROOT_DIR, ''src/mobile/shims/scrypt-js.ts''),'
+- algo_id: aes
+  present: true
+  status: candidate
+  usage:
+  - keystore_encryption
+  surface:
+  - wallet
+  also_matches:
+  - ctr
+  - aes-gcm
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/web/services/webauthnBiometrics.ts#L209
+    note: 'matches aes: // use the passkey authentication as the gate and derive the local AES decrypt key'
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/hooks/useExtraEntropy/entropyPool.ts#L6
+    note: 'matches aes: * CSPRNG, before that output becomes a keystore main key, a seed phrase, a scrypt salt or an AES IV.'
+- algo_id: pbkdf2
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/mobile/shims/pbkdf2.ts#L1
+    note: 'matches pbkdf2: // Replace pbkdf2 from @ethersproject/pbkdf2 with scrypt from react-native-quick-crypto'
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/metro.config.js#L90
+    note: 'matches pbkdf2: // Redirect scrypt-js and pbkdf2 to native mobile shims (react-native-quick-crypto)'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/hardware-wallet/libs/ledgerAppInstall/ledgerScp.ts#L4
+    note: 'matches sha-256: import { sha256 } from ''@noble/hashes/sha256'''
+  - kind: code
+    url: https://github.com/ambiretech/extension/blob/11b9656f1e4dc62b03e359341ca618756132a6e7/src/common/modules/hardware-wallet/libs/ledgerAppInstall/installLedgerApp.ts#L18
+    note: 'matches sha-256: signSha256Der'

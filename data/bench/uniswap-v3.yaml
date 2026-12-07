@@ -1,0 +1,167 @@
+project_id: uniswap-v3
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - address_derivation
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/contracts/UniswapV3PoolDeployer.sol#L35
+    note: 'matches keccak-256: pool = address(new UniswapV3Pool{salt: keccak256(abi.encode(token0, token1, fee))}());'
+  - kind: code
+    url: https://github.com/uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/contracts/libraries/Position.sol#L36
+    note: 'matches keccak-256: position = self[keccak256(abi.encodePacked(owner, tickLower, tickUpper))];'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - authorization_signature
+  surface:
+  - contract
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/Uniswap/v3-periphery/blob/24ccf014fe7f81d74a14c1689d6fdf123f280e45/contracts/base/ERC721Permit.sol#L79
+    note: 'matches ecdsa-secp256k1: address recoveredAddress = ecrecover(digest, v, r, s);'
+  - kind: code
+    url: https://github.com/Uniswap/v3-periphery/blob/24ccf014fe7f81d74a14c1689d6fdf123f280e45/contracts/interfaces/ISelfPermit.sol#L12
+    note: 'matches ecdsa-secp256k1: /// @param v Must produce valid secp256k1 signature from the holder along with `r` and
+      `s`'
+- algo_id: aes
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bcrypt-pbkdf
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bip32
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bip39
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: blake2s
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bls12-381-pairing
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: des
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: ecdh-p256
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: ed25519
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: ethash
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: finite-field-dh
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: hmac-drbg
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: md5
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: poly1305
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: rsa
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: rsa-encryption
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: salsa20
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: scrypt
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: sha-1
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: sha3-256
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: x25519
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: xsalsa20-poly1305
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference

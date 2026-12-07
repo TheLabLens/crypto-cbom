@@ -1,0 +1,136 @@
+project_id: base
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - state_commitment
+  surface:
+  - node
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/etc/tools/witness-diff/src/diff.rs#L7
+    note: 'matches keccak-256: use alloy_primitives::{Address, B256, Bytes, keccak256};'
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/etc/systems/src/da_cli.rs#L321
+    note: 'matches keccak-256: use alloy_primitives::{B256, Bytes, Sealed, Signature, keccak256};'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - node
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/utilities/tx-manager/src/signer_config.rs#L24
+    note: 'matches ecdsa-secp256k1: /// Local signer backed by a secp256k1 private key.'
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/utils/src/precompiles/mod.rs#L340
+    note: 'matches ecdsa-secp256k1: fn test_precompile_tracker_name_ecrecover() {'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/utils/src/witness/preimage_store.rs#L101
+    note: 'matches sha-256: PreimageKeyType::Sha256 => Some(sha2::Sha256::digest(value).into()),'
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/utils/src/precompiles/mod.rs#L237
+    note: 'matches sha-256: // SHA256 precompile at address 0x02'
+- algo_id: kzg
+  present: true
+  status: candidate
+  usage:
+  - data_availability
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/witness/src/witness_generation/online_blob_store.rs#L4
+    note: 'matches kzg: use alloy_eips::eip4844::env_settings::EnvKzgSettings;'
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/utils/src/witness/mod.rs#L13
+    note: 'matches kzg: use kzg_rs::{Blob, Bytes48};'
+- algo_id: ecdsa-p256
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  - account_signature
+  surface:
+  - node
+  - sdk
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/utils/src/precompiles/mod.rs#L38
+    note: 'matches ecdsa-p256: pub const P256_VERIFY: &str = "p256-verify";'
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/infra/basectl/src/app/views/upgrades.rs#L276
+    note: 'matches ecdsa-p256: ("P256VERIFY gas", "P256VERIFY gas"),'
+- algo_id: bn254-pairing
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/zk/utils/src/precompiles/mod.rs#L29
+    note: 'matches bn254-pairing: /// BN254 addition.'
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/common/precompiles/src/provider.rs#L8
+    note: 'matches bn254-pairing: precompile::{self, Precompiles, bn254, modexp, secp256r1},'
+- algo_id: blake2b
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/etc/systems/src/benchmark_report.rs#L346
+    note: 'matches blake2b: "blake2f-200ms".to_string(),'
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/etc/systems/src/benchmark_cli.rs#L1750
+    note: 'matches blake2b: assert_eq!(config.benchmark_workloads[3].workload, "blake2f-50000");'
+- algo_id: ripemd-160
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/execution/metering/src/meter.rs#L236
+    note: 'matches ripemd-160: ("RIPEMD160", precompile_addr(0x03)),'
+- algo_id: bls12-381-pairing
+  present: true
+  status: candidate
+  usage:
+  - precompile
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/proof/src/l1/blob_provider.rs#L11
+    note: 'matches bls12-381-signature: use ark_bls12_381::Fr;'
+  - kind: code
+    url: https://github.com/base/base/blob/62e91c2337bf79cbbc8ebbcb2d0d245ebf06843c/crates/proof/host/src/precompiles.rs#L12
+    note: 'matches bls12-381-signature: precompile::bls12_381::g1_add::PRECOMPILE,'

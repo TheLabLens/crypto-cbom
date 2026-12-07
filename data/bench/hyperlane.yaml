@@ -1,0 +1,80 @@
+project_id: hyperlane
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - contract
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/deploy-sdk/src/hook/hook-writer.ts#L81
+    note: 'matches merkle-tree: * - MerkleTree hooks are immutable (no updates)'
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/sdk/src/deploy/contracts.ts#L6
+    note: 'matches merkle-tree: StaticMerkleRootMultisigIsmFactory__factory,'
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/svm-sdk/src/index.ts#L64
+    note: 'matches keccak-256: // Offchain quote signing primitives (secp256k1 / keccak256). Shared by the'
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/svm-sdk/src/fee/types.ts#L2
+    note: 'matches keccak-256: import { keccak_256 } from ''@noble/hashes/sha3'';'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - attestation_signature
+  surface:
+  - contract
+  - node
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/sdk/src/providers/transactionFeeEstimators.ts#L1
+    note: 'matches ecdsa-secp256k1: import { encodeSecp256k1Pubkey } from ''@cosmjs/amino'';'
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/sdk/src/utils/cosmos.ts#L93
+    note: 'matches ecdsa-secp256k1: .array(z.enum([''secp256k1'', ''ethsecp256k1'', ''ed25519'', ''sr25519'', ''bn254'']))'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/scraper-proxy/src/scraperdb/response-cache.ts#L202
+    note: 'matches sha-256: return createHash(''sha256'')'
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/svm-sdk/src/instructions/version.ts#L7
+    note: 'matches sha-256: * First 8 bytes of `sha256(b"hyperlane:get-program-version")`.'
+- algo_id: ed25519
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - onchain_program
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/sdk/src/utils/cosmos.ts#L93
+    note: 'matches ed25519: .array(z.enum([''secp256k1'', ''ethsecp256k1'', ''ed25519'', ''sr25519'', ''bn254'']))'
+  - kind: code
+    url: https://github.com/hyperlane-xyz/hyperlane-monorepo/blob/530782e2fabdb4877121e6a532e159517de34952/typescript/svm-sdk/src/fork/impersonation.ts#L16
+    note: 'matches ed25519: * address is its deterministic ed25519 public key.'

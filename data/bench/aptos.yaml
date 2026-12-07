@@ -1,0 +1,290 @@
+project_id: aptos
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: ed25519
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  - consensus_signature
+  surface:
+  - node
+  - sdk
+  also_matches:
+  - edwards25519
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-release-builder/src/validate.rs#L12
+    note: 'matches ed25519: use aptos_crypto::ed25519::Ed25519PrivateKey;'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/vm-genesis/src/lib.rs#L12
+    note: 'matches ed25519: ed25519::{Ed25519PrivateKey, Ed25519PublicKey},'
+- algo_id: bls12-381-signature
+  present: true
+  status: candidate
+  usage:
+  - consensus_signature
+  surface:
+  - node
+  also_matches:
+  - bls12-381-pairing
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/validator_config.rs#L6
+    note: 'matches bls12-381-signature: use aptos_crypto::bls12381;'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/proptest_types.rs#L40
+    note: 'matches bls12-381-signature: bls12381::{self, bls12381_keys},'
+- algo_id: sha3-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - address_derivation
+  surface:
+  - node
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/account_address.rs#L172
+    note: 'matches sha3-256: let hash = HashValue::sha3_256_of(&input);'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/vm/modules.rs#L8
+    note: 'matches sha3-256: sha3_256,'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/transaction/webauthn.rs#L9
+    note: 'matches sha-256: use passkey_types::{crypto::sha256, webauthn::CollectedClientData, Bytes};'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/keyless/test_utils.rs#L299
+    note: 'matches sha-256: &signature::RSA_PKCS1_SHA256,'
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/third_party/move/evm/exec-utils/src/exec.rs#L11
+    note: 'matches keccak-256: use sha3::{Digest, Keccak256};'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/third_party/move/evm/stdlib/sources/Evm.move#L33
+    note: 'matches keccak-256: /// Returns the keccak256 hash for the input `data`.'
+- algo_id: bn254-pairing
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/crates/aptos-crypto/src/lib.rs#L28
+    note: 'matches bn254-pairing: pub mod poseidon_bn254;'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/crates/aptos-crypto/src/poseidon_bn254/alt_fr.rs#L14
+    note: 'matches bn254-pairing: impl From<ark_bn254::Fr> for AltFr {'
+- algo_id: groth16
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - node
+  - circuit
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/transaction/authenticator.rs#L1331
+    note: 'matches groth16: get_sample_esk, get_sample_groth16_sig_and_pk, get_sample_openid_sig_and_pk,'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/keyless/circuit_constants.rs#L8
+    note: 'matches groth16: proof_simulation::{Groth16SimulatorBn254, Trapdoor},'
+- algo_id: poseidon
+  present: true
+  status: candidate
+  usage:
+  - zk_circuit_primitive
+  surface:
+  - circuit
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/keyless/circuit_constants.rs#L10
+    note: 'matches poseidon: use aptos_crypto::poseidon_bn254;'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/types/src/keyless/bn254_circom.rs#L15
+    note: 'matches poseidon: use aptos_crypto::{poseidon_bn254, poseidon_bn254::pad_and_hash_string, CryptoMaterialError};'
+- algo_id: rsa
+  present: true
+  status: candidate
+  usage:
+  - zk_circuit_primitive
+  - proof_verification
+  surface:
+  - circuit
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/keyless/pepper/service/src/jwk.rs#L8
+    note: 'matches rsa: use aptos_types::jwks::rsa::RSA_JWK;'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/testsuite/fuzzer/fuzz/fuzz_targets/move/utils/authenticator.rs#L126
+    note: 'matches rsa: jwks::rsa::INSECURE_TEST_RSA_KEY_PAIR,'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - node
+  - sdk
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/testsuite/generate-format/src/aptos.rs#L10
+    note: 'matches ecdsa-secp256k1: secp256k1_ecdsa, secp256r1_ecdsa,'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/testsuite/generate-format/src/consensus.rs#L9
+    note: 'matches ecdsa-secp256k1: secp256k1_ecdsa, secp256r1_ecdsa,'
+- algo_id: ecdsa-p256
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - node
+  - sdk
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-vm/src/keyless_validation.rs#L180
+    note: 'matches ecdsa-p256: if matches!(sig.ephemeral_signature, EphemeralSignature::WebAuthn { .. })'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/aptos-vm/src/aptos_vm.rs#L2914
+    note: 'matches ecdsa-p256: if let AnySignature::WebAuthn { .. } = authenticator.signature() {'
+- algo_id: x25519
+  present: true
+  status: candidate
+  usage:
+  - transport_security
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/network/framework/src/connectivity_manager/test.rs#L15
+    note: 'matches x25519: use aptos_crypto::{test_utils::TEST_SEED, x25519, Uniform};'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/network/framework/src/peer_manager/builder.rs#L22
+    note: 'matches x25519: use aptos_crypto::x25519;'
+- algo_id: aes-gcm
+  present: true
+  status: candidate
+  usage:
+  - transport_security
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/third_party/move/move-examples/diem-framework/crates/crypto/src/noise.rs#L62
+    note: 'matches aes-gcm: use aes_gcm::{'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/secure/storage/vault/src/lib.rs#L969
+    note: 'matches aes-gcm: ///     "type": "aes256-gcm96",'
+- algo_id: hkdf
+  present: true
+  status: candidate
+  usage:
+  - transport_security
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/third_party/move/move-examples/diem-framework/crates/crypto/src/lib.rs#L15
+    note: 'matches hkdf: pub mod hkdf;'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/third_party/move/move-examples/diem-framework/crates/crypto/src/noise.rs#L61
+    note: 'matches hkdf: use crate::{hash::HashValue, hkdf::Hkdf, traits::Uniform as _, x25519};'
+- algo_id: bulletproofs
+  present: true
+  status: candidate
+  usage:
+  - zk_proof_system
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/move-examples/veiled_coin/sources/veiled_coin.move#L114
+    note: 'matches bulletproofs: use aptos_std::ristretto255_bulletproofs as bulletproofs;'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/aptos-move/move-examples/veiled_coin/sources/sigma_protos.move#L96
+    note: 'matches bulletproofs: /// $\Sigma$-bullets modification of Bulletproofs.'
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/storage/scratchpad/src/lib.rs#L12
+    note: 'matches merkle-tree: ancestors::SmtAncestors, utils::get_state_shard_id, FrozenSparseMerkleTree, ProofRead,'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/storage/scratchpad/src/sparse_merkle/mod.rs#L100
+    note: 'matches merkle-tree: proof::SparseMerkleProofExt,'
+- algo_id: slh-dsa
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-ts-sdk/blob/6b11be6781d5cc31d80cb24eeff5fa04626e0870/packages/ts-sdk/src/slh-dsa-sha2-128s.ts#L5
+    note: 'matches slh-dsa: * SLH-DSA-SHA2-128s (post-quantum) signing primitives.'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-ts-sdk/blob/6b11be6781d5cc31d80cb24eeff5fa04626e0870/packages/ts-sdk/src/types/types.ts#L190
+    note: 'matches slh-dsa: * Post-quantum signature scheme (SLH-DSA-SHA2-128s).'
+- algo_id: bip39
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/sdk/src/types.rs#L31
+    note: 'matches bip39: use bip39::{Language, Mnemonic, Seed};'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-ts-sdk/blob/6b11be6781d5cc31d80cb24eeff5fa04626e0870/packages/ts-sdk/src/core/crypto/ed25519.ts#L10
+    note: 'matches bip39: import { CKDPriv, deriveKey, HARDENED_OFFSET, isValidHardenedPath, mnemonicToSeed, splitPath } from
+      "./hdKey.j'
+- algo_id: bip32
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  also_matches:
+  - slip10
+  evidence:
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/third_party/move/move-examples/diem-framework/crates/crypto/src/hkdf.rs#L30
+    note: 'matches bip32: //! d) hierarchical private key derivation, similarly to Bitcoin''s BIP32 protocol for easier key'
+  - kind: code
+    url: https://github.com/aptos-labs/aptos-core/blob/6137e8f7ee8e8b944568a3faf86c2064440edf17/sdk/src/types.rs#L32
+    note: 'matches bip32: use ed25519_dalek_bip32::{DerivationPath, ExtendedSecretKey};'

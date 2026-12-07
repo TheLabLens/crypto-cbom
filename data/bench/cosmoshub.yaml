@@ -1,0 +1,125 @@
+project_id: cosmoshub
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - node
+  - sdk
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/gaia/blob/05af2f38784b7d57e23462ca5d704d38ffc829fd/cmd/gaiad/cmd/testnet.go#L100
+    note: 'matches ecdsa-secp256k1: cmd.Flags().String(flags.FlagKeyType, string(hd.Secp256k1Type), "Key signing algorithm
+      to generate keys for")'
+  - kind: code
+    url: https://github.com/cosmos/gaia/blob/05af2f38784b7d57e23462ca5d704d38ffc829fd/app/sim/sim_state.go#L18
+    note: 'matches ecdsa-secp256k1: "github.com/cosmos/cosmos-sdk/crypto/keys/secp256k1"'
+- algo_id: ed25519
+  present: true
+  status: candidate
+  usage:
+  - consensus_signature
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/gaia/blob/05af2f38784b7d57e23462ca5d704d38ffc829fd/cmd/gaiad/cmd/testnet_set_local_validator.go#L19
+    note: 'matches ed25519: tmd25519 "github.com/cometbft/cometbft/crypto/ed25519"'
+  - kind: code
+    url: https://github.com/cosmos/gaia/blob/05af2f38784b7d57e23462ca5d704d38ffc829fd/app/helpers/test_helpers.go#L55
+    note: 'matches ed25519: tmtypes.ABCIPubKeyTypeEd25519,'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  - address_derivation
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/x/genutil/utils.go#L4
+    note: 'matches sha-256: "crypto/sha256"'
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/x/bank/types/bank.pb.go#L351
+    note: 'matches sha-256: // URIHash is a sha256 hash of a document pointed by URI. It''s used to verify that'
+- algo_id: ripemd-160
+  present: true
+  status: candidate
+  usage:
+  - address_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/keys/secp256k1/secp256k1.go#L13
+    note: 'matches ripemd-160: "golang.org/x/crypto/ripemd160" //nolint // using just for backwards compat'
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/keys/ed25519/ed25519.go#L150
+    note: 'matches ripemd-160: seed := crypto.Sha256(secret) // Not Ripemd160 because we want 32 bytes.'
+- algo_id: bip39
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/x/genutil/utils.go#L19
+    note: 'matches bip39: "github.com/cosmos/go-bip39"'
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/x/genutil/client/cli/init.go#L13
+    note: 'matches bip39: "github.com/cosmos/go-bip39"'
+- algo_id: bip32
+  present: true
+  status: candidate
+  usage:
+  - key_derivation
+  surface:
+  - sdk
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/ledger/ledger_mock.go#L107
+    note: 'matches bip32: // ShowAddressSECP256K1 shows the address for the corresponding bip32 derivation path'
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/crypto/hd/hd.pb.go#L38
+    note: 'matches bip32: // address_index is used as child index in BIP32 derivation'
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  - proof_verification
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/platform-relayer/blob/ea61d4e764d1211868be9d760acc7f98cc8efd58/proto/gen/ibc/core/commitment/v1/commitment.pb.go#L27
+    note: 'matches merkle-tree: // MerkleRoot defines a merkle root hash.'
+  - kind: code
+    url: https://github.com/cosmos/platform-relayer/blob/ea61d4e764d1211868be9d760acc7f98cc8efd58/proto/gen/ibc/lightclients/tendermint/v1/tendermint.pb.go#L107
+    note: 'matches merkle-tree: Root               v11.MerkleRoot                                   `protobuf:"bytes,2,opt,name=root,proto3"
+      j'
+- algo_id: ecdsa-p256
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - sdk
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/x/auth/types/params.go#L50
+    note: 'matches ecdsa-p256: // SigVerifyCostSecp256r1 returns gas fee of secp256r1 signature verification.'
+  - kind: code
+    url: https://github.com/cosmos/cosmos-sdk/blob/49ff7f30382099d3b408e6fc1ff9e80f1b589acc/x/auth/autocli.go#L9
+    note: 'matches ecdsa-p256: _ "cosmossdk.io/api/cosmos/crypto/secp256r1" // register so that it shows up in protoregistry.GlobalTypes'

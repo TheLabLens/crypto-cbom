@@ -1,0 +1,171 @@
+project_id: aave-v3
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/aave/aave-v3-core/blob/782f51917056a53a2c228701058a6c3fb233684a/test-suites/helpers/utils/helpers.ts#L153
+    note: 'matches keccak-256: sigHash = utils.keccak256(utils.toUtf8Bytes(contractEvent));'
+  - kind: code
+    url: https://github.com/aave/aave-v3-core/blob/782f51917056a53a2c228701058a6c3fb233684a/test-suites/helpers/utils/tokenization-events.ts#L568
+    note: 'matches keccak-256: const encodedSig = ethers.utils.keccak256(ethers.utils.toUtf8Bytes(eventSig.sig));'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - authorization_signature
+  surface:
+  - contract
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/aave/aave-v3-core/blob/782f51917056a53a2c228701058a6c3fb233684a/contracts/protocol/tokenization/AToken.sol#L190
+    note: 'matches ecdsa-secp256k1: require(owner == ecrecover(digest, v, r, s), Errors.INVALID_SIGNATURE);'
+  - kind: code
+    url: https://github.com/aave/aave-v3-core/blob/782f51917056a53a2c228701058a6c3fb233684a/contracts/protocol/tokenization/base/DebtTokenBase.sol#L65
+    note: 'matches ecdsa-secp256k1: require(delegator == ecrecover(digest, v, r, s), Errors.INVALID_SIGNATURE);'
+- algo_id: aes
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: aes-gcm
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bcrypt-pbkdf
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bip32
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bip39
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: blake2s
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bls12-381-pairing
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: chacha20
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: chacha20-poly1305
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: ecdh-p256
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: ecdsa-p384
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: ed25519
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: ethash
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: hmac-drbg
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: md5
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: poly1305
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: rsa
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: salsa20
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: scrypt
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: sha-1
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: sha3-256
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: x25519
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: xsalsa20-poly1305
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference

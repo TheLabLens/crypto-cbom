@@ -1,0 +1,64 @@
+project_id: axelar
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/axelarnetwork/axelar-core/blob/707eee78e1071a8208acc539261ed4f4b4aed251/x/evm/types/types.go#L64
+    note: 'matches keccak-256: burnerCodeHash := crypto.Keccak256Hash(burnerCode).Hex()'
+  - kind: code
+    url: https://github.com/axelarnetwork/axelar-core/blob/707eee78e1071a8208acc539261ed4f4b4aed251/x/evm/keeper/chainKeeper.go#L104
+    note: 'matches keccak-256: copy(saltToken[:], crypto.Keccak256Hash([]byte(details.Symbol)).Bytes())'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - attestation_signature
+  surface:
+  - contract
+  - node
+  also_matches:
+  - ecdsa
+  - secp256k1-group
+  evidence:
+  - kind: code
+    url: https://github.com/axelarnetwork/tofn/blob/3e9b0a0b9bb8ba5fbed640e9aaebdbf3a554c49b/src/lib.rs#L9
+    note: 'matches ecdsa-secp256k1: #[cfg(feature = "secp256k1")]'
+  - kind: code
+    url: https://github.com/axelarnetwork/tofn/blob/3e9b0a0b9bb8ba5fbed640e9aaebdbf3a554c49b/src/constants.rs#L2
+    note: 'matches ecdsa-secp256k1: #[cfg(feature = "secp256k1")]'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/axelarnetwork/axelar-core/blob/707eee78e1071a8208acc539261ed4f4b4aed251/x/reward/keeper/keeper.go#L4
+    note: 'matches sha-256: "crypto/sha256"'
+  - kind: code
+    url: https://github.com/axelarnetwork/axelar-core/blob/707eee78e1071a8208acc539261ed4f4b4aed251/x/nexus/exported/types.go#L4
+    note: 'matches sha-256: "crypto/sha256"'
+- algo_id: ed25519
+  present: true
+  status: candidate
+  usage:
+  - consensus_signature
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/axelarnetwork/tofn/blob/3e9b0a0b9bb8ba5fbed640e9aaebdbf3a554c49b/src/lib.rs#L12
+    note: 'matches ed25519: #[cfg(feature = "ed25519")]'
+  - kind: code
+    url: https://github.com/axelarnetwork/tofn/blob/3e9b0a0b9bb8ba5fbed640e9aaebdbf3a554c49b/src/ed25519/mod.rs#L2
+    note: 'matches ed25519: constants::ED25519_TAG,'

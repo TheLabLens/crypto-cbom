@@ -1,0 +1,52 @@
+project_id: daimo
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: ecdsa-p256
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - wallet
+  - contract
+  also_matches:
+  - ecdsa
+  - p256-group
+  evidence:
+  - kind: code
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/daimo-expo-enclave/ios/GenericPasswordConvertible.swift#L33
+    note: 'matches ecdsa-p256: extension SecureEnclave.P256.Signing.PrivateKey: GenericPasswordConvertible {'
+  - kind: code
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/daimo-expo-enclave/ios/SecureEnclaveKeyManager.swift#L25
+    note: 'matches ecdsa-p256: internal func getSigningPrivkeyWithContext(accountName: String, usage: String?, duration: TimeInterval
+      = 0) th'
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/daimo-common/src/note.ts#L2
+    note: 'matches keccak-256: import { Address, Hex, getAddress, hexToBytes, keccak256 } from "viem";'
+  - kind: code
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/contract/script/DeployCCTPBridger.s.sol#L30
+    note: 'matches keccak-256: keccak256("DaimoCCTPBridger-9"),'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - account_signature
+  surface:
+  - contract
+  - wallet
+  evidence:
+  - kind: code
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/daimo-expo-enclave/android/src/main/java/expo/modules/enclave/FallbackKeyManager.kt#L54
+    note: 'matches sha-256: .setDigests(KeyProperties.DIGEST_SHA256)'
+  - kind: code
+    url: https://github.com/daimo-eth/daimo/blob/ec5b41d3b51e85e2ab09cf148f93fd5f8c9001a4/packages/daimo-expo-enclave/android/src/main/java/expo/modules/enclave/Android30PlusKeyManager.kt#L50
+    note: 'matches sha-256: .setDigests(KeyProperties.DIGEST_SHA256)'

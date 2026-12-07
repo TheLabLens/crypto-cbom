@@ -1,0 +1,78 @@
+project_id: lido
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/constants.ts#L7
+    note: 'matches keccak-256: // bytes4(keccak256(''supportsInterface(bytes4)''))'
+  - kind: code
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/keccak.ts#L1
+    note: 'matches keccak-256: import { keccak256, toUtf8Bytes } from "ethers";'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  - proof_verification
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/deposit.ts#L2
+    note: 'matches sha-256: import { BytesLike, getBytes, sha256, zeroPadBytes } from "ethers";'
+  - kind: code
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/common/lib/SSZ.sol#L53
+    note: 'matches sha-256: // Call sha256 precompile'
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/pdg.ts#L6
+    note: 'matches merkle-tree: import { IStakingVault, SSZBLSHelpers, SSZMerkleTree } from "typechain-types";'
+  - kind: code
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/vaults/LazyOracle.sol#L7
+    note: 'matches merkle-tree: import {MerkleProof} from "@openzeppelin/contracts-v5.2/utils/cryptography/MerkleProof.sol";'
+- algo_id: bls12-381-signature
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  also_matches:
+  - bls12-381-pairing
+  evidence:
+  - kind: code
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/pdg.ts#L4
+    note: 'matches bls12-381-signature: import { PublicKey, SecretKey, Signature, verify } from "@chainsafe/blst";'
+  - kind: code
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/protocol/helpers/vaults.ts#L23
+    note: 'matches bls12-381-signature: import { BLS12_381 } from "typechain-types/contracts/0.8.25/vaults/predeposit_guarantee/PredepositGuarantee";'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - authorization_signature
+  surface:
+  - contract
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/common/lib/ECDSA.sol#L18
+    note: 'matches ecdsa-secp256k1: * The `ecrecover` EVM opcode allows for malleable (non-unique) signatures:'
+  - kind: code
+    url: https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/common/lib/SignatureUtils.sol#L55
+    note: 'matches ecdsa-secp256k1: return ECDSA.recover(msgHash, v, r, s) == signer;'

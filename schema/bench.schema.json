@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Benchmark ground-truth labels for one project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id",
+    "labels"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "labels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "algo_id",
+          "present",
+          "status",
+          "usage",
+          "evidence"
+        ],
+        "properties": {
+          "algo_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "present": {
+            "description": "true: the project uses this primitive in production code; false: reviewed as not used (marks detections of it as false positives)",
+            "type": "boolean"
+          },
+          "status": {
+            "description": "candidate: drafted, awaiting human review; confirmed: reviewed by a person",
+            "enum": [
+              "candidate",
+              "confirmed"
+            ]
+          },
+          "usage": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "account_signature",
+                "consensus_signature",
+                "attestation_signature",
+                "authorization_signature",
+                "address_derivation",
+                "state_commitment",
+                "data_availability",
+                "general_hashing",
+                "key_derivation",
+                "keystore_encryption",
+                "message_encryption",
+                "transport_security",
+                "p2p_identity",
+                "zk_proof_system",
+                "zk_circuit_primitive",
+                "proof_verification",
+                "precompile",
+                "randomness",
+                "stealth_address",
+                "other"
+              ]
+            }
+          },
+          "surface": {
+            "description": "Where the primitive runs",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "node",
+                "contract",
+                "onchain_program",
+                "circuit",
+                "wallet",
+                "sdk",
+                "tooling",
+                "offchain_service"
+              ]
+            }
+          },
+          "also_matches": {
+            "description": "Coarser or sibling algo_ids that count as detecting this label",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "url"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "code",
+                    "doc",
+                    "spec"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

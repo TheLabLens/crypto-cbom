@@ -1,0 +1,143 @@
+project_id: rocket-pool
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/rocket-pool/rocketpool/blob/fef41a4f7cf99d7d66313c0ba04deb8ba2dabf88/contracts/thirdparty/RocketSignerRegistry/RocketSignerRegistry.sol#L52
+    note: 'matches keccak-256: bytes32 prefixedHash = keccak256(prefixedMessage);'
+  - kind: code
+    url: https://github.com/rocket-pool/rocketpool/blob/fef41a4f7cf99d7d66313c0ba04deb8ba2dabf88/contracts/contract/RocketStorage.sol#L44
+    note: 'matches keccak-256: require(booleanStorage[keccak256(abi.encodePacked("contract.exists", msg.sender))], "Invalid
+      or outdated netwo'
+- algo_id: merkle-tree
+  present: true
+  status: candidate
+  usage:
+  - proof_verification
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/rocket-pool/rocketpool/blob/fef41a4f7cf99d7d66313c0ba04deb8ba2dabf88/contracts/interface/rewards/RocketRewardsRelayInterface.sol#L14
+    note: 'matches merkle-tree: function relayRewards(uint256 _intervalIndex, uint256 _treeVersion, bytes32 _merkleRoot, uint256
+      _rewardsRPL, '
+  - kind: code
+    url: https://github.com/rocket-pool/rocketpool/blob/fef41a4f7cf99d7d66313c0ba04deb8ba2dabf88/contracts/types/RewardSubmission.sol#L8
+    note: 'matches merkle-tree: bytes32 merkleRoot;                 // Merkle root of the reward claims'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - state_commitment
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/rocket-pool/rocketpool/blob/fef41a4f7cf99d7d66313c0ba04deb8ba2dabf88/contracts/contract/util/SSZ.sol#L84
+    note: 'matches sha-256: /// @dev Concatenates two bytes32 values and returns a SHA256 of the result'
+  - kind: code
+    url: https://github.com/rocket-pool/rocketpool/blob/fef41a4f7cf99d7d66313c0ba04deb8ba2dabf88/contracts/contract/util/BeaconStateVerifier.sol#L49
+    note: 'matches sha-256: genesisWitness = SSZ.efficientSha256(SSZ.toLittleEndian(_genesisTime), _genesisValidatorRoot);'
+- algo_id: aes
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: aes-gcm
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bip32
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bip39
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: blake2s
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: chacha20
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: ed25519
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: hmac-drbg
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: md5
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: poly1305
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: salsa20
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: scrypt
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: sha-1
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: sha3-256
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: x25519
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: xsalsa20-poly1305
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference

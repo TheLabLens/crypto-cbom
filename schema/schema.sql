@@ -176,3 +176,17 @@ CREATE TABLE dep_chain_edges (
     scanned_commit_sha TEXT NOT NULL,
     PRIMARY KEY (repo_id, parent_purl, child_purl, manifest_path, scanned_commit_sha)
 );
+-- Benchmark ground truth: hand-reviewed primitives per project (data/bench/*.yaml).
+-- present: 1 used in production, 0 reviewed as not used. status: candidate (drafted) or confirmed (human-reviewed).
+CREATE TABLE bench_labels (
+    project_id TEXT NOT NULL REFERENCES projects(project_id),
+    algo_id TEXT NOT NULL REFERENCES algorithms(algo_id),
+    present INTEGER NOT NULL CHECK (present IN (0, 1)),
+    status TEXT NOT NULL CHECK (status IN ('candidate', 'confirmed')),
+    usage TEXT NOT NULL,          -- JSON array
+    surface TEXT,                 -- JSON array
+    also_matches TEXT,            -- JSON array of algo_ids that also count as detection
+    evidence TEXT NOT NULL,       -- JSON array of {kind, url, note}
+    notes TEXT,
+    PRIMARY KEY (project_id, algo_id)
+);

@@ -1,0 +1,32 @@
+project_id: linea
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/ts-libs/sdk/sdk-ethers/src/utils/merkleTree/SparseMerkleTree.ts#L188
+    note: 'matches keccak-256: * Computes the hash of two child node values using the ethers `solidityPackedKeccak256` hashing
+      function.'
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/prover/circuits/invalidity/filtered_address.go#L89
+    note: 'matches keccak-256: txHash := crypto.Keccak256(assi.RlpEncodedTx)'
+- algo_id: sha-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - node
+  evidence:
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/tracer/arithmetization/src/main/java/net/consensys/linea/zktracer/ZkCounter.java#L103
+    note: 'matches sha-256: import net.consensys.linea.zktracer.module.limits.precompiles.Sha256Blocks;'
+  - kind: code
+    url: https://github.com/lfdt-lineth/lineth-monorepo/blob/274470ad3a90a38fec563cb9bb565032f0118d2f/tracer/arithmetization/src/main/java/net/consensys/linea/zktracer/types/AddressUtils.java#L47
+    note: 'matches sha-256: SHA256,'

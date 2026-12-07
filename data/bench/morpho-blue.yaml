@@ -1,0 +1,51 @@
+project_id: morpho-blue
+notes: Drafted from domain knowledge plus code probes; every label is a candidate until a reviewer confirms it.
+labels:
+- algo_id: keccak-256
+  present: true
+  status: candidate
+  usage:
+  - general_hashing
+  surface:
+  - contract
+  evidence:
+  - kind: code
+    url: https://github.com/morpho-org/morpho-blue/blob/e9df9fba6288dec1323ad10d57e915f9089098ec/src/Morpho.sol#L78
+    note: 'matches keccak-256: DOMAIN_SEPARATOR = keccak256(abi.encode(DOMAIN_TYPEHASH, block.chainid, address(this)));'
+  - kind: code
+    url: https://github.com/morpho-org/morpho-blue/blob/e9df9fba6288dec1323ad10d57e915f9089098ec/certora/helpers/Util.sol#L35
+    note: 'matches keccak-256: marketParamsId = Id.wrap(keccak256(abi.encode(marketParams)));'
+- algo_id: ecdsa-secp256k1
+  present: true
+  status: candidate
+  usage:
+  - authorization_signature
+  surface:
+  - contract
+  also_matches:
+  - ecdsa
+  evidence:
+  - kind: code
+    url: https://github.com/morpho-org/morpho-blue/blob/e9df9fba6288dec1323ad10d57e915f9089098ec/src/Morpho.sol#L453
+    note: 'matches ecdsa-secp256k1: address signatory = ecrecover(digest, signature.v, signature.r, signature.s);'
+  - kind: code
+    url: https://github.com/morpho-org/sdks/blob/139ecfe925f61b48b3f06c0eb9add6e5bc6717c4/packages/morpho-ts/src/addresses.ts#L90
+    note: 'matches ecdsa-secp256k1: ecrecoverRatifier?: `0x${string}`;'
+- algo_id: bip32
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: bip39
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
+- algo_id: sha3-256
+  present: false
+  status: candidate
+  usage: []
+  evidence: []
+  notes: Only reached through JavaScript tooling or test dependencies; no production source reference
