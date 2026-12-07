@@ -1,4 +1,4 @@
-import subprocess
+import shutil
 from pathlib import Path
 
 import pytest
@@ -40,7 +40,7 @@ def snapshot(tmp_path):
         "}\n"
     )
     (tmp_path / "src" / "notes_test.go").write_text("package x\n// uses ed25519\nvar _ = ed25519.Sign\n")
-    if subprocess.run(["rg", "--version"], capture_output=True).returncode:
+    if shutil.which("rg") is None:
         pytest.skip("ripgrep not installed")
     return tmp_path
 
