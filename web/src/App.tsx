@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { GccLogo } from './components/GccLogo'
+import { GccEmblem, GccLogo } from './components/GccLogo'
 import { Header } from './components/Header'
 import { TipProvider } from './components/kit'
 import { SearchPalette } from './components/Search'
@@ -59,6 +59,7 @@ export function App() {
         <a className="sr-only" href="#main">Skip to content</a>
         <Header />
         <main id="main">
+          <div className="gcc-watermark" aria-hidden="true"><GccEmblem /></div>
           <AnimatePresence mode="wait">
             <motion.div key={`${route.page}/${route.id}`} className="route"
               initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
@@ -76,7 +77,7 @@ export function App() {
                 <a href={REPO}>{t('common.github')}</a>
                 <a href={`${REPO}/releases`}>{t('common.download')}</a>
                 <a className="footer-support" href="https://www.gccofficial.org/" target="_blank" rel="noopener noreferrer">
-                  {lang === 'zh' ? '由' : 'Initiated and supported by'} <GccLogo /> {lang === 'zh' && '发起并支持'}
+                  {lang === 'zh' ? '由' : 'Supported by'} <GccLogo /> {lang === 'zh' && '支持'}
                 </a>
               </span>
             </div>
