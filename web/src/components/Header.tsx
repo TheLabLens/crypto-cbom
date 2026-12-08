@@ -1,4 +1,5 @@
 import * as NM from '@radix-ui/react-navigation-menu'
+import { GccLogo } from './GccLogo'
 import { useT } from '../i18n'
 import { GROUPS, REPO } from '../nav'
 import { href, navigate, useRoute } from '../router'
@@ -18,9 +19,14 @@ export function Header() {
     (page === 'lenses' && route.page === 'lens') || (route.page === page && (!id || route.id === id))
   return (
     <header className="header">
-      <a className="brand" href={href(lang)}>
-        <img src="./logo.svg" alt="" width={22} height={22} /><span>crypto-cbom</span>
-      </a>
+      <div className="header-brand">
+        <a className="brand" href={href(lang)}>
+          <img src="./logo.svg" alt="" width={22} height={22} /><span>crypto-cbom</span>
+        </a>
+        <a className="brand-credit" href="https://www.gccofficial.org/" target="_blank" rel="noopener noreferrer">
+          by <GccLogo height={13} />
+        </a>
+      </div>
       <NM.Root className="nm" delayDuration={80}>
         <NM.List className="nm-list">
           {GROUPS.map((g) => (
