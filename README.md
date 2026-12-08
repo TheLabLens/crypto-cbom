@@ -148,6 +148,18 @@ Start with a [project record](data/projects/solana.yaml), a [library mapping](da
 
 </details>
 
+## Acknowledgments
+
+GCC initiated this project and continues to support it.
+
+<a href="https://www.gccofficial.org/" target="_blank" rel="noopener noreferrer">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/gcc-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/gcc-logo-light.svg">
+    <img alt="GCC" src="assets/gcc-logo-light.svg" height="30">
+  </picture>
+</a>
+
 ## License
 
 The [Apache-2.0 license](LICENSE) covers the Python CLI, pipelines, frontend source, schemas, SQL queries and engineering scripts and configuration.

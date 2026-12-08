@@ -148,6 +148,18 @@ SELECT algo_id FROM v_project_detected_algos_prod WHERE project_id = 'ethereum';
 
 </details>
 
+## 致谢与支持
+
+本项目由 GCC 发起并支持。
+
+<a href="https://www.gccofficial.org/" target="_blank" rel="noopener noreferrer">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/gcc-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/gcc-logo-light.svg">
+    <img alt="GCC" src="assets/gcc-logo-light.svg" height="30">
+  </picture>
+</a>
+
 ## 许可协议
 
 代码与工程脚本采用 [Apache-2.0](LICENSE)，包括 Python CLI、流水线、前端源码、模式定义、SQL 查询及构建配置。

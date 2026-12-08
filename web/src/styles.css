@@ -130,7 +130,10 @@ main { flex: 1; position: relative; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .footer { border-top: 1px solid var(--line); padding: 26px 28px; color: var(--text-3); font-size: 13px; }
 .footer .inner { max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; justify-content: space-between; flex-wrap: wrap; }
-.footer-links { display: flex; gap: 18px; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.footer-links > a { white-space: nowrap; }
+.footer-support { display: inline-flex; align-items: center; gap: 6px; color: var(--text); opacity: .78; }
+.footer-support:hover, .footer-support:focus-visible { color: var(--text); opacity: 1; }
 .notice { padding: 12px 16px; border: 1px solid var(--line); border-left: 3px solid var(--q-grover); border-radius: var(--r); background: var(--bg-raised); color: var(--text-2); }
 .scanline { width: 220px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: scan 1.2s var(--ease) infinite; }
 @keyframes scan { from { transform: translateX(-70px); opacity: .2 } 50% { opacity: 1 } to { transform: translateX(70px); opacity: .2 } }

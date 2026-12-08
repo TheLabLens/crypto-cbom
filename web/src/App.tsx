@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { GccLogo } from './components/GccLogo'
 import { Header } from './components/Header'
 import { TipProvider } from './components/kit'
 import { SearchPalette } from './components/Search'
@@ -74,6 +75,9 @@ export function App() {
                 <a href={`${REPO}/blob/main/NOTICE`}>NOTICE</a>
                 <a href={REPO}>{t('common.github')}</a>
                 <a href={`${REPO}/releases`}>{t('common.download')}</a>
+                <a className="footer-support" href="https://www.gccofficial.org/" target="_blank" rel="noopener noreferrer">
+                  {lang === 'zh' ? '由' : 'Initiated and supported by'} <GccLogo /> {lang === 'zh' && '发起并支持'}
+                </a>
               </span>
             </div>
           </footer>
