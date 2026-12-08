@@ -1,6 +1,13 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cobrand-header-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/cobrand-header-light.svg">
+    <img alt="GCC × crypto-cbom" src="assets/cobrand-header-light.svg" height="56">
+  </picture>
+</p>
+
 <div align="center">
 
-<img src="assets/logo.svg" width="80" height="80" alt="Crypto-cbom">
 <h1>Crypto-cbom</h1>
 <p><strong>Trace a chain’s cryptography back to the evidence.</strong></p>
 <p>Compare scanned dependencies with official protocol claims in a cryptography bill of materials for Web3.<br>Follow a primitive across ecosystems, then use a SQL lens to find the projects worth reviewing.</p>

@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 339.419 56" width="339.419" height="56" role="img" aria-labelledby="title">
+  <title id="title">GCC × crypto-cbom</title>
+  <svg x="8" y="15" width="112.42080" height="26" viewBox="0 0 287.997 66.6062" fill="#f1f5f9">
+    <path d="M0 33.3994C0 15.7487 13.0596 1.11914 38.6316 1.11914C50.2877 1.11914 58.3994 3.73581 64.5605 7.1137V20.2446C58.9941 16.5813 50.7159 13.8933 40.8915 13.8933C22.7175 13.9171 15.2243 22.8851 15.2243 33.661C15.2243 45.2458 23.8355 53.2385 37.6801 53.2385C48.3847 53.2385 55.2594 48.2668 56.5677 39.4891H26.5473V28.6894H69.889V34.9456C69.889 54.8799 56.758 65.4893 37.0854 65.4893C14.2728 65.5131 0 51.6923 0 33.3994Z" />
+    <path d="M76.1211 33.5891C76.1211 14.868 90.6555 1.02344 113.706 1.02344C123.721 1.02344 131.642 3.44981 137.803 7.37482V20.6009C132.57 16.6045 125.362 13.631 116.228 13.631C101.003 13.631 91.8687 21.8141 91.8687 33.1372C91.8687 44.4602 101.098 52.8098 116.323 52.8098C125.124 52.8098 132.76 49.9314 138.16 45.4117V58.1145C130.857 63.3478 123.007 65.6077 113.088 65.6077C89.704 65.6077 76.1211 51.5966 76.1211 33.5891Z" />
+    <path d="M144.627 33.5891C144.627 14.868 159.161 1.02344 182.236 1.02344C192.25 1.02344 200.172 3.44981 206.333 7.37482V20.6009C201.1 16.6045 193.892 13.631 184.757 13.631C169.533 13.631 160.398 21.8141 160.398 33.1372C160.398 44.4602 169.628 52.8098 184.852 52.8098C193.654 52.8098 201.29 49.9314 206.69 45.4117V58.1145C199.387 63.3478 191.537 65.6077 181.617 65.6077C158.21 65.6077 144.627 51.5966 144.627 33.5891Z" />
+    <path d="M254.694 66.6062C236.329 66.6062 221.391 51.6674 221.391 33.3031C221.391 14.9388 236.329 0 254.694 0C273.058 0 287.997 14.9388 287.997 33.3031C287.973 51.6674 273.058 66.6062 254.694 66.6062ZM254.694 4.7338C238.946 4.7338 226.124 17.5555 226.124 33.3031C226.124 49.0507 238.946 61.8724 254.694 61.8724C270.441 61.8724 283.263 49.0507 283.263 33.3031C283.263 17.5555 270.441 4.7338 254.694 4.7338Z" />
+    <path d="M274.867 22.7893C271.798 18.7216 265.518 19.8872 261.95 24.5972C259.524 27.7848 258.762 31.4719 258.762 31.4719C258.762 31.4719 258.263 29.7354 257.906 28.9266C257.097 26.9998 255.836 24.6448 253.125 21.9092C247.035 15.7957 238.447 16.5807 234.974 21.5523C231.406 26.643 233.571 32.2569 236.949 35.0877C240.636 38.1801 246.94 39.7263 254.124 36.8242C254.79 36.5625 256.027 35.9916 256.027 35.9916C256.027 35.9916 254.504 37.0383 253.719 37.5616C248.058 41.2963 247.082 46.9816 248.272 50.4547C249.675 54.5224 255.051 55.4977 258.144 53.333C261.165 51.2159 263.163 46.5535 261.569 38.6797C261.45 38.1563 260.832 36.515 260.832 36.515C260.832 36.515 263.139 36.2533 264.019 36.0868C266.779 35.5397 269.752 34.945 272.393 33.3987C275.985 31.234 277.626 26.4289 274.867 22.7893ZM260.118 35.0401C259.88 35.0401 259.381 35.944 259.405 36.2057C259.476 36.7766 259.333 43.0804 259 45.1262C258.382 48.9798 256.074 51.3586 253.458 50.5974C250.841 49.8362 250.508 45.7923 252.459 42.6047C253.672 40.6065 257.692 36.3484 257.954 36.0868C258.072 35.9916 257.835 35.0639 257.668 34.945C257.216 34.5881 252.149 30.8772 248.605 28.3319C248.105 27.9751 246.393 30.8296 246.892 31.0913C250.532 32.923 254.599 34.9687 254.599 34.9687C254.599 34.9687 252.839 35.4445 252.387 35.5159C250.032 35.8965 245.917 35.9203 242.896 34.5643C239.922 33.2322 237.353 30.7583 237.615 27.4042C237.877 23.836 241.017 21.4096 245.346 22.1708C249.533 22.9083 252.982 25.1205 258.072 33.708C258.215 33.9459 259.262 33.9696 259.405 33.6842C260.166 31.9239 262.259 28.3557 264.781 26.0958C266.612 24.4545 270.371 22.9796 271.941 25.1443C273.487 27.2615 271.869 30.2349 268.468 31.9477C266.232 33.1133 260.546 35.0401 260.118 35.0401Z" />
+  </svg>
+  <path transform="translate(136.421 28)" d="M-4 -4L4 4M4 -4L-4 4" fill="none" stroke="#909bad" stroke-width="1.5" stroke-linecap="round"/>
+  <svg x="152.421" y="9" width="38" height="38" viewBox="0 0 512 512">
+    <defs>
+      <!-- Deep midnight navy background matching TheLabLens -->
+      <radialGradient id="bgGrad" cx="54%" cy="52%" r="66%" fx="54%" fy="52%">
+        <stop offset="0%" stop-color="#0E2447"/>
+        <stop offset="48%" stop-color="#071226"/>
+        <stop offset="100%" stop-color="#030711"/>
+      </radialGradient>
+
+      <!-- Subtle outer rim sheen for app-icon container -->
+      <linearGradient id="frameStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.38"/>
+        <stop offset="50%" stop-color="#1E3A8A" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.30"/>
+      </linearGradient>
+
+      <!-- Ambient cyan aura behind the optical lens -->
+      <radialGradient id="lensAura" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+        <stop offset="55%" stop-color="#0284C7" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Translucent dark blue padlock fill -->
+      <linearGradient id="lockBodyFill" x1="15%" y1="10%" x2="85%" y2="95%">
+        <stop offset="0%" stop-color="#14325E" stop-opacity="0.52"/>
+        <stop offset="100%" stop-color="#071328" stop-opacity="0.72"/>
+      </linearGradient>
+
+      <!-- Padlock crisp ice-white line gradient -->
+      <linearGradient id="lockStroke" x1="10%" y1="0%" x2="90%" y2="100%">
+        <stop offset="0%" stop-color="#F0FAFF"/>
+        <stop offset="55%" stop-color="#BAE6FD"/>
+        <stop offset="100%" stop-color="#7DD3FC"/>
+      </linearGradient>
+
+      <!-- Translucent cyan-blue optical glass lens fill -->
+      <radialGradient id="lensGlass" cx="38%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.36"/>
+        <stop offset="48%" stop-color="#0EA5E9" stop-opacity="0.26"/>
+        <stop offset="85%" stop-color="#0369A1" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#0C4A6E" stop-opacity="0.46"/>
+      </radialGradient>
+
+      <!-- Lens glowing outer rim -->
+      <linearGradient id="lensRim" x1="15%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#E0F7FF"/>
+        <stop offset="45%" stop-color="#38BDF8"/>
+        <stop offset="100%" stop-color="#7DD3FC"/>
+      </linearGradient>
+
+      <!-- Diagonal glass reflection sheen -->
+      <linearGradient id="glassSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+        <stop offset="50%" stop-color="#BAE6FD" stop-opacity="0.06"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+
+      <!-- Dependency flow curve gradient -->
+      <linearGradient id="flowLine" x1="0%" y1="50%" x2="100%" y2="50%">
+        <stop offset="0%" stop-color="#F8FDFF"/>
+        <stop offset="50%" stop-color="#7DD3FC"/>
+        <stop offset="100%" stop-color="#E0F7FF"/>
+      </linearGradient>
+
+      <!-- Glow filters -->
+      <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="5" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="nodeGlow" x="-80%" y="-80%" width="260%" height="260%">
+        <feGaussianBlur stdDeviation="3.5" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <filter id="rimGlow" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="4" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <!-- Clip paths -->
+      <clipPath id="iconClip">
+        <rect x="0" y="0" width="512" height="512" rx="112"/>
+      </clipPath>
+
+      <clipPath id="lensClip">
+        <circle cx="298" cy="288" r="106"/>
+      </clipPath>
+    </defs>
+
+    <g clip-path="url(#iconClip)">
+      <!-- 1. Background -->
+      <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+
+      <!-- Ambient cyan glow behind the lens -->
+      <circle cx="298" cy="288" r="175" fill="url(#lensAura)"/>
+
+      <!-- 2. Web3 Isometric / Hexagonal Cryptographic Padlock -->
+      <g id="padlock" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Shackle outer & inner arch -->
+        <path d="M 152 212 V 162 A 64 64 0 0 1 280 162 V 212"
+              fill="none" stroke="url(#lockStroke)" stroke-width="6.5"/>
+        <path d="M 174 212 V 164 A 42 42 0 0 1 258 164 V 212"
+              fill="none" stroke="url(#lockStroke)" stroke-width="6"/>
+
+        <!-- Hexagonal / isometric padlock body fill -->
+        <path d="M 148 212 L 284 212 L 316 232 L 316 360 L 216 418 L 116 360 L 116 232 Z"
+              fill="url(#lockBodyFill)" stroke="url(#lockStroke)" stroke-width="6.5"/>
+
+        <!-- 3D isometric bevel facets -->
+        <path d="M 116 232 L 138 246 L 138 348 L 216 394 L 294 348 L 294 246 L 316 232"
+              fill="none" stroke="#93C5FD" stroke-width="4.5" stroke-opacity="0.72"/>
+        <line x1="216" y1="394" x2="216" y2="418" stroke="#93C5FD" stroke-width="4.5" stroke-opacity="0.78"/>
+      </g>
+
+      <!-- 3. Translucent Optical Glass Lens (TheLabLens DNA) -->
+      <g id="optical-lens">
+        <!-- Frosted backdrop darkening slightly inside lens to make X-ray graph pop -->
+        <circle cx="298" cy="288" r="106" fill="#06142A" fill-opacity="0.56"/>
+
+        <!-- Glass body fill -->
+        <circle cx="298" cy="288" r="106" fill="url(#lensGlass)"/>
+
+        <!-- Diagonal optical glass reflection inside lens -->
+        <g clip-path="url(#lensClip)">
+          <polygon points="185,220 330,150 385,195 230,365" fill="url(#glassSheen)"/>
+          <!-- Subtle inner concentric optical ring -->
+          <circle cx="298" cy="288" r="97" fill="none" stroke="#BAE6FD" stroke-width="1.5" stroke-opacity="0.28"/>
+        </g>
+
+        <!-- 4. Inside the Lens: 3-Column CBOM Dependency Flow Graph (Project -> Libs -> Primitives) -->
+        <g id="cbom-graph" clip-path="url(#lensClip)">
+          <!-- Smooth Bezier Dependency Curves -->
+          <g fill="none" stroke="url(#flowLine)" stroke-width="4.2" stroke-linecap="round" filter="url(#softGlow)">
+            <!-- Col 1 (Project) -> Col 2 (Crypto Libraries) -->
+            <path d="M 226 288 C 254 288, 260 250, 294 250"/>
+            <path d="M 226 288 C 254 288, 264 288, 294 288"/>
+            <path d="M 226 288 C 254 288, 260 326, 294 326"/>
+
+            <!-- Col 2 (Crypto Libraries) -> Col 3 (Primitives) -->
+            <path d="M 294 250 C 326 250, 332 238, 366 238"/>
+            <path d="M 294 288 C 324 288, 332 238, 366 238"/>
+            <path d="M 294 288 C 326 288, 336 288, 366 288"/>
+            <path d="M 294 288 C 324 288, 332 338, 366 338"/>
+            <path d="M 294 326 C 326 326, 332 338, 366 338"/>
+          </g>
+
+          <!-- Glowing Nodes -->
+          <g filter="url(#nodeGlow)">
+            <!-- Column 1: Project root node -->
+            <circle cx="226" cy="288" r="7.5" fill="#FFFFFF"/>
+
+            <!-- Column 2: Crypto Library nodes -->
+            <circle cx="294" cy="250" r="6.5" fill="#7DD3FC"/>
+            <circle cx="294" cy="288" r="6.8" fill="#FFFFFF"/>
+            <circle cx="294" cy="326" r="6.5" fill="#7DD3FC"/>
+
+            <!-- Column 3: Cryptographic Primitive nodes -->
+            <circle cx="366" cy="238" r="6.5" fill="#FFFFFF"/>
+            <circle cx="366" cy="288" r="6.5" fill="#7DD3FC"/>
+            <circle cx="366" cy="338" r="6.5" fill="#FFFFFF"/>
+          </g>
+        </g>
+
+        <!-- Glowing Lens Rim -->
+        <circle cx="298" cy="288" r="106" fill="none" stroke="url(#lensRim)" stroke-width="5" filter="url(#rimGlow)"/>
+      </g>
+
+      <!-- Subtle inner border for crisp GitHub light/dark mode contrast -->
+      <rect x="2" y="2" width="508" height="508" rx="110" fill="none" stroke="url(#frameStroke)" stroke-width="4"/>
+    </g>
+  </svg>
+  <!-- crypto-cbom, outlined in the site's IBM Plex Sans Semibold -->
+  <path transform="translate(196.524 34.210) scale(0.023 -0.023)" fill="#f1f5f9" d="M280 -12Q164 -12 101.5 62.0Q39 136 39 262Q39 387 101.5 460.5Q164 534 280 534Q359 534 410.5 499.0Q462 464 485 402L380 355Q371 388 346.0 409.5Q321 431 280 431Q227 431 200.0 397.5Q173 364 173 308V213Q173 159 200.0 125.0Q227 91 280 91Q325 91 350.5 114.5Q376 138 390 173L488 126Q463 57 409.5 22.5Q356 -12 280 -12ZM715 0H587V522H715V414H720Q727 442 743.5 466.5Q760 491 788.5 506.5Q817 522 858 522H886V401H846Q803 401 773.5 392.5Q744 384 729.5 366.5Q715 349 715 320ZM1209 246 1300 522H1420L1210 -93Q1197 -130 1179.0 -154.0Q1161 -178 1132.5 -189.0Q1104 -200 1061 -200H984V-98H1078L1102 -25L915 522H1042L1133 246L1167 114H1173ZM1504 -200V522H1632V436H1636Q1650 481 1689.5 507.5Q1729 534 1780 534Q1847 534 1892.0 502.0Q1937 470 1961.0 409.5Q1985 349 1985 262Q1985 175 1961.0 113.5Q1937 52 1892.0 20.0Q1847 -12 1780 -12Q1729 -12 1690.0 15.0Q1651 42 1636 87H1632V-200ZM1739 94Q1789 94 1820.0 127.5Q1851 161 1851 216V306Q1851 362 1820.0 395.5Q1789 429 1739 429Q1709 429 1684.5 418.5Q1660 408 1646.0 389.0Q1632 370 1632 345V179Q1632 152 1646.0 133.0Q1660 114 1684.5 104.0Q1709 94 1739 94ZM2359 0H2267Q2201 0 2166.5 34.5Q2132 69 2132 133V421H2055V522H2095Q2124 522 2134.5 535.5Q2145 549 2145 576V665H2260V522H2367V421H2260V102H2359ZM2685 -12Q2611 -12 2556.5 21.5Q2502 55 2472.5 116.5Q2443 178 2443 262Q2443 346 2472.5 406.5Q2502 467 2556.5 500.5Q2611 534 2685 534Q2760 534 2814.5 500.5Q2869 467 2898.5 406.5Q2928 346 2928 262Q2928 178 2898.5 116.5Q2869 55 2814.5 21.5Q2760 -12 2685 -12ZM2685 91Q2736 91 2765.0 122.5Q2794 154 2794 213V310Q2794 369 2765.0 400.0Q2736 431 2685 431Q2636 431 2606.5 400.0Q2577 369 2577 310V213Q2577 154 2606.5 122.5Q2636 91 2685 91ZM3311 241H3025V368H3311ZM3649 -12Q3533 -12 3470.5 62.0Q3408 136 3408 262Q3408 387 3470.5 460.5Q3533 534 3649 534Q3728 534 3779.5 499.0Q3831 464 3854 402L3749 355Q3740 388 3715.0 409.5Q3690 431 3649 431Q3596 431 3569.0 397.5Q3542 364 3542 308V213Q3542 159 3569.0 125.0Q3596 91 3649 91Q3694 91 3719.5 114.5Q3745 138 3759 173L3857 126Q3832 57 3778.5 22.5Q3725 -12 3649 -12ZM3956 0V740H4084V436H4088Q4102 481 4141.5 507.5Q4181 534 4232 534Q4299 534 4344.0 502.0Q4389 470 4413.0 409.5Q4437 349 4437 262Q4437 175 4413.0 113.5Q4389 52 4344.0 20.0Q4299 -12 4232 -12Q4181 -12 4142.0 15.0Q4103 42 4088 87H4084V0ZM4191 94Q4241 94 4272.0 127.5Q4303 161 4303 216V306Q4303 362 4272.0 395.5Q4241 429 4191 429Q4161 429 4136.5 418.5Q4112 408 4098.0 389.0Q4084 370 4084 345V179Q4084 152 4098.0 133.0Q4112 114 4136.5 104.0Q4161 94 4191 94ZM4763 -12Q4689 -12 4634.5 21.5Q4580 55 4550.5 116.5Q4521 178 4521 262Q4521 346 4550.5 406.5Q4580 467 4634.5 500.5Q4689 534 4763 534Q4838 534 4892.5 500.5Q4947 467 4976.5 406.5Q5006 346 5006 262Q5006 178 4976.5 116.5Q4947 55 4892.5 21.5Q4838 -12 4763 -12ZM4763 91Q4814 91 4843.0 122.5Q4872 154 4872 213V310Q4872 369 4843.0 400.0Q4814 431 4763 431Q4714 431 4684.5 400.0Q4655 369 4655 310V213Q4655 154 4684.5 122.5Q4714 91 4763 91ZM5247 0H5119V522H5247V435H5252Q5267 476 5300.5 505.0Q5334 534 5392 534Q5446 534 5485.5 508.0Q5525 482 5543 429H5545Q5559 472 5601.0 503.0Q5643 534 5705 534Q5781 534 5823.0 480.5Q5865 427 5865 330V0H5737V317Q5737 373 5716.5 401.0Q5696 429 5653 429Q5628 429 5605.5 419.5Q5583 410 5569.5 391.5Q5556 373 5556 345V0H5428V317Q5428 373 5407.0 401.0Q5386 429 5344 429Q5320 429 5297.5 419.5Q5275 410 5261.0 391.5Q5247 373 5247 345Z"/>
+</svg>

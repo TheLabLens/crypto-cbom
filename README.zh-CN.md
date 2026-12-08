@@ -1,6 +1,13 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cobrand-header-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/cobrand-header-light.svg">
+    <img alt="GCC × crypto-cbom" src="assets/cobrand-header-light.svg" height="56">
+  </picture>
+</p>
+
 <div align="center">
 
-<img src="assets/logo.svg" width="80" height="80" alt="Crypto-cbom">
 <h1>Crypto-cbom</h1>
 <p><strong>从一条链使用的密码学原语，追溯到每一份证据。</strong></p>
 <p>这份 Web3 密码学物料清单将仓库依赖扫描与协议官方声明汇入同一张图谱。<br>沿一个原语跨生态追踪，再用 SQL 透镜找到值得复核的项目。</p>
