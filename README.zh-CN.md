@@ -155,7 +155,7 @@ SELECT algo_id FROM v_project_detected_algos_prod WHERE project_id = 'ethereum';
 
 </details>
 
-## 致谢与支持
+## 发起与支持
 
 本项目由 GCC 发起并支持。
 

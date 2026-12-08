@@ -180,6 +180,17 @@ main { flex: 1; position: relative; isolation: isolate; }
 /* ---------- hero (home) ---------- */
 .hero { position: relative; min-height: calc(100vh - var(--header-h)); display: grid; align-items: center; overflow: hidden; border-bottom: 1px solid var(--line); isolation: isolate; }
 .hero-gl { position: absolute; inset: -6% -14% -6% 34%; z-index: -2; opacity: .95; }
+.hero-atlas-stage { position: relative; height: 100%; isolation: isolate; container-type: size; }
+.hero-atlas-emblem {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 80cqmin; z-index: 0; pointer-events: none; color: var(--text); opacity: .06;
+}
+.hero-atlas-emblem svg { display: block; width: 100%; }
+.hero-atlas-stage .gl-host { z-index: 1; }
+[data-theme='dark'] .hero-atlas-emblem { opacity: .075; }
+/* Composite the bloom pass's black background as transparent over the emblem. */
+[data-theme='dark'] .hero-atlas-stage { background: var(--bg); }
+[data-theme='dark'] .hero-atlas-stage .gl-host { mix-blend-mode: screen; }
 .hero-fade { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, var(--bg) 22%, color-mix(in srgb, var(--bg) 70%, transparent) 46%, transparent 72%), linear-gradient(0deg, var(--bg) 0%, transparent 22%); }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -3; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 20% 50%, #000 20%, transparent 70%); }
 .hero-inner { width: 100%; max-width: 1240px; margin: 0 auto; padding: 72px 28px 56px; display: grid; gap: 26px; }

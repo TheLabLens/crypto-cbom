@@ -1,5 +1,6 @@
 import { lazy, Suspense, useMemo } from 'react'
 import { motion } from 'motion/react'
+import { GccEmblem } from '../components/GccLogo'
 import { EvidenceLegend, Loading, Reveal, StatStrip, useAsync } from '../components/ui'
 import { EV, loadIndexed, loadMethodology } from '../data'
 import { useT } from '../i18n'
@@ -57,7 +58,12 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-gl" aria-hidden="true"><Suspense fallback={null}><HeroAtlas /></Suspense></div>
+        <div className="hero-gl" aria-hidden="true">
+          <div className="hero-atlas-stage">
+            <div className="hero-atlas-emblem"><GccEmblem /></div>
+            <Suspense fallback={null}><HeroAtlas /></Suspense>
+          </div>
+        </div>
         <div className="hero-fade" aria-hidden="true" />
         <div className="hero-inner">
           <motion.span className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}>{t('hero.kicker')}</motion.span>

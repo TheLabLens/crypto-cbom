@@ -155,9 +155,9 @@ Start with a [project record](data/projects/solana.yaml), a [library mapping](da
 
 </details>
 
-## Supported by
+## Initiated & Supported by
 
-GCC initiated this project and continues to support it.
+Initiated and supported by GCC.
 
 <a href="https://www.gccofficial.org/" target="_blank" rel="noopener noreferrer">
   <picture>
