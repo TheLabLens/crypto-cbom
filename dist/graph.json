@@ -19494,7 +19494,7 @@
     {
       "algo_id": "basefold",
       "name": "BaseFold multilinear polynomial commitment",
-      "family": "Other",
+      "family": "ZK",
       "primitive": "Commitment",
       "curve_or_params": null,
       "quantum_status": "unknown",
@@ -19760,7 +19760,7 @@
     {
       "algo_id": "bulletproofs",
       "name": "Bulletproofs range proofs",
-      "family": "ECC",
+      "family": "ZK",
       "primitive": "ZK-Proof",
       "curve_or_params": null,
       "quantum_status": "vulnerable_shor",
@@ -20250,7 +20250,7 @@
     {
       "algo_id": "fri",
       "name": "FRI",
-      "family": "Other",
+      "family": "ZK",
       "primitive": "Other",
       "curve_or_params": null,
       "quantum_status": "unknown",
@@ -20320,7 +20320,7 @@
     {
       "algo_id": "groth16",
       "name": "GROTH16",
-      "family": "Pairing",
+      "family": "ZK",
       "primitive": "ZK-Proof",
       "curve_or_params": null,
       "quantum_status": "vulnerable_shor",
@@ -20418,7 +20418,7 @@
     {
       "algo_id": "ipa",
       "name": "IPA",
-      "family": "ECC",
+      "family": "ZK",
       "primitive": "Commitment",
       "curve_or_params": null,
       "quantum_status": "vulnerable_shor",
@@ -20460,7 +20460,7 @@
     {
       "algo_id": "keccak-f1600",
       "name": "KECCAK-F1600",
-      "family": "Other",
+      "family": "Hash-based",
       "primitive": "Other",
       "curve_or_params": null,
       "quantum_status": "unknown",
@@ -20488,7 +20488,7 @@
     {
       "algo_id": "kzg",
       "name": "KZG",
-      "family": "Pairing",
+      "family": "ZK",
       "primitive": "Commitment",
       "curve_or_params": null,
       "quantum_status": "vulnerable_shor",
@@ -20558,7 +20558,7 @@
     {
       "algo_id": "mimc",
       "name": "MiMC hash family",
-      "family": "Other",
+      "family": "Hash-based",
       "primitive": "Hash",
       "curve_or_params": "MiMC-Feistel sponge over BN254 (circomlib) or MiMC Miyaguchi-Preneel (gnark)",
       "quantum_status": "unknown",
@@ -20628,7 +20628,7 @@
     {
       "algo_id": "nova-folding",
       "name": "Nova folding of relaxed R1CS instances",
-      "family": "Other",
+      "family": "ZK",
       "primitive": "ZK-Proof",
       "curve_or_params": null,
       "quantum_status": "unknown",
@@ -20698,7 +20698,7 @@
     {
       "algo_id": "plonk",
       "name": "PLONK polynomial interactive oracle proof",
-      "family": "Other",
+      "family": "ZK",
       "primitive": "ZK-Proof",
       "curve_or_params": null,
       "quantum_status": "unknown",
@@ -20740,7 +20740,7 @@
     {
       "algo_id": "poseidon",
       "name": "POSEIDON",
-      "family": "Other",
+      "family": "Hash-based",
       "primitive": "Hash",
       "curve_or_params": null,
       "quantum_status": "unknown",
@@ -20754,7 +20754,7 @@
     {
       "algo_id": "poseidon2",
       "name": "POSEIDON2",
-      "family": "Other",
+      "family": "Hash-based",
       "primitive": "Hash",
       "curve_or_params": null,
       "quantum_status": "unknown",
@@ -21118,7 +21118,7 @@
     {
       "algo_id": "stark",
       "name": "STARK",
-      "family": "Other",
+      "family": "ZK",
       "primitive": "ZK-Proof",
       "curve_or_params": null,
       "quantum_status": "unknown",
@@ -21160,7 +21160,7 @@
     {
       "algo_id": "sumcheck",
       "name": "Sum-check over a finite field",
-      "family": "Finite-field",
+      "family": "ZK",
       "primitive": "Other",
       "curve_or_params": null,
       "quantum_status": "unknown",
@@ -21202,7 +21202,7 @@
     {
       "algo_id": "verkle-ipa",
       "name": "VERKLE-IPA",
-      "family": "ECC",
+      "family": "ZK",
       "primitive": "Commitment",
       "curve_or_params": null,
       "quantum_status": "vulnerable_shor",
@@ -21216,7 +21216,7 @@
     {
       "algo_id": "whir",
       "name": "WHIR constrained Reed–Solomon proximity test",
-      "family": "Other",
+      "family": "ZK",
       "primitive": "Other",
       "curve_or_params": null,
       "quantum_status": "unknown",

@@ -4,7 +4,7 @@ import { Chips, Select, Switch, Tip } from '../components/kit'
 import { Loading, QuantumChip, useAsync } from '../components/ui'
 import { loadAtlas, loadIndexed, type EvidenceKey, type Indexed } from '../data'
 import { GraphCanvas, type GraphHandle } from '../graph/GraphCanvas'
-import { atlasGraph, LINK_EV, neighbourhood, type Atlas, type AtlasGraph } from '../graph/atlas'
+import { atlasGraph, LINK_EV, NODE_TYPE, neighbourhood, type AtlasType, type Atlas, type AtlasGraph } from '../graph/atlas'
 import type { Hit } from '../graph/renderer'
 import { useT } from '../i18n'
 import { href, navigate, useRoute } from '../router'
@@ -30,20 +30,22 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
   const [kinds, setKinds] = useState<EvidenceKey[]>(KINDS)
   const [cat, setCat] = useState('all')
   const requestedLens = route.query.get('lens')
+  const [legend, setLegend] = useState<AtlasType | 'vulnerable_shor' | null>(null)
   const [lens, setLens] = useState('none')
   useEffect(() => {
     setLens(idx.summary.lenses.find((l) => l.id === requestedLens)?.id ?? 'none')
     setSelected(null)
+    setLegend(null)
   }, [requestedLens, idx])
   const [selected, setSelected] = useState<number | null>(null)
   const [hover, setHover] = useState<Hit | null>(null)
   const [progress, setProgress] = useState(0)
 
   const ringLabels = [t('layer.family'), t('layer.primitive'), t('layer.library'), t('layer.project')]
-  const graph: AtlasGraph = useMemo(() => atlasGraph(atlas, palette(theme), ringLabels),
+  const graph: AtlasGraph = useMemo(() => atlasGraph(atlas, palette(theme), ringLabels, family),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [atlas, theme, lang])
-  const byKey = useMemo(() => new Map(graph.meta.map((m, i) => [`${m.type}:${m.id}`, i])), [graph])
+  const byKey = useMemo(() => new Map(atlas.nodes.map(([type, id], i) => [`${NODE_TYPE[type]}:${id}`, i])), [atlas])
 
   const visible = useCallback((li: number) => {
     const kind = graph.linkKind[li]
@@ -55,10 +57,31 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
 
   useEffect(() => { canvas.current?.renderer?.setLinkVisibility((_, i) => visible(i)) }, [visible, graph, progress === 0])
 
-  // Highlight: selection beats lens, lens beats category.
+  const legendNodes = useMemo(() => {
+    if (!legend) return null
+    const nodes = new Set<number>()
+    graph.meta.forEach((m, i) => {
+      if (m.type === legend || (legend === 'vulnerable_shor' && m.type === 'primitive' && m.extra === legend)) nodes.add(i)
+    })
+    return nodes
+  }, [legend, graph])
+
+  useEffect(() => {
+    if (!legend) return
+    const clear = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !e.defaultPrevented && !useStore.getState().searchOpen) setLegend(null)
+    }
+    window.addEventListener('keydown', clear)
+    return () => window.removeEventListener('keydown', clear)
+  }, [legend])
+
   useEffect(() => {
     const r = canvas.current?.renderer
     if (!r) return
+    if (legendNodes) {
+      r.highlightLayer(legendNodes)
+      return
+    }
     if (selected !== null) {
       const n = neighbourhood(graph, selected, visible)
       r.highlight(n.nodes, n.links)
@@ -87,17 +110,21 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
       for (const i of [...set]) for (const li of graph.linkIndex[i]) if (visible(li) && graph.linkKind[li] >= 3) { set.add(graph.links[li].s === i ? graph.links[li].t : graph.links[li].s); links.push(li) }
     }
     r.highlight(set, links)
-  }, [selected, lens, cat, graph, visible, idx, byKey, progress >= 1])
+  }, [legendNodes, selected, lens, cat, graph, visible, idx, byKey, progress >= 1])
 
   // Deep link: #/zh/atlas?focus=project:ethereum
   const focusParam = route.query.get('focus')
   useEffect(() => {
-    if (!focusParam || progress < 1) return
+    if (!focusParam) return
     const i = byKey.get(focusParam)
-    if (i !== undefined) { setSelected(i); canvas.current?.flyTo(i, 0.65) }
-  }, [focusParam, progress >= 1, byKey])
+    if (i !== undefined) { setLegend(null); setSelected(i) }
+  }, [focusParam, byKey])
+  useEffect(() => {
+    if (progress >= 1 && selected !== null && selected === byKey.get(focusParam ?? '')) canvas.current?.flyTo(selected, 0.65)
+  }, [focusParam, progress >= 1, selected, byKey])
 
   const onClick = (i: number | null) => {
+    setLegend(null)
     setSelected(i)
     if (i !== null) canvas.current?.flyTo(i, 0.7)
   }
@@ -141,25 +168,34 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
         <Chips label={t('atlas.filters')} value={kinds} onChange={setKinds}
           options={KINDS.map((k) => ({ value: k, label: t(`ev.${k}`), color: `var(--ev-${k})`, title: t(`ev.${k}.d`) }))} />
         <div className="ctl-row">
-          <Select label={t('atlas.category')} value={cat} onChange={(v) => { setCat(v); setSelected(null) }}
+          <Select label={t('atlas.category')} value={cat} onChange={(v) => { setCat(v); setLegend(null); setSelected(null) }}
             options={[{ value: 'all', label: t('atlas.all') }, ...idx.categories.map((c) => ({ value: c, label: category(c) }))]} />
-          <Select label={t('atlas.lens')} value={lens} onChange={(v) => { setLens(v); setSelected(null) }}
+          <Select label={t('atlas.lens')} value={lens} onChange={(v) => { setLens(v); setLegend(null); setSelected(null) }}
             options={[{ value: 'none', label: t('atlas.noLens') }, ...idx.summary.lenses.map((l) => ({ value: l.id, label: l.title[lang] }))]} />
         </div>
         <Switch checked={nonprod} onChange={setNonprod} label={t('filter.nonprod')} />
       </div>
 
       <div className="atlas-legend glass">
-        {(['family', 'primitive', 'library', 'project'] as const).map((k, i) => (
-          <span key={k} className="ring-key"><span className={`shape s${i}`} />{t(`layer.${k}`)}</span>
+        {([...NODE_TYPE, 'vulnerable_shor'] as const).map((key, i) => (
+          <button key={key} type="button" className="ring-key" aria-pressed={legend === key}
+            title={lang === 'zh' ? '点击高亮，再次点击取消' : 'Click to highlight. Click again to clear.'}
+            onClick={() => { setSelected(null); setLegend(legend === key ? null : key) }}>
+            <span className={key === 'vulnerable_shor' ? 'qdot' : `shape s${i}`} />
+            {t(key === 'vulnerable_shor' ? 'q.vulnerable_shor' : `layer.${key}`)}
+          </button>
         ))}
-        <span className="ring-key"><span className="qdot" />{t('q.vulnerable_shor')}</span>
+        {legendNodes && <span className="legend-result">
+          <output>{num(legendNodes.size)}</output> ·
+          <button type="button" aria-label={lang === 'zh' ? '清除图例高亮' : 'Clear legend highlight'}
+            onClick={() => setLegend(null)}>×</button>
+        </span>}
       </div>
 
       <div className="atlas-zoom glass">
         <Tip content={t('atlas.zoomIn')}><button onClick={() => canvas.current?.zoomBy(1.5)} aria-label={t('atlas.zoomIn')}>+</button></Tip>
         <Tip content={t('atlas.zoomOut')}><button onClick={() => canvas.current?.zoomBy(1 / 1.5)} aria-label={t('atlas.zoomOut')}>−</button></Tip>
-        <Tip content={t('atlas.fit')}><button onClick={() => { setSelected(null); canvas.current?.fit() }} aria-label={t('atlas.fit')}>
+        <Tip content={t('atlas.fit')}><button onClick={() => { setLegend(null); setSelected(null); canvas.current?.fit() }} aria-label={t('atlas.fit')}>
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
         </button></Tip>
       </div>

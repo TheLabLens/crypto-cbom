@@ -403,8 +403,13 @@ a.bar-row:hover .label { color: var(--accent); }
 .ctl-label { font: 11px var(--font-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--text-3); }
 .ctl-row { display: grid; gap: 8px; }
 .ctl-row .k-select { width: 100%; justify-content: space-between; }
-.atlas-legend { position: absolute; left: 22px; bottom: 22px; z-index: 4; display: flex; gap: 16px; padding: 10px 14px; font-size: 12.5px; color: var(--text-2); }
+.atlas-legend { position: absolute; left: 22px; bottom: 22px; z-index: 4; display: flex; align-items: center; flex-wrap: wrap; max-width: calc(100% - 100px); gap: 2px; padding: 5px 7px; font-size: 12.5px; color: var(--text-2); }
 .ring-key { display: inline-flex; align-items: center; gap: 8px; }
+.atlas-legend button { font: inherit; color: inherit; background: transparent; cursor: pointer; border: 1px solid transparent; border-radius: 999px; padding: 4px 6px; transition: opacity .16s, background .16s, color .16s; }
+.atlas-legend:has([aria-pressed=true]) [aria-pressed=false] { opacity: .58; }
+.atlas-legend button:hover, .atlas-legend button:focus-visible, .atlas-legend button[aria-pressed=true] { opacity: 1; color: var(--text); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.atlas-legend button[aria-pressed=true] { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.legend-result { display: inline-flex; align-items: center; gap: 3px; font-variant-numeric: tabular-nums; }
 .shape { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 .shape.s0 { border: 2px solid var(--accent); }
 .shape.s1 { background: #35d6ff; box-shadow: 0 0 0 2px var(--q-shor); width: 10px; height: 10px; }
@@ -458,7 +463,9 @@ a.bar-row:hover .label { color: var(--accent); }
   .eco-row { grid-template-columns: 1fr auto; }
   .eco-top, .eco-row .arrow { display: none; }
   .atlas-controls { width: auto; right: 22px; }
-  .atlas-drawer { left: 18px; width: auto; top: auto; max-height: 55%; }
+  .atlas { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .atlas-legend { grid-row: 2; position: relative; justify-self: start; left: auto; bottom: auto; margin: 0 0 22px 22px; }
+  .atlas-drawer { grid-row: 1 / 2; bottom: 8px; left: 18px; width: auto; top: auto; max-height: 55%; }
   .hero-gl { inset: 30% -30% 0 -30%; }
 }
 @media (max-width: 480px) {

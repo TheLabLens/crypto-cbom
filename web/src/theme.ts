@@ -3,7 +3,7 @@ export type ThemeName = 'dark' | 'light'
 
 export const FAMILY_HUES: Record<string, string> = {
   ECC: '#35d6ff', Pairing: '#b48cff', 'Hash-based': '#2fe0c4', Symmetric: '#7f9cff', Lattice: '#9cf06b',
-  RSA: '#ff7a9c', 'Finite-field': '#ffb14a', Isogeny: '#ff6bd6', 'Code-based': '#d2e05a', Other: '#8fa3bf',
+  ZK: '#f1cf68', RSA: '#ff7a9c', 'Finite-field': '#ffb14a', Isogeny: '#ff6bd6', 'Code-based': '#d2e05a', Other: '#8fa3bf',
 }
 export const CATEGORY_HUES: Record<string, string> = {
   L1: '#35d6ff', L2: '#2fe0c4', Bridge: '#ffb14a', ZK: '#b48cff', DeFi: '#ff7a9c', Wallet: '#9cf06b', Infra: '#7f9cff', Other: '#8fa3bf',

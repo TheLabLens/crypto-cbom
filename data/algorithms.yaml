@@ -107,7 +107,7 @@
   risk_tags: quantum_hash_search
 - algo_id: poseidon
   name: POSEIDON
-  family: Other
+  family: Hash-based
   primitive: Hash
   quantum_status: unknown
   ai_math_status: parameter_sensitive
@@ -116,7 +116,7 @@
   risk_tags: algebraic_hash,parameter_sensitive,algebraic_solver,zk_arithmetization
 - algo_id: poseidon2
   name: POSEIDON2
-  family: Other
+  family: Hash-based
   primitive: Hash
   quantum_status: unknown
   ai_math_status: parameter_sensitive
@@ -247,7 +247,7 @@
   risk_tags: pairing,shor_vulnerable,pairing_nfs
 - algo_id: groth16
   name: GROTH16
-  family: Pairing
+  family: ZK
   primitive: ZK-Proof
   quantum_status: vulnerable_shor
   ai_math_status: exploratory_watch
@@ -256,7 +256,7 @@
   risk_tags: pairing,trusted_setup,shor_vulnerable,pairing_nfs,zk_arithmetization
 - algo_id: kzg
   name: KZG
-  family: Pairing
+  family: ZK
   primitive: Commitment
   quantum_status: vulnerable_shor
   ai_math_status: exploratory_watch
@@ -508,7 +508,7 @@
   risk_tags: quantum_hash_search
 - algo_id: ipa
   name: IPA
-  family: ECC
+  family: ZK
   primitive: Commitment
   quantum_status: vulnerable_shor
   ai_math_status: unassessed
@@ -525,7 +525,7 @@
   risk_tags: hash_dependent
 - algo_id: keccak-f1600
   name: KECCAK-F1600
-  family: Other
+  family: Hash-based
   primitive: Other
   quantum_status: unknown
   ai_math_status: unassessed
@@ -619,7 +619,7 @@
   risk_tags: quantum_hash_search
 - algo_id: stark
   name: STARK
-  family: Other
+  family: ZK
   primitive: ZK-Proof
   quantum_status: unknown
   ai_math_status: unassessed
@@ -627,7 +627,7 @@
   risk_tags: soundness_parameters,hash_dependent
 - algo_id: fri
   name: FRI
-  family: Other
+  family: ZK
   primitive: Other
   quantum_status: unknown
   ai_math_status: unassessed
@@ -762,7 +762,7 @@
   risk_tags: quantum_hash_search
 - algo_id: verkle-ipa
   name: VERKLE-IPA
-  family: ECC
+  family: ZK
   primitive: Commitment
   quantum_status: vulnerable_shor
   ai_math_status: unassessed
@@ -822,7 +822,7 @@
   standard_ref: https://eprint.iacr.org/2020/540
 - algo_id: nova-folding
   name: Nova folding of relaxed R1CS instances
-  family: Other
+  family: ZK
   primitive: ZK-Proof
   quantum_status: unknown
   ai_math_status: unassessed
@@ -966,7 +966,7 @@
   standard_ref: https://www.rfc-editor.org/rfc/rfc9162#section-2.1
 - algo_id: plonk
   name: PLONK polynomial interactive oracle proof
-  family: Other
+  family: ZK
   primitive: ZK-Proof
   quantum_status: unknown
   ai_math_status: unassessed
@@ -1110,7 +1110,7 @@
   standard_ref: https://www.rfc-editor.org/rfc/rfc5903#section-3.1
 - algo_id: basefold
   name: BaseFold multilinear polynomial commitment
-  family: Other
+  family: ZK
   primitive: Commitment
   quantum_status: unknown
   ai_math_status: unassessed
@@ -1119,7 +1119,7 @@
   standard_ref: https://eprint.iacr.org/2023/1705
 - algo_id: whir
   name: WHIR constrained Reed–Solomon proximity test
-  family: Other
+  family: ZK
   primitive: Other
   quantum_status: unknown
   ai_math_status: unassessed
@@ -1128,7 +1128,7 @@
   standard_ref: https://eprint.iacr.org/2024/1586
 - algo_id: sumcheck
   name: Sum-check over a finite field
-  family: Finite-field
+  family: ZK
   primitive: Other
   quantum_status: unknown
   ai_math_status: unassessed
@@ -1146,7 +1146,7 @@
   standard_ref: https://docs.rs/ark-bw6-761/
 - algo_id: bulletproofs
   name: Bulletproofs range proofs
-  family: ECC
+  family: ZK
   primitive: ZK-Proof
   quantum_status: vulnerable_shor
   ai_math_status: unassessed
@@ -1164,7 +1164,7 @@
   standard_ref: https://zips.z.cash/protocol/protocol.pdf
 - algo_id: mimc
   name: MiMC hash family
-  family: Other
+  family: Hash-based
   primitive: Hash
   curve_or_params: MiMC-Feistel sponge over BN254 (circomlib) or MiMC Miyaguchi-Preneel (gnark)
   quantum_status: unknown

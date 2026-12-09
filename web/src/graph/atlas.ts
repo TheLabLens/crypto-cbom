@@ -20,7 +20,7 @@ export interface AtlasGraph extends CanvasGraph {
 
 export const ATLAS_RADII = [190, 600, 1120, 1720]
 
-export function atlasGraph(a: Atlas, pal: Palette, ringLabels: string[]): AtlasGraph {
+export function atlasGraph(a: Atlas, pal: Palette, ringLabels: string[], familyLabel: (id: string) => string = (id) => id): AtlasGraph {
   const families = a.nodes.filter((n) => n[0] === 0).map((n) => n[1])
   const famAngle = new Map(families.map((f, i) => [f, (i / families.length) * Math.PI * 2 - Math.PI / 2]))
   const famWidth = (Math.PI * 2) / Math.max(1, families.length)
@@ -30,7 +30,7 @@ export function atlasGraph(a: Atlas, pal: Palette, ringLabels: string[]): AtlasG
     switch (type) {
       case 0: {
         const c = pal.family(group)
-        return { label, band: 0, sector: famAngle.get(group), size: 26 + Math.min(22, Math.sqrt(w) * 0.45), shape: SHAPE.ring, fill: c, rim: c, labelPriority: 3 }
+        return { label: familyLabel(group), band: 0, sector: famAngle.get(group), size: 26 + Math.min(22, Math.sqrt(w) * 0.45), shape: SHAPE.ring, fill: c, rim: c, labelPriority: 3 }
       }
       case 1: {
         const k = seen.get(group) ?? 0

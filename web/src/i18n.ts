@@ -227,7 +227,7 @@ const CATEGORY: Record<string, [string, string]> = {
 const FAMILY: Record<string, [string, string]> = {
   ECC: ['椭圆曲线', 'Elliptic curve'], Pairing: ['配对', 'Pairing'], Lattice: ['格', 'Lattice'], 'Hash-based': ['哈希', 'Hash-based'],
   Symmetric: ['对称密码', 'Symmetric'], RSA: ['RSA', 'RSA'], Isogeny: ['同源', 'Isogeny'], 'Code-based': ['编码', 'Code-based'],
-  'Finite-field': ['有限域', 'Finite field'], Other: ['其他', 'Other'],
+  ZK: ['零知识', 'ZK & Proofs'], 'Finite-field': ['有限域', 'Finite field'], Other: ['其他', 'Other'],
 }
 const PRIMITIVE: Record<string, [string, string]> = {
   Signature: ['签名', 'Signature'], Hash: ['哈希', 'Hash'], 'ZK-Proof': ['零知识证明', 'ZK proof'], Commitment: ['承诺', 'Commitment'],

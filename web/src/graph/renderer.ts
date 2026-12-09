@@ -18,11 +18,11 @@ export interface RRing { radius: number; label: string }
 export interface Hit { index: number; sx: number; sy: number }
 
 const NODE_VS = /* glsl */ `
-  attribute vec3 aFill; attribute vec3 aRing; attribute float aSize; attribute float aShape; attribute float aState;
+  attribute vec3 aFill; attribute vec3 aRing; attribute float aSize; attribute float aShape; attribute float aState; attribute float aPrevious; uniform float uMix;
   uniform float uZoom; uniform float uPixelRatio; uniform float uTime;
   varying vec3 vFill; varying vec3 vRing; varying float vShape; varying float vState; varying float vPx;
   void main() {
-    vFill = aFill; vRing = aRing; vShape = aShape; vState = aState;
+    vFill = aFill; vRing = aRing; vShape = aShape; vState = mix(aPrevious, aState, uMix);
     float pulse = aState > 0.5 ? 1.0 + 0.08 * sin(uTime * 3.0 + position.x * 0.01) : 1.0;
     float px = max(aShape == 2.0 ? 2.5 : 4.0, aSize * 2.0 * uZoom * pulse) * uPixelRatio;
     vPx = px;
@@ -54,14 +54,15 @@ const NODE_FS = /* glsl */ `
     float glow = uGlow * (vState > 0.5 ? 0.45 : 0.05);
     col += vRing * halo * glow;
     alpha = max(alpha, halo * glow);
-    if (vState < -0.5) { alpha *= uDim; col *= 0.6; }
+    alpha *= mix(1.0, uDim, max(-vState, 0.0));
+    col *= mix(1.0, 0.6, max(-vState, 0.0));
     if (vState > 0.5) col *= 1.25;
     if (alpha < 0.01) discard;
     gl_FragColor = vec4(col, alpha);
   }`
 const LINK_VS = /* glsl */ `
-  attribute vec4 aColor; varying vec4 vColor;
-  void main() { vColor = aColor; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`
+  attribute vec4 aColor; attribute float aPrevious; uniform float uMix; varying vec4 vColor;
+  void main() { vColor = vec4(aColor.rgb, mix(aPrevious, aColor.a, uMix)); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`
 const LINK_FS = /* glsl */ `
   varying vec4 vColor; uniform float uAlpha;
   void main() { if (vColor.a * uAlpha < 0.002) discard; gl_FragColor = vec4(vColor.rgb, vColor.a * uAlpha); }`
@@ -96,6 +97,8 @@ export class GraphRenderer {
   private dark = true
   private drag: { x: number; y: number; moved: boolean } | null = null
   private hover = -1
+  private layerActive = false
+  private fade = { value: 1 }
   private focus = new Set<number>()
   private highlightLinks: number[] = []
   private ro: ResizeObserver
@@ -161,10 +164,11 @@ export class GraphRenderer {
     g.setAttribute('aRing', new THREE.BufferAttribute(ring, 3))
     g.setAttribute('aSize', new THREE.BufferAttribute(size, 1))
     g.setAttribute('aShape', new THREE.BufferAttribute(shape, 1))
+    g.setAttribute('aPrevious', new THREE.BufferAttribute(new Float32Array(n), 1))
     g.setAttribute('aState', new THREE.BufferAttribute(this.state, 1))
     const m = new THREE.ShaderMaterial({
       vertexShader: NODE_VS, fragmentShader: NODE_FS, transparent: true, depthTest: false,
-      uniforms: { uZoom: { value: this.zoom }, uPixelRatio: { value: this.dpr }, uTime: { value: 0 }, uDim: { value: 0.16 }, uGlow: { value: this.dark ? 1 : 0.4 } },
+      uniforms: { uMix: this.fade, uZoom: { value: this.zoom }, uPixelRatio: { value: this.dpr }, uTime: { value: 0 }, uDim: { value: 0.16 }, uGlow: { value: this.dark ? 1 : 0.4 } },
     })
     this.points = new THREE.Points(g, m)
     this.points.frustumCulled = false
@@ -177,16 +181,18 @@ export class GraphRenderer {
       c.set(l.color)
       for (const k of [0, 4]) { col[i * 8 + k] = c.r; col[i * 8 + k + 1] = c.g; col[i * 8 + k + 2] = c.b; col[i * 8 + k + 3] = l.alpha }
     })
+    lg.setAttribute('aPrevious', new THREE.BufferAttribute(new Float32Array(links.length * 2), 1))
     lg.setAttribute('aColor', new THREE.BufferAttribute(col, 4))
     this.lines = new THREE.LineSegments(lg, new THREE.ShaderMaterial({
       vertexShader: LINK_VS, fragmentShader: LINK_FS, transparent: true, depthTest: false,
-      blending: this.dark ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms: { uAlpha: { value: 1 } },
+      blending: this.dark ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms: { uMix: this.fade, uAlpha: { value: 1 } },
     }))
     this.lines.frustumCulled = false
     this.lines.renderOrder = 0
     this.scene.add(this.lines, this.points)
     this.buildRings()
-    this.focus.clear(); this.hover = -1; this.highlightLinks = []
+    this.layerActive = false; this.fade.value = 1
+    this.focus = new Set(); this.hover = -1; this.highlightLinks = []
     this.applyHighlight()
   }
 
@@ -201,13 +207,56 @@ export class GraphRenderer {
 
   setLinkVisibility(visible: (l: RLink, i: number) => boolean) {
     this.links.forEach((l, i) => { this.linkVisible[i] = visible(l, i) ? 1 : 0 })
+    this.updateLinkAlpha()
+  }
+
+  private updateLinkAlpha() {
     const col = this.lines!.geometry.attributes.aColor as THREE.BufferAttribute
-    this.links.forEach((l, i) => { const a = this.linkVisible[i] ? l.alpha : 0; col.setW(i * 2, a); col.setW(i * 2 + 1, a) })
+    this.links.forEach((l, i) => {
+      let alpha = l.alpha
+      if (this.layerActive) {
+        const incident = this.focus.has(l.s) || this.focus.has(l.t)
+        alpha = incident ? Math.min(0.52, alpha * 2 + 0.08) : alpha * 0.16
+      }
+      if (!this.linkVisible[i]) alpha = 0
+      col.setW(i * 2, alpha)
+      col.setW(i * 2 + 1, alpha)
+    })
     col.needsUpdate = true
+  }
+
+  // Start from the currently displayed values, including during a rapid second click.
+  private beginLayerFade() {
+    if (!this.points || !this.lines) return
+    const previous = this.points.geometry.attributes.aPrevious as THREE.BufferAttribute
+    for (let i = 0; i < this.state.length; i++) {
+      previous.setX(i, THREE.MathUtils.lerp(previous.getX(i), this.state[i], this.fade.value))
+    }
+    previous.needsUpdate = true
+    const { aPrevious, aColor } = this.lines.geometry.attributes
+    for (let i = 0; i < aColor.count; i++) {
+      aPrevious.setX(i, THREE.MathUtils.lerp(aPrevious.getX(i), aColor.getW(i), this.fade.value))
+    }
+    aPrevious.needsUpdate = true
+    this.fade.value = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0
+  }
+
+  highlightLayer(nodes: Set<number>) {
+    this.beginLayerFade()
+    this.layerActive = true
+    this.focus = nodes
+    this.highlightLinks = []
+    this.updateLinkAlpha()
+    this.applyHighlight()
   }
 
   /** Highlight a set of nodes and the links between them; others dim. Null clears. */
   highlight(nodes: Set<number> | null, links: number[] = []) {
+    if (this.layerActive) {
+      this.beginLayerFade()
+      this.layerActive = false
+      this.updateLinkAlpha()
+    }
     this.focus = nodes ?? new Set()
     this.highlightLinks = links
     this.applyHighlight()
@@ -239,11 +288,11 @@ export class GraphRenderer {
   // ---------- internals ----------
   private flying = false
   private applyHighlight() {
-    const any = this.focus.size > 0
+    const any = this.layerActive || this.focus.size > 0
     for (let i = 0; i < this.state.length; i++) this.state[i] = any ? (this.focus.has(i) ? 1 : -1) : 0
     if (this.hover >= 0 && !any) this.state[this.hover] = 1
     if (this.points) this.points.geometry.attributes.aState.needsUpdate = true
-    if (this.lines) (this.lines.material as THREE.ShaderMaterial).uniforms.uAlpha.value = any ? 0.25 : 1
+    if (this.lines) (this.lines.material as THREE.ShaderMaterial).uniforms.uAlpha.value = any && !this.layerActive ? 0.25 : 1
     this.buildHighlightLines()
   }
   private buildHighlightLines() {
@@ -380,6 +429,7 @@ export class GraphRenderer {
     cancelAnimationFrame(this.raf)
     if (!this.visible) return
     const now = performance.now(), dt = Math.min(0.05, (now - this.last) / 1000)
+    this.fade.value = Math.min(1, this.fade.value + dt / 0.18)
     this.last = now; this.time += dt
     if (this.flying) {
       const k = 1 - Math.pow(0.0015, dt)
@@ -415,8 +465,9 @@ export class GraphRenderer {
     })
     const picks: number[] = []
     const n = this.nodes.length
-    const any = this.focus.size > 0
+    const any = this.layerActive || this.focus.size > 0
     for (let i = 0; i < n; i++) {
+      if (this.layerActive && !this.focus.has(i)) continue
       const nd = this.nodes[i]
       const px = nd.size * this.zoom
       const important = this.focus.has(i) || i === this.hover
