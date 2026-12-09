@@ -101,9 +101,18 @@ def export(out: Path, db_path: Path = SQLITE_DB):
 
         code_scanned = {p for (p,) in db.execute(
             "SELECT DISTINCT r.project_id FROM code_findings f JOIN repositories r USING (repo_id) WHERE f.tier != 'T1'")}
-        reach = defaultdict(lambda: [0, 0])  # project -> [reachable, unreachable]
+        reach = defaultdict(lambda: [0, 0, 0])  # project -> [reachable, unreachable]
         for p, ok in db.execute("""SELECT r.project_id, x.reachable FROM reach_findings x JOIN repositories r USING (repo_id)"""):
-            reach[p][0 if ok else 1] += 1
+            reach[p][2 if ok is None else (0 if ok else 1)] += 1
+        entry_findings = defaultdict(list)
+        for row in _rows(db, """SELECT r.project_id, f.repo_id, f.commit_sha, f.path, f.line, f.algo_id,
+                                       f.scope, x.entry_unit, x.reachable
+                                FROM reach_findings x JOIN code_findings f ON f.finding_id = x.code_finding_id
+                                JOIN repositories r ON r.repo_id = f.repo_id
+                                WHERE x.method IN ('solidity-entry-calls', 'js-entry-calls')
+                                ORDER BY f.repo_id, f.path, f.line, f.rule_id"""):
+            row["url"] = _blob(slug[row.pop("repo_id")], row.pop("commit_sha"), row["path"], row["line"])
+            entry_findings[row.pop("project_id")].append(row)
         onchain_targets = defaultdict(list)
         for t in _rows(db, "SELECT * FROM onchain_targets ORDER BY target_id"):
             onchain_targets[t["project_id"]].append(t)
@@ -141,21 +150,22 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                     kind="library", id=lib, algos=sorted(set(lib_algos[lib])), repos=sorted(u["repos"]),
                     production=bool(u["scopes"].get("production")), scopes=dict(u["scopes"]),
                     versions=sorted(u["versions"])[:6]))
-            code = defaultdict(lambda: dict(files=0, examples=[], repos=set(), tiers=set()))
+            code = defaultdict(lambda: dict(files=set(), examples=[], repos=set(), tiers=set()))
             for f in _rows(db, """SELECT f.* FROM code_findings f JOIN repositories r USING (repo_id)
-                                   WHERE r.project_id = ? AND f.scope = 'production' AND f.tier IN ('T0','T1','T3')
+                                   WHERE r.project_id = ? AND f.tier IN ('T0','T1','T3')
+                                     AND (f.scope = 'production' OR f.finding_id IN (SELECT code_finding_id FROM reach_findings))
                                    ORDER BY f.confidence, f.path""", pid):
                 c = code[(f["rule_id"], f["algo_id"])]
-                c["files"] += 1
+                c["files"].add((f["repo_id"], f["path"]))
                 c["repos"].add(f["repo_id"])
                 c["tiers"].add(f["tier"])
                 c["vendored"] = c.get("vendored", 0) or f["is_vendored"]
                 if len(c["examples"]) < MAX_EXAMPLES:
-                    c["examples"].append(dict(repo=f["repo_id"], path=f["path"], line=f["line"], tier=f["tier"],
+                    c["examples"].append(dict(repo=f["repo_id"], path=f["path"], line=f["line"], tier=f["tier"], scope=f["scope"],
                                               url=_blob(slug[f["repo_id"]], f["commit_sha"], f["path"], f["line"]),
                                               snippet=(f["snippet"] or "")[:160]))
             for (rule, algo), c in sorted(code.items()):
-                components.append(dict(kind="code", id=rule, algos=[algo], repos=sorted(c["repos"]), files=c["files"],
+                components.append(dict(kind="code", id=rule, algos=[algo], repos=sorted(c["repos"]), files=len(c["files"]),
                                        tiers=sorted(c["tiers"]), vendored=bool(c.get("vendored")), examples=c["examples"]))
             onchain = defaultdict(lambda: dict(details=[], targets=set()))
             for f in _rows(db, "SELECT * FROM onchain_findings WHERE project_id = ? ORDER BY target_id, method", pid):
@@ -178,7 +188,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                             commit=r["commit_sha"], status=r["scan_status"]) for r in prepos],
                 onchain=[{k: t[k] for k in ("target_id", "chain", "address", "role", "source_url")} for t in onchain_targets[pid]],
                 code_scanned=pid in code_scanned,
-                reach=reach.get(pid, [0, 0]),
+                reach=reach[pid][:2], reach_unknown=reach[pid][2], entry_findings=entry_findings[pid],
                 primitives={a: m for a, m in sorted(masks[pid].items())},
                 components=components,
                 claims=claims,

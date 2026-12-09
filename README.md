@@ -22,9 +22,9 @@
 </p>
 <p>
 <!-- AUTO_PREVIEW_START -->
-<img alt="Projects: 234" src="https://img.shields.io/badge/Projects-234-087e78">
-<img alt="Repos: 587" src="https://img.shields.io/badge/Repos-587-087e78">
-<img alt="Crypto Libs: 872" src="https://img.shields.io/badge/Crypto%20Libs-872-087e78">
+<img alt="Projects: 235" src="https://img.shields.io/badge/Projects-235-087e78">
+<img alt="Repos: 591" src="https://img.shields.io/badge/Repos-591-087e78">
+<img alt="Crypto Libs: 875" src="https://img.shields.io/badge/Crypto%20Libs-875-087e78">
 <img alt="Primitives: 135" src="https://img.shields.io/badge/Primitives-135-087e78">
 <!-- AUTO_PREVIEW_END -->
 <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-263a5e">
@@ -101,6 +101,7 @@ Rules and mappings live in one knowledge base: [API rules](data/kb/api_rules.yam
 **Build path** · YAML / JSONL → schema validation → DuckDB / SQLite → `cbom export site` (sharded JSON) and `cbom export cyclonedx` → web explorer
 
 <!-- SNAPSHOT_START -->
+The explorer has **1,245 nodes and 51,948 edges**, including 50,474 dependency observations, 1,449 implementation mappings and 25 official claims. Expanding the repository layer gives **1,836 nodes and 52,539 edges**.
 <!-- SNAPSHOT_END -->
 
 ## What it does

@@ -1,0 +1,127 @@
+project_id: four-meme
+name: Four.Meme / OpenFour
+category: DeFi
+ecosystem: BNB Chain
+website_url: https://four.meme
+docs_url: https://github.com/four-meme-community/openfour-docs
+github_org: four-meme-community
+description: BNB Chain token launch protocol. Public repositories cover classic protocol interfaces, OpenFour reference
+  contracts and developer tools, the Four.Meme CLI, and the OpenFour Boost launchpad.
+repositories:
+- repo_id: four-meme/four-meme-community/four-meme-ai
+  repo_url: https://github.com/four-meme-community/four-meme-ai
+  role: other
+  primary_lang: TypeScript
+  default_branch: main
+  last_commit_sha: 3918818c064878f577159c0a144323d38c55612b
+  stars: 17
+- repo_id: four-meme/four-meme-community/fourmeme-docs
+  repo_url: https://github.com/four-meme-community/fourmeme-docs
+  role: contracts
+  primary_lang: Solidity
+  default_branch: main
+  last_commit_sha: 5f7f589b042e4e3b41c2c214d0fe3a81b36725a9
+  stars: 2
+- repo_id: four-meme/four-meme-community/openfour-boost-launchpad
+  repo_url: https://github.com/four-meme-community/openfour-boost-launchpad
+  role: other
+  primary_lang: TypeScript
+  default_branch: main
+  last_commit_sha: 28f7e38f4c4752f228729699208fa97655c60cac
+  stars: 1
+- repo_id: four-meme/four-meme-community/openfour-docs
+  repo_url: https://github.com/four-meme-community/openfour-docs
+  role: contracts
+  primary_lang: JavaScript
+  default_branch: main
+  last_commit_sha: 079a45e9c3358c9f357c84f336c7d915c9f0e9fc
+  stars: 23
+claims:
+- claim_id: four-meme/token-tag
+  algo_id: keccak-256
+  repo_id: four-meme/four-meme-community/openfour-docs
+  usage_context: Token reference truncates the tag hash to an eight-byte descriptor ID.
+  source_type: manual_review
+  evidence_url: https://github.com/four-meme-community/openfour-docs/blob/079a45e9c3358c9f357c84f336c7d915c9f0e9fc/contracts/token/OpenFourToken.sol#L91-L91
+  verbatim_quote: return (bytes8(keccak256(bytes(tag))), tag, _descriptorVersion);
+  confidence: high
+  notes: The repository README identifies contracts as public references and the FairLaunch starter as unaudited
+    demo code. Full production Core, Registry, Deployer and the official review system are outside this source release.
+- claim_id: four-meme/hook-clone-address
+  algo_id: keccak-256
+  repo_id: four-meme/four-meme-community/openfour-docs
+  usage_context: Developer helper hashes clone deployment bytecode for CREATE2 address prediction.
+  source_type: manual_review
+  evidence_url: https://github.com/four-meme-community/openfour-docs/blob/079a45e9c3358c9f357c84f336c7d915c9f0e9fc/scripts/uni/mineUniHookCloneSalt.js#L16-L16
+  verbatim_quote: return getCreate2Address(deployer, salt, keccak256(deploymentBytecode))
+  confidence: high
+  notes: Off-chain calculation in the public helper.
+- claim_id: four-meme/demo-create-digest
+  algo_id: keccak-256
+  repo_id: four-meme/four-meme-community/openfour-docs
+  usage_context: FairLaunch starter hashes the creation payload and signs the digest bytes using ethers signMessage.
+  source_type: manual_review
+  evidence_url: https://github.com/four-meme-community/openfour-docs/blob/079a45e9c3358c9f357c84f336c7d915c9f0e9fc/developer/startup/scripts/lib/demo.js#L206-L214
+  verbatim_quote: const digest = ethers.keccak256(payload);
+  confidence: high
+  notes: The repository README identifies contracts as public references and the FairLaunch starter as unaudited
+    demo code. Full production Core, Registry, Deployer and the official review system are outside this source release.
+- claim_id: four-meme/cli-login
+  algo_id: ecdsa-secp256k1
+  repo_id: four-meme/four-meme-community/four-meme-ai
+  usage_context: CLI signs the API login challenge using a viem private-key EVM account.
+  source_type: manual_review
+  evidence_url: https://github.com/four-meme-community/four-meme-ai/blob/3918818c064878f577159c0a144323d38c55612b/skills/four-meme-integration/scripts/create-token-api.ts#L74-L124
+  verbatim_quote: const signature = await account.signMessage({ message });
+  confidence: high
+  notes: User wallet authentication, distinct from the backend signature accompanying createArg.
+- claim_id: four-meme/cli-bsc-transaction
+  algo_id: ecdsa-secp256k1
+  repo_id: four-meme/four-meme-community/four-meme-ai
+  usage_context: CLI uses a viem private-key account on BSC to sign and submit a TokenManager2 createToken transaction.
+  source_type: manual_review
+  evidence_url: https://github.com/four-meme-community/four-meme-ai/blob/3918818c064878f577159c0a144323d38c55612b/skills/four-meme-integration/scripts/create-token-chain.ts#L47-L95
+  verbatim_quote: const hash = await client.writeContract({
+  confidence: high
+  notes: The backend-supplied signature is a separate contract argument. Its verification implementation is outside
+    the published interface.
+- claim_id: four-meme/wallet-login
+  algo_id: ecdsa-secp256k1
+  repo_id: four-meme/four-meme-community/openfour-boost-launchpad
+  usage_context: Boost login expects an EVM wallet personal signature for the API nonce.
+  source_type: official_docs
+  evidence_url: https://github.com/four-meme-community/openfour-boost-launchpad/blob/28f7e38f4c4752f228729699208fa97655c60cac/docs/fourmeme-api-doc-v2.md#L1188-L1188
+  verbatim_quote: EIP-191 signature as a 65-byte hex string
+  confidence: high
+  notes: The frontend requests the signature via wagmi useSignMessage.
+onchain:
+- target_id: four-meme/registry
+  chain: evm:56
+  address: '0x912CEf0C3aE9Ab6eB3Ec87cab69371cFb317Ab94'
+  role: OpenFourRegistry
+  source_url: https://github.com/four-meme-community/openfour-docs/blob/079a45e9c3358c9f357c84f336c7d915c9f0e9fc/docs/integration-guide.md#L39
+- target_id: four-meme/core
+  chain: evm:56
+  address: '0xebe7b6C1089D9F72aD07f34E36d898e44E5e27f3'
+  role: OpenFourCore
+  source_url: https://github.com/four-meme-community/openfour-docs/blob/079a45e9c3358c9f357c84f336c7d915c9f0e9fc/docs/integration-guide.md#L44
+- target_id: four-meme/fee-router
+  chain: evm:56
+  address: '0x7383B244B416Db16Aa9dd0AB7C296Aa60255B9A2'
+  role: OpenFourFeeRouter
+  source_url: https://github.com/four-meme-community/openfour-docs/blob/079a45e9c3358c9f357c84f336c7d915c9f0e9fc/docs/integration-guide.md#L1372
+- target_id: four-meme/token-manager
+  chain: evm:56
+  address: '0xEC4549caDcE5DA21Df6E6422d448034B5233bFbC'
+  role: TokenManager V1
+  source_url: https://github.com/four-meme-community/fourmeme-docs/blob/5f7f589b042e4e3b41c2c214d0fe3a81b36725a9/docs/integration-guide.md#L37
+- target_id: four-meme/token-manager2
+  chain: evm:56
+  address: '0x5c952063c7fc8610FFDB798152D69F0B9550762b'
+  role: TokenManager2 V2
+  source_url: https://github.com/four-meme-community/fourmeme-docs/blob/5f7f589b042e4e3b41c2c214d0fe3a81b36725a9/docs/integration-guide.md#L38
+- target_id: four-meme/token-manager-helper3
+  chain: evm:56
+  address: '0xF251F83e40a78868FcfA3FA4599Dad6494E46034'
+  role: TokenManagerHelper3
+  source_url: https://github.com/four-meme-community/fourmeme-docs/blob/5f7f589b042e4e3b41c2c214d0fe3a81b36725a9/docs/integration-guide.md#L39

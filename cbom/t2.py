@@ -8,6 +8,9 @@ that only exists in a comment is stored as "T2" so reviewers can still see it.
 Results are cached per (snapshot commit, knowledge-base hash), so reruns only scan snapshots
 whose commit or rules changed.
 """
+from fnmatch import fnmatchcase
+from functools import lru_cache
+
 import gzip
 import hashlib
 import json
@@ -19,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-from cbom import __version__
+from cbom import __version__, source_ast
 from cbom.findings import finding
 from cbom.paths import DATA, cache_dir
 from cbom.scope import classify, is_vendored
@@ -94,9 +97,14 @@ def load_rules():
     return api, consts
 
 
+@lru_cache
+def source_scopes():
+    return yaml.safe_load((DATA / "kb/source_scopes.yaml").read_text())
+
+
 def kb_hash() -> str:
     h = hashlib.sha256(__version__.encode())
-    for path in (API_FILE, CONST_FILE, Path(__file__), Path(__file__).with_name("scope.py")):
+    for path in (API_FILE, CONST_FILE, DATA / "kb/source_scopes.yaml", Path(source_ast.__file__), Path(__file__), Path(__file__).with_name("scope.py")):
         h.update(path.read_bytes())
     return h.hexdigest()[:16]
 
@@ -203,7 +211,9 @@ def scan_snapshot(repo, snapshot: Path, rules=None):
     out, kept = [], defaultdict(int)
     for path in sorted(set(api_hits) | set(const_hits)):
         lang = EXT_LANG[path.rsplit(".", 1)[-1].lower()]
-        scope = classify(path)
+        overrides = source_scopes().get(repo.slug.lower(), {}).get("paths", {})
+        scope = next((value for glob, value in overrides.items() if fnmatchcase(path, glob)), classify(path))
+        ast = source_ast.parse(path, (snapshot / path).read_bytes()) if Path(path).suffix in source_ast.GRAMMARS else None
         vendored = is_vendored(path)
         spans, starts = None, None
 
@@ -225,10 +235,19 @@ def scan_snapshot(repo, snapshot: Path, rules=None):
 
         seen = set()
         for line, col, rule, text in api_hits.get(path, []):
-            tier = "T3" if confirmed(line, col) else "T2"
+            kind = source_ast.match_kind(ast, line, len(text[:col].encode())) if ast else None
+            if kind == "literal":
+                continue
+            call_rule = rule.id in {"api.keccak256", "api.sha256", "api.merkle-tree"} or rule.id.startswith(("api.solidity.", "api.js.", "api.wagmi."))
+            if ast and call_rule and kind not in {"call", "comment", "import"}:
+                continue
+            if ast and rule.id.startswith(("api.wagmi.", "api.js.")):
+                if not source_ast.wallet_binding(ast, line, len(text[:col].encode()), rule.id):
+                    continue
+            tier = "T3" if confirmed(line, col) and kind != "import" else "T2"
             for algo in rule.algo_ids:
                 key = (rule.id, algo, scope, tier)
-                if (rule.id, algo, tier) in seen or kept[key] >= MAX_FINDINGS_PER_RULE:
+                if not (ast and call_rule and tier == "T3") and ((rule.id, algo, tier) in seen or kept[key] >= MAX_FINDINGS_PER_RULE):
                     continue
                 seen.add((rule.id, algo, tier))
                 kept[key] += 1

@@ -270,10 +270,10 @@ CREATE TABLE reach_findings (
     code_finding_id TEXT NOT NULL REFERENCES code_findings(finding_id),
     repo_id TEXT NOT NULL REFERENCES repositories(repo_id),
     commit_sha TEXT NOT NULL,
-    method TEXT NOT NULL CHECK (method IN ('cargo-crate-graph', 'go-import-graph')),
+    method TEXT NOT NULL CHECK (method IN ('cargo-crate-graph', 'go-import-graph', 'solidity-entry-calls', 'js-entry-calls')),
     unit TEXT NOT NULL,                  -- crate or package directory
-    reachable INTEGER NOT NULL CHECK (reachable IN (0, 1)),
-    entry_kind TEXT NOT NULL CHECK (entry_kind IN ('binary', 'library')),
+    reachable INTEGER CHECK (reachable IN (0, 1)),
+    entry_kind TEXT NOT NULL CHECK (entry_kind IN ('binary', 'library', 'unknown')),
     entry_unit TEXT,                     -- one entry point that reaches the unit
     scanner_version TEXT NOT NULL
 );

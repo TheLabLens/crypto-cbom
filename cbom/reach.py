@@ -18,7 +18,9 @@ import tomllib
 from collections import defaultdict, deque
 from concurrent.futures import ProcessPoolExecutor
 
-from cbom import __version__, fetch, findings, targets
+from cbom import __version__, entry_reach, fetch, findings, targets
+from cbom.source_ast import GRAMMARS
+from pathlib import PurePosixPath
 from cbom.paths import DATA
 from cbom.scope import classify
 
@@ -143,6 +145,19 @@ def analyse(job):
                 row["entry_unit"] = root or "."
             row["finding_id"] = hashlib.sha256(json.dumps([row["code_finding_id"], row["method"]]).encode()).hexdigest()
             out.append(row)
+    scripts = defaultdict(list)
+    for row in rows:
+        if PurePosixPath(row["path"]).suffix in GRAMMARS:
+            scripts[row["path"]].append(row)
+    entries = entry_reach.cli_files(snapshot, files) if scripts else {}
+    if scripts:
+        entries.update(entry_reach.reviewed_cli_entries(repo, files))
+    for path, matches in sorted(scripts.items()):
+        for r, result in entry_reach.file_results(path, (snapshot / path).read_bytes(), matches, entries.get(path)):
+            row = dict(code_finding_id=r["finding_id"], repo_id=repo.repo_id, commit_sha=repo.commit,
+                       scanner_version=__version__, **result)
+            row["finding_id"] = hashlib.sha256(json.dumps([row["code_finding_id"], row["method"]]).encode()).hexdigest()
+            out.append(row)
     return out
 
 
@@ -151,13 +166,13 @@ def run(args):
     repos = [r for r in targets.repos(projects) if r.commit]
     by_repo = defaultdict(list)
     for f in findings.read():
-        if f["tier"] == "T3" and f["scope"] == "production":
+        if f["tier"] == "T3" and (f["scope"] == "production" or PurePosixPath(f["path"]).suffix in GRAMMARS):
             by_repo[f["repo_id"]].append(f)
     jobs = []
     for r in repos:
         snap = fetch.snapshot_dir(r.slug, r.commit)
-        if by_repo.get(r.repo_id) and snap.exists():
-            jobs.append((r, snap, by_repo[r.repo_id]))
+        if snap.exists():
+            jobs.append((r, snap, [f for f in by_repo[r.repo_id] if f["commit_sha"] == r.commit]))
     rows = []
     with ProcessPoolExecutor(args.workers) as pool:
         for got in pool.map(analyse, jobs):
@@ -167,6 +182,7 @@ def run(args):
     kept = [k for k in kept if k["repo_id"] not in done]
     merged = sorted({r["finding_id"]: r for r in kept + rows}.values(), key=lambda r: (r["repo_id"], r["unit"], r["code_finding_id"]))
     OUT.write_text("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in merged))
-    reach = sum(r["reachable"] for r in rows)
-    print(f"reach: {len(jobs)} repositories, {len(rows)} findings analysed, {reach} reachable, {len(rows) - reach} unreachable")
+    reach = sum(r["reachable"] == 1 for r in rows)
+    unknown = sum(r["reachable"] is None for r in rows)
+    print(f"reach: {len(jobs)} repositories, {len(rows)} findings analysed, {reach} reachable, {len(rows) - reach - unknown} unreachable, {unknown} unresolved")
     return 0

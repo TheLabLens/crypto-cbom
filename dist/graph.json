@@ -950,6 +950,19 @@
       "type": "project"
     },
     {
+      "project_id": "four-meme",
+      "name": "Four.Meme / OpenFour",
+      "category": "DeFi",
+      "ecosystem": "BNB Chain",
+      "website_url": "https://four.meme",
+      "docs_url": "https://github.com/four-meme-community/openfour-docs",
+      "github_org": "four-meme-community",
+      "description": "BNB Chain token launch protocol. Public repositories cover classic protocol interfaces, OpenFour reference contracts and developer tools, the Four.Meme CLI, and the OpenFour Boost launchpad.",
+      "updated_at": null,
+      "id": "project:four-meme",
+      "type": "project"
+    },
+    {
       "project_id": "frame",
       "name": "Frame",
       "category": "Wallet",
@@ -5575,6 +5588,58 @@
       "stars": 22,
       "is_active": null,
       "id": "repository:foundry/foundry-rs/foundry-core",
+      "type": "repository"
+    },
+    {
+      "repo_id": "four-meme/four-meme-community/four-meme-ai",
+      "project_id": "four-meme",
+      "repo_url": "https://github.com/four-meme-community/four-meme-ai",
+      "role": "other",
+      "primary_lang": "TypeScript",
+      "default_branch": "main",
+      "last_commit_sha": "3918818c064878f577159c0a144323d38c55612b",
+      "stars": 17,
+      "is_active": null,
+      "id": "repository:four-meme/four-meme-community/four-meme-ai",
+      "type": "repository"
+    },
+    {
+      "repo_id": "four-meme/four-meme-community/fourmeme-docs",
+      "project_id": "four-meme",
+      "repo_url": "https://github.com/four-meme-community/fourmeme-docs",
+      "role": "contracts",
+      "primary_lang": "Solidity",
+      "default_branch": "main",
+      "last_commit_sha": "5f7f589b042e4e3b41c2c214d0fe3a81b36725a9",
+      "stars": 2,
+      "is_active": null,
+      "id": "repository:four-meme/four-meme-community/fourmeme-docs",
+      "type": "repository"
+    },
+    {
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "project_id": "four-meme",
+      "repo_url": "https://github.com/four-meme-community/openfour-boost-launchpad",
+      "role": "other",
+      "primary_lang": "TypeScript",
+      "default_branch": "main",
+      "last_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "stars": 1,
+      "is_active": null,
+      "id": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "type": "repository"
+    },
+    {
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "project_id": "four-meme",
+      "repo_url": "https://github.com/four-meme-community/openfour-docs",
+      "role": "contracts",
+      "primary_lang": "JavaScript",
+      "default_branch": "main",
+      "last_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "stars": 23,
+      "is_active": null,
+      "id": "repository:four-meme/four-meme-community/openfour-docs",
       "type": "repository"
     },
     {
@@ -18154,6 +18219,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/ethers",
+      "name": "ethers",
+      "pkg_ecosystem": "npm",
+      "repo_url": null,
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:npm/ethers",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/expo-crypto",
       "name": "expo-crypto",
       "pkg_ecosystem": "npm",
@@ -18734,6 +18809,16 @@
       "type": "library"
     },
     {
+      "lib_id": "pkg:npm/ox",
+      "name": "ox",
+      "pkg_ecosystem": "npm",
+      "repo_url": null,
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:npm/ox",
+      "type": "library"
+    },
+    {
       "lib_id": "pkg:npm/package-hash",
       "name": "package-hash",
       "pkg_ecosystem": "npm",
@@ -19151,6 +19236,16 @@
       "is_multi_algo": null,
       "description": null,
       "id": "library:pkg:npm/unix-crypt-td-js",
+      "type": "library"
+    },
+    {
+      "lib_id": "pkg:npm/viem",
+      "name": "viem",
+      "pkg_ecosystem": "npm",
+      "repo_url": null,
+      "is_multi_algo": 1,
+      "description": null,
+      "id": "library:pkg:npm/viem",
       "type": "library"
     },
     {
@@ -24013,6 +24108,62 @@
       "is_active": null,
       "from": "project:foundry",
       "to": "repository:foundry/foundry-rs/foundry-core",
+      "type": "has_repository"
+    },
+    {
+      "repo_id": "four-meme/four-meme-community/four-meme-ai",
+      "project_id": "four-meme",
+      "repo_url": "https://github.com/four-meme-community/four-meme-ai",
+      "role": "other",
+      "primary_lang": "TypeScript",
+      "default_branch": "main",
+      "last_commit_sha": "3918818c064878f577159c0a144323d38c55612b",
+      "stars": 17,
+      "is_active": null,
+      "from": "project:four-meme",
+      "to": "repository:four-meme/four-meme-community/four-meme-ai",
+      "type": "has_repository"
+    },
+    {
+      "repo_id": "four-meme/four-meme-community/fourmeme-docs",
+      "project_id": "four-meme",
+      "repo_url": "https://github.com/four-meme-community/fourmeme-docs",
+      "role": "contracts",
+      "primary_lang": "Solidity",
+      "default_branch": "main",
+      "last_commit_sha": "5f7f589b042e4e3b41c2c214d0fe3a81b36725a9",
+      "stars": 2,
+      "is_active": null,
+      "from": "project:four-meme",
+      "to": "repository:four-meme/four-meme-community/fourmeme-docs",
+      "type": "has_repository"
+    },
+    {
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "project_id": "four-meme",
+      "repo_url": "https://github.com/four-meme-community/openfour-boost-launchpad",
+      "role": "other",
+      "primary_lang": "TypeScript",
+      "default_branch": "main",
+      "last_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "stars": 1,
+      "is_active": null,
+      "from": "project:four-meme",
+      "to": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "type": "has_repository"
+    },
+    {
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "project_id": "four-meme",
+      "repo_url": "https://github.com/four-meme-community/openfour-docs",
+      "role": "contracts",
+      "primary_lang": "JavaScript",
+      "default_branch": "main",
+      "last_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "stars": 23,
+      "is_active": null,
+      "from": "project:four-meme",
+      "to": "repository:four-meme/four-meme-community/openfour-docs",
       "type": "has_repository"
     },
     {
@@ -35984,6 +36135,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "023fa2c39d94f649a933a7405d85d5118d14fd42bfdb4e1cfcbdaa90ebbdc00f",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/ethereum-cryptography",
+      "version": "2.2.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/ethereum-cryptography",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "0240361553991e3360bcf06f5b402fe5dac0b54b04c15e58024b4cb3068a1553",
       "repo_id": "ceramic-network/ceramicnetwork/rust-ceramic",
       "package_purl": "pkg:cargo/multihash-codetable",
@@ -37981,6 +38148,22 @@
       "is_vendored": 0,
       "from": "repository:portal/wormhole-foundation/wormhole",
       "to": "library:pkg:cargo/libsecp256k1",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "02f537daed320734f0f10d6fe959e6e18cf1827321b6065b510731ba511defd8",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/curves",
+      "version": "1.8.2",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40noble/curves",
       "type": "observed_dependency"
     },
     {
@@ -44704,6 +44887,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "05172644b3b0a5eda91dfb47ef95bf0c32b65b541cc0650aac6bf01b64ddcbd0",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/ethers",
+      "version": "^6.14.0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "scripts/package.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "build",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/ethers",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "0518cdeff1cbc6c8645ba04574a1e463d641277d43a32961b164517efa3c422d",
       "repo_id": "ambire-wallet/ambiretech/extension",
       "package_purl": "pkg:npm/create-hmac",
@@ -48413,6 +48612,22 @@
       "is_vendored": 0,
       "from": "repository:archway/archway-network/archway",
       "to": "library:pkg:golang/github.com/decred/dcrd/crypto/blake256",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "063b33e4023dcf367bd418cddc34fe337f82bce3efb1d25d8f52a17c9e018f05",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40scure/bip39",
+      "version": "1.1.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40scure/bip39",
       "type": "observed_dependency"
     },
     {
@@ -57792,6 +58007,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "0940c1242bad5bc58bc4696c4a54f54223a80091b687d8e6c8f68b093326c63a",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/eciesjs",
+      "version": "0.4.18",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/eciesjs",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "0942e4f39122e5f94423a734b23fe5afc9060df45b23f060abef107550ef5e16",
       "repo_id": "plume-mainnet/plumenetwork/nest-protocol",
       "package_purl": "pkg:npm/ed25519-hd-key",
@@ -59008,6 +59239,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "099c3706c70774cdd7f10c2e397fe0c14a8293ab28bef49637dc3807711a9e90",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/ethers",
+      "version": "^6.14.0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/workbench/package.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/ethers",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "099d00896af8748c0190bf84961b2bbefa51904d11886b38b56931dcf30697ae",
       "repo_id": "tbtc/threshold-network/tbtc-v2",
       "package_purl": "pkg:npm/cookie-signature",
@@ -60029,6 +60276,22 @@
       "is_vendored": 0,
       "from": "repository:flare/flare-foundation/go-flare",
       "to": "library:pkg:golang/github.com/supranational/blst",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "09df2a09a1077fe30ac4dff556f2556b7ea42814e7cfa7171f31ca9a0c06fd4f",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40ethersproject/wallet",
+      "version": "5.8.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40ethersproject/wallet",
       "type": "observed_dependency"
     },
     {
@@ -61277,6 +61540,22 @@
       "is_vendored": 0,
       "from": "repository:likecoin/likecoin/likecoin-wallet-connector",
       "to": "library:pkg:npm/sha.js",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "0a4ea01235b2fa1f8a9d1610c0d10b2bebc175ff88b1cdbdf4c1f77c93477974",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/ethers",
+      "version": "^6.15.0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/fork-deploy/package.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/ethers",
       "type": "observed_dependency"
     },
     {
@@ -65104,6 +65383,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "0b85fa2184c67ebc8535f35224cb1984e33f3c5be77efc3f5b7ac9b60a3c2877",
+      "repo_id": "four-meme/four-meme-community/four-meme-ai",
+      "package_purl": "pkg:npm/%40noble/ciphers",
+      "version": "1.3.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "3918818c064878f577159c0a144323d38c55612b",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/four-meme-ai",
+      "to": "library:pkg:npm/%40noble/ciphers",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "0b87ff30dfe15f35b6eaf10fba948a02bc022abf41103e7892797fe17a73432f",
       "repo_id": "gasp/gasp-xyz/gasp-monorepo",
       "package_purl": "pkg:npm/%40stablelib/poly1305",
@@ -65805,6 +66100,22 @@
       "is_vendored": 0,
       "from": "repository:internet-computer/dfinity/oisy-wallet",
       "to": "library:pkg:cargo/curve25519-dalek",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "0bc3f7792541720428bbcce5059086d151aa9f634d841248c7e3fb300ed6b3ec",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/ethereum-cryptography",
+      "version": "2.2.1",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/ethereum-cryptography",
       "type": "observed_dependency"
     },
     {
@@ -74992,6 +75303,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "0eac75742bcd608b4c93f7db7e23170121288eb87cda000b14d1aeadc6f4f4e8",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/aes-js",
+      "version": "3.0.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/aes-js",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "0eacacc552ad40241c73bb9fb62617e4ccd16a3cd4a1277616b94e252b89c09f",
       "repo_id": "flow/onflow/fcl-js",
       "package_purl": "pkg:npm/%40scure/bip39",
@@ -75440,6 +75767,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "0ed16fb8cfb28b344e03d0ce50fc4be368d3e233625d117da3f69ec16f6a3325",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/curves",
+      "version": "1.8.1",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/curves",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "0ed1b2c3140fd0e8ba3411aa2281bfdd49254321e16dc8f7135d3077589a4ecf",
       "repo_id": "neutron/solva-solutions/neutron",
       "package_purl": "pkg:golang/github.com/tyler-smith/go-bip32",
@@ -75837,6 +76180,22 @@
       "is_vendored": 0,
       "from": "repository:terra2/phoenix-directive/core",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "0eed819cdfb0ae4e1478d1a6c26aa1881ac074d86aa06c0b0681ac4427f4c778",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40ethersproject/signing-key",
+      "version": "5.8.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40ethersproject/signing-key",
       "type": "observed_dependency"
     },
     {
@@ -83120,6 +83479,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "112fcb5d17917f79baec7c59853baa7f2a8140a3262da3c1fe4fd83b2ac06b8f",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40walletconnect/core",
+      "version": "2.20.2",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40walletconnect/core",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "11306283fe715761af72b0497036457ad97b47b280665502f10ac94e8adbb673",
       "repo_id": "cosmoshub/cosmos/cosmos-sdk",
       "package_purl": "pkg:golang/filippo.io/edwards25519",
@@ -85421,6 +85796,22 @@
       "is_vendored": 0,
       "from": "repository:likecoin/likecoin/likecoin-op",
       "to": "library:pkg:npm/%40noble/curves",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "12038a181116111ebefccea622c5282d450996075d2f689120e448c27a3a6f6d",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/scrypt-js",
+      "version": "3.0.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/scrypt-js",
       "type": "observed_dependency"
     },
     {
@@ -94733,6 +95124,22 @@
       "is_vendored": 0,
       "from": "repository:metamask/metamask/metamask-mobile",
       "to": "library:pkg:npm/%40ethersproject/wallet",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "151eef59e63a617a0709a8cb31fa295fd8d2ce3ddd7abdfaa0cb90c20bfe0cfe",
+      "repo_id": "four-meme/four-meme-community/four-meme-ai",
+      "package_purl": "pkg:npm/ox",
+      "version": "0.14.7",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "3918818c064878f577159c0a144323d38c55612b",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/four-meme-ai",
+      "to": "library:pkg:npm/ox",
       "type": "observed_dependency"
     },
     {
@@ -109808,6 +110215,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "19deb059dc60419af1c8bf91ab80b0cca517ca87f5dd65e743ccdd4fe11b4b91",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/md5.js",
+      "version": "1.3.5",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/md5.js",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "19e03e2cdefb0a2917cc39f10d4df9c9fbbd2e3ac10ccd704bcacd2514b38de2",
       "repo_id": "nibiru/saidotfun/ts-sdk",
       "package_purl": "pkg:npm/libsodium-wrappers-sumo",
@@ -114589,6 +115012,22 @@
       "is_vendored": 0,
       "from": "repository:across/across-protocol/contracts",
       "to": "library:pkg:npm/%40solana/keys",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "1b78fdf16902650b9a0fe717307d2245e06b6757810d42ba179a2c677fb44e37",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/ethereum-cryptography",
+      "version": "1.2.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/ethereum-cryptography",
       "type": "observed_dependency"
     },
     {
@@ -139472,6 +139911,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "23ace240b03f972d84c589e39f202a1b85f392f82c63de5cb96839d399971805",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/ox",
+      "version": "0.6.7",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/ox",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "23ad57607f248c64f8f5e77584e4a045dd6743c2113482bf0063372b251d0adf",
       "repo_id": "pyth-network/pyth-network/pyth-crosschain",
       "package_purl": "pkg:cargo/aes-gcm-siv",
@@ -148480,6 +148935,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "2699f8d4df338acb98eb4f6b1e23c5d147dd77fe9f6e3bbad86e8520483eb6fc",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/blakejs",
+      "version": "1.2.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/blakejs",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "269bdf0af46ec7f048fa95d5dc2d8fada5d2f66b8a85ef275df28082c1085941",
       "repo_id": "base/base/base",
       "package_purl": "pkg:cargo/alloy-primitives",
@@ -152893,6 +153364,22 @@
       "is_vendored": 0,
       "from": "repository:archway/archway-network/archway",
       "to": "library:pkg:cargo/ecdsa",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "28154d2e9a04017cb0c055eaec50f7026e59e47ac0717de02256dbab5106e1ad",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/ethers",
+      "version": "6.17.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/ethers",
       "type": "observed_dependency"
     },
     {
@@ -166144,6 +166631,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "2c5a67a7eec541f548aaa2261ba2730f24ae074c8ddd90de0ec543b4539b4983",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/hash.js",
+      "version": "1.1.7",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/hash.js",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "2c5b3e0e6f1391dae71e97b00c8ff185337a9e28a116287b1ad9cd777c7f5066",
       "repo_id": "vechain/vechain/veworld-mobile",
       "package_purl": "pkg:npm/tweetnacl",
@@ -169824,6 +170327,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "2d6a5bccb4fe18c3f340bc834c2390a68d8d33993fd5d2eb79e47bbd5658beaa",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/js-sha3",
+      "version": "0.8.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/js-sha3",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "2d6a8459a2b244e81b3fd803fd21332f3e4778d66b52514e4391d6f9056d4382",
       "repo_id": "xp-network/xp-network/bridge-interface",
       "package_purl": "pkg:npm/%40stablelib/nacl",
@@ -170557,6 +171076,22 @@
       "is_vendored": 0,
       "from": "repository:kava/kava-labs/kava",
       "to": "library:pkg:golang/github.com/btcsuite/btcd/chaincfg/chainhash",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "2daf0cd01d2b4dfd5aaaaa46d04ee0db9f7d3fbe472f65c7d92b854a2d3e70f7",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/ciphers",
+      "version": "1.2.1",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/ciphers",
       "type": "observed_dependency"
     },
     {
@@ -188112,6 +188647,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "3308f7523a25d42aec2893cbd6f9ebade0a4cd132bd5b1f87b89def6dc22d2e5",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.7.2",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/hashes",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "33094183a56752843476d92eb80b2488d1aeaf5745f51ad85b361629c8a044b8",
       "repo_id": "zora/ourzora/optimism",
       "package_purl": "pkg:golang/github.com/tyler-smith/go-bip39",
@@ -189805,6 +190356,22 @@
       "is_vendored": 0,
       "from": "repository:livepeer/livepeer/arbitrum-lpt-bridge",
       "to": "library:pkg:npm/%40openzeppelin/contracts-upgradeable",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "338e09b6db45b89534f11bb3a27beb99174524cd640fcc7e279636c9920ac3dd",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/aes-js",
+      "version": "4.0.0-beta.5",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/fork-deploy/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/aes-js",
       "type": "observed_dependency"
     },
     {
@@ -206672,6 +207239,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "3904441647ed1af36e8a5dc8039a2b5b219ac1c12d5e6eba46790b72e739bfe3",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40coinbase/wallet-sdk",
+      "version": "3.9.3",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40coinbase/wallet-sdk",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "3906dde6d949288d76b4544381e2a47fe52eff8785bb97a180d71989371d4852",
       "repo_id": "taiko/taikoxyz/taiko-mono",
       "package_purl": "pkg:cargo/hmac",
@@ -208157,6 +208740,22 @@
       "is_vendored": 0,
       "from": "repository:portal/wormhole-foundation/wormhole",
       "to": "library:pkg:npm/%40scure/bip39",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "39866da5102f2dfd04593db5533fba470947520f6e98abf5d48360f2f92bc8a1",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40walletconnect/relay-auth",
+      "version": "1.1.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40walletconnect/relay-auth",
       "type": "observed_dependency"
     },
     {
@@ -221568,6 +222167,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "3db922add0889f9fe54119ee9d2761aae1a54d87b63e265d105e4e6b78256cb7",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40ethersproject/pbkdf2",
+      "version": "5.8.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40ethersproject/pbkdf2",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "3dba49f69baac9d5438464fefa071f66818274360a9ea5fd05488cfb2125e09d",
       "repo_id": "manta/manta-network/manta",
       "package_purl": "pkg:cargo/hkdf",
@@ -222125,6 +222740,22 @@
       "is_vendored": 0,
       "from": "repository:namada/namada-net/namada-sdkjs",
       "to": "library:pkg:cargo/pasta_curves",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "3debd5c324dbfc2e07b459f93dd843a01a1d446cc3d537c5d44bdc062c567254",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40walletconnect/utils",
+      "version": "2.19.2",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40walletconnect/utils",
       "type": "observed_dependency"
     },
     {
@@ -223789,6 +224420,22 @@
       "is_vendored": 0,
       "from": "repository:nibiru/nibiruchain/nibiru",
       "to": "library:pkg:cargo/curve25519-dalek",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "3e71d9930e168f37a0eeac5b4d686d50c9da31e29500b17a5471456e9d462f92",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/sha.js",
+      "version": "2.4.12",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/sha.js",
       "type": "observed_dependency"
     },
     {
@@ -247456,6 +248103,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "45e96463ba317904b8c0ea4ea96281b759c5568e7cf28ab6bfe75aee22c138f0",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40scure/bip39",
+      "version": "1.3.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40scure/bip39",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "45e9f0c40daa64109b3acac37edcce721e26bb6204bd679825605a2ab3737f3a",
       "repo_id": "metamask/metamask/metamask-mobile",
       "package_purl": "pkg:npm/%40metamask/eth-sig-util",
@@ -249677,6 +250340,22 @@
       "is_vendored": 0,
       "from": "repository:tbtc/threshold-network/tbtc-v2",
       "to": "library:pkg:npm/%40web3-js/scrypt-shim",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "468c5296de03d18ab9f049a9b0a83862ece3168e10a7264d0a271f0e11b56f41",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40openzeppelin/contracts-upgradeable",
+      "version": "4.9.6",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40openzeppelin/contracts-upgradeable",
       "type": "observed_dependency"
     },
     {
@@ -255168,6 +255847,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "482baa2c7658515e4982f90eeeaa95ccda9dc6c5b3adc3c4f93b877694f29c5e",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/aes-js",
+      "version": "4.0.0-beta.5",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/aes-js",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "482d372b941780428f40bfe93f6dc5b790dadc242d9f5460c88f472ea8b8223c",
       "repo_id": "portal/wormhole-foundation/wormhole",
       "package_purl": "pkg:npm/bip39",
@@ -257357,6 +258052,22 @@
       "is_vendored": 0,
       "from": "repository:fraxtal/fraxfinance/fraxtal-contracts",
       "to": "library:pkg:npm/eth-lib",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "48d510d43e05025f8fb89f3a01d2da86f51f56b6a3b1009b87e92a44e7a39da5",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40walletconnect/core",
+      "version": "2.19.2",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40walletconnect/core",
       "type": "observed_dependency"
     },
     {
@@ -262304,6 +263015,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "4a4131abef75e5d3a636c989ce4cff8afa85d7524577651e9aaff38af6708141",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/create-hmac",
+      "version": "1.1.7",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/create-hmac",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "4a41832fab647f588ec4b1ea2ee32133f9466596c65d5b2eb75f6fe2f764ab1e",
       "repo_id": "reclaim-protocol/reclaimprotocol/attestor-contracts",
       "package_purl": "pkg:npm/snarkjs",
@@ -263789,6 +264516,22 @@
       "is_vendored": 0,
       "from": "repository:celestia/celestiaorg/celestia-node",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "4ab41287834e8dd6346baf5af7fa6cc654d6631986c19d6c022ba04b7d64b41a",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/viem",
+      "version": "2.23.2",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/viem",
       "type": "observed_dependency"
     },
     {
@@ -269117,6 +269860,22 @@
       "is_vendored": 0,
       "from": "repository:cosmoshub/cosmos/cosmos-sdk",
       "to": "library:pkg:golang/github.com/multiformats/go-multihash",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "4c61469ae52ad37d729f89c2c70878b076d01ac5f7ea4730fa667a67f2efb4c1",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/secp256k1",
+      "version": "1.7.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40noble/secp256k1",
       "type": "observed_dependency"
     },
     {
@@ -280320,6 +281079,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "4ff7b4ae3eb1784b25b16f22cee6f1c5a4ff4310fc2c03671029ceedcf1fb944",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/ethereum-cryptography",
+      "version": "0.1.3",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/ethereum-cryptography",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "4ff8ff5a4d8fadafb2f27a68c051672c0813317eee308f99401f2db3d4952775",
       "repo_id": "spruce/spruceid/opencred-dc-api",
       "package_purl": "pkg:cargo/aes-gcm",
@@ -281005,6 +281780,22 @@
       "is_vendored": 0,
       "from": "repository:eigencloud/layr-labs/eigenda",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "502d1bc66f34fb2678969cbb7f59042be25195528fc88b66e6773f55843981a1",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/sha.js",
+      "version": "2.4.12",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/sha.js",
       "type": "observed_dependency"
     },
     {
@@ -290496,6 +291287,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "5344fb0377c04a166de08647350c1b082f0b3d1c0a5c485a4636b65cec994c2b",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/curves",
+      "version": "1.2.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/fork-deploy/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40noble/curves",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "534617413a3c611eb72974d56972c254b2e0fbf1bbc82f7bd9158f7acef919cc",
       "repo_id": "tempo/tempoxyz/mpp-rs",
       "package_purl": "pkg:cargo/keccak",
@@ -291309,6 +292116,22 @@
       "is_vendored": 0,
       "from": "repository:zetachain/zeta-chain/node",
       "to": "library:pkg:golang/github.com/golang-jwt/jwt/v4",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "53968dc4f103832614781554d52321ea93746931ccd85b1b641b9dac3a7de8c0",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/curves",
+      "version": "1.2.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40noble/curves",
       "type": "observed_dependency"
     },
     {
@@ -293405,6 +294228,22 @@
       "is_vendored": 0,
       "from": "repository:ccip/smartcontractkit/chainlink-ccip",
       "to": "library:pkg:golang/filippo.io/edwards25519",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "5458f05688ac682622ab6ed0f3745499bf9709831b0e25d7fed5fc3aa5fbf70d",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40scure/bip39",
+      "version": "1.3.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40scure/bip39",
       "type": "observed_dependency"
     },
     {
@@ -305709,6 +306548,22 @@
       "is_vendored": 0,
       "from": "repository:nomad/nomad-xyz/monorepo",
       "to": "library:pkg:npm/%40openzeppelin/contracts-upgradeable",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "583b78a2e3193d4448418e64a78d30764c160e0de6340db736b9524170e66113",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40openzeppelin/contracts",
+      "version": "4.9.6",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/startup/package.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40openzeppelin/contracts",
       "type": "observed_dependency"
     },
     {
@@ -327392,6 +328247,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "5f0b9e23590968c200a41f4707dd1c14f7c4173af259ade4309333d7870bb713",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/viem",
+      "version": "2.29.4",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/viem",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "5f0c00c07e2ed0dff838c2266494ab5549362c3576399730bd584223c66776df",
       "repo_id": "celestia/celestiaorg/celestia-node",
       "package_purl": "pkg:golang/github.com/decred/dcrd/dcrec/secp256k1/v4",
@@ -330928,6 +331799,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "60270539f8ec68c66b2d674cce081a263504c71f89397ce23a9ccd3170316a49",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.7.2",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40noble/hashes",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "602904508d9c4af1a484dc99fa0c386b98844bb6fea2c0c776a49183f3d70fb3",
       "repo_id": "scroll/scroll-tech/go-ethereum",
       "package_purl": "pkg:cargo/c-kzg",
@@ -333101,6 +333988,22 @@
       "is_vendored": 0,
       "from": "repository:solana/anza-xyz/cryptography",
       "to": "library:pkg:cargo/openssl-sys",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "60ca14ece0307fc1792e09a2176c87d1a4c691171f9ea3b179c9888e054164a6",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/viem",
+      "version": "2.56.3",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/viem",
       "type": "observed_dependency"
     },
     {
@@ -340416,6 +341319,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "6324b9203da58c9aa8a1f68a537d79a5d363a2792c49422feca94c2f9a1c7c30",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/hmac-drbg",
+      "version": "1.0.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/hmac-drbg",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "6324f97a5359c995bf5c890d1f7c2c6fe9591db5d05a780ef44737014241af2c",
       "repo_id": "gasp/gasp-xyz/gasp-monorepo",
       "package_purl": "pkg:npm/%40scure/bip39",
@@ -346125,6 +347044,22 @@
       "is_vendored": 0,
       "from": "repository:bitpay/bitpay/wallet",
       "to": "library:pkg:npm/md5.js",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "64bcbbe4f9cdc44736551ef5521730c1125570aa87c02a8cc6f5c97fcc22369d",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/sha1",
+      "version": "1.1.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/sha1",
       "type": "observed_dependency"
     },
     {
@@ -381392,6 +382327,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "6ffbb341abe272612e1963e29c494b15707150df6fbe536f1aad6e337db6d5c8",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40ethersproject/hdnode",
+      "version": "5.8.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40ethersproject/hdnode",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "6ffcb5ce46d222fe137340468b927292cc4fca7a1db328612b8a791688a9b077",
       "repo_id": "polkadot/paritytech/polkadot-sdk",
       "package_purl": "pkg:cargo/blake2",
@@ -382845,6 +383796,22 @@
       "is_vendored": 0,
       "from": "repository:shido/shidoglobal/cosmos-sdk",
       "to": "library:pkg:golang/github.com/minio/highwayhash",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "705e6645bb72b7680c2a365245914f697deeaef5686845d231dff24bb480a7c3",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40walletconnect/utils",
+      "version": "2.20.2",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40walletconnect/utils",
       "type": "observed_dependency"
     },
     {
@@ -388301,6 +389268,22 @@
       "is_vendored": 0,
       "from": "repository:symbiotic/symbioticfi/cosmos-relay-sdk",
       "to": "library:pkg:golang/github.com/hdevalence/ed25519consensus",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "72303bc42c9ed6f0a8048f8ab4955b69cf2e67e70ed9683f20bdb48581a82e8e",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/curves",
+      "version": "1.2.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/workbench/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40noble/curves",
       "type": "observed_dependency"
     },
     {
@@ -409216,6 +410199,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "78d676a92a1d86e5d8e566cf312822e2bc4ffc5511625c1d75465ada0e0009e4",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/curves",
+      "version": "1.9.1",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/curves",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "78d7fe04c55014728f0153387a1cc254217e59af70e39cd2ed976fe68986349e",
       "repo_id": "the-interfold/theinterfold/interfold",
       "package_purl": "pkg:npm/%40noble/curves",
@@ -410000,6 +410999,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "79169cf15401d05604996a62d0444eebdd4621832cf70944fb71d9d855261e3d",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/ripemd160",
+      "version": "2.0.3",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/ripemd160",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "7916c494688f64c0088c39fab41388794e213856dd41956ff03707f90f0ed0e5",
       "repo_id": "kava/kava-labs/kava",
       "package_purl": "pkg:golang/github.com/tyler-smith/go-bip39",
@@ -410701,6 +411716,22 @@
       "is_vendored": 0,
       "from": "repository:pyth-network/pyth-network/pyth-crosschain",
       "to": "library:pkg:cargo/pbkdf2",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "79552a8524c5989afb045e41304ca0853d60a8375ef744dcc11b39dc0b0c44aa",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.3.2",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/workbench/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40noble/hashes",
       "type": "observed_dependency"
     },
     {
@@ -411757,6 +412788,22 @@
       "is_vendored": 0,
       "from": "repository:linea-prover/consensys/linea-monorepo",
       "to": "library:pkg:golang/golang.org/x/crypto",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "79b48375f504402ed0dd0531ab02187be99e867fd880246456ffa43d068bd3e5",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.2.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40noble/hashes",
       "type": "observed_dependency"
     },
     {
@@ -416285,6 +417332,22 @@
       "is_vendored": 0,
       "from": "repository:zcash-via-near-intents/chainapsis/vizor-wallet",
       "to": "library:pkg:cargo/chacha20poly1305",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "7b0cf62c6fc731fc3396da785d959f1f2d69eba5b47c12866484797351d283ec",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/elliptic",
+      "version": "6.6.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/elliptic",
       "type": "observed_dependency"
     },
     {
@@ -425152,6 +426215,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "7e04cc90635695e12a1b50b4fe4265c2da4acc33d3aa07d3572f90943c033a39",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/viem",
+      "version": "2.29.4",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/package.json",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/viem",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "7e0536c0693482d5a3e80f9011df704ae819074458997ec442e15adf63d70703",
       "repo_id": "tezos/tezos/tezos-mirror",
       "package_purl": "pkg:cargo/ed25519-dalek",
@@ -429456,6 +430535,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "7f48858e238b62eeb3766ccc3cc3148600a75b856f06fb81c4404444268c0c8e",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40openzeppelin/contracts-upgradeable",
+      "version": "4.9.6",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/startup/package.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40openzeppelin/contracts-upgradeable",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "7f49adcb37f75abd544e4ed97e50aee193a1418a45977eec4528bc19d48cb497",
       "repo_id": "cosmoshub/cosmos/gaia",
       "package_purl": "pkg:golang/github.com/99designs/keyring",
@@ -432701,6 +433796,22 @@
       "is_vendored": 0,
       "from": "repository:status/status-im/status-go",
       "to": "library:pkg:golang/github.com/cruxic/go-hmac-drbg",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "806dc63b261b235d758e87508ce8dd5825b09086b1f3167899d29fa0e7525733",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40scure/bip32",
+      "version": "1.7.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40scure/bip32",
       "type": "observed_dependency"
     },
     {
@@ -459328,6 +460439,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "88c6be8e61a516c0a9f0c3e247dd01e54915c96b2e17ca80160ea637a1183aa1",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40scure/bip39",
+      "version": "1.6.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40scure/bip39",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "88c7bb17b07a3075f1a1f1b16eb458da471327452a0d9d84ccd08d3809cac92b",
       "repo_id": "portal/wormhole-foundation/wormhole",
       "package_purl": "pkg:npm/secp256k1",
@@ -465392,6 +466519,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "8ad0b57a0b2968fb4372aaa4aaecb44860be6506cfa0378167aad463a893df62",
+      "repo_id": "four-meme/four-meme-community/four-meme-ai",
+      "package_purl": "pkg:npm/%40noble/curves",
+      "version": "1.9.1",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "3918818c064878f577159c0a144323d38c55612b",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/four-meme-ai",
+      "to": "library:pkg:npm/%40noble/curves",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "8ad0f809985e601aa9a2c6776129d919817ea1a4a17acec48cba278d7b6d0d0f",
       "repo_id": "hardhat/nomicfoundation/hardhat",
       "package_purl": "pkg:npm/%40ethersproject/hash",
@@ -466429,6 +467572,22 @@
       "is_vendored": 0,
       "from": "repository:pyth-network/pyth-network/pyth-crosschain",
       "to": "library:pkg:cargo/blst",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "8b1c6a5a8adc312ac0f76d25c3435c96972ad4a29568189b94f857abd162a46a",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/secp256k1",
+      "version": "4.0.5",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/secp256k1",
       "type": "observed_dependency"
     },
     {
@@ -470896,6 +472055,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "8c7d1ea9054cb3dad563e71cc015350187de3c79bce478473970dacd3ef2f456",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/ethereumjs-util",
+      "version": "7.1.5",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/ethereumjs-util",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "8c7e20210ee6d247b562fa1163ffd40f80b7375a0cc15c15d8c60adc7aee0ed2",
       "repo_id": "convex-finance/convex-eth/platform",
       "package_purl": "pkg:npm/hash.js",
@@ -474176,6 +475351,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "8d8fcb3f6ddc6f38ce60eaed597a8ca140022abba617c0334cbad7f6e8ec5d28",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/browserify-aes",
+      "version": "1.2.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/browserify-aes",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "8d9176ca3710f56ffe256517e5dd79d884b28db6137acfd3fdea57f7f562e61b",
       "repo_id": "symbiosis/symbiosis-finance/js-sdk",
       "package_purl": "pkg:npm/%40scure/bip39",
@@ -477213,6 +478404,22 @@
       "is_vendored": 0,
       "from": "repository:base/base/withdrawer",
       "to": "library:pkg:golang/github.com/btcsuite/btcd/chaincfg/chainhash",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "8e5f1ff20997c5006e2cb8fa74e31f90d33cfaadae4b6169570e23f812f175ce",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/aes-js",
+      "version": "4.0.0-beta.5",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/workbench/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/aes-js",
       "type": "observed_dependency"
     },
     {
@@ -482656,6 +483863,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "9011ffd819134a99d02f8beced8131f5a44ac2a2c71bfa20aebd71cf0f567314",
+      "repo_id": "four-meme/four-meme-community/four-meme-ai",
+      "package_purl": "pkg:npm/viem",
+      "version": "^2.0.0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "package.json",
+      "scanned_commit_sha": "3918818c064878f577159c0a144323d38c55612b",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/four-meme-ai",
+      "to": "library:pkg:npm/viem",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "901347cc1c7e3dc8f72d723ec98f51ea74d40a4e498fa23bbfbc20ccc1587147",
       "repo_id": "relaychain/relaychain/chainbridge-solidity",
       "package_purl": "pkg:npm/%40openzeppelin/contracts",
@@ -486029,6 +487252,22 @@
       "is_vendored": 0,
       "from": "repository:xai/offchainlabs/nitro",
       "to": "library:pkg:cargo/ecdsa",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "9123abf27ce73bc11b6789a323b8cdbf81e044f362958d5869a45f6d646fc81e",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/curves",
+      "version": "1.8.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/curves",
       "type": "observed_dependency"
     },
     {
@@ -492684,6 +493923,22 @@
       "scope": "production",
       "is_vendored": 0,
       "from": "repository:rainbow-wallet/rainbow-me/rainbow",
+      "to": "library:pkg:npm/%40noble/curves",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "934421d4384d646cd6e1f900666de735504888b3f61c3a1b3a55b985877bccbe",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/curves",
+      "version": "1.4.2",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
       "to": "library:pkg:npm/%40noble/curves",
       "type": "observed_dependency"
     },
@@ -504112,6 +505367,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "97442046133943f7af28f541c728adbb661152426396e683201dad7e6e97d1f2",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.4.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40noble/hashes",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "9744bcca711504a6c932c5524acc7c5dbf3a36a3b6044e9fffc88f7773e962bc",
       "repo_id": "pyth-network/pyth-network/pyth-crosschain",
       "package_purl": "pkg:npm/sha.js",
@@ -504317,6 +505588,22 @@
       "is_vendored": 0,
       "from": "repository:deri-chain/offchainlabs/nitro",
       "to": "library:pkg:cargo/k256",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "974ee5ab80290a340947c7e75adf79f775a75e9e49803867d64753e5b5325b75",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40ethersproject/sha2",
+      "version": "5.8.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40ethersproject/sha2",
       "type": "observed_dependency"
     },
     {
@@ -533648,6 +534935,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "a0f3cb121d37fac60d23530cad1e1b732e700978c75b0378c33689def35d4b62",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40ethersproject/json-wallets",
+      "version": "5.8.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40ethersproject/json-wallets",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "a0f4addf7c6a3e49d11ccc281e19be8b9c95794137d70b84e1ad55c83bc94e07",
       "repo_id": "gasp/gasp-xyz/gasp-monorepo",
       "package_purl": "pkg:golang/github.com/gtank/merlin",
@@ -538688,6 +539991,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "a270447b09adf00cf1907cc23c68fbb78bc35ca7069053ecd295047053f13591",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40ethereumjs/util",
+      "version": "9.1.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40ethereumjs/util",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "a272aae144271f334828388d23b59332f87943e8de4b8504195b654e18d24e09",
       "repo_id": "scroll/scroll-tech/rollup-node",
       "package_purl": "pkg:cargo/security-framework",
@@ -539453,6 +540772,22 @@
       "is_vendored": 0,
       "from": "repository:fraxtal/fraxfinance/fraxtal-contracts",
       "to": "library:pkg:npm/create-ecdh",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "a2ae422aad9e940d81c7ec1623e0ef0d1a580f5ae1614f4f15543c942babf061",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/ciphers",
+      "version": "1.3.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/ciphers",
       "type": "observed_dependency"
     },
     {
@@ -546592,6 +547927,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "a4ff388abb516e2d2971c4c7b1a10d930b51a393971af5b8bdd9a99b59126b17",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/ethers",
+      "version": "6.17.0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/workbench/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/ethers",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "a4ffdadcc6da2440b26d9ad5cd09468f0783717b7fc02068c3949918d3f8155d",
       "repo_id": "noble/noble-assets/ism-evm",
       "package_purl": "pkg:cargo/sp1-recursion-gnark-ffi",
@@ -551677,6 +553028,22 @@
       "is_vendored": 0,
       "from": "repository:noir/noir-lang/noir",
       "to": "library:pkg:cargo/blake2",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "a69fce82fd107ff144756014b4f427d4a2ab8cfe0b914ec994ee1f255095d999",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.3.2",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/fork-deploy/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40noble/hashes",
       "type": "observed_dependency"
     },
     {
@@ -562992,6 +564359,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "aa40bcaded33f97acdb4be33511431d305479c12056c3106c0125eca811b046c",
+      "repo_id": "four-meme/four-meme-community/four-meme-ai",
+      "package_purl": "pkg:npm/%40scure/bip39",
+      "version": "1.6.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "3918818c064878f577159c0a144323d38c55612b",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/four-meme-ai",
+      "to": "library:pkg:npm/%40scure/bip39",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "aa43dbea7f475d259d00b634e1aea3684a3e614d9a06d035a3606c471597dd4f",
       "repo_id": "linea-prover/consensys/linea-monorepo",
       "package_purl": "pkg:npm/%40walletconnect/core",
@@ -564989,6 +566372,22 @@
       "is_vendored": 0,
       "from": "repository:likecoin/likecoin/likecoin-wallet-connector",
       "to": "library:pkg:npm/public-encrypt",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "aadc73e9d4c36fd59978eb76a7a9d55efea7387c577ccda8b4ffa226133a73d7",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40scure/bip32",
+      "version": "1.4.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40scure/bip32",
       "type": "observed_dependency"
     },
     {
@@ -576160,6 +577559,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "ae4950e037a63983a070d2b458d654e8dc3c5fd337bdbc01a8d45c5f28cbc8a7",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/viem",
+      "version": "2.29.4(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76)",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/viem",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "ae4a291fdbc7c53a96b9e9e58b5e9b92112aa79b1373cb4ca76a023c98487299",
       "repo_id": "starknet/software-mansion/pathfinder",
       "package_purl": "pkg:cargo/sha2",
@@ -586589,6 +588004,22 @@
       "is_vendored": 0,
       "from": "repository:arbitrum-nova/offchainlabs/nitro",
       "to": "library:pkg:cargo/sp1-primitives",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "b181936f9e2926de9a1143377be125c0644a5360eb08a32549b3f9afee718a82",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.7.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/hashes",
       "type": "observed_dependency"
     },
     {
@@ -606112,6 +607543,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "b75c97ce9ebcc19cbb3c2c9af6756a23ed232d7e35ca29152b4e8775d3f940fb",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40ethereumjs/util",
+      "version": "8.1.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40ethereumjs/util",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "b75dc4169132ca03e52c4b6f2e32e9233096f52e45747103ed297b8eb672484c",
       "repo_id": "tbtc/threshold-network/tbtc-v2",
       "package_purl": "pkg:npm/%40ethersproject/hash",
@@ -613888,6 +615335,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "b9bf303f4376f0b52dcf1ff4dd6b70867f1029b608bf1f3b8c16e20b02d67192",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/bs58check",
+      "version": "2.1.2",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/bs58check",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "b9c02a78b375eb320529fc79641e75fb221eb2c1bb2b055c4e771f31427f261b",
       "repo_id": "risc-zero/risc0/risc0",
       "package_purl": "pkg:cargo/ark-groth16",
@@ -618944,6 +620407,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "bb5de82b0209ea6e249df65a0dfc0f2958ca447fa757513383d39196337f4f64",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40scure/bip32",
+      "version": "1.1.5",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40scure/bip32",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "bb5efc8f771e8f338158683636e7e0406d8a648c7958490c784d63c4740da0b9",
       "repo_id": "zksync-era/matter-labs/era-contracts",
       "package_purl": "pkg:npm/elliptic",
@@ -620896,6 +622375,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "bc0037e1fcb323fc7f0413bcce461d926f855560d1383bc43073d83ed963f07c",
+      "repo_id": "four-meme/four-meme-community/four-meme-ai",
+      "package_purl": "pkg:npm/viem",
+      "version": "2.47.6",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "3918818c064878f577159c0a144323d38c55612b",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/four-meme-ai",
+      "to": "library:pkg:npm/viem",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "bc020f1070349301e2ff9560908056907abfef69ac8fcd2e8aae2ca3d12fb867",
       "repo_id": "zksync-era/matter-labs/era-contracts",
       "package_purl": "pkg:cargo/keccak",
@@ -621085,6 +622580,22 @@
       "is_vendored": 0,
       "from": "repository:osmosis/osmosis-labs/osmosis",
       "to": "library:pkg:cargo/curve25519-dalek",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "bc0eeaa3494b0a60ad2f3af075b09853b15ae9771890b7cb76299de1c4c8eb94",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40scure/bip39",
+      "version": "1.5.4",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40scure/bip39",
       "type": "observed_dependency"
     },
     {
@@ -626768,6 +628279,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "bde9567d8f5cea0ef763b2172efebbf6ff97d50d1e8e6046930067fe9db24f5c",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/keccak",
+      "version": "3.0.4",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/keccak",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "bde95e5b65e6fbd28397195b8e1e3877be57ed7c0347e8de287ecca6fa36b3b4",
       "repo_id": "filecoin/filecoin-project/venus",
       "package_purl": "pkg:golang/github.com/minio/sha256-simd",
@@ -627613,6 +629140,22 @@
       "is_vendored": 0,
       "from": "repository:sei/sei-protocol/sei-chain",
       "to": "library:pkg:npm/%40noble/hashes",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "be341be499292da305c7e70c2bfcabc1608d2aa96a9b716e85a13ee4bcc84260",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/ethers",
+      "version": "6.17.0",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/fork-deploy/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/ethers",
       "type": "observed_dependency"
     },
     {
@@ -656704,6 +658247,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "c744273169ba44d6baade52b843166e2c1dbc4e7f5f4252758bf0d63c18bf577",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/curves",
+      "version": "1.9.7",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/curves",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "c744b912ec6485057d8f0f3275770acff759a298cbe2ec6a58557eeaf98be145",
       "repo_id": "light-protocol/lightprotocol/light-sdks",
       "package_purl": "pkg:cargo/ecdsa",
@@ -659965,6 +661524,22 @@
       "is_vendored": 0,
       "from": "repository:harmony/harmony-one/layerzero-bridge.appengine",
       "to": "library:pkg:npm/js-sha3",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "c853418a0f4bb5230c0f5e81a779b1d83ef6d3f46d38053db5d6c855483d511f",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/ox",
+      "version": "0.6.9",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/ox",
       "type": "observed_dependency"
     },
     {
@@ -664720,6 +666295,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "c9c0e500afc003fabf7ad4214cbed90bfb9af5a1fb59a8669b5b7ad27c2baddd",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40scure/bip32",
+      "version": "1.6.2",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40scure/bip32",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "c9c1ea685da8fc572e5cb1404e9226f434b33d5458e75925289e286202adb76e",
       "repo_id": "wanchain/wanchain/smoot_bridge",
       "package_purl": "pkg:npm/ethereum-cryptography",
@@ -667357,6 +668948,22 @@
       "is_vendored": 0,
       "from": "repository:arbitrum/offchainlabs/stylus-sdk-rs",
       "to": "library:pkg:cargo/scrypt",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "ca8ebd9aed975e8b7af65281a889475624606d3c4585f10bb1b5a1b25235bf1d",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/keccak",
+      "version": "3.0.4",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/keccak",
       "type": "observed_dependency"
     },
     {
@@ -670480,6 +672087,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "cb87ca8c6a4825bc934670aac344f29dd1655c6493703ab703e6ac8c048b154d",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/ethers",
+      "version": "5.8.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/ethers",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "cb89d4c6c6dbe8973e9088c48be0cfe0e5b09db58214ce1a4f337453f7bb9253",
       "repo_id": "hop-protocol/hop-protocol/hop",
       "package_purl": "pkg:npm/%40ethereumjs/util",
@@ -671997,6 +673620,22 @@
       "is_vendored": 0,
       "from": "repository:arbitrum-nova/arbitrumfoundation/governance",
       "to": "library:pkg:npm/solady",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "cc11274e52b6c5c157be9ad51c260ea885bcfaadfd27628be5e78ee0b8e83802",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/iron-webcrypto",
+      "version": "1.2.1",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/iron-webcrypto",
       "type": "observed_dependency"
     },
     {
@@ -695808,6 +697447,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "d3b0bf76b805c7d7aef473a6f79480e586a7ca7259e5183bd95a6cd838341f1e",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.4.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/hashes",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "d3b2e55b3fcc63bc168acc256415b51e76b49177a753d2cb2799553f3582b9a6",
       "repo_id": "hyperlane/hyperlane-xyz/hyperlane-monorepo",
       "package_purl": "pkg:cargo/solana-poseidon",
@@ -704704,6 +706359,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "d692f957d1e309b032d99921c6b1f5a27123e8c8c136c4dbe63e8669e0de16b6",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/pbkdf2",
+      "version": "3.1.7",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/pbkdf2",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "d693018e2d768d13289db98590341d8103a8818d4c66c668aaa7056ccd9ea4d6",
       "repo_id": "evmos/evmos/evmos",
       "package_purl": "pkg:npm/browserify-cipher",
@@ -708816,6 +710487,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "d7ea5c35d450d5c725d2a36b1ba37421be3651036fc65eabb71e7b31f4240cf8",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40ethereumjs/util",
+      "version": "8.1.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40ethereumjs/util",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "d7ea8d32fc6fdd6279ca317c83c2818c1efcda3f8ff3c23f794d1808280e8fd3",
       "repo_id": "deri-chain/offchainlabs/nitro",
       "package_purl": "pkg:cargo/ecdsa",
@@ -709165,6 +710852,22 @@
       "is_vendored": 0,
       "from": "repository:ceramic-network/ceramicnetwork/rust-ceramic",
       "to": "library:pkg:npm/%40ethersproject/keccak256",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "d80621741a4a0e9385f4fed9f11336b6c50aa1e3220375620bac220735bad793",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40ethersproject/hash",
+      "version": "5.8.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40ethersproject/hash",
       "type": "observed_dependency"
     },
     {
@@ -715808,6 +717511,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "d9fdb64ca458f8e359f48296f3425d69fd44c8566d57c6fd4ecdec472282132b",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/create-hash",
+      "version": "1.2.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/create-hash",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "d9ff46d5dfb2a208f5f2b95f417ce3bdbebde5e3d82b79672099b036627492ed",
       "repo_id": "hardhat/nomicfoundation/edr",
       "package_purl": "pkg:npm/micro-eth-signer",
@@ -720592,6 +722311,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "db8fa70e70bba011085987d1d1c8707db7b812ae9a89500ffb6b92bcf0170581",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/curves",
+      "version": "1.8.2",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/curves",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "db90efaab5bd11baca07f303a5c2ffc4b49316d4f6a0105dcc153d6bdef0b888",
       "repo_id": "iotube/iotubeproject/iotube-contracts",
       "package_purl": "pkg:npm/%40ethersproject/keccak256",
@@ -720925,6 +722660,22 @@
       "is_vendored": 0,
       "from": "repository:ssv-network/ssvlabs/ssv-network",
       "to": "library:pkg:npm/aes-js",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "dbb3808fb4d8ee66b1aee471d28cfdba2eb20dc5dc3c3df9a01e437556ad61ab",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.8.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40noble/hashes",
       "type": "observed_dependency"
     },
     {
@@ -737296,6 +739047,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "e0e147674917162c194538a4952d27360cbab206e06e4986f65d5332a6220d4c",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40openzeppelin/contracts",
+      "version": "4.9.6",
+      "dep_type": "direct",
+      "is_dev_dep": 0,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40openzeppelin/contracts",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "e0e30701e0cd59383f44784f001ad89fd54645f11dcdd0be0db37c33db76734f",
       "repo_id": "eigencloud/layr-labs/eigenda",
       "package_purl": "pkg:cargo/sha3-asm",
@@ -750496,6 +752263,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "e4de67ea36f8e054b2a5b63501c6a539e3d6621de5034c26eac22c0be95a16f2",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/ox",
+      "version": "0.14.44",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/ox",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "e4ded922680b9f9b1db77c3e4cc471b9e349d504e15523026f1fb94e9d85c6ca",
       "repo_id": "ambire-wallet/ambiretech/extension",
       "package_purl": "pkg:npm/%40scure/bip39",
@@ -757200,6 +758983,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "e725acd774c79d88659bcc8e928361f3f7bdd4d7b8337ef24c01cb1e6509b25f",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/micro-eth-signer",
+      "version": "0.14.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/micro-eth-signer",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "e7267cc30cd8efc3c5a5b2484d3b348d151d1930850ec4c94b4e6925c983bbcf",
       "repo_id": "pyth-network/pyth-network/pyth-crosschain",
       "package_purl": "pkg:npm/js-sha512",
@@ -763024,6 +764823,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "e8f502ebaa9f5ebf4c7e53bd8efebf5346753c1d59da1a21997f8704cbca150f",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40ecies/ciphers",
+      "version": "0.2.6",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40ecies/ciphers",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "e8f63476307f34045e6c931bd4c3fd0ed9b5835a18af9f273b1097ea96783248",
       "repo_id": "the-interfold/theinterfold/interfold",
       "package_purl": "pkg:cargo/sha3",
@@ -767981,6 +769796,22 @@
       "is_vendored": 0,
       "from": "repository:xpla/xpladev/xpla",
       "to": "library:pkg:golang/github.com/hdevalence/ed25519consensus",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "ea745a259dc1e9c041cb10aa90d136e65e1abe6c48bcc635ac2f5fb8bfba1ecc",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40ethersproject/keccak256",
+      "version": "5.8.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40ethersproject/keccak256",
       "type": "observed_dependency"
     },
     {
@@ -776912,6 +778743,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "ed5fb4de47e02805aeb8da6f97155b593d399d6f5fcfccb432a80587ae5ed05f",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40scure/bip32",
+      "version": "1.4.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40scure/bip32",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "ed6352425939e75782d211a43a9cde3643fa3a3e829f8ae0ba6bb41b7a606332",
       "repo_id": "metamask/metamask/metamask-mobile",
       "package_purl": "pkg:npm/hmac-drbg",
@@ -779677,6 +781524,22 @@
       "is_vendored": 0,
       "from": "repository:uniswap-v3/uniswap/v3-periphery",
       "to": "library:pkg:npm/merkle-patricia-tree",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "ee2bc5aea76c8f36da24b1a6a4096530229d730c39aa9fe9c9f912195755ab3e",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40coinbase/wallet-sdk",
+      "version": "4.3.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40coinbase/wallet-sdk",
       "type": "observed_dependency"
     },
     {
@@ -797296,6 +799159,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "f3f34bd89709ed7b4d29542752e6bacb0dd3401883a2e66edae56b36ab8b44f7",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.8.0",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/hashes",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "f3f447b045fc55e3d9631b94380bb1f0eeaada52fdf536b33ad3ef0210eff72e",
       "repo_id": "babylon-protocol/babylonlabs-io/babylon",
       "package_purl": "pkg:golang/filippo.io/edwards25519",
@@ -797709,6 +799588,22 @@
       "is_vendored": 0,
       "from": "repository:polkadot/paritytech/polkadot-sdk",
       "to": "library:pkg:cargo/sha2-asm",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "f417dd7adb2ac4a77d83a7519a385d559357df152959ac91dc02ec44a7d6ef70",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/curves",
+      "version": "1.4.2",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/curves",
       "type": "observed_dependency"
     },
     {
@@ -803456,6 +805351,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "f5f3258e2c7c05b715a3581a589934e88099a03babfe650d43c4c09f78f8f020",
+      "repo_id": "four-meme/four-meme-community/four-meme-ai",
+      "package_purl": "pkg:npm/%40scure/bip32",
+      "version": "1.7.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "3918818c064878f577159c0a144323d38c55612b",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/four-meme-ai",
+      "to": "library:pkg:npm/%40scure/bip32",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "f5f43293388642e83a2617b75b8a8e7a5990b75ae15b5dc65c2b3300b15ca832",
       "repo_id": "fraxtal/fraxfinance/fraxtal-contracts",
       "package_purl": "pkg:npm/%40ethersproject/signing-key",
@@ -808608,6 +810519,22 @@
       "type": "observed_dependency"
     },
     {
+      "dep_id": "f782bdeeb0eb218eeb777a80b7b89d071dcd2735c54b3e8d063f57324a3c62fd",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.3.2",
+      "dep_type": "transitive",
+      "is_dev_dep": 1,
+      "manifest_path": "developer/startup/package-lock.json",
+      "scanned_commit_sha": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+      "scanned_at": null,
+      "scope": "dev",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-docs",
+      "to": "library:pkg:npm/%40noble/hashes",
+      "type": "observed_dependency"
+    },
+    {
       "dep_id": "f783324d52ea6ec065f2919bf34a8d171e94bab8ea83d3889a4803b7d0be685d",
       "repo_id": "flashbots/flashbots/sync-proxy",
       "package_purl": "pkg:golang/github.com/ethereum/c-kzg-4844/v2",
@@ -813741,6 +815668,22 @@
       "is_vendored": 0,
       "from": "repository:multiversx/multiversx/mx-sdk-rs",
       "to": "library:pkg:cargo/rand_chacha",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "f91d5709bf81a44f072d95bfea8982e5a684fb2f0468b6b9b1652f85a91e1a50",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.7.1",
+      "dep_type": "unresolved",
+      "is_dev_dep": 0,
+      "manifest_path": "frontend/pnpm-lock.yaml",
+      "scanned_commit_sha": "28f7e38f4c4752f228729699208fa97655c60cac",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/openfour-boost-launchpad",
+      "to": "library:pkg:npm/%40noble/hashes",
       "type": "observed_dependency"
     },
     {
@@ -824893,6 +826836,22 @@
       "is_vendored": 0,
       "from": "repository:polygon/0xpolygon/bor",
       "to": "library:pkg:golang/github.com/prysmaticlabs/gohashtree",
+      "type": "observed_dependency"
+    },
+    {
+      "dep_id": "fca7c65126efca4b8a4092a01eddd65a0377e0ca850b4a800c0931001d0e9476",
+      "repo_id": "four-meme/four-meme-community/four-meme-ai",
+      "package_purl": "pkg:npm/%40noble/hashes",
+      "version": "1.8.0",
+      "dep_type": "transitive",
+      "is_dev_dep": 0,
+      "manifest_path": "package-lock.json",
+      "scanned_commit_sha": "3918818c064878f577159c0a144323d38c55612b",
+      "scanned_at": null,
+      "scope": "production",
+      "is_vendored": 0,
+      "from": "repository:four-meme/four-meme-community/four-meme-ai",
+      "to": "library:pkg:npm/%40noble/hashes",
       "type": "observed_dependency"
     },
     {
@@ -848227,6 +850186,28 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/ethers",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "src.ts/crypto/signing-key.ts",
+      "confidence": "high",
+      "evidence_url": "https://cdn.jsdelivr.net/npm/ethers@6.17.0/src.ts/crypto/signing-key.ts",
+      "notes": null,
+      "from": "library:pkg:npm/ethers",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/ethers",
+      "algo_id": "keccak-256",
+      "module_or_feature": "src.ts/crypto/keccak.ts",
+      "confidence": "high",
+      "evidence_url": "https://cdn.jsdelivr.net/npm/ethers@6.17.0/src.ts/crypto/keccak.ts",
+      "notes": null,
+      "from": "library:pkg:npm/ethers",
+      "to": "algorithm:keccak-256",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/expo-crypto",
       "algo_id": "md5",
       "module_or_feature": "src/Crypto.ts",
@@ -849877,6 +851858,28 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/ox",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "core/Secp256k1.ts",
+      "confidence": "high",
+      "evidence_url": "https://cdn.jsdelivr.net/npm/ox@0.14.7/core/Secp256k1.ts",
+      "notes": null,
+      "from": "library:pkg:npm/ox",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/ox",
+      "algo_id": "keccak-256",
+      "module_or_feature": "core/Hash.ts",
+      "confidence": "high",
+      "evidence_url": "https://cdn.jsdelivr.net/npm/ox@0.14.7/core/Hash.ts",
+      "notes": null,
+      "from": "library:pkg:npm/ox",
+      "to": "algorithm:keccak-256",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/package-hash",
       "algo_id": "sha-256",
       "module_or_feature": "index.js",
@@ -850768,6 +852771,28 @@
       "type": "provides"
     },
     {
+      "lib_id": "pkg:npm/viem",
+      "algo_id": "ecdsa-secp256k1",
+      "module_or_feature": "accounts/utils/sign.ts",
+      "confidence": "high",
+      "evidence_url": "https://cdn.jsdelivr.net/npm/viem@2.47.6/accounts/utils/sign.ts",
+      "notes": null,
+      "from": "library:pkg:npm/viem",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "provides"
+    },
+    {
+      "lib_id": "pkg:npm/viem",
+      "algo_id": "keccak-256",
+      "module_or_feature": "utils/hash/keccak256.ts",
+      "confidence": "high",
+      "evidence_url": "https://cdn.jsdelivr.net/npm/viem@2.47.6/utils/hash/keccak256.ts",
+      "notes": null,
+      "from": "library:pkg:npm/viem",
+      "to": "algorithm:keccak-256",
+      "type": "provides"
+    },
+    {
       "lib_id": "pkg:npm/wasmcurves",
       "algo_id": "bls12-381-pairing",
       "module_or_feature": "build_bls12381.js",
@@ -851195,6 +853220,96 @@
       "verbatim_quote": null,
       "from": "project:ethereum",
       "to": "algorithm:bls12-381-signature",
+      "type": "claims"
+    },
+    {
+      "claim_id": "four-meme/cli-bsc-transaction",
+      "project_id": "four-meme",
+      "repo_id": "four-meme/four-meme-community/four-meme-ai",
+      "algo_id": "ecdsa-secp256k1",
+      "usage_context": "CLI uses a viem private-key account on BSC to sign and submit a TokenManager2 createToken transaction.",
+      "source_type": "manual_review",
+      "evidence_url": "https://github.com/four-meme-community/four-meme-ai/blob/3918818c064878f577159c0a144323d38c55612b/skills/four-meme-integration/scripts/create-token-chain.ts#L47-L95",
+      "confidence": "high",
+      "notes": "The backend-supplied signature is a separate contract argument. Its verification implementation is outside the published interface.",
+      "verbatim_quote": "const hash = await client.writeContract({",
+      "from": "project:four-meme",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "claims"
+    },
+    {
+      "claim_id": "four-meme/cli-login",
+      "project_id": "four-meme",
+      "repo_id": "four-meme/four-meme-community/four-meme-ai",
+      "algo_id": "ecdsa-secp256k1",
+      "usage_context": "CLI signs the API login challenge using a viem private-key EVM account.",
+      "source_type": "manual_review",
+      "evidence_url": "https://github.com/four-meme-community/four-meme-ai/blob/3918818c064878f577159c0a144323d38c55612b/skills/four-meme-integration/scripts/create-token-api.ts#L74-L124",
+      "confidence": "high",
+      "notes": "User wallet authentication, distinct from the backend signature accompanying createArg.",
+      "verbatim_quote": "const signature = await account.signMessage({ message });",
+      "from": "project:four-meme",
+      "to": "algorithm:ecdsa-secp256k1",
+      "type": "claims"
+    },
+    {
+      "claim_id": "four-meme/demo-create-digest",
+      "project_id": "four-meme",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "algo_id": "keccak-256",
+      "usage_context": "FairLaunch starter hashes the creation payload and signs the digest bytes using ethers signMessage.",
+      "source_type": "manual_review",
+      "evidence_url": "https://github.com/four-meme-community/openfour-docs/blob/079a45e9c3358c9f357c84f336c7d915c9f0e9fc/developer/startup/scripts/lib/demo.js#L206-L214",
+      "confidence": "high",
+      "notes": "The repository README identifies contracts as public references and the FairLaunch starter as unaudited demo code. Full production Core, Registry, Deployer and the official review system are outside this source release.",
+      "verbatim_quote": "const digest = ethers.keccak256(payload);",
+      "from": "project:four-meme",
+      "to": "algorithm:keccak-256",
+      "type": "claims"
+    },
+    {
+      "claim_id": "four-meme/hook-clone-address",
+      "project_id": "four-meme",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "algo_id": "keccak-256",
+      "usage_context": "Developer helper hashes clone deployment bytecode for CREATE2 address prediction.",
+      "source_type": "manual_review",
+      "evidence_url": "https://github.com/four-meme-community/openfour-docs/blob/079a45e9c3358c9f357c84f336c7d915c9f0e9fc/scripts/uni/mineUniHookCloneSalt.js#L16-L16",
+      "confidence": "high",
+      "notes": "Off-chain calculation in the public helper.",
+      "verbatim_quote": "return getCreate2Address(deployer, salt, keccak256(deploymentBytecode))",
+      "from": "project:four-meme",
+      "to": "algorithm:keccak-256",
+      "type": "claims"
+    },
+    {
+      "claim_id": "four-meme/token-tag",
+      "project_id": "four-meme",
+      "repo_id": "four-meme/four-meme-community/openfour-docs",
+      "algo_id": "keccak-256",
+      "usage_context": "Token reference truncates the tag hash to an eight-byte descriptor ID.",
+      "source_type": "manual_review",
+      "evidence_url": "https://github.com/four-meme-community/openfour-docs/blob/079a45e9c3358c9f357c84f336c7d915c9f0e9fc/contracts/token/OpenFourToken.sol#L91-L91",
+      "confidence": "high",
+      "notes": "The repository README identifies contracts as public references and the FairLaunch starter as unaudited demo code. Full production Core, Registry, Deployer and the official review system are outside this source release.",
+      "verbatim_quote": "return (bytes8(keccak256(bytes(tag))), tag, _descriptorVersion);",
+      "from": "project:four-meme",
+      "to": "algorithm:keccak-256",
+      "type": "claims"
+    },
+    {
+      "claim_id": "four-meme/wallet-login",
+      "project_id": "four-meme",
+      "repo_id": "four-meme/four-meme-community/openfour-boost-launchpad",
+      "algo_id": "ecdsa-secp256k1",
+      "usage_context": "Boost login expects an EVM wallet personal signature for the API nonce.",
+      "source_type": "official_docs",
+      "evidence_url": "https://github.com/four-meme-community/openfour-boost-launchpad/blob/28f7e38f4c4752f228729699208fa97655c60cac/docs/fourmeme-api-doc-v2.md#L1188-L1188",
+      "confidence": "high",
+      "notes": "The frontend requests the signature via wagmi useSignMessage.",
+      "verbatim_quote": "EIP-191 signature as a 65-byte hex string",
+      "from": "project:four-meme",
+      "to": "algorithm:ecdsa-secp256k1",
       "type": "claims"
     },
     {

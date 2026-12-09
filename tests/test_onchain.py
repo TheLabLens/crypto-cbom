@@ -33,3 +33,8 @@ def test_precompile_and_constant_detection():
     assert ("evm.push32.30644e72", "bn254-pairing") in found
     assert ("evm.opcode.keccak256", "keccak-256") in found
     assert not any(rule.startswith("evm.precompile.0x01") for rule, _ in found)
+
+
+def test_solidity_ipfs_digest_is_not_executable():
+    metadata = bytes.fromhex("a2646970667358221220") + bytes(32) + bytes.fromhex("64736f6c63430008180033")
+    assert not evm_bytecode_findings(b"\x00" + metadata, load_kb())

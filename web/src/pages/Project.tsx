@@ -22,6 +22,9 @@ export default function ProjectPage({ id }: { id: string }) {
 function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
   const { t, lang, category, family, num } = useT()
   const p = d.project
+  const scannedTargets = new Set(d.components.flatMap((c) => c.kind === 'onchain' ? c.targets : []))
+  const fullScan = d.repos.every((r) => r.status === 'complete' || r.status === 'no_manifest')
+    && d.onchain.length > 0 && d.onchain.every((o) => scannedTargets.has(o.target_id))
   const summary = idx.projectById.get(p.project_id)!
   const byFamily = useMemo(() => {
     const groups = new Map<string, [string, number][]>()
@@ -43,8 +46,8 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
           {p.website_url && <a href={p.website_url}>{new URL(p.website_url).hostname}</a>}
           {p.docs_url && <a href={p.docs_url}>docs</a>}
           {p.github_org && <a href={`https://github.com/${p.github_org}`}>github.com/{p.github_org}</a>}
-          <span className={d.code_scanned ? 'accent' : 'faint'}>{d.code_scanned ? t('p.scanned') : t('p.notScanned')}</span>
-          {d.reach[0] + d.reach[1] > 0 && <span className="faint mono small">{t('p.reach', { a: d.reach[0], b: d.reach[1] })}</span>}
+          <span className={d.code_scanned ? 'accent' : 'faint'}>{d.code_scanned ? t(fullScan ? 'p.scanned' : 'p.sourceOnly') : t('p.notScanned')}</span>
+          {d.reach[0] + d.reach[1] + (d.reach_unknown ?? 0) > 0 && <span className="faint mono small">{t('p.reach', { a: d.reach[0], b: d.reach[1] })}{!!d.reach_unknown && t('p.unknown', { n: d.reach_unknown })}</span>}
         </div>
         <div className="head-actions">
           <a className="btn primary" href={href(lang, 'atlas', '', { focus: `project:${p.project_id}` })}>{t('p.inAtlas')} <span className="arrow">→</span></a>
@@ -52,7 +55,7 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
         </div>
       </PageHead>
       <StatStrip items={[[d.repos.length, t('p.repos')], [d.onchain.length, t('p.onchain')], [Object.keys(d.primitives).length, t('p.primitives')],
-        [d.components.length, t('kind.component')], [d.claims.length, t('p.claims')]]} />
+        [d.components.length, t('kind.component')], [d.claims.filter((c) => c.source_type === 'official_docs' || c.source_type === 'whitepaper').length, t('p.claims')], [d.claims.length, t('p.tabs.claims')]]} />
       <div className="mix-row"><span className="tag">{t('p.quantumMix')}</span><MixBar mix={quantumMix(idx, summary)} /></div>
 
       <ProjectTopology idx={idx} d={d} />
@@ -107,6 +110,16 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
                     </ul>
                   ) : <p className="faint">—</p>}
                 </div>
+                {!!d.entry_findings?.length && <details>
+                  <summary>{t('p.entryFindings', { n: d.entry_findings.length })}</summary>
+                  <ul className="plain-list">
+                    {d.entry_findings.map((f, i) => <li key={i}>
+                      <a className="mono small" href={f.url}>{f.path}:{f.line}</a>
+                      <div>{f.algo_id} · {f.scope} · {t(f.reachable === null ? 'p.unresolved' : f.reachable ? 'p.reached' : 'p.unreached')}</div>
+                      {f.entry_unit && <div className="mono faint small">{f.entry_unit}</div>}
+                    </li>)}
+                  </ul>
+                </details>}
               </div>
             ),
           },
@@ -154,6 +167,7 @@ function EvidenceList({ comps, claims, idx, d }: { comps: Component[]; claims: P
             {c.kind === 'code' && c.examples.map((e) => (
               <span key={e.url} className="ex">
                 <a className="mono small" href={e.url}>{e.path}{e.line ? `:${e.line}` : ''}</a>
+                {e.scope && e.scope !== 'production' && <span className="tag">{e.scope}</span>}
                 {e.snippet && <span className="snippet">{e.snippet}</span>}
               </span>
             ))}

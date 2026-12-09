@@ -32,7 +32,7 @@ export interface Library {
   id: string; name: string; eco: string; repo: string | null
   algos: string[]; projects: string[]; nonprod: string[]
 }
-export interface CodeExample { repo: string; path: string; line: number | null; tier: string; url: string; snippet: string }
+export interface CodeExample { scope?: string; repo: string; path: string; line: number | null; tier: string; url: string; snippet: string }
 export type Component =
   | { kind: 'library'; id: string; algos: string[]; repos: string[]; production: boolean; scopes: Record<string, number>; versions: string[] }
   | { kind: 'code'; id: string; algos: string[]; repos: string[]; files: number; tiers: string[]; vendored: boolean; examples: CodeExample[] }
@@ -44,6 +44,8 @@ export interface ProjectDetail {
   repos: { id: string; url: string; role: string; lang: string | null; stars: number | null; commit: string | null; status: string | null }[]
   onchain: { target_id: string; chain: string; address: string; role: string; source_url: string }[]
   code_scanned: boolean
+  entry_findings?: { path: string; line: number; algo_id: string; scope: string; reachable: number | null; entry_unit: string | null; url: string }[]
+  reach_unknown?: number
   reach: [number, number]
   primitives: Record<string, number>
   components: Component[]

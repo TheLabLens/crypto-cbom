@@ -1,0 +1,10 @@
+# First matching glob sets the scope of a source finding. Evidence is pinned to the reviewed tree.
+four-meme-community/openfour-docs:
+  evidence: https://github.com/four-meme-community/openfour-docs/blob/079a45e9c3358c9f357c84f336c7d915c9f0e9fc/README.md
+  paths:
+    contracts/*: docs
+    developer/*: dev
+four-meme-community/four-meme-ai:
+  evidence: https://github.com/four-meme-community/four-meme-ai/blob/3918818c064878f577159c0a144323d38c55612b/package.json
+  paths:
+    skills/four-meme-integration/scripts/*.ts: production

@@ -52,7 +52,7 @@ export default function ProjectsPage() {
   ]
   return (
     <div className="page wide">
-      <PageHead kicker={t('nav.catalog')} title={t('page.projects')} lede={t('page.projects.d')} />
+      <PageHead kicker={t('nav.catalog')} title={t('page.projects')} lede={t('page.projects.d', { n: num(data.summary.projects.length) })} />
       <div className="toolbar-row">
         <input className="k-input" type="search" placeholder={t('filter.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('filter.search')} />
         <Select label={t('tbl.category')} value={cat} onChange={setCat} options={[{ value: 'all', label: t('filter.all') }, ...data.categories.map((c) => ({ value: c, label: category(c) }))]} />

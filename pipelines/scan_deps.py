@@ -389,7 +389,9 @@ def main():
 
     global TOKEN
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--all", action="store_true", required=True)
+    selection = cli.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--all", action="store_true")
+    selection.add_argument("--project", metavar="ID", help="refresh one formal project's snapshot")
     cli.add_argument(
         "--cached",
         action="store_true",
@@ -401,8 +403,12 @@ def main():
     args = cli.parse_args()
     TOKEN = auth()
     repos = defaultdict(list)
-    for _, repo in projects():
+    for project_id, repo in projects():
+        if args.project and project_id != args.project:
+            continue
         repos[repo["repo_url"].split("github.com/")[1].lower()].append(repo["repo_id"])
+    if args.project and not repos:
+        cli.error(f"no repositories for project {args.project!r}")
     trees = prepare(sorted(repos), args.cached, args.workers)
     downloads = download(trees, args.workers)
     candidate = lru_cache(maxsize=131072)(classifier())
@@ -431,6 +437,15 @@ def main():
         with (folder / "manifests.jsonl").open("w") as mf, (
             folder / "dep_chain_edges.jsonl"
         ).open("w") as ef:
+            if args.project:
+                selected = {rid for ids in repos.values() for rid in ids}
+                for output in (mf, ef):
+                    previous = SCANS / Path(output.name).name
+                    if previous.exists():
+                        with previous.open() as source:
+                            for line in source:
+                                if json.loads(line)["repo_id"] not in selected:
+                                    output.write(line)
             for n, slug in enumerate(sorted(repos), 1):
                 sha = trees[slug][0]
                 checkpoint = (
@@ -490,7 +505,13 @@ def main():
                         )
                 if n % 100 == 0:
                     print(f"Parsed {n}/{len(repos)} repositories", flush=True)
-        store_json(folder / "scope.json", scopes)
+        if args.project:
+            failures = {rid: s for rid, s in scopes.items() if s["status"] in {"partial", "failed"}}
+            if failures:
+                raise SystemExit(f"Incomplete scan: {failures}")
+        previous_scope = SCANS / "scope.json"
+        prior = json.loads(previous_scope.read_bytes()) if args.project and previous_scope.exists() else {}
+        store_json(folder / "scope.json", prior | scopes)
         for path in folder.iterdir():
             path.replace(SCANS / path.name)
     print("scan:", dict(Counter(s["status"] for s in scopes.values())))

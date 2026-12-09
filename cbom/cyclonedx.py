@@ -93,8 +93,8 @@ def build(db, project_id, timestamp):
     kinds = defaultdict(set)           # algo -> evidence kinds
     direct = set()                     # algos the project provides itself
 
-    def occ(algo, location, line=None, context=None):
-        if len(occurrences[algo]) < MAX_OCCURRENCES:
+    def occ(algo, location, line=None, context=None, *, keep=False):
+        if keep or len(occurrences[algo]) < MAX_OCCURRENCES:
             o = {"location": location}
             if line:
                 o["line"] = int(line)
@@ -116,21 +116,25 @@ def build(db, project_id, timestamp):
         for algo in lib_map[d["package_purl"]]:
             kinds[algo].add("dependency" if d["scope"] == "production" else "dependency-nonproduction")
     for f in db.execute("""SELECT f.* FROM code_findings f JOIN repositories r USING (repo_id)
-                           WHERE r.project_id = ? AND f.scope = 'production' ORDER BY f.tier DESC, f.confidence, f.path""", (project_id,)):
+                           WHERE r.project_id = ? AND f.tier != 'T2'
+                           AND (f.scope = 'production' OR f.finding_id IN (SELECT code_finding_id FROM reach_findings))
+                           ORDER BY (f.scope = 'production') DESC, f.tier DESC, f.confidence, f.path, f.line""", (project_id,)):
         repo = repos[f["repo_id"]]
         kind = {"T0": "path-rule", "T1": "remote-search", "T2": "source-comment", "T3": "source"}[f["tier"]]
+        if f["scope"] != "production":
+            kind += "-nonproduction"
         kinds[f["algo_id"]].add(kind)
-        if f["tier"] in ("T1", "T3"):
+        if f["tier"] in ("T1", "T3") and f["scope"] == "production":
             direct.add(f["algo_id"])
-        occ(f["algo_id"], _blob(repo["repo_url"], f["commit_sha"], f["path"], f["line"]), f["line"], f"{kind} · {f['rule_id']}")
+        occ(f["algo_id"], _blob(repo["repo_url"], f["commit_sha"], f["path"], f["line"]), f["line"], f"{kind} · {f['scope']} · {f['rule_id']}", keep=f["tier"] == "T3")
     for f in db.execute("SELECT * FROM onchain_findings WHERE project_id = ? ORDER BY target_id", (project_id,)):
         kinds[f["algo_id"]].add("onchain")
         direct.add(f["algo_id"])
-        occ(f["algo_id"], f"{f['chain']}:{f['address']}", None, f"{f['method']} · {f['rule_id']} · block {f['block']} · {f['detail']}")
+        occ(f["algo_id"], f"{f['chain']}:{f['address']}", None, f"{f['method']} · {f['rule_id']} · block {f['block']} · {f['detail']}", keep=True)
     for c in db.execute("SELECT * FROM project_algo_claims WHERE project_id = ?", (project_id,)):
         kinds[c["algo_id"]].add("claim")
         direct.add(c["algo_id"])
-        occ(c["algo_id"], c["evidence_url"], None, f"official claim · {c['usage_context']}")
+        occ(c["algo_id"], c["evidence_url"], None, f"{c['source_type']} · {c['usage_context']}")
 
     components, lib_refs, deps = [], [], []
     for purl, lib in sorted(libs.items()):

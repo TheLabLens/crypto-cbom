@@ -318,3 +318,45 @@
   pattern: 'alt_bn128_pairing|alt_bn128_multiplication|alt_bn128_addition|sol_alt_bn128'
   algo_ids: [bn254-pairing]
   confidence: high
+- id: api.solidity.oz-recover
+  langs: [solidity]
+  pattern: '\bECDSA(?:Upgradeable)?\.(?:recover|tryRecover)\s*\('
+  algo_ids: [ecdsa-secp256k1]
+  confidence: high
+- id: api.solidity.typed-data-hash
+  langs: [solidity]
+  pattern: '\b(?:_hashTypedDataV4|_domainSeparatorV4)\s*\('
+  algo_ids: [keccak-256]
+  confidence: medium
+- id: api.js.viem-local-sign
+  langs: [js]
+  pattern: '\baccount\.signMessage\s*\('
+  algo_ids: [ecdsa-secp256k1]
+  confidence: high
+# The EIP-191 message digest requested from an EVM wallet; the key type is wallet-dependent.
+- id: api.wagmi.personal-sign-request
+  langs: [js]
+  pattern: '\bsignMessageAsync\s*\('
+  algo_ids: [keccak-256]
+  confidence: medium
+# Imports are only T2 candidates. Actual typed-data digest and recovery calls have separate rules.
+- id: api.solidity.oz-ecdsa-import
+  langs: [solidity]
+  pattern: '@openzeppelin/[^"\x27]*cryptography/ECDSA(?:Upgradeable)?\.sol'
+  algo_ids: [ecdsa-secp256k1]
+  confidence: low
+- id: api.solidity.oz-typed-data-import
+  langs: [solidity]
+  pattern: '@openzeppelin/[^"\x27]*cryptography/EIP712(?:Upgradeable)?\.sol'
+  algo_ids: [keccak-256]
+  confidence: low
+- id: api.js.viem-local-transaction
+  langs: [js]
+  pattern: '\b(?:client|wallet|walletClient)\.(?:writeContract|sendTransaction)\s*\('
+  algo_ids: [ecdsa-secp256k1]
+  confidence: high
+- id: api.js.ethers-personal-sign-request
+  langs: [js]
+  pattern: '\bsigner\.signMessage\s*\('
+  algo_ids: [keccak-256]
+  confidence: medium

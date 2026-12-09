@@ -49,7 +49,7 @@ def main(argv=None):
     cdx.add_argument("--out", help="output directory (default: dist/cyclonedx)")
 
     layers.add_parser("seed-deps", help="seed the manifest scanner cache from local snapshots (no network)")
-    reach = layers.add_parser("reach", help="L4: crate / package reachability of confirmed findings (Rust, Go)")
+    reach = layers.add_parser("reach", help="L4: entry-point reachability of confirmed Rust, Go, Solidity and JS/TS findings")
     _selection(reach)
 
     kb = commands.add_parser("kb", help="long-tail library mapping: propose, review, promote")

@@ -292,16 +292,29 @@ def go_mod(body, add):
         add(purl("golang", name), ver, kind)
 
 
-def pnpm(body, add):
+def pnpm(body, add, edge):
     for doc in yaml.load_all(body, Loader=yaml.CSafeLoader):
         if not isinstance(doc, dict):
             continue
+        registry_packages = {}
         for key, meta in (doc.get("packages") or {}).items():
             m = re.fullmatch(
                 r"/?(@[^/]+/[^/@]+|[^/@]+)[@/](\d[\w.+-]*)(?:[(_].*)?", str(key)
             )
             if m and (pkg := npm_id(m[1])):
+                registry_packages[str(key)] = pkg
                 add(pkg, m[2], "unresolved", int((meta or {}).get("dev") is True))
+        # v9 stores dependency links in snapshots, with peer contexts in parentheses.
+        for locator, snapshot in (doc.get("snapshots") or {}).items():
+            parent = registry_packages.get(str(locator).split("(", 1)[0])
+            if not parent:
+                continue
+            for section in ("dependencies", "optionalDependencies"):
+                for name, ref in (snapshot or {}).get(section, {}).items():
+                    version = str(ref).split("(", 1)[0]
+                    child = registry_packages.get(f"{name}@{version}") or registry_packages.get(version)
+                    if child:
+                        edge(parent, child)
         for imp in (doc.get("importers") or {".": doc}).values():
             for name, v, dev in npm_sections(imp):
                 ver = v.get("version", "") if isinstance(v, dict) else v
@@ -351,7 +364,7 @@ def parse(name, body, repo, add, edge, workspace, remap, submodule_parent=True):
     elif name == "package-lock.json":
         npm_lock(json.loads(body), add, edge, repo)
     elif name == "pnpm-lock.yaml":
-        pnpm(body, add)
+        pnpm(body, add, edge)
     elif name == "yarn.lock":
         yarn(body, add)
     elif name == ".gitmodules":

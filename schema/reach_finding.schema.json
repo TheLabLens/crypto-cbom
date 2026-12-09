@@ -33,7 +33,9 @@
     "method": {
       "enum": [
         "cargo-crate-graph",
-        "go-import-graph"
+        "go-import-graph",
+        "solidity-entry-calls",
+        "js-entry-calls"
       ]
     },
     "unit": {
@@ -43,13 +45,15 @@
     "reachable": {
       "enum": [
         0,
-        1
+        1,
+        null
       ]
     },
     "entry_kind": {
       "enum": [
         "binary",
-        "library"
+        "library",
+        "unknown"
       ]
     },
     "entry_unit": {

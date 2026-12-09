@@ -48,3 +48,19 @@ def test_rust_crate_graph(tmp_path):
 @pytest.mark.parametrize("path, unit", [("core/src/lib.rs", "core"), ("node/src/a/b.rs", "node"), ("other/x.rs", None)])
 def test_nearest(path, unit):
     assert reach._nearest({"core": 1, "node": 1}, path) == unit
+
+
+def test_js_cli_and_callback_are_separate():
+    from cbom.entry_reach import file_results
+    src = b"function run(){\n keccak256(x);\n const later = () => keccak256(y);\n}\nrun();"
+    rows = [dict(line=i, rule_id="api.keccak256") for i in (2, 3)]
+    result = [v for _, v in file_results("cli.js", src, rows, "package.json#bin")]
+    assert result[0]["reachable"] == 1 and result[0]["entry_kind"] == "binary"
+    assert result[1]["reachable"] is None
+
+
+def test_solidity_external_to_private():
+    from cbom.entry_reach import file_results
+    src = b"contract C { function execute() external { hash(); }\nfunction hash() private { keccak256(x); } }"
+    [(row, result)] = file_results("C.sol", src, [dict(line=2, rule_id="api.keccak256")], None)
+    assert result["reachable"] == 1 and result["entry_unit"].endswith("#execute")

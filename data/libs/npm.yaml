@@ -3898,3 +3898,42 @@
     confidence: medium
     evidence_url: https://www.npmjs.com/package/simple-crypto-js
     notes: 'Promoted from the long-tail review: Reviewed 2026-12-08 from the registry description and project README'
+- lib_id: pkg:npm/ox
+  name: ox
+  pkg_ecosystem: npm
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: core/Secp256k1.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ox@0.14.7/core/Secp256k1.ts
+  - algo_id: keccak-256
+    module_or_feature: core/Hash.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ox@0.14.7/core/Hash.ts
+- lib_id: pkg:npm/viem
+  name: viem
+  pkg_ecosystem: npm
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: accounts/utils/sign.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/viem@2.47.6/accounts/utils/sign.ts
+  - algo_id: keccak-256
+    module_or_feature: utils/hash/keccak256.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/viem@2.47.6/utils/hash/keccak256.ts
+- lib_id: pkg:npm/ethers
+  name: ethers
+  pkg_ecosystem: npm
+  is_multi_algo: 1
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    module_or_feature: src.ts/crypto/signing-key.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethers@6.17.0/src.ts/crypto/signing-key.ts
+  - algo_id: keccak-256
+    module_or_feature: src.ts/crypto/keccak.ts
+    confidence: high
+    evidence_url: https://cdn.jsdelivr.net/npm/ethers@6.17.0/src.ts/crypto/keccak.ts

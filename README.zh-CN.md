@@ -22,9 +22,9 @@
 </p>
 <p>
 <!-- AUTO_PREVIEW_START -->
-<img alt="Projects: 234" src="https://img.shields.io/badge/Projects-234-087e78">
-<img alt="Repos: 587" src="https://img.shields.io/badge/Repos-587-087e78">
-<img alt="Crypto Libs: 872" src="https://img.shields.io/badge/Crypto%20Libs-872-087e78">
+<img alt="Projects: 235" src="https://img.shields.io/badge/Projects-235-087e78">
+<img alt="Repos: 591" src="https://img.shields.io/badge/Repos-591-087e78">
+<img alt="Crypto Libs: 875" src="https://img.shields.io/badge/Crypto%20Libs-875-087e78">
 <img alt="Primitives: 135" src="https://img.shields.io/badge/Primitives-135-087e78">
 <!-- AUTO_PREVIEW_END -->
 <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-263a5e">
@@ -101,6 +101,7 @@ flowchart LR
 **构建流程** · YAML / JSONL → Schema 校验 → DuckDB / SQLite → `cbom export site`（分片 JSON）与 `cbom export cyclonedx` → Web 浏览器
 
 <!-- SNAPSHOT_START -->
+三列图有 **1,245 个节点、51,948 条边**，其中有 50,474 条依赖观测、1,449 条实现映射、25 条官方声明。展开仓库层后，完整图有 **1,836 个节点、52,539 条边**。
 <!-- SNAPSHOT_END -->
 
 ## 核心能力

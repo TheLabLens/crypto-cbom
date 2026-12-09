@@ -12,6 +12,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import struct
 import tempfile
 import time
@@ -25,7 +26,10 @@ from cbom.paths import DATA, cache_dir
 
 KB_FILE = DATA / "kb" / "onchain.yaml"
 FINDINGS = DATA / "scans" / "onchain_findings.jsonl"
-EVM_RPC = {1: os.environ.get("CBOM_RPC_EVM_1", "https://ethereum-rpc.publicnode.com")}
+EVM_RPC = {
+    1: os.environ.get("CBOM_RPC_EVM_1", "https://ethereum-rpc.publicnode.com"),
+    56: os.environ.get("CBOM_RPC_EVM_56", "https://bsc-rpc.publicnode.com"),
+}
 SOLANA_RPC = os.environ.get("CBOM_RPC_SOLANA", "https://api.mainnet-beta.solana.com")
 EIP1967_IMPL = "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc"
 UPGRADEABLE_LOADER = "BPFLoaderUpgradeab1e11111111111111111111111"
@@ -135,7 +139,10 @@ def evm_bytecode_findings(code: bytes, kb):
     """Return {(rule_id, algo_id): detail} for one runtime bytecode."""
     precompiles = {int(p["address"]): p for p in kb["evm_precompiles"]}
     constants = {int(c["value"], 16): c for c in kb["evm_push32_constants"]}
-    ops = list(disassemble(code))
+    # Solidity's IPFS digest contains byte 0x20 as a length, not a KECCAK opcode.
+    # Strip only the exact canonical IPFS + compiler-version CBOR trailer.
+    footer = re.search(rb"\xa2\x64ipfs\x58\x22\x12\x20.{32}\x64solc\x43.{3}\x00\x33\Z", code, re.S)
+    ops = list(disassemble(code[:footer.start()] if footer else code))
     out = {}
     keccaks = sum(1 for _, op, _ in ops if op == KECCAK256)
     if keccaks:
@@ -158,6 +165,8 @@ def scan_evm(target, kb):
     url = EVM_RPC.get(chain)
     if not url:
         raise ValueError(f"no RPC endpoint configured for chain {chain}")
+    if int(_rpc(url, "eth_chainId", []), 16) != chain:
+        raise ValueError(f"RPC chain ID differs from {chain}")
     block = int(_rpc(url, "eth_blockNumber", []), 16)
     tag = hex(block)
     addresses = [target["address"]]
@@ -169,7 +178,7 @@ def scan_evm(target, kb):
         code_hex = _rpc(url, "eth_getCode", [address, tag], f"code|{address}|{block}")
         code = bytes.fromhex(code_hex[2:])
         if not code:
-            continue
+            raise ValueError(f"no runtime bytecode at {address} at block {block}")
         code_hash = "0x" + hashlib.sha256(code).hexdigest()
         role = "implementation" if address != target["address"] else "target"
         for (rule, algo), detail in sorted(evm_bytecode_findings(code, kb).items()):

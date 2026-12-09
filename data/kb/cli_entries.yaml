@@ -1,0 +1,7 @@
+# package.json#bin.fourmeme launches bin/fourmeme.cjs. Its command table is resolved
+# dynamically at runtime, including this command which has no npm script alias.
+- repo: four-meme-community/four-meme-ai
+  commit: 3918818c064878f577159c0a144323d38c55612b
+  entry: bin/fourmeme.cjs#create-instant
+  script: skills/four-meme-integration/scripts/create-token-instant.ts
+  evidence: https://github.com/four-meme-community/four-meme-ai/blob/3918818c064878f577159c0a144323d38c55612b/bin/fourmeme.cjs#L17-L47
