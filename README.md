@@ -42,6 +42,8 @@
 
 </div>
 
+[Aave V3 application explorer and development guide](pipelines/atlas/README.md) · [Ethereum market study (Chinese)](reports/expansion/aave-ethereum-step3b.zh-CN.md)
+
 ## Dataset release · 2026-12-08 (v2)
 
 Version 2 adds code-layer and on-chain evidence to the dependency scan. Every repository was downloaded at its pinned commit and scanned for crypto API calls, algorithm constants and file paths; 20 projects also have their deployed EVM contracts and Solana programs analysed.

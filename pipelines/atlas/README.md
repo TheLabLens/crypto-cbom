@@ -1,0 +1,48 @@
+# Aave V3 应用依赖页面
+
+## 前端快速启动
+
+在仓库根目录使用 Node.js 22.12+ 和 npm。单独开发应用依赖页面可以直接用随代码提交的 [aave.json](../../web/src/pages/aave.json)，无需服务器连接或 RPC 密钥。
+
+```sh
+cd web
+npm ci
+npm run dev
+```
+
+在 Vite 输出的本地地址后加 `#/zh/applications` 或 `#/en/applications`。完整站点的搜索、项目详情和其他页面需要先按[主项目快速开始](../../README.zh-CN.md#快速开始)生成站点分片。
+
+| 修改内容 | 文件 |
+|---|---|
+| 市场切换、搜索、资产路径、合约列表 | [Applications.tsx](../../web/src/pages/Applications.tsx) |
+| 本页布局与移动端 | [applications.css](../../web/src/pages/applications.css) |
+| 主题、字体、颜色变量 | [styles.css](../../web/src/styles.css) |
+| 页面路由、导航和翻译 | [App.tsx](../../web/src/App.tsx)、[nav.ts](../../web/src/nav.ts)、[i18n.ts](../../web/src/i18n.ts) |
+| 项目详情入口 | [Project.tsx](../../web/src/pages/Project.tsx) |
+
+提交前在 web 目录执行 `npm run build`。检查深浅色、中英文和手机宽度。用 wstETH 核对 stETH、Lido 与 Chainlink 两条路径，选择 cbBTC 检查另外四项共用价格源的储备，还要测试空搜索、切换市场及外部链接。
+
+## 数据约定
+
+`blocks` 依次记录储备登记、深层归属、市场部署的观测区块。`markets[]` 含市场名、地址簿来源、储备数、合约与资产。Ethereum 上的资产按规范化地址识别。四个市场共 94 条登记，去重后 78 个地址。每项资产的 `oracle` 是该市场配置的一级源。Core 才有进一步核验的 `asset`（关联方）、`role`、`wrapper`（底层地址）和 `price`（价格服务）。缺失字段表示待核验或超出该市场的采集范围。配置数据无法单独证明历史调用频率。
+
+[研究报告](../../reports/expansion/aave-ethereum-step3b.zh-CN.md)记录了区块哈希、覆盖率和缺口。来源包括固定版本的 [Aave 地址簿](https://github.com/aave-dao/aave-address-book/tree/6aa961b07362da6dfe70fee4b6c9e6b0b066c499)、Ethereum 主网状态、[合约和价格资料](trace_collect.py)与[项目归属来源](markets_sources.py)。
+
+## 在数据主机上更新快照
+
+从仓库根目录执行。采集依赖可用 `python -m pip install '.[atlas]'` 安装。已有三个已完成运行及其文件时，可直接执行最后的导出步骤。原始证据、SQLite、源码缓存和运行清单位于 Git 忽略的 `warehouse/`。
+
+| 阶段 | 按顺序执行的脚本（均在 pipelines/atlas 下） |
+|---|---|
+| Core 储备 | `collect.py` → `parse.py RUN_ID` → `qa.py RUN_ID` |
+| 深层路径 | `trace_collect.py` → `trace_parse.py RUN_ID` |
+| 四市场部署 | `markets_collect.py` → `markets_sources.py RUN_ID` → `markets_publish.py RUN_ID` |
+
+每阶段使用该阶段采集器产生的 RUN_ID。新采集依赖外部来源的可用性，观测区块会变化。初筛可选用 reports/expansion 中的 repositories-2026-12-12.csv、web3-ecosystems-2026-12-06.csv。缺失时仓库历史清单匹配值留空，生态目录线索跳过。
+
+```sh
+python pipelines/export_aave_site.py > warehouse/aave.next.json &&
+  mv warehouse/aave.next.json web/src/pages/aave.json
+```
+
+导出器只读 SQLite 与阶段文件。检查快照差异、报告统计和构建结果后，再提交新版本。

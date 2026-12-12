@@ -5,6 +5,7 @@ export type Lang = 'zh' | 'en'
 const zh = {
   // navigation
   'nav.explore': '探索', 'nav.catalog': '目录', 'nav.risk': '风险', 'nav.data': '数据',
+  'page.applications': '应用依赖', 'page.applications.d': '追踪 Aave V3 的市场、储备资产与价格来源',
   'page.home': '总览', 'page.atlas': '证据星图', 'page.matrix': '原语矩阵', 'page.flow': '证据流',
   'page.projects': '项目', 'page.primitives': '密码学原语', 'page.libraries': '加密库', 'page.ecosystems': '生态分类',
   'page.ai-math': 'AI 数学风险',
@@ -121,6 +122,7 @@ const zh = {
 
 const en: typeof zh = {
   'nav.explore': 'Explore', 'nav.catalog': 'Catalogue', 'nav.risk': 'Risk', 'nav.data': 'Data',
+  'page.applications': 'App dependencies', 'page.applications.d': 'Explore Aave V3 markets, reserves and price sources',
   'page.home': 'Overview', 'page.atlas': 'Evidence atlas', 'page.matrix': 'Primitive matrix', 'page.flow': 'Evidence flow',
   'page.projects': 'Projects', 'page.primitives': 'Primitives', 'page.libraries': 'Libraries', 'page.ecosystems': 'Ecosystems',
   'page.ai-math': 'AI Math Risk',

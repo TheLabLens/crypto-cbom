@@ -42,6 +42,8 @@
 
 </div>
 
+[Aave V3 应用依赖页面开发指南](pipelines/atlas/README.md) · [Ethereum 四市场研究报告](reports/expansion/aave-ethereum-step3b.zh-CN.md)
+
 ## 数据发布 · 2026-12-08（v2）
 
 v2 在依赖扫描之外增加了代码层和链上证据。所有仓库都按固定提交下载并扫描了加密 API 调用、算法常量和文件路径；其中 20 个项目还分析了已部署的 EVM 合约和 Solana 程序。

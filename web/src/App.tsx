@@ -12,6 +12,7 @@ import { REPO } from './nav'
 import { Home } from './pages/Home'
 
 const pages = {
+  applications: lazy(() => import('./pages/Applications')),
   atlas: lazy(() => import('./pages/Atlas')),
   matrix: lazy(() => import('./pages/Matrix')),
   flow: lazy(() => import('./pages/Flow')),

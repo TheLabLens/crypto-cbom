@@ -53,6 +53,7 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
           <a className="btn primary" href={href(lang, 'atlas', '', { focus: `project:${p.project_id}` })}>{t('p.inAtlas')} <span className="arrow">→</span></a>
           <a className="btn" href={`./data/cyclonedx/${encodeURIComponent(p.project_id)}.cdx.json`} download>{t('p.cdx')}</a>
         </div>
+        {p.project_id === 'aave-v3' && <a className="btn" href={href(lang, 'applications')}>{t('page.applications')} →</a>}
       </PageHead>
       <StatStrip items={[[d.repos.length, t('p.repos')], [d.onchain.length, t('p.onchain')], [Object.keys(d.primitives).length, t('p.primitives')],
         [d.components.length, t('kind.component')], [d.claims.filter((c) => c.source_type === 'official_docs' || c.source_type === 'whitepaper').length, t('p.claims')], [d.claims.length, t('p.tabs.claims')]]} />

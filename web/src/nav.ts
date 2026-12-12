@@ -8,7 +8,7 @@ export interface Group { key: Key; pages: PageDef[] }
 const p = (key: string, page = key, id?: string): PageDef => ({ key, page, id, title: `page.${key}` as Key, desc: `page.${key}.d` as Key })
 
 export const GROUPS: Group[] = [
-  { key: 'nav.explore', pages: [p('atlas'), p('matrix'), p('flow')] },
+  { key: 'nav.explore', pages: [p('atlas'), p('matrix'), p('flow'), p('applications')] },
   { key: 'nav.catalog', pages: [p('projects'), p('primitives'), p('libraries'), p('ecosystems')] },
   { key: 'nav.risk', pages: [p('quantum'), p('ai-math'), p('lenses')] },
   { key: 'nav.data', pages: [p('onchain'), p('method'), p('data')] },
