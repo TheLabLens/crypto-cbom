@@ -55,3 +55,44 @@
   .ap-foot, .ap-caption { padding: 10px 14px; }
   .ap-empty { padding: 24px; }
 }
+
+.ap-detail { margin-top: 46px; scroll-margin-top: calc(var(--header-h) + 22px); }
+.ap-sky { display: grid; grid-template-columns: minmax(0,1fr) 295px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r); overflow: hidden; }
+.ap-stage { position: relative; height: clamp(490px, 62vh, 720px); }
+.ap-sky aside { display: flex; flex-direction: column; height: clamp(490px, 62vh, 720px); padding: 22px; background: var(--bg-raised); border-left: 1px solid var(--line); }
+.ap-key { display: flex; flex-wrap: wrap; gap: 12px; color: var(--accent); font-size: 12px; margin-bottom: 22px; }
+.ap-sky h2 { font: 500 22px/1.25 var(--font-mono); overflow-wrap: anywhere; }
+.ap-sky p { color: var(--text-2); font-size: 13px; }
+.ap-picks { overflow: auto; scrollbar-width: thin; }
+.ap-picks button { display: flex; width: 100%; gap: 8px; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); font: 13px var(--font-mono); padding: 11px 0; color: var(--text); text-align: left; overflow-wrap: anywhere; }
+.ap-picks small { color: var(--text-2); white-space: nowrap; font-size: 12px; }
+.ap-reset { margin-top: auto; padding: 14px 0 0; text-align: left; }
+.ap-stage .gl-label { font-size: 13px; }
+@media (max-width: 840px) {
+  .ap-sky { grid-template-columns: 100%; }
+  .ap-stage { height: min(100vw, 540px); }
+  .ap-sky aside { height: auto; padding: 16px; border: 0; }
+  .ap-picks { max-height: 158px; }
+  .ap-stage .atlas-zoom { bottom: 4px; right: 4px; }
+  .ap-stage .atlas-zoom button { height: 30px; width: 30px; }
+  .ap-stage .gl-label { font-size: 11px; }
+  .ap-stars .ap-tabs button { font-size: 13px; }
+}
+.ap-sky.ap-no-gl { grid-template-columns: 1fr; }
+.ap-stars .ap-tabs { margin: 4px 0 12px; }
+.ap .page-head { padding-bottom: 18px; }
+.ap.page { padding-top: 28px; }
+.ap-code .ap-stage, .ap-code aside { height: clamp(530px, 66vh, 810px); }
+.ap-code .ap-picks { padding-right: 5px; }
+.ap-code h2 { margin: 14px 0 4px; }
+.ap-code h3 { color: var(--text-2); font-size: 13px; margin: 22px 0 8px; }
+.ap-code input { flex-shrink: 0; padding: 0; font-size: 14px; }
+.ap-code aside a { font-size: 13px; color: var(--accent); }
+.ap-code-key { position: absolute; top: 12px; left: 14px; pointer-events: none; padding: 4px; background: var(--bg-glass); }
+.ap-code .gl-label { font-size: 12px; }
+@media (max-width: 840px) {
+  .ap-code .ap-stage { height: min(108vw, 530px); }
+  .ap-code aside { height: auto; }
+  .ap-code .ap-picks { max-height: 295px; }
+  .ap-code-key { font-size: 10px; gap: 5px; top: 0; left: 0; }
+}

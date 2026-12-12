@@ -10,10 +10,12 @@ npm ci
 npm run dev
 ```
 
-在 Vite 输出的本地地址后加 `#/zh/applications` 或 `#/en/applications`。完整站点的搜索、项目详情和其他页面需要先按[主项目快速开始](../../README.zh-CN.md#快速开始)生成站点分片。
+在 Vite 输出的本地地址后加 `#/zh/applications` 或 `#/en/applications`。项目星图的 GitHub 仓库、密码库和完整站点的搜索、项目详情需要先按[主项目快速开始](../../README.zh-CN.md#快速开始)生成站点分片。
 
 | 修改内容 | 文件 |
 |---|---|
+| 项目 → 仓库 → 密码库，按项目分片加载 | [ProjectStars.tsx](../../web/src/pages/ProjectStars.tsx) |
+| 市场与资产星图、视角切换 | [ApplicationStars.tsx](../../web/src/pages/ApplicationStars.tsx) |
 | 市场切换、搜索、资产路径、合约列表 | [Applications.tsx](../../web/src/pages/Applications.tsx) |
 | 本页布局与移动端 | [applications.css](../../web/src/pages/applications.css) |
 | 主题、字体、颜色变量 | [styles.css](../../web/src/styles.css) |
@@ -21,6 +23,10 @@ npm run dev
 | 项目详情入口 | [Project.tsx](../../web/src/pages/Project.tsx) |
 
 提交前在 web 目录执行 `npm run build`。检查深浅色、中英文和手机宽度。用 wstETH 核对 stETH、Lido 与 Chainlink 两条路径，选择 cbBTC 检查另外四项共用价格源的储备，还要测试空搜索、切换市场及外部链接。
+
+## 项目星图
+
+主视图的项目与服务来自 Core 已核验的资产方和价格方。项目间经同一储备建立的联系保留资产名。仅为已对齐 CBOM 的项目加载项目分片，从 library 组件的 repos 字段连接登记仓库，以 PURL 去重，开发依赖计入统计。当前可从 Lido 进入 lidofinance/core，再选择 tweetnacl 反查 Aave 和 Lido 的相关仓库。仓库快照与部署实现之间仍需单独核验构建版本。
 
 ## 数据约定
 

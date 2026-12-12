@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { PageHead, Section } from '../components/ui'
 import { useT } from '../i18n'
 import { href } from '../router'
 import snapshot from './aave.json'
+import { ApplicationStars, marketNames as names } from './ApplicationStars'
 import './applications.css'
 
 type Asset = {
@@ -14,7 +15,7 @@ type Asset = {
   price?: string
   wrapper?: string
 }
-const names: Record<string, string> = { core: 'Core', etherfi: 'EtherFi', horizon: 'Horizon', lido: 'Lido' }
+
 const roles: Record<string, string> = {
   principal_token: '本金代币', native_issuer: '原生发行方', liquid_staking: '流动性质押',
   protocol_dollar: '协议美元', governance_token: '治理代币', staking_share: '质押份额',
@@ -38,6 +39,7 @@ function Address({ value }: { value: string }) {
 export default function Applications() {
   const { lang, t } = useT()
   const zh = lang === 'zh'
+  const detail = useRef<HTMLHeadingElement>(null)
   const [market, setMarket] = useState(snapshot.markets[0])
   const [selected, setSelected] = useState('wstETH')
   const [query, setQuery] = useState('')
@@ -51,9 +53,17 @@ export default function Applications() {
   const unknown = core ? (zh ? '待核验' : 'Unresolved') : (zh ? '未采集' : 'Outside scope')
   const addressBook = market.source.replace('raw.githubusercontent.com', 'github.com').replace('aave-address-book/', 'aave-address-book/blob/')
   return <div className="page ap">
-    <PageHead kicker={`Ethereum Mainnet  /  ${t('page.applications')}`} title={zh ? 'Aave V3 市场依赖' : 'Aave V3 market dependencies'}
-      lede={zh ? `${snapshot.markets.length} 个市场登记了 ${symbols.size} 种资产。选择一项储备，沿两条路径查看资产归属和定价来源。`
-        : `Explore ${symbols.size} assets across four markets. Select a reserve to trace its origin and pricing.`} />
+    <PageHead kicker={`Ethereum Mainnet  /  ${t('page.applications')}`} title={zh ? 'Aave V3 应用依赖' : 'Aave V3 market dependencies'}
+      lede={zh ? `${snapshot.markets.length} 个市场登记了 ${symbols.size} 种资产。从 Core 关联项目展开 GitHub 仓库与密码库。`
+        : `Explore ${symbols.size} assets across four markets. Follow Core connections to repositories and cryptographic libraries.`} />
+    <ApplicationStars open={(m, address) => {
+      setMarket(m)
+      setQuery('')
+      setSelected(address)
+      detail.current?.focus({ preventScroll: true })
+      detail.current?.scrollIntoView({ block: 'start' })
+    }} />
+    <h2 ref={detail} tabIndex={-1} className="ap-detail">{zh ? '储备与价格路径' : 'Reserve and price paths'}</h2>
     <div className="ap-tabs">
       {snapshot.markets.map(m => <button key={m.name} aria-pressed={m === market}
         onClick={() => { setMarket(m); setQuery(''); setSelected('wstETH') }}>
