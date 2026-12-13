@@ -5,7 +5,7 @@ import { useT } from '../i18n'
 import { useStore } from '../store'
 import { palette, type Palette } from '../theme'
 import { ProjectStars } from './ProjectStars'
-import snapshot from './aave.json'
+import { snapshot } from './applicationData'
 
 export const marketNames: Record<string, string> = { core: 'Core', etherfi: 'EtherFi', horizon: 'Horizon', lido: 'Lido' }
 type Market = typeof snapshot.markets[number]
@@ -89,12 +89,11 @@ function buildStars(view: View, p: Palette) {
   return { graph, members, reserves, innerColor, marketView }
 }
 
-export function ApplicationStars({ open }: { open: (market: Market, address: string) => void }) {
+export function ApplicationStars({ code, showCode, open }: { code: boolean; showCode: (value: boolean) => void; open: (market: Market, address: string) => void }) {
   const { lang, t } = useT()
   const zh = lang === 'zh'
   const theme = useStore(s => s.theme)
   const canvas = useRef<GraphHandle>(null)
-  const [code, showCode] = useState(true)
   const [view, setView] = useState<View>('shared')
   const [selected, select] = useState<number | null>(null)
   const [hover, setHover] = useState<number | null>(null)

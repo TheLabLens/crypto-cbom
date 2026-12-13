@@ -2,7 +2,7 @@
 
 ## 前端快速启动
 
-在仓库根目录使用 Node.js 22.12+ 和 npm。单独开发应用依赖页面可以直接用随代码提交的 [aave.json](../../web/src/pages/aave.json)，无需服务器连接或 RPC 密钥。
+在仓库根目录使用 Node.js 22.12+ 和 npm。单独开发应用依赖页面可以直接用随代码提交的 [aave.json](../../web/src/pages/aave.json) 和 [Step 4 分片](../../web/src/pages/atlas-data/)，无需服务器连接或 RPC 密钥。
 
 ```sh
 cd web
@@ -10,11 +10,11 @@ npm ci
 npm run dev
 ```
 
-在 Vite 输出的本地地址后加 `#/zh/applications` 或 `#/en/applications`。项目星图的 GitHub 仓库、密码库和完整站点的搜索、项目详情需要先按[主项目快速开始](../../README.zh-CN.md#快速开始)生成站点分片。
+在 Vite 输出的本地地址后加 `#/zh/applications` 或 `#/en/applications`。完整站点的搜索及独立项目、库和原语档案需要先按[主项目快速开始](../../README.zh-CN.md#快速开始)生成站点分片。
 
 | 修改内容 | 文件 |
 |---|---|
-| 项目 → 仓库 → 密码库，按项目分片加载 | [ProjectStars.tsx](../../web/src/pages/ProjectStars.tsx) |
+| 项目 ⇄ 仓库 ⇄ 密码库 ⇄ 原语，按仓库加载清单 | [ProjectStars.tsx](../../web/src/pages/ProjectStars.tsx) |
 | 市场与资产星图、视角切换 | [ApplicationStars.tsx](../../web/src/pages/ApplicationStars.tsx) |
 | 市场切换、搜索、资产路径、合约列表 | [Applications.tsx](../../web/src/pages/Applications.tsx) |
 | 本页布局与移动端 | [applications.css](../../web/src/pages/applications.css) |
@@ -26,7 +26,13 @@ npm run dev
 
 ## 项目星图
 
-主视图的项目与服务来自 Core 已核验的资产方和价格方。项目间经同一储备建立的联系保留资产名。仅为已对齐 CBOM 的项目加载项目分片，从 library 组件的 repos 字段连接登记仓库，以 PURL 去重，开发依赖计入统计。当前可从 Lido 进入 lidofinance/core，再选择 tweetnacl 反查 Aave 和 Lido 的相关仓库。仓库快照与部署实现之间仍需单独核验构建版本。
+默认中心是 Aave V3 Core。首圈包含 Aave V3、36 个资产关联主体和 Chainlink Data Feeds。每层只显示当前中心的局部关系，图例随之变化。搜索覆盖完整 Step 4 索引。未绑定 Atlas 对象的正式项目只提供独立档案入口。通过 `#/zh/applications?node=proj%3Alido` 可以直接打开 Lido，用浏览器前进、后退回看查询。项目父子关系、同储备关系和代码依赖分别展示，不自动继承仓库或推断调用。
+
+**4E 身份与证据。** [导出器](../export_atlas_site.py) 按上游运行和区块校验数据，以网络和地址对齐 Core。以 Atlas 对象 ID 连接 CBOM 项目 ID，仓库按仓库键和提交标识，库按 PURL，原语按 algo_id。4C 的 65 条仓库记录中排除一条未核实的查找占位，保留 64 个仓库。其中 48 仓有库观测。WETH9 的包装角色不产生发行主体。其他市场不继承 Core 的核验结果。
+
+**4F 站点导出。** 本地具备原始 warehouse 和正式登记数据时，从仓库根目录运行 `python pipelines/export_atlas_site.py`，更新 atlas-data 下的 index.json、formal.json 和逐仓清单分片。先校验上游索引与输入产物，再生成站点文件。分片只提供应用侧需要的字段，原始证据留在 warehouse。刷新 aave.json 后须用同批次 Step 4 运行重新导出。部署静态站点无需连接服务器。
+
+**4G 交互与验收。** 作用域按仓库与 PURL 汇总，包含明确非开发、仅开发、未知和混合。展开“版本与清单”检查每条原始观测。原语是库能力映射。wstETH 和 USDC 样板分别展示源码和清单证据，部署构建及交易执行仍未证实。运行 `python -m pytest -q tests` 和 web 目录下的 `npm run build`。在 web 启动 `npm run dev -- --port 5187` 后执行 `npm run test:e2e`，可通过 ATLAS_URL 和 CHROMIUM_PATH 指定站点和浏览器。
 
 ## 数据约定
 

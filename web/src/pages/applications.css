@@ -96,3 +96,28 @@
   .ap-code .ap-picks { max-height: 295px; }
   .ap-code-key { font-size: 10px; gap: 5px; top: 0; left: 0; }
 }
+
+.ax-bar, .ax-sources { display:flex; align-items:center; gap:12px; font-size:13px; color:var(--text-2); }
+.ax-bar { margin:0 0 12px; }
+.ax-bar span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.ax-bar button { color:var(--accent); flex:none; }
+.ax-bar select { margin-left:auto; font:inherit; background:var(--bg-raised); padding:6px 10px; border:1px solid var(--line-strong); border-radius:var(--r); color:var(--text); }
+.ax-sources { margin-top:14px; flex-wrap:wrap; overflow-wrap:anywhere; }
+.ax-sources a, .ap-tree strong a { color:var(--accent); }
+.ap-code .ax-toggle { border:none; font:12px var(--font-sans); padding:0 0 10px; color:var(--text-2); }
+.ax-proof { overflow-wrap:anywhere; font:12px/1.6 var(--font-mono); color:var(--text-2); }
+.ax-proof > div { padding:8px 0; }
+.ap-code .ap-picks { overflow-wrap:anywhere; }
+.ap-code .ap-picks summary { cursor:pointer; font-size:13px; padding:14px 0; color:var(--text-2); }
+.ap-code .ap-picks h2 { font:500 21px/1.3 var(--font-sans); }
+.ap-code .ap-picks button:hover { color:var(--accent); }
+.ap-code .ap-picks button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+@media (min-width: 920px) { .ap-sky.ap-code:not(.ap-no-gl) { grid-template-columns:minmax(0,1fr) 332px; } }
+.ax-shortcuts { display:flex; gap:12px; align-items:center; }
+.ap-picks .ax-shortcuts button { font-size:12px; color:var(--accent); width:auto; border:0; }
+.ax-sample { display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:baseline; padding:16px 0; margin-top:10px; border-top:1px solid var(--line); font-size:14px; line-height:1.9; overflow-wrap:anywhere; }
+.ax-sample a { color:var(--accent); }
+.ax-sample small { display:block; color:var(--text-2); font-size:12px; }
+.ax-sample small a { color:var(--ev-dep); }
+@media (max-width:700px) { .ax-sample { grid-template-columns:100%; gap:4px; } }
+.ax-hover { position:absolute; bottom:14px; left:14px; max-width:75%; background:var(--bg-glass); padding:6px 10px; color:var(--text); font:13px var(--font-mono); pointer-events:none; overflow-wrap:anywhere; }
