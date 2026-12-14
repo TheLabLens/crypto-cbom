@@ -48,9 +48,9 @@ Version 2 adds code-layer and on-chain evidence to the dependency scan. Every re
 
 | Evidence | Result |
 | --- | --- |
-| Projects · repositories | 234 core projects, 587 repository records; 571 distinct snapshots downloaded |
-| Dependencies | 50,361 repository → crypto library observations (872 mapped libraries) and 47,413 lockfile edges |
-| Source code | 61,331 code findings; confirmed (outside comments) source evidence for 218 projects in 522 repositories |
+| Projects · repositories | 235 core projects, 591 repository records; 571 distinct snapshots downloaded |
+| Dependencies | 50,474 repository → crypto library observations (875 mapped libraries) and 47,413 lockfile edges |
+| Source code | 61,396 code findings; confirmed (outside comments) source evidence for 218 projects in 522 repositories |
 | Reachability | 12,381 Rust and Go findings checked against the crate and import graphs; 1,077 sit in code no entry point reaches |
 | On chain | 30 registered targets (21 Ethereum contracts, 9 Solana programs) with 114 findings |
 | Benchmark | 51 projects with 561 reviewed positive and 211 reviewed negative labels |

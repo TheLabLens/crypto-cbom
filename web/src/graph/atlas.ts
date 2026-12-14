@@ -52,7 +52,7 @@ export function atlasGraph(a: Atlas, pal: Palette, ringLabels: string[], familyL
   for (let i = 0; i < a.links.length; i += 3) {
     const s = a.links[i], t = a.links[i + 1], kind = a.links[i + 2]
     const color = kind === 0 || kind === 7 ? pal.family(a.nodes[t][4]) : pal.ev[LINK_EV[kind]]
-    const alpha = kind === 1 ? 0.07 : kind === 2 ? 0.035 : kind === 0 ? 0.2 : kind === 7 ? 0.4 : 0.32
+    const alpha = kind === 1 ? 0.07 : kind === 2 ? 0.035 : kind === 0 ? 0.2 : kind === 7 ? 0.4 : kind === 4 ? 0.12 : 0.32
     linkIndex[s].push(links.length); linkIndex[t].push(links.length)
     links.push({ s, t, color, alpha: pal.dark ? alpha * 0.45 : alpha * 0.55 })
     linkKind.push(kind)

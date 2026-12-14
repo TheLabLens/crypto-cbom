@@ -213,7 +213,7 @@ const en: typeof zh = {
   'common.loading': 'Loading', 'common.error': 'Could not load data', 'common.projects': 'projects', 'common.open': 'Open', 'common.more': 'View all',
   'common.github': 'GitHub', 'common.download': 'Download databases', 'common.noResults': 'No matches', 'common.close': 'Close',
   'kind.project': 'Project', 'kind.primitive': 'Primitive', 'kind.library': 'Library', 'kind.family': 'Family', 'kind.category': 'Category', 'kind.page': 'Page',
-  'kind.repo': 'Repository', 'kind.target': 'On-chain target', 'kind.component': 'Component',
+  'kind.repo': 'Repository', 'kind.target': 'On-chain target', 'kind.component': 'Components',
   'kind.api': 'API call', 'kind.constant': 'Constant', 'kind.path': 'Path rule', 'kind.precompile': 'EVM precompile', 'kind.opcode': 'EVM opcode',
   'kind.bytecode': 'Bytecode constant', 'kind.syscall': 'Solana syscall', 'kind.verified': 'Verified source', 'kind.native': 'Native program',
   'footer.note': 'Code licensed under Apache-2.0; data licensed under CC BY-SA 4.0. Dependency mappings show what a library can do; whether code calls it depends on versions, features and call paths.',

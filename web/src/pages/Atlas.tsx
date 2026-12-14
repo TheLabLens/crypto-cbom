@@ -166,7 +166,7 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
       <div className="atlas-controls glass">
         <div className="ctl-label">{t('atlas.filters')}</div>
         <Chips label={t('atlas.filters')} value={kinds} onChange={setKinds}
-          options={KINDS.map((k) => ({ value: k, label: t(`ev.${k}`), color: `var(--ev-${k})`, title: t(`ev.${k}.d`) }))} />
+          options={KINDS.filter((k) => graph.linkKind.some((kind) => LINK_EV[kind] === k && kind !== 0 && kind !== 7)).map((k) => ({ value: k, label: t(`ev.${k}`), color: `var(--ev-${k})`, title: t(`ev.${k}.d`) }))} />
         <div className="ctl-row">
           <Select label={t('atlas.category')} value={cat} onChange={(v) => { setCat(v); setLegend(null); setSelected(null) }}
             options={[{ value: 'all', label: t('atlas.all') }, ...idx.categories.map((c) => ({ value: c, label: category(c) }))]} />
