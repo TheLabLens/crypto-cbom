@@ -14,15 +14,24 @@ import json
 import re
 import shutil
 import sqlite3
-from collections import defaultdict
+from collections import Counter, defaultdict
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
-from cbom.paths import DIST, REPORTS, ROOT, SQLITE_DB
+from cbom.paths import DATA, DIST, REPORTS, ROOT, SCHEMA, SQLITE_DB
 
 CLAIM, DEP, DEP_NONPROD, PATH, SOURCE, ONCHAIN, SEARCH = 1, 2, 4, 8, 16, 32, 64
+# Display order of the two classification axes; summary.projects[] refers to purposes and tags by index.
+TAXONOMY = dict(
+    categories=["L1", "L2", "Bridge", "DeFi", "CEX", "Wallet", "Custody", "Infra", "ZK", "Privacy", "Other"],
+    purposes=["node_client", "contracts", "sdk", "wallet", "key_management", "proof_system", "crypto_library",
+              "service", "other"],
+    tags=["hardware_wallet", "proof_of_reserves", "mpc", "onchain_orderbook", "exchange_api", "account_abstraction",
+          "archived_upstream"],
+    relations=["operated_by", "built_by", "spun_out_of", "owned_by"],
+)
 LENS_DIR = ROOT / "queries" / "lenses"
 MAX_EXAMPLES = 3
 
@@ -63,9 +72,33 @@ def _lenses(duck_path):
     return out
 
 
+def _taxonomy():
+    """TAXONOMY, checked against the enums of schema/project.schema.json so the two cannot drift."""
+    props = json.loads((SCHEMA / "project.schema.json").read_text())["properties"]
+    enums = dict(categories=props["category"]["enum"],
+                 purposes=props["repositories"]["items"]["properties"]["purpose"]["enum"],
+                 tags=props["tags"]["items"]["enum"],
+                 relations=props["affiliations"]["items"]["properties"]["relation"]["enum"])
+    for key, values in enums.items():
+        if sorted(values) != sorted(TAXONOMY[key]):
+            raise ValueError(f"site.TAXONOMY[{key!r}] differs from schema/project.schema.json")
+    return TAXONOMY
+
+
+def _evidence_status():
+    path = DATA / "scans" / "repository_evidence.jsonl"
+    if not path.exists():
+        return {}
+    return {row["repo_id"]: row["status"] for row in map(json.loads, path.read_text().splitlines())}
+
+
 def export(out: Path, db_path: Path = SQLITE_DB):
     if not db_path.exists():
         raise ValueError(f"{db_path} not found; run `make build-db` first")
+    taxonomy = _taxonomy()
+    purpose_index = {p: i for i, p in enumerate(taxonomy["purposes"])}
+    tag_index = {t: i for i, t in enumerate(taxonomy["tags"])}
+    status = _evidence_status()
     shutil.rmtree(out / "project", ignore_errors=True)
     shutil.rmtree(out / "cyclonedx", ignore_errors=True)
     with closing(sqlite3.connect(db_path)) as db:
@@ -119,6 +152,18 @@ def export(out: Path, db_path: Path = SQLITE_DB):
         onchain_targets = defaultdict(list)
         for t in _rows(db, "SELECT * FROM onchain_targets ORDER BY target_id"):
             onchain_targets[t["project_id"]].append(t)
+        tags = defaultdict(list)
+        for p, tag in db.execute("SELECT project_id, tag FROM project_tags"):
+            tags[p].append(tag)
+        for p in tags:
+            tags[p].sort(key=tag_index.get)
+        # Both directions, so an exchange page can list the chains it built or operates.
+        links = defaultdict(list)
+        for a in _rows(db, "SELECT * FROM project_affiliations ORDER BY project_id, related_project_id, relation"):
+            links[a["project_id"]].append(dict(project=a["related_project_id"], relation=a["relation"],
+                                               url=a["source_url"], direction="out"))
+            links[a["related_project_id"]].append(dict(project=a["project_id"], relation=a["relation"],
+                                                       url=a["source_url"], direction="in"))
 
         # Library usage: production first, then any scope.
         lib_use = defaultdict(lambda: defaultdict(lambda: dict(scopes=defaultdict(int), versions=set(), repos=set())))
@@ -187,8 +232,13 @@ def export(out: Path, db_path: Path = SQLITE_DB):
             _write(out / "project" / f"{pid}.json", dict(
                 project={k: proj[k] for k in ("project_id", "name", "category", "ecosystem", "website_url", "docs_url",
                                                 "github_org", "description")},
-                repos=[dict(id=r["repo_id"], url=r["repo_url"], role=r["role"], lang=r["primary_lang"], stars=r["stars"],
-                            commit=r["commit_sha"], status=r["scan_status"]) for r in prepos],
+                tags=tags[pid], affiliations=links[pid],
+                repos=[dict(id=r["repo_id"], url=r["repo_url"], role=r["role"], purpose=r["purpose"], notes=r["notes"],
+                            lang=r["primary_lang"], stars=r["stars"], commit=r["commit_sha"], status=r["scan_status"],
+                            # Inactive entries and non-200 verification records are unreachable; the
+                            # allow-listed repositories without a record count as reachable.
+                            reachable=r["is_active"] != 0 and status.get(r["repo_id"], 200) == 200)
+                       for r in prepos],
                 onchain=[{k: t[k] for k in ("target_id", "chain", "address", "role", "source_url")} for t in onchain_targets[pid]],
                 code_scanned=pid in code_scanned,
                 reach=reach[pid][:2], reach_unknown=reach[pid][2], entry_findings=entry_findings[pid],
@@ -214,7 +264,11 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                              params=a["curve_or_params"], quantum=a["quantum_status"], ai_math_status=a["ai_math_status"], assumption=a["math_assumption"],
                              risk=[t for t in (a["risk_tags"] or "").split(",") if t], ref=a["standard_ref"],
                              projects=algo_projects.get(a["algo_id"], 0)) for a in algos],
+            taxonomy=taxonomy,
             projects=[dict(id=p["project_id"], name=p["name"], category=p["category"],
+                           tags=[tag_index[t] for t in tags[p["project_id"]]],
+                           purposes=sorted([purpose_index[k], n] for k, n in Counter(
+                               r["purpose"] for r in repos if r["project_id"] == p["project_id"]).items()),
                            repos=sum(1 for r in repos if r["project_id"] == p["project_id"]),
                            onchain=len(onchain_targets[p["project_id"]]), code=p["project_id"] in code_scanned,
                            e=[[algo_index[a], m] for a, m in sorted(masks[p["project_id"]].items())])

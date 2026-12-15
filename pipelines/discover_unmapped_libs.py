@@ -9,9 +9,9 @@ import yaml
 from validate import DATA
 from ingest_ecosystems import atomic
 
-# Include algorithm-specific names and cryptography suites absent from staging.
+# Include algorithm-specific names and cryptography suites absent from staging, plus common JVM and Swift crypto packages.
 NAMES = re.compile(
-    r"(?:crypto|secp256|ed25519|curve25519|bls12|bn254|groth16|kzg|sha(?:1|2|3|256|512)|keccak|blake[23]|aes[-/]|hmac|bcrypt|scrypt|argon2|poseidon|elliptic|nacl|openssl|ripemd|chacha|poly1305|ml-kem|ml-dsa|gnark|pairing|schnorr|pedersen|hkdf|pbkdf|x25519|kryptology|sha-?[123]|bn256|kyber|dhkem|sodium|curve|xchacha|twofish|blowfish|(?:^|/)(?:rsa|ecdsa|eddsa|md5|md-5|aes|des|salsa20|hkdf|gcm|ccm|cmac)(?:[-/]|$)|groestl|plonk|jubjub|bandersnatch|ripemd|tiger-hash|verkle|vrf|bip32|bip39)",
+    r"(?:crypto|secp256|ed25519|curve25519|bls12|bn254|groth16|kzg|sha(?:1|2|3|256|512)|keccak|blake[23]|aes[-/]|hmac|bcrypt|scrypt|argon2|poseidon|elliptic|nacl|openssl|ripemd|chacha|poly1305|ml-kem|ml-dsa|gnark|pairing|schnorr|pedersen|hkdf|pbkdf|x25519|kryptology|sha-?[123]|bn256|kyber|dhkem|sodium|curve|xchacha|twofish|blowfish|(?:^|/)(?:rsa|ecdsa|eddsa|md5|md-5|aes|des|salsa20|hkdf|gcm|ccm|cmac)(?:[-/]|$)|groestl|plonk|jubjub|bandersnatch|ripemd|tiger-hash|verkle|vrf|bip32|bip39|bouncycastle|bcprov|bcpkix|tink|web3j|nimbus|jjwt|conscrypt|cryptoswift|tweetnacl)",
     re.I,
 )
 
