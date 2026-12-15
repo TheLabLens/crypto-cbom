@@ -130,6 +130,34 @@ SELECT algo_id FROM v_project_detected_algos_prod WHERE project_id = 'ethereum';
 | `project_algo_claims` | 官方声明，带来源链接与原文。 |
 | `bench_labels` | 基准集的人工复核标注。 |
 
+### MCP 服务器
+`cbom mcp` 是一个本地、只读的 stdio [MCP](https://modelcontextprotocol.io) 服务器，AI 助手可以用它查询项目报告卡、评分、原语和库。它只读取 SQLite 数据库，不需要检出仓库，也不访问网络。
+
+```sh
+pip install "git+https://github.com/TheLabLens/crypto-cbom"
+cbom db download      # 下载最新发布的数据库到 ~/.cache/crypto-cbom/crypto_cbom.sqlite，并校验 SHA-256
+cbom mcp              # 或者在 `make build-db` 之后运行 cbom mcp --db dist/crypto_cbom.sqlite
+```
+
+服务器使用找到的第一个数据库：`--db PATH`、`$CBOM_DB`、当前目录或其上级目录中的 `dist/crypto_cbom.sqlite`，最后是 `~/.cache/crypto-cbom/crypto_cbom.sqlite`。`cbom mcp --download` 会先下载最新发布的数据库。数据库必须是当前版本（schema 3，带评分）；v3 发布之前，请用 `make build-db` 自行构建。
+
+| 工具 | 返回内容 |
+| --- | --- |
+| `search` | 按名称或 ID 匹配的项目、原语和库 |
+| `get_project_report` | 等级及其含义、评估范围、Q/S/F/C 评分、通俗解释（`lang` 取 `en` 或 `zh`）、仓库、按仓库用途分组的原语、单一库依赖 |
+| `get_project_scores` | 全部评分事件、覆盖缺口、等级参考点和分界 |
+| `get_primitive_risk` | 量子与 AI/数学状态、风险标签、按类别统计的项目数、最常用的库 |
+| `get_library` | 按 `lib_id`（PURL）或 `name` + `ecosystem` 查询：映射的原语、依赖方、只依赖它的项目 |
+| `list_projects` | 按类别、用途、标签、等级或范围筛选项目 |
+
+客户端配置：
+
+- **Claude Desktop**：在 `claude_desktop_config.json` 中加入 `"mcpServers": {"crypto-cbom": {"command": "cbom", "args": ["mcp"]}}`。
+- **Claude Code**：`claude mcp add crypto-cbom -- cbom mcp`。
+- **Cursor**：`.cursor/mcp.json` 的写法与 Claude Desktop 相同。
+
+如果 `cbom` 装在虚拟环境里，`command` 要写它的绝对路径（例如 `/home/me/.venv/bin/cbom`）。Windows 上也可以写 `"command": "python", "args": ["-m", "cbom", "mcp"]`。
+
 ### 可插拔 SQL 透镜
 
 透镜是 [queries/lenses/](queries/lenses/) 下的 SQL 文件，用来选出项目、库或原语并说明命中原因。`cbom export site` 会运行所有透镜，浏览器在星图和单独页面中展示结果。

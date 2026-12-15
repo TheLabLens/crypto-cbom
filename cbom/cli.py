@@ -57,11 +57,28 @@ def main(argv=None):
     kb_cmd.add_parser("candidates", help="propose primitives for unmapped crypto packages from registry metadata")
     kb_cmd.add_parser("promote", help="write accepted rows of data/reviewed/kb_decisions.tsv into data/libs/")
 
+    mcp = commands.add_parser("mcp", help="local read-only MCP server on stdio: project reports, scores, primitives, libraries")
+    mcp.add_argument("--db", metavar="PATH", help="SQLite database (default: $CBOM_DB, else dist/crypto_cbom.sqlite in the "
+                     "working directory or a parent, else ~/.cache/crypto-cbom/crypto_cbom.sqlite)")
+    mcp.add_argument("--download", action="store_true",
+                     help="first download the database of the latest GitHub Release (to --db if given, else the cache path)")
+    mcp.add_argument("--log-level", choices=("warning", "info", "debug"), default="warning", help="stderr log level")
+    db = commands.add_parser("db", help="the released SQLite database")
+    db_cmd = db.add_subparsers(dest="db_command", required=True)
+    download = db_cmd.add_parser("download", help="download crypto_cbom.sqlite from the latest GitHub Release and check its SHA-256")
+    download.add_argument("--dest", metavar="PATH", help="target file (default: ~/.cache/crypto-cbom/crypto_cbom.sqlite)")
     args = parser.parse_args(argv)
     try:
         if args.command == "bench":
             from cbom import bench as module
             return module.run(args)
+        # The MCP server and the database download must not import the scanners (cbom.scan).
+        if args.command == "mcp":
+            from cbom import mcp_server
+            return mcp_server.run(args)
+        if args.command == "db":
+            from cbom import mcp_server
+            return mcp_server.run_download(args)
         from cbom import scan as module
         if args.command == "fetch":
             return module.run_fetch(args)

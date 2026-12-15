@@ -130,6 +130,34 @@ SELECT algo_id FROM v_project_detected_algos_prod WHERE project_id = 'ethereum';
 | `project_algo_claims` | Official claims with source URL and quotation. |
 | `bench_labels` | Reviewed ground truth for the benchmark. |
 
+### MCP server
+`cbom mcp` is a local, read-only [MCP](https://modelcontextprotocol.io) server on stdio, so an AI assistant can look up a project's report card, scores, primitives and libraries. It reads the SQLite database and needs no checkout and no network.
+
+```sh
+pip install "git+https://github.com/TheLabLens/crypto-cbom"
+cbom db download      # latest release database to ~/.cache/crypto-cbom/crypto_cbom.sqlite, SHA-256 checked
+cbom mcp              # or: cbom mcp --db dist/crypto_cbom.sqlite after `make build-db`
+```
+
+The server uses the first database it finds: `--db PATH`, `$CBOM_DB`, `dist/crypto_cbom.sqlite` in the working directory or a parent, then `~/.cache/crypto-cbom/crypto_cbom.sqlite`. `cbom mcp --download` fetches the release first. The database must come from this version (schema 3, with scores); until a v3 release is published, build it with `make build-db`.
+
+| Tool | Returns |
+| --- | --- |
+| `search` | Projects, primitives and libraries matching a name or id |
+| `get_project_report` | Grade and its meaning, scope, Q/S/F/C scores, plain-language explanation (`lang`: `en` or `zh`), repositories, primitives by repository purpose, single-library dependencies |
+| `get_project_scores` | Every scoring event, coverage gaps, grade anchors and cuts |
+| `get_primitive_risk` | Quantum and AI/math status, risk tags, projects by category, most used libraries |
+| `get_library` | By `lib_id` (PURL) or `name` + `ecosystem`: mapped primitives, dependents, projects that rely on it alone |
+| `list_projects` | Projects filtered by category, purpose, tag, grade or scope |
+
+Client configuration:
+
+- **Claude Desktop**: in `claude_desktop_config.json`, add `"mcpServers": {"crypto-cbom": {"command": "cbom", "args": ["mcp"]}}`.
+- **Claude Code**: `claude mcp add crypto-cbom -- cbom mcp`.
+- **Cursor**: `.cursor/mcp.json` takes the same `mcpServers` entry as Claude Desktop.
+
+If `cbom` lives in a virtual environment, use its absolute path as `command` (for example `/home/me/.venv/bin/cbom`). On Windows, `"command": "python", "args": ["-m", "cbom", "mcp"]` also works.
+
 ### Pluggable SQL lenses
 
 A lens is a SQL file in [queries/lenses/](queries/lenses/) that selects projects, libraries or primitives and explains each match. `cbom export site` runs every lens and the explorer shows it in the atlas and on its own page.
