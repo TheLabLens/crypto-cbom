@@ -109,6 +109,18 @@ CREATE TABLE project_affiliations (
     source_url TEXT NOT NULL,
     PRIMARY KEY (project_id, related_project_id, relation)
 );
+-- Public security records about a project (data/leads/security/*.yaml), one row per affected item.
+-- Shown on the project page with their sources; not used in scoring.
+CREATE TABLE security_leads (
+    lead_id TEXT PRIMARY KEY,
+    project_id TEXT NOT NULL REFERENCES projects(project_id),
+    affected_kind TEXT NOT NULL CHECK (affected_kind IN ('library','algorithm','repository')),
+    affected_id TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    published TEXT NOT NULL,             -- ISO date
+    reference_urls TEXT NOT NULL,        -- JSON array of https URLs
+    intake_issue INTEGER                 -- GitHub Issue number of an intake-generated lead, else NULL
+);
 
 -- Each observed project/algorithm pair contributes once, across all recorded commits.
 CREATE VIEW v_project_detected_algos AS

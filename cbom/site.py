@@ -228,6 +228,12 @@ def export(out: Path, db_path: Path = SQLITE_DB):
             row["url"] = _blob(slug[row.pop("repo_id")], row.pop("commit_sha"), row["path"], row["line"])
             entry_findings[row.pop("project_id")].append(row)
         scores, score_factors, explanations, meta = _scores(db)
+        security_leads = defaultdict(list)
+        for lead in _rows(db, "SELECT * FROM security_leads ORDER BY published DESC, lead_id"):
+            security_leads[lead["project_id"]].append(dict(
+                id=lead["lead_id"], affected_kind=lead["affected_kind"], affected=lead["affected_id"],
+                summary=lead["summary"], published=lead["published"], references=json.loads(lead["reference_urls"]),
+                issue=lead["intake_issue"]))
         onchain_targets = defaultdict(list)
         for t in _rows(db, "SELECT * FROM onchain_targets ORDER BY target_id"):
             onchain_targets[t["project_id"]].append(t)
@@ -325,6 +331,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                 primitives={a: m for a, m in sorted(masks[pid].items())},
                 components=components,
                 claims=claims,
+                security_leads=security_leads[pid],
             ))
 
         counts = dict(

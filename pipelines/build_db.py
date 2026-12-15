@@ -18,7 +18,7 @@ SCHEMA_VERSION = "3"
 TABLES = ("projects", "repositories", "algorithms", "crypto_libs", "lib_algorithm_map",
           "repo_lib_deps", "project_algo_claims", "scan_snapshots", "scan_candidates",
           "project_catalog", "repo_relations", "dep_chain_edges", "bench_labels", "code_findings", "onchain_targets", "onchain_findings", "reach_findings",
-          "project_tags", "project_affiliations", "code_scan_coverage",
+          "project_tags", "project_affiliations", "code_scan_coverage", "security_leads",
           "project_scores", "score_factors", "project_explanations", "meta")
 
 

@@ -198,7 +198,7 @@ def compile_catalogue(db, data_dir=DATA):
     db.executescript((SCHEMA / "schema.sql").read_text())
     checks = {}
     for kind in ("algorithms", "libs", "project", "scan", "bench", "kb_paths", "code_finding", "onchain_finding", "reach_finding",
-                 "native_packages", "code_scan", "scoring", "explain", "glossary"):
+                 "native_packages", "code_scan", "scoring", "explain", "glossary", "security_lead"):
         schema = json.loads((SCHEMA / f"{kind}.schema.json").read_text())
         Draft202012Validator.check_schema(schema)
         checks[kind] = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -294,6 +294,22 @@ def compile_catalogue(db, data_dir=DATA):
             seen.add((target, row["relation"]))
             insert(db, "project_affiliations", dict(project_id=pid, related_project_id=target, relation=row["relation"],
                                                     source_url=row["source_url"]), link["path"], link["marks"], parts)
+
+    # Public security leads: data/leads/security/<project>-<n>.yaml, a list with one entry per affected item.
+    for path in sorted((data_dir / "leads" / "security").glob("*.yaml")):
+        leads, marks = read_yaml(path)
+        check(checks["security_lead"], leads, marks, path)
+        for i, row in enumerate(leads):
+            parts = (i,)
+            require(path.stem.startswith(row["project_id"] + "-"), "project_id", "file name must start with the project id")
+            reference("projects", "project_id", "project_id", row)
+            if row["affected_kind"] == "algorithm":
+                reference("algorithms", "algo_id", "affected_id", row)
+            elif row["affected_kind"] == "repository":
+                found = db.execute("SELECT 1 FROM repositories WHERE repo_id = ? AND project_id = ?",
+                                   (row["affected_id"], row["project_id"])).fetchone()
+                require(found, "affected_id", f"no repository {row['affected_id']!r} in project {row['project_id']!r}")
+            insert(db, "security_leads", dict(row, reference_urls=json.dumps(row["reference_urls"])), path, marks, parts)
 
     for path in sorted((data_dir / "bench").glob("*.yaml")):
         bench, marks = read_yaml(path)

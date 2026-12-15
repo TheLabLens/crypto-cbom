@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Public security leads about one project (data/leads/security/<project>-<n>.yaml): one entry per affected library, algorithm or repository, written by `cbom intake apply` or by hand. Only information that is already public belongs here.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "lead_id",
+      "project_id",
+      "affected_kind",
+      "affected_id",
+      "summary",
+      "published",
+      "reference_urls"
+    ],
+    "properties": {
+      "lead_id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z0-9][a-z0-9._/-]*$"
+      },
+      "project_id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z0-9][a-z0-9._/-]*$"
+      },
+      "affected_kind": {
+        "enum": [
+          "library",
+          "algorithm",
+          "repository"
+        ]
+      },
+      "affected_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "published": {
+        "description": "Date the information became public (quote it in YAML, e.g. '2026-01-08', so it stays a string)",
+        "type": "string",
+        "format": "date",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      },
+      "reference_urls": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 10,
+        "items": {
+          "type": "string",
+          "maxLength": 500,
+          "format": "uri",
+          "pattern": "^https://[^/\\s]+"
+        }
+      },
+      "intake_issue": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  }
+}
