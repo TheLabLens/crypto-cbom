@@ -1,0 +1,36 @@
+project_id: kraken
+name: Kraken
+category: CEX
+tags: [exchange_api]
+website_url: https://www.kraken.com
+github_org: krakenfx
+description: >-
+  Centralized exchange. Public repositories cover the command-line client and API clients for Go, Python and
+  TypeScript.
+updated_at: '2026-12-15T13:50:00Z'
+repositories:
+- repo_id: kraken/krakenfx/kraken-cli
+  repo_url: https://github.com/krakenfx/kraken-cli
+  role: sdk
+  purpose: sdk
+  primary_lang: Rust
+  default_branch: main
+- repo_id: kraken/krakenfx/api-go
+  repo_url: https://github.com/krakenfx/api-go
+  role: sdk
+  purpose: sdk
+  primary_lang: Go
+  default_branch: main
+- repo_id: kraken/krakenfx/kraken-wsclient-py
+  repo_url: https://github.com/krakenfx/kraken-wsclient-py
+  role: sdk
+  purpose: sdk
+  primary_lang: Python
+  default_branch: master
+- repo_id: kraken/krakenfx/kraken-api-sdk
+  repo_url: https://github.com/krakenfx/kraken-api-sdk
+  role: sdk
+  purpose: sdk
+  primary_lang: Rust
+  default_branch: main
+claims: []

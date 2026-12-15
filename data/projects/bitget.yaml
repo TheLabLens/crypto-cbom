@@ -1,0 +1,30 @@
+project_id: bitget
+name: Bitget
+category: CEX
+tags: [exchange_api, proof_of_reserves]
+website_url: https://www.bitget.com
+github_org: BitgetLimited
+description: >-
+  Centralized exchange. Public repositories cover the multi-language API SDK, the proof-of-reserves verifier
+  and an RSA key generator for API keys.
+updated_at: '2026-12-15T13:50:00Z'
+repositories:
+- repo_id: bitget/bitgetlimited/v3-bitget-api-sdk
+  repo_url: https://github.com/BitgetLimited/v3-bitget-api-sdk
+  role: sdk
+  purpose: sdk
+  primary_lang: HTML
+  default_branch: master
+- repo_id: bitget/bitgetlimited/proof-of-reserves
+  repo_url: https://github.com/BitgetLimited/proof-of-reserves
+  role: prover
+  purpose: proof_system
+  primary_lang: Java
+  default_branch: main
+- repo_id: bitget/bitgetlimited/api-rsa-generator
+  repo_url: https://github.com/BitgetLimited/api-rsa-generator
+  role: other
+  purpose: key_management
+  primary_lang: JavaScript
+  default_branch: main
+claims: []

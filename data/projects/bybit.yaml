@@ -1,0 +1,36 @@
+project_id: bybit
+name: Bybit
+category: CEX
+tags: [exchange_api, proof_of_reserves]
+website_url: https://www.bybit.com
+github_org: bybit-exchange
+description: >-
+  Centralized exchange. Public repositories cover API connectors for Python, Go and Java and the Merkle-tree
+  proof-of-reserves verifier.
+updated_at: '2026-12-15T13:50:00Z'
+repositories:
+- repo_id: bybit/bybit-exchange/pybit
+  repo_url: https://github.com/bybit-exchange/pybit
+  role: sdk
+  purpose: sdk
+  primary_lang: Python
+  default_branch: master
+- repo_id: bybit/bybit-exchange/bybit.go.api
+  repo_url: https://github.com/bybit-exchange/bybit.go.api
+  role: sdk
+  purpose: sdk
+  primary_lang: Go
+  default_branch: main
+- repo_id: bybit/bybit-exchange/bybit-java-api
+  repo_url: https://github.com/bybit-exchange/bybit-java-api
+  role: sdk
+  purpose: sdk
+  primary_lang: Java
+  default_branch: main
+- repo_id: bybit/bybit-exchange/merkle-proof
+  repo_url: https://github.com/bybit-exchange/merkle-proof
+  role: prover
+  purpose: proof_system
+  primary_lang: Java
+  default_branch: main
+claims: []

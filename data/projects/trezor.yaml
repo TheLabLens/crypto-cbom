@@ -1,0 +1,30 @@
+project_id: trezor
+name: Trezor
+category: Wallet
+tags: [hardware_wallet]
+website_url: https://trezor.io
+github_org: trezor
+description: >-
+  Hardware wallet maker. Public repositories cover the device firmware, the Trezor Suite application and the
+  trezord bridge daemon.
+updated_at: '2026-12-15T13:50:00Z'
+repositories:
+- repo_id: trezor/trezor/trezor-firmware
+  repo_url: https://github.com/trezor/trezor-firmware
+  role: wallet
+  purpose: wallet
+  primary_lang: C
+  default_branch: main
+- repo_id: trezor/trezor/trezor-suite
+  repo_url: https://github.com/trezor/trezor-suite
+  role: wallet
+  purpose: wallet
+  primary_lang: TypeScript
+  default_branch: develop
+- repo_id: trezor/trezor/trezord-go
+  repo_url: https://github.com/trezor/trezord-go
+  role: other
+  purpose: service
+  primary_lang: C
+  default_branch: master
+claims: []

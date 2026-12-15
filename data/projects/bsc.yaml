@@ -20,6 +20,12 @@ repositories:
   primary_lang: Solidity
   default_branch: master
   stars: 781
+- repo_id: bsc/bnb-chain/tss-lib
+  repo_url: https://github.com/bnb-chain/tss-lib
+  role: other
+  purpose: key_management
+  primary_lang: Go
+  default_branch: master
 claims: []
 website_url: https://www.bnbchain.org/en
 github_org: bnb-chain

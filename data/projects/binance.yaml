@@ -1,0 +1,54 @@
+project_id: binance
+name: Binance
+category: CEX
+tags: [exchange_api, proof_of_reserves]
+website_url: https://www.binance.com
+github_org: binance
+description: >-
+  Centralized exchange. Public repositories cover REST and WebSocket API connectors, request signing
+  examples, the zk-SNARK proof-of-solvency system and an API key pair generator.
+updated_at: '2026-12-15T13:50:00Z'
+repositories:
+- repo_id: binance/binance/binance-connector-python
+  repo_url: https://github.com/binance/binance-connector-python
+  role: sdk
+  purpose: sdk
+  primary_lang: Python
+  default_branch: master
+- repo_id: binance/binance/binance-connector-js
+  repo_url: https://github.com/binance/binance-connector-js
+  role: sdk
+  purpose: sdk
+  primary_lang: TypeScript
+  default_branch: master
+- repo_id: binance/binance/binance-connector-go
+  repo_url: https://github.com/binance/binance-connector-go
+  role: sdk
+  purpose: sdk
+  primary_lang: Go
+  default_branch: main
+- repo_id: binance/binance/binance-connector-rust
+  repo_url: https://github.com/binance/binance-connector-rust
+  role: sdk
+  purpose: sdk
+  primary_lang: Rust
+  default_branch: main
+- repo_id: binance/binance/binance-signature-examples
+  repo_url: https://github.com/binance/binance-signature-examples
+  role: sdk
+  purpose: sdk
+  primary_lang: Python
+  default_branch: master
+- repo_id: binance/binance/zkmerkle-proof-of-solvency
+  repo_url: https://github.com/binance/zkmerkle-proof-of-solvency
+  role: prover
+  purpose: proof_system
+  primary_lang: Go
+  default_branch: main
+- repo_id: binance/binance/asymmetric-key-generator
+  repo_url: https://github.com/binance/asymmetric-key-generator
+  role: other
+  purpose: key_management
+  primary_lang: JavaScript
+  default_branch: main
+claims: []

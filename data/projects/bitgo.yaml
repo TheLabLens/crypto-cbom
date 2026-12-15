@@ -1,0 +1,30 @@
+project_id: bitgo
+name: BitGo
+category: Custody
+tags: [mpc]
+website_url: https://www.bitgo.com
+github_org: BitGo
+description: >-
+  Digital asset custody platform. Public repositories cover the BitGoJS SDK, the Ethereum multisig wallet
+  contracts and the wallet recovery wizard.
+updated_at: '2026-12-15T13:50:00Z'
+repositories:
+- repo_id: bitgo/bitgo/bitgojs
+  repo_url: https://github.com/BitGo/BitGoJS
+  role: sdk
+  purpose: sdk
+  primary_lang: TypeScript
+  default_branch: master
+- repo_id: bitgo/bitgo/eth-multisig-v4
+  repo_url: https://github.com/BitGo/eth-multisig-v4
+  role: contracts
+  purpose: contracts
+  primary_lang: TypeScript
+  default_branch: master
+- repo_id: bitgo/bitgo/wallet-recovery-wizard
+  repo_url: https://github.com/BitGo/wallet-recovery-wizard
+  role: other
+  purpose: key_management
+  primary_lang: TypeScript
+  default_branch: master
+claims: []

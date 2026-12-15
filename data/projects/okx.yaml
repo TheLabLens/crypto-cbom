@@ -1,0 +1,55 @@
+project_id: okx
+name: OKX
+category: CEX
+tags: [exchange_api, proof_of_reserves, mpc]
+website_url: https://www.okx.com
+github_org: okx
+description: >-
+  Centralized exchange. Public repositories cover the multi-chain wallet SDKs, a threshold signature library,
+  proof-of-reserves tooling, the DEX aggregator SDK and account-abstraction contracts.
+updated_at: '2026-12-15T13:50:00Z'
+repositories:
+- repo_id: okx/okx/js-wallet-sdk
+  repo_url: https://github.com/okx/js-wallet-sdk
+  role: wallet
+  purpose: wallet
+  primary_lang: TypeScript
+  default_branch: main
+- repo_id: okx/okx/go-wallet-sdk
+  repo_url: https://github.com/okx/go-wallet-sdk
+  role: wallet
+  purpose: wallet
+  primary_lang: Go
+  default_branch: main
+- repo_id: okx/okx/threshold-lib
+  repo_url: https://github.com/okx/threshold-lib
+  role: other
+  purpose: key_management
+  primary_lang: Go
+  default_branch: main
+  is_active: 0
+- repo_id: okx/okx/proof-of-reserves
+  repo_url: https://github.com/okx/proof-of-reserves
+  role: prover
+  purpose: proof_system
+  primary_lang: Go
+  default_branch: main
+- repo_id: okx/okx/proof-of-reserves-v2
+  repo_url: https://github.com/okx/proof-of-reserves-v2
+  role: prover
+  purpose: proof_system
+  primary_lang: Rust
+  default_branch: main
+- repo_id: okx/okx/okx-dex-sdk
+  repo_url: https://github.com/okx/okx-dex-sdk
+  role: sdk
+  purpose: sdk
+  primary_lang: TypeScript
+  default_branch: main
+- repo_id: okx/okx/accountabstraction
+  repo_url: https://github.com/okx/AccountAbstraction
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+claims: []

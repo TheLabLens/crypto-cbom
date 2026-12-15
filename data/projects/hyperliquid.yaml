@@ -1,0 +1,48 @@
+project_id: hyperliquid
+name: Hyperliquid
+category: CEX
+tags: [onchain_orderbook, exchange_api]
+website_url: https://hyperliquid.xyz
+github_org: hyperliquid-dex
+description: >-
+  Exchange whose order book runs on its own chain. Public repositories cover the Python and Rust SDKs, node
+  release notes, the order book server, the bridge contracts and the HyperEVM sync tool.
+updated_at: '2026-12-15T13:50:00Z'
+repositories:
+- repo_id: hyperliquid/hyperliquid-dex/hyperliquid-python-sdk
+  repo_url: https://github.com/hyperliquid-dex/hyperliquid-python-sdk
+  role: sdk
+  purpose: sdk
+  primary_lang: Python
+  default_branch: master
+- repo_id: hyperliquid/hyperliquid-dex/hyperliquid-rust-sdk
+  repo_url: https://github.com/hyperliquid-dex/hyperliquid-rust-sdk
+  role: sdk
+  purpose: sdk
+  primary_lang: Rust
+  default_branch: master
+- repo_id: hyperliquid/hyperliquid-dex/node
+  repo_url: https://github.com/hyperliquid-dex/node
+  role: node
+  purpose: node_client
+  primary_lang: Dockerfile
+  default_branch: main
+- repo_id: hyperliquid/hyperliquid-dex/order_book_server
+  repo_url: https://github.com/hyperliquid-dex/order_book_server
+  role: other
+  purpose: service
+  primary_lang: Rust
+  default_branch: main
+- repo_id: hyperliquid/hyperliquid-dex/contracts
+  repo_url: https://github.com/hyperliquid-dex/contracts
+  role: contracts
+  purpose: contracts
+  primary_lang: Rust
+  default_branch: master
+- repo_id: hyperliquid/hyperliquid-dex/hyper-evm-sync
+  repo_url: https://github.com/hyperliquid-dex/hyper-evm-sync
+  role: node
+  purpose: node_client
+  primary_lang: Rust
+  default_branch: main
+claims: []

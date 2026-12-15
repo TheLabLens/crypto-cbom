@@ -1,0 +1,36 @@
+project_id: fireblocks
+name: Fireblocks
+category: Custody
+tags: [mpc]
+website_url: https://www.fireblocks.com
+github_org: fireblocks
+description: >-
+  Digital asset custody platform. Public repositories cover the MPC library, the workspace key recovery tool
+  and the TypeScript and Python SDKs.
+updated_at: '2026-12-15T13:50:00Z'
+repositories:
+- repo_id: fireblocks/fireblocks/mpc-lib
+  repo_url: https://github.com/fireblocks/mpc-lib
+  role: other
+  purpose: key_management
+  primary_lang: C++
+  default_branch: main
+- repo_id: fireblocks/fireblocks/recovery
+  repo_url: https://github.com/fireblocks/recovery
+  role: other
+  purpose: key_management
+  primary_lang: TypeScript
+  default_branch: main
+- repo_id: fireblocks/fireblocks/ts-sdk
+  repo_url: https://github.com/fireblocks/ts-sdk
+  role: sdk
+  purpose: sdk
+  primary_lang: TypeScript
+  default_branch: master
+- repo_id: fireblocks/fireblocks/fireblocks-sdk-py
+  repo_url: https://github.com/fireblocks/fireblocks-sdk-py
+  role: sdk
+  purpose: sdk
+  primary_lang: Python
+  default_branch: master
+claims: []

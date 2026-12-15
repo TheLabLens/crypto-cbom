@@ -1,6 +1,10 @@
 project_id: ink
 name: Ink
 category: L2
+affiliations:
+- project_id: kraken
+  relation: built_by
+  source_url: https://docs.inkonchain.com/
 repositories:
 - repo_id: ink/inkonchain/ink-kit
   repo_url: https://github.com/inkonchain/ink-kit

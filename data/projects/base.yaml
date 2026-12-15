@@ -1,6 +1,10 @@
 project_id: base
 name: Base
 category: L2
+affiliations:
+- project_id: coinbase
+  relation: built_by
+  source_url: https://docs.base.org/get-started/base
 repositories:
 - repo_id: base/base/base
   repo_url: https://github.com/base/base

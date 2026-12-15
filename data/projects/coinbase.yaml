@@ -1,0 +1,49 @@
+project_id: coinbase
+name: Coinbase
+category: CEX
+tags: [mpc, account_abstraction]
+website_url: https://www.coinbase.com
+github_org: coinbase
+description: >-
+  Centralized exchange. Public repositories cover the cb-mpc threshold cryptography library, the archived
+  Kryptology library, the Coinbase Wallet SDK, Smart Wallet contracts, the CDP SDK and AgentKit.
+updated_at: '2026-12-15T13:50:00Z'
+repositories:
+- repo_id: coinbase/coinbase/cb-mpc
+  repo_url: https://github.com/coinbase/cb-mpc
+  role: other
+  purpose: key_management
+  primary_lang: C++
+  default_branch: master
+- repo_id: coinbase/coinbase/kryptology
+  repo_url: https://github.com/coinbase/kryptology
+  role: crypto_core
+  purpose: crypto_library
+  primary_lang: Go
+  default_branch: master
+  is_active: 0
+- repo_id: coinbase/coinbase/coinbase-wallet-sdk
+  repo_url: https://github.com/coinbase/coinbase-wallet-sdk
+  role: wallet
+  purpose: wallet
+  primary_lang: TypeScript
+  default_branch: master
+- repo_id: coinbase/coinbase/smart-wallet
+  repo_url: https://github.com/coinbase/smart-wallet
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+- repo_id: coinbase/coinbase/cdp-sdk
+  repo_url: https://github.com/coinbase/cdp-sdk
+  role: sdk
+  purpose: sdk
+  primary_lang: Python
+  default_branch: main
+- repo_id: coinbase/coinbase/agentkit
+  repo_url: https://github.com/coinbase/agentkit
+  role: sdk
+  purpose: sdk
+  primary_lang: TypeScript
+  default_branch: main
+claims: []

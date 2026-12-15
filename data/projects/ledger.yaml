@@ -1,0 +1,44 @@
+project_id: ledger
+name: Ledger
+category: Wallet
+tags: [hardware_wallet]
+website_url: https://www.ledger.com
+github_org: LedgerHQ
+description: >-
+  Hardware wallet maker. Public repositories cover the Ledger Live application, the Ethereum, Bitcoin and
+  Solana device apps and the secure device SDK.
+updated_at: '2026-12-15T13:50:00Z'
+repositories:
+- repo_id: ledger/ledgerhq/ledger-live
+  repo_url: https://github.com/LedgerHQ/ledger-live
+  role: wallet
+  purpose: wallet
+  primary_lang: TypeScript
+  default_branch: develop
+- repo_id: ledger/ledgerhq/app-ethereum
+  repo_url: https://github.com/LedgerHQ/app-ethereum
+  role: wallet
+  purpose: wallet
+  primary_lang: C
+  default_branch: master
+- repo_id: ledger/ledgerhq/app-bitcoin
+  repo_url: https://github.com/LedgerHQ/app-bitcoin
+  role: wallet
+  purpose: wallet
+  primary_lang: C
+  default_branch: develop
+- repo_id: ledger/ledgerhq/app-solana
+  repo_url: https://github.com/LedgerHQ/app-solana
+  role: wallet
+  purpose: wallet
+  primary_lang: C
+  default_branch: master
+  notes: The upstream solana-labs repository is archived; Ledger maintains and releases the Solana device app here (CHANGELOG
+    1.18.1 of 2026-11-19, ledger_app.toml targets nanox, nanos+, stax, flex and apex_p).
+- repo_id: ledger/ledgerhq/ledger-secure-sdk
+  repo_url: https://github.com/LedgerHQ/ledger-secure-sdk
+  role: crypto_core
+  purpose: crypto_library
+  primary_lang: C
+  default_branch: master
+claims: []

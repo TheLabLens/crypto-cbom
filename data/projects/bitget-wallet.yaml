@@ -1,0 +1,27 @@
+project_id: bitget-wallet
+name: Bitget Wallet
+category: Wallet
+affiliations:
+- project_id: bitget
+  relation: owned_by
+  source_url: https://web3.bitget.com/en/blog/articles/bitkeep-upgrades-to-bitget-wallet-a-letter-from-the-team
+website_url: https://web3.bitget.com
+github_org: bitgetwallet
+description: >-
+  Self-custodial wallet, formerly BitKeep, in which Bitget holds a controlling stake. Public repositories
+  cover the swap contracts on EVM chains and Solana.
+updated_at: '2026-12-15T13:50:00Z'
+repositories:
+- repo_id: bitget-wallet/bitgetwallet/bkswapv2
+  repo_url: https://github.com/bitgetwallet/bkswapv2
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+- repo_id: bitget-wallet/bitgetwallet/solana-swap
+  repo_url: https://github.com/bitgetwallet/solana-swap
+  role: contracts
+  purpose: contracts
+  primary_lang: Rust
+  default_branch: main
+claims: []
