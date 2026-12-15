@@ -1,0 +1,164 @@
+# Failure-scenario scoring model (design section 6), read by validate.compile_catalogue and cbom/score.py.
+# Every likelihood is a planning assumption for a 10-year horizon, not a forecast. Change a constant only
+# with a named reason (see the R3 calibration notes) and bump scoring_version when results change meaning.
+scoring_version: 1
+
+# Planning likelihood that a quantum computer able to break public-key cryptography exists.
+lambda_quantum: 0.30
+# Planning likelihood that one external cryptography library needs an emergency upstream fix.
+lambda_library: 0.20
+
+# EV(k): how strongly an evidence kind shows that the project really uses the primitive.
+usage_probability:
+  onchain: 1.0          # on-chain bytecode or system call
+  source: 1.0           # T3 source match
+  claim: 0.9            # official statement or manual review
+  dep_direct: 0.8       # direct dependency that pins down this algorithm
+  dep_multi: 0.5        # direct dependency on a multi-algorithm library, algorithm not corroborated
+  dep_transitive: 0.5   # transitive dependency, polyfill or vendored copy
+  path: 0.5             # T0 path rule
+  search: 0.3           # T1 remote search
+
+# WH: share of the project lost when a function at this position fails completely.
+zone_weight:
+  protocol: 1.0
+  node_client: 1.0
+  contracts: 1.0
+  proof_system: 1.0
+  key_management: 1.0
+  wallet: 0.9
+  crypto_library: 0.7
+  sdk: 0.6
+  service: 0.6
+  other: 0.4
+
+# RO: weight of the cryptographic role of a primitive type.
+role_weight:
+  Signature: 1.0
+  MPC-TSS: 1.0
+  Key-Agreement: 0.8
+  KEM: 0.8
+  ZK-Proof: 0.8
+  Commitment: 0.6
+  VRF: 0.6
+  Hash: 0.3
+  Encryption: 0.3
+  Other: 0.3
+  KDF: 0.2
+  MAC: 0.2
+
+# Function class of each primitive type; a function is (class, position).
+function_class:
+  Signature: sign
+  MPC-TSS: sign
+  Key-Agreement: key_exchange
+  KEM: key_exchange
+  ZK-Proof: proof
+  Commitment: commitment
+  VRF: commitment
+  Hash: hash
+  Encryption: encryption
+  Other: other
+  KDF: key_derivation
+  MAC: key_derivation
+
+# QS: how far an algorithm fails once a large quantum computer exists.
+quantum_strength:
+  vulnerable_shor: 1.0
+  unknown: 0.4
+  vulnerable_grover: 0.1
+  quantum_safe: 0.0
+# Share of a function's quantum damage removed while a post-quantum algorithm runs in the same function.
+pq_mitigation: 0.5
+# Post-quantum migration targets, derived from the algorithm catalogue.
+pq_set:
+  quantum_status: quantum_safe
+  primitives: [Signature, KEM, Key-Agreement]
+
+# Only confirmed use (u >= min_usage) in a material role (d = u x RO x WH >= min_damage) enters Q, S and F.
+# Both comparisons use values rounded to 6 decimals.
+screening:
+  min_usage: 0.8
+  min_damage: 0.3
+
+# Fragility rules: planning likelihood that the weakness behind each rule breaks a function in the horizon.
+fragility:
+  legacy_tags: [broken_collision_resistance, legacy_hash, legacy_cipher, short_key, short_block]
+  legacy: 0.30          # one legacy:<algo> event per algorithm with a known break
+  ai_math:              # by ai_math_status; shared cause tag -> cause:<tag>, otherwise math:<algo>
+    parameter_sensitive: 0.15
+    exploratory_watch: 0.10
+  tags:                 # one event per algorithm carrying the tag
+    trusted_setup: 0.10          # setup:<algo>
+    nonce_reuse_sensitive: 0.05  # nonce:<algo>
+
+# Shared causes, in priority order: all algorithms carrying the tag form one F event.
+fragility_causes:
+  pairing_nfs:
+    zh: 针对配对友好曲线的数域筛法类攻击取得进展
+    en: progress in number-field-sieve attacks on pairing-friendly curves
+  lattice_ml:
+    zh: 格问题的求解方法（含机器学习辅助）取得进展
+    en: progress in solving lattice problems, including machine-learning-assisted attacks
+  algebraic_solver:
+    zh: 针对代数哈希的代数求解攻击取得进展
+    en: progress in algebraic attacks on arithmetisation-friendly hashes
+
+# A T3 finding whose rule id starts with one of these marks the project's own implementation.
+own_impl_rule_prefixes: [const.]
+
+# npm packages that bundlers inject as Node crypto shims; they say nothing about the project's own choices.
+polyfill_libs:
+  - browserify-sign
+  - browserify-cipher
+  - create-ecdh
+  - create-hash
+  - create-hmac
+  - diffie-hellman
+  - public-encrypt
+  - crypto-browserify
+  - pbkdf2
+  - randombytes
+  - browserify-aes
+  - browserify-des
+  - des.js
+  - md5.js
+  - ripemd160
+  - sha.js
+  - hash-base
+  - evp_bytestokey
+  - cipher-base
+  - parse-asn1
+  - miller-rabin
+  - browserify-rsa
+
+# C: probability that a scan finds a problem of each kind when that scan is complete.
+coverage:
+  detect_dep: 0.6
+  detect_code: 0.8
+  no_repo_with_anchor: 50     # C of a project with claims or on-chain evidence but no repository
+confidence:
+  high_coverage: 70
+  high_corroboration: 0.5
+  medium_coverage: 40          # below this, status is provisional and no grade is shown
+# Core exposures for `corrob`: role weight and damage at least these values.
+core_exposure:
+  min_role_weight: 0.6
+  min_damage: 0.5
+# A project whose repositories all have these purposes (and no on-chain target) is assessed as SDK only.
+sdk_only_purposes: [sdk, service, other]
+# Node-client repositories in these primary languages ship no node source (c.closed_source_component).
+closed_source_langs: [Dockerfile]
+
+# Reference profiles: number of standard issues on top of the quantum baseline for each grade.
+grade_issues:
+  B: 0
+  C: 1
+  D: 2
+  E: 4
+
+# Explanations name an event when it adds at least this many risk points to R.
+material_points: 3
+# Stored factor rows per dimension: events, then informational PQ rows.
+max_event_rows: 5
+max_info_rows: 3

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bilingual glossary (data/kb/glossary.yaml)",
+  "type": "array",
+  "minItems": 40,
+  "$defs": {
+    "short": {"type": "object", "additionalProperties": false, "required": ["zh", "en"],
+              "properties": {"zh": {"type": "string", "minLength": 1, "maxLength": 80},
+                             "en": {"type": "string", "minLength": 1, "maxLength": 80}}},
+    "text": {"type": "object", "additionalProperties": false, "required": ["zh", "en"],
+             "properties": {"zh": {"type": "string", "minLength": 1}, "en": {"type": "string", "minLength": 1}}}
+  },
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "topic", "term", "short", "long"],
+    "properties": {
+      "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+      "topic": {"enum": ["basics", "quantum", "structure", "evidence", "scoring"]},
+      "term": {"$ref": "#/$defs/text"},
+      "short": {"$ref": "#/$defs/short"},
+      "long": {"$ref": "#/$defs/text"},
+      "algo_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+      "see_also": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+    }
+  }
+}

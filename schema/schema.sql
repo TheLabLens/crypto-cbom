@@ -314,3 +314,52 @@ SELECT DISTINCT r.project_id, f.algo_id
 FROM code_findings f JOIN repositories r ON r.repo_id = f.repo_id
 WHERE f.tier = 'T3' AND f.scope = 'production'
   AND NOT EXISTS (SELECT 1 FROM reach_findings x WHERE x.code_finding_id = f.finding_id AND x.reachable = 0);
+-- Failure-scenario scores (design section 6), written by build_db from cbom/score.py; site and MCP only read them.
+CREATE TABLE project_scores (
+    project_id TEXT NOT NULL PRIMARY KEY REFERENCES projects(project_id),
+    scoring_version INTEGER NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('scored', 'provisional', 'unconfirmed', 'unscored')),
+    scope TEXT NOT NULL CHECK (scope IN ('full', 'sdk_only')),
+    q REAL NOT NULL,                     -- risk points 0-100, one decimal
+    s REAL NOT NULL,
+    f REAL NOT NULL,
+    c REAL NOT NULL,                     -- evidence coverage 0-100, higher is better
+    r REAL NOT NULL,                     -- combine(Q, S, F) in risk points
+    q_exposure REAL NOT NULL,            -- 100 x D_Q: share of critical function a quantum computer breaks
+    q_surface INTEGER NOT NULL,          -- screened (algorithm, position) pairs that would need to migrate
+    grade TEXT CHECK (grade IN ('A', 'B', 'C', 'D', 'E')),   -- NULL unless status = 'scored'
+    confidence TEXT NOT NULL CHECK (confidence IN ('high', 'medium', 'low')),
+    readiness INTEGER NOT NULL CHECK (readiness IN (0, 1)),   -- PQ and Shor-breakable algorithms share a function
+    corrob REAL NOT NULL,
+    anchor INTEGER NOT NULL CHECK (anchor IN (0, 1))
+);
+-- Events behind each dimension (Q, S, F) and coverage gaps (C), ranked by contribution within a dimension.
+CREATE TABLE score_factors (
+    project_id TEXT NOT NULL REFERENCES projects(project_id),
+    dimension TEXT NOT NULL CHECK (dimension IN ('Q', 'S', 'F', 'C')),
+    rank INTEGER NOT NULL,
+    code TEXT NOT NULL,                  -- explanation code, e.g. s.single_lib, f.cause_pairing, c.no_code_scan
+    event_id TEXT NOT NULL,              -- quantum, a lib_id, legacy:/cause:/math:/setup:/nonce: ids, pq: rows, gap code
+    algo_id TEXT,                        -- set when the event involves exactly one algorithm
+    lib_id TEXT,
+    algos TEXT NOT NULL,                 -- JSON array of algo_ids, largest damage first
+    probability REAL,                    -- lambda x D or E_h; 0 for informational rows, NULL for coverage gaps
+    contribution REAL NOT NULL,          -- risk points R loses without the event; coverage points for C rows
+    functions TEXT NOT NULL,             -- JSON array of at most 3 {class, zone, damage}
+    PRIMARY KEY (project_id, dimension, rank)
+);
+-- Plain-language explanation sentences with [[term:]], [[algo:]], [[lib:]] and [[repo:]] markup.
+CREATE TABLE project_explanations (
+    project_id TEXT NOT NULL REFERENCES projects(project_id),
+    lang TEXT NOT NULL CHECK (lang IN ('zh', 'en')),
+    section TEXT NOT NULL CHECK (section IN ('grade', 'stuck', 'affected', 'fragile', 'certainty')),
+    position INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    refs TEXT NOT NULL,                  -- JSON array of 'kind:id' references in the text
+    PRIMARY KEY (project_id, lang, section, position)
+);
+-- Build metadata: schema_version, scoring_version, generated_at, grade_cuts and grade_anchors (JSON).
+CREATE TABLE meta (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);

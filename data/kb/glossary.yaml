@@ -1,0 +1,451 @@
+# Bilingual glossary for readers without a cryptography background (design section 5.5).
+# Every [[term:id|...]] used in data/kb/explain.yaml must have an entry here; `short` is the tooltip.
+# topic: basics, quantum, structure, evidence, scoring.
+
+# ---------- basics ----------
+- id: cryptography
+  topic: basics
+  term: {zh: "密码学", en: "Cryptography"}
+  short: {zh: "用数学保护数据和身份的技术，区块链的账户和交易都靠它。", en: "Maths that protects data and identities; blockchains rely on it."}
+  long:
+    zh: 密码学提供签名、哈希、加密和密钥协商等基础工具。区块链用签名证明"这笔交易是账户主人发出的"，用哈希把区块连在一起。它们的安全性都建立在某些数学问题很难解的假设上。
+    en: Cryptography supplies building blocks such as signatures, hashes, encryption and key exchange. Blockchains use signatures to prove that the account owner sent a transaction and hashes to link blocks together. Their security rests on the assumption that certain mathematical problems are hard to solve.
+  see_also: [primitive, signature, hash]
+- id: primitive
+  topic: basics
+  term: {zh: "密码学原语", en: "Cryptographic primitive"}
+  short: {zh: "一种具体的密码学算法，例如 ECDSA 签名或 SHA-256 哈希。", en: "One concrete algorithm, such as the ECDSA signature or the SHA-256 hash."}
+  long:
+    zh: 原语是评分的最小单位。本站为每个项目列出它用到的原语，以及每个原语在哪个仓库、通过什么证据被发现。
+    en: A primitive is the smallest unit the scores work with. The site lists the primitives each project uses, and for each one the repository and the evidence where it was found.
+  algo_ids: [ecdsa-secp256k1, sha-256]
+  see_also: [cryptography]
+- id: signature
+  topic: basics
+  term: {zh: "数字签名", en: "Digital signature"}
+  short: {zh: "用私钥对消息签名、任何人用公钥验证，证明消息确实出自某个账户。", en: "Made with a private key, checked with the public key; proves who sent it."}
+  long:
+    zh: 区块链上的每一笔交易都带有签名。如果签名方案被攻破，攻击者可以冒充任何账户转走资金，所以签名在评分中权重最高。常见方案有 ECDSA（比特币、以太坊）和 Ed25519（Solana）。
+    en: Every blockchain transaction carries a signature. If the signature scheme is broken, an attacker can impersonate any account and move its funds, which is why signatures carry the highest weight in the scores. Common schemes are ECDSA (Bitcoin, Ethereum) and Ed25519 (Solana).
+  algo_ids: [ecdsa-secp256k1, ed25519]
+  see_also: [public-key, private-key, shor]
+- id: hash
+  topic: basics
+  term: {zh: "哈希函数", en: "Hash function"}
+  short: {zh: "把任意数据压缩成固定长度\"指纹\"的函数，数据一变指纹就变。", en: "Turns data into a fixed-length fingerprint that changes when the data does."}
+  long:
+    zh: 哈希用来把区块连成链、生成地址和校验数据完整性。好的哈希函数很难找到两个指纹相同的输入（抗碰撞）。SHA-1 和 MD5 的抗碰撞性已经被攻破。
+    en: Hashes link blocks into a chain, derive addresses and check data integrity. A good hash makes it very hard to find two inputs with the same fingerprint (collision resistance). SHA-1 and MD5 have lost that property.
+  algo_ids: [sha-256, keccak-256]
+  see_also: [legacy-algorithm, grover]
+- id: public-key
+  topic: basics
+  term: {zh: "公钥", en: "Public key"}
+  short: {zh: "可以公开的那一半密钥，用来验证签名或给持有者加密。", en: "The shareable half of a key pair; it verifies signatures."}
+  long:
+    zh: 公钥和私钥成对生成。区块链地址通常由公钥推导出来。量子计算机的威胁在于，它可能从公开的公钥反推出私钥。
+    en: Public and private keys are generated as a pair, and blockchain addresses are usually derived from the public key. The quantum threat is that a quantum computer might work out the private key from the public one.
+  see_also: [private-key, shor]
+- id: private-key
+  topic: basics
+  term: {zh: "私钥", en: "Private key"}
+  short: {zh: "必须保密的那一半密钥，谁拿到它谁就能控制账户。", en: "The secret half of a key pair; whoever holds it controls the account."}
+  long:
+    zh: 私钥用于签名。钱包、托管机构和 MPC 系统的主要工作就是保护私钥不被窃取或误用。
+    en: The private key creates signatures. Wallets, custodians and MPC systems exist mainly to keep private keys from being stolen or misused.
+  see_also: [public-key, wallet, mpc]
+- id: key-exchange
+  topic: basics
+  term: {zh: "密钥协商", en: "Key exchange"}
+  short: {zh: "双方在公开网络上商量出一个只有彼此知道的密钥。", en: "Two parties agree on a shared secret key over a public network."}
+  long:
+    zh: 节点之间、钱包和应用之间的加密通信，都先用密钥协商（例如 X25519、ECDH）建立共享密钥。量子计算机可以破解这类基于椭圆曲线的协商。
+    en: Encrypted links between nodes, or between wallets and apps, start with a key exchange such as X25519 or ECDH. A quantum computer could break these elliptic-curve exchanges.
+  algo_ids: [x25519, ecdh-secp256k1]
+  see_also: [encryption, shor]
+- id: encryption
+  topic: basics
+  term: {zh: "加密", en: "Encryption"}
+  short: {zh: "把数据变成只有持有密钥的人才能读懂的形式。", en: "Turns data into a form only key holders can read."}
+  long:
+    zh: 区块链本身的数据大多是公开的，加密主要用于通信通道、钱包里保存的私钥和隐私交易。AES、ChaCha20 这类对称加密在量子计算机面前只需加长密钥。
+    en: Most blockchain data is public, so encryption mainly protects communication channels, stored wallet keys and private transactions. Symmetric ciphers such as AES or ChaCha20 only need longer keys to resist quantum computers.
+  algo_ids: [aes-gcm, chacha20-poly1305]
+  see_also: [key-exchange, grover]
+- id: crypto-library
+  topic: basics
+  term: {zh: "加密库", en: "Cryptography library"}
+  short: {zh: "实现密码学算法的代码包，项目通常引用它而不是自己写。", en: "A package implementing crypto algorithms that projects import."}
+  long:
+    zh: 自己实现密码学很容易出错，所以绝大多数项目依赖少数几个成熟的加密库。这样做的代价是：一个库出问题会同时影响所有依赖它的项目。
+    en: Writing cryptography yourself is error-prone, so most projects rely on a few mature libraries. The trade-off is that a flaw in one library affects every project that depends on it.
+  see_also: [dependency, single-point]
+- id: dependency
+  topic: basics
+  term: {zh: "依赖", en: "Dependency"}
+  short: {zh: "项目引用的外部代码包，写在依赖清单里。", en: "An external code package a project uses, listed in its dependency manifest."}
+  long:
+    zh: 直接依赖是项目自己声明的包；传递依赖是这些包又引用的包。直接依赖更能说明项目的选择，所以评分对两者的信任程度不同。
+    en: Direct dependencies are the packages a project declares itself; transitive dependencies are the packages those pull in. Direct ones say more about the project's own choices, so the scores trust them more.
+  see_also: [manifest, crypto-library, production-scope]
+- id: open-source
+  topic: basics
+  term: {zh: "开源", en: "Open source"}
+  short: {zh: "源代码公开，任何人都可以查看和审查。", en: "Source code that anyone can read and review."}
+  long:
+    zh: 本站只分析公开的开源仓库。机构内部或未公开的代码不在分析范围内，所以评分只描述能看到的部分。
+    en: The site analyses public open-source repositories only. Internal or unpublished code is out of scope, so the scores describe only what can be seen.
+  see_also: [assessment-scope]
+
+# ---------- quantum ----------
+- id: quantum
+  topic: quantum
+  term: {zh: "量子计算机", en: "Quantum computer"}
+  short: {zh: "一种新型计算机，足够强大时可以破解今天大多数公钥密码。", en: "A new kind of computer that, at scale, could break today's public-key crypto."}
+  long:
+    zh: 今天的量子计算机还远远不够强大，但如果出现了足够大的机器，它可以用 Shor 算法破解 ECDSA、Ed25519、RSA 等签名和密钥协商。评分把"规划期内出现这种机器"当成一个所有项目共同面对的事件。
+    en: "Today's quantum computers are far too small, but a large enough machine could run Shor's algorithm and break signatures and key exchanges such as ECDSA, Ed25519 and RSA. The scores treat such a machine appearing within the planning horizon as one event that every project faces."
+  see_also: [shor, grover, pqc]
+- id: shor
+  topic: quantum
+  term: {zh: "Shor 算法", en: "Shor's algorithm"}
+  short: {zh: "量子算法，能高效分解大数、求离散对数，从而破解主流公钥密码。", en: "Quantum algorithm that breaks mainstream public-key cryptography."}
+  long:
+    zh: 椭圆曲线签名、RSA 和配对密码的安全性都依赖这两个问题很难。Shor 算法在大型量子计算机上能高效解决它们，所以这类算法在目录里标为"量子可破（Shor）"。
+    en: "Elliptic-curve signatures, RSA and pairing-based cryptography all rely on these problems being hard. Shor's algorithm solves them efficiently on a large quantum computer, so the catalogue marks such algorithms as quantum-vulnerable (Shor)."
+  see_also: [quantum, pqc]
+- id: grover
+  topic: quantum
+  term: {zh: "Grover 算法", en: "Grover's algorithm"}
+  short: {zh: "量子搜索算法，只把哈希和对称加密的安全强度减半。", en: "Quantum search that only halves the strength of hashes and ciphers."}
+  long:
+    zh: Grover 算法让暴力搜索变快，但影响有限：把密钥或哈希长度加倍就能抵消。所以 SHA-256、AES 这类算法在量子风险里的权重很低。
+    en: "Grover's algorithm speeds up brute-force search, but only so far: doubling key or hash length cancels it. That is why algorithms such as SHA-256 and AES carry little weight in the quantum score."
+  see_also: [quantum, hash, encryption]
+- id: pqc
+  topic: quantum
+  term: {zh: "抗量子密码", en: "Post-quantum cryptography"}
+  short: {zh: "设计上能抵抗量子计算机的新一代密码算法，如 ML-DSA、ML-KEM。", en: "New algorithms designed to resist quantum computers, such as ML-DSA and ML-KEM."}
+  long:
+    zh: 美国 NIST 在 2024 年发布了第一批抗量子标准：签名 ML-DSA、SLH-DSA 和密钥封装 ML-KEM。评分里，采用这些算法不会让任何维度变差；但它们还比较新，相关数学仍在研究中。
+    en: "In 2024 NIST published the first post-quantum standards: the signatures ML-DSA and SLH-DSA and the key encapsulation ML-KEM. In the scores, adopting them never makes a dimension worse, but they are still new and their mathematics is under active study."
+  algo_ids: [ml-dsa-65, ml-kem, slh-dsa]
+  see_also: [migration, hybrid, lattice]
+- id: migration
+  topic: quantum
+  term: {zh: "抗量子迁移", en: "Post-quantum migration"}
+  short: {zh: "把量子可破的算法替换成抗量子算法的过程。", en: "Replacing quantum-vulnerable algorithms with post-quantum ones."}
+  long:
+    zh: 区块链的迁移比普通网站难：签名方案写在协议和合约里，用户的地址和资产也要一起转移。报告卡里的"需要迁移的位置"数，就是通过筛选的量子可破（算法，位置）组合的个数。
+    en: "Migrating a blockchain is harder than migrating a website: signature schemes are fixed in the protocol and contracts, and users' addresses and assets have to move too. The number of places to migrate on a report card counts the screened (algorithm, position) pairs that are quantum-vulnerable."
+  see_also: [pqc, hybrid]
+- id: hybrid
+  topic: quantum
+  term: {zh: "混合过渡", en: "Hybrid transition"}
+  short: {zh: "同一个功能里新旧算法同时使用，旧算法还没退役。", en: "The same function runs old and post-quantum algorithms side by side."}
+  long:
+    zh: 混合过渡期里旧算法仍在保护这个功能，所以量子风险没有消失，评分只把这个功能的量子损失减半。等旧算法全部退役，量子风险才会归零。
+    en: During a hybrid transition the old algorithm still protects the function, so the quantum risk has not gone away; the scores halve that function's quantum damage. Only when the old algorithm is retired does the quantum risk drop to zero.
+  see_also: [migration, pqc]
+
+# ---------- structure ----------
+- id: node-client
+  topic: structure
+  term: {zh: "节点客户端", en: "Node client"}
+  short: {zh: "运行区块链网络、验证区块和交易的软件。", en: "The software that runs the network and checks blocks and transactions."}
+  long:
+    zh: 节点客户端是区块链的核心。它里面的签名验证一旦失效，网络就可能接受伪造的交易，所以它在评分里的位置权重最高。
+    en: The node client is the core of a blockchain. If its signature checks fail, the network could accept forged transactions, so it has the highest position weight in the scores.
+  see_also: [smart-contract, signature]
+- id: smart-contract
+  topic: structure
+  term: {zh: "智能合约", en: "Smart contract"}
+  short: {zh: "部署在链上、自动执行的程序，例如交易所、借贷和多签钱包。", en: "A program on chain that runs by itself, e.g. an exchange or a multisig."}
+  long:
+    zh: 合约直接管理资金。合约里的签名校验（例如 ecrecover）和哈希一旦出问题，影响和节点一样严重。
+    en: Contracts hold funds directly. A failure in a contract's signature checks (such as ecrecover) or hashing is as serious as one in the node.
+  see_also: [node-client, onchain-evidence]
+- id: sdk
+  topic: structure
+  term: {zh: "SDK", en: "SDK"}
+  short: {zh: "给开发者用的工具包，帮助应用连接区块链或交易所。", en: "A developer toolkit that helps apps talk to a blockchain or an exchange."}
+  long:
+    zh: SDK 里的密码学通常用于签名请求和登录。它失效的影响比节点小，所以位置权重较低。只有 SDK 的机构，评分只描述这些公开 SDK。
+    en: Cryptography in an SDK usually signs requests and logins. A failure there matters less than in a node, so its position weight is lower. For institutions that only publish SDKs, the score describes those SDKs only.
+  see_also: [assessment-scope]
+- id: wallet
+  topic: structure
+  term: {zh: "钱包", en: "Wallet"}
+  short: {zh: "保存私钥并替用户签名交易的软件或设备。", en: "Software or a device that keeps keys and signs transactions for the user."}
+  long:
+    zh: 钱包负责生成和保存私钥、派生地址和签名。硬件钱包把私钥放在专门的芯片里，软件钱包放在手机或电脑上。
+    en: A wallet creates and stores private keys, derives addresses and signs. Hardware wallets keep the key on a dedicated chip; software wallets keep it on a phone or computer.
+  see_also: [private-key, hardware-wallet]
+- id: hardware-wallet
+  topic: structure
+  term: {zh: "硬件钱包", en: "Hardware wallet"}
+  short: {zh: "把私钥保存在独立设备里的钱包，例如 Ledger、Trezor。", en: "A wallet that keeps the key on a separate device, e.g. Ledger or Trezor."}
+  long:
+    zh: 硬件钱包的固件里有完整的密码学实现。本站分析的是公开的固件和配套软件仓库。
+    en: A hardware wallet's firmware contains a full cryptography stack. The site analyses the public firmware and companion software repositories.
+  see_also: [wallet]
+- id: mpc
+  topic: structure
+  term: {zh: "多方计算（MPC）", en: "Multi-party computation (MPC)"}
+  short: {zh: "多个参与方各持一部分密钥、共同完成签名，没有一方掌握完整私钥。", en: "Several parties hold key shares and sign together; no one has the whole key."}
+  long:
+    zh: 托管机构和交易所常用门限签名（MPC-TSS）保护大额资金。它依赖的仍是 ECDSA、EdDSA 这类量子可破的签名，并且对随机数的使用非常敏感。
+    en: Custodians and exchanges often protect large balances with threshold signatures (MPC-TSS). These still rely on quantum-vulnerable signatures such as ECDSA and EdDSA and are very sensitive to how nonces are used.
+  algo_ids: [frost]
+  see_also: [custody, nonce, signature]
+- id: custody
+  topic: structure
+  term: {zh: "托管", en: "Custody"}
+  short: {zh: "由专业机构代客户保管私钥和资产。", en: "A specialist firm keeps private keys and assets on behalf of clients."}
+  long:
+    zh: 托管机构的核心是密钥管理系统，通常结合 MPC、硬件安全模块和多重审批。本站把它们的公开仓库按"密钥管理"位置评分。
+    en: "A custodian's core is its key-management system, usually combining MPC, hardware security modules and approval workflows. The site scores their public repositories at the key-management position."
+  see_also: [mpc, cex]
+- id: cex
+  topic: structure
+  term: {zh: "中心化交易所（CEX）", en: "Centralised exchange (CEX)"}
+  short: {zh: "由公司运营的数字资产交易平台，例如 Binance、OKX、Coinbase。", en: "A company-run trading platform, such as Binance, OKX or Coinbase."}
+  long:
+    zh: 交易所的主要系统不公开。本站收录它们开源的部分：SDK、钱包、MPC 库、合约，以及它们运营或参与建设的链。
+    en: "An exchange's main systems are private. The site covers what they publish as open source: SDKs, wallets, MPC libraries, contracts and the chains they run or helped build."
+  see_also: [assessment-scope, proof-of-reserves]
+- id: proof-of-reserves
+  topic: structure
+  term: {zh: "储备金证明", en: "Proof of reserves"}
+  short: {zh: "交易所用密码学证明自己持有足够的用户资产。", en: "An exchange uses cryptography to prove it holds enough customer assets."}
+  long:
+    zh: 储备金证明通常用默克尔树或零知识证明，让每个用户能核对自己的余额被计入了总额。
+    en: Proofs of reserves usually rely on Merkle trees or zero-knowledge proofs so that each customer can check that their balance is included in the total.
+  see_also: [zk-proof, cex]
+- id: zk-proof
+  topic: structure
+  term: {zh: "零知识证明", en: "Zero-knowledge proof"}
+  short: {zh: "证明某件事成立而不透露具体内容的密码学方法。", en: "A way to prove something is true without revealing the details."}
+  long:
+    zh: 零知识证明用于隐私交易和 L2 扩容。一些证明系统（如 Groth16、KZG）依赖可信设置和配对友好曲线，另一些（如 STARK）只依赖哈希。
+    en: "Zero-knowledge proofs power private transactions and layer-2 scaling. Some proof systems (such as Groth16 and KZG) rely on a trusted setup and pairing-friendly curves; others (such as STARKs) rely only on hashes."
+  algo_ids: [groth16, plonk, stark]
+  see_also: [trusted-setup, pairing]
+- id: trusted-setup
+  topic: structure
+  term: {zh: "可信设置", en: "Trusted setup"}
+  short: {zh: "某些证明系统启用前的一次性仪式，产生的秘密必须被销毁。", en: "A one-off ceremony some proof systems need; its secret must be destroyed."}
+  long:
+    zh: 如果仪式中产生的秘密没有被销毁而是泄露了，持有者就能伪造证明。所以每个依赖可信设置的算法在评分里各算一个"可信设置"事件。
+    en: If the secret from the ceremony leaked instead of being destroyed, whoever holds it could forge proofs. Each algorithm that depends on a trusted setup therefore counts as its own trusted-setup event in the scores.
+  algo_ids: [groth16, kzg]
+  see_also: [zk-proof]
+- id: pairing
+  topic: structure
+  term: {zh: "配对友好曲线", en: "Pairing-friendly curve"}
+  short: {zh: "支持\"配对\"运算的椭圆曲线，BLS 签名和很多零知识证明都用它。", en: "Curves with pairings, used by BLS signatures and many ZK proofs."}
+  long:
+    zh: BLS12-381、BN254 等曲线的安全余量取决于数域筛法类攻击的进展；BN254 已经因为这类进展被下调过安全级别。评分把同一项目里所有配对类算法当成一个共同原因事件。
+    en: "The safety margin of curves such as BLS12-381 and BN254 depends on progress in number-field-sieve attacks; BN254 has already been downgraded by such progress. The scores treat all pairing algorithms in a project as one common-cause event."
+  algo_ids: [bls12-381-pairing, bn254-pairing, bls12-381-signature]
+  see_also: [common-cause, zk-proof]
+- id: lattice
+  topic: structure
+  term: {zh: "格密码", en: "Lattice cryptography"}
+  short: {zh: "建立在\"格\"数学难题上的密码，多数抗量子算法属于这一类。", en: "Crypto built on hard lattice problems; most post-quantum schemes use it."}
+  long:
+    zh: ML-DSA、ML-KEM 和全同态加密都基于格问题。格问题被认为能抵抗量子计算机，但求解方法（包括机器学习辅助的攻击）仍在进步，需要持续关注。
+    en: "ML-DSA, ML-KEM and fully homomorphic encryption are built on lattice problems. They are believed to resist quantum computers, but solving methods, including machine-learning-assisted attacks, keep improving and need watching."
+  algo_ids: [ml-kem, ml-dsa-65, tfhe]
+  see_also: [pqc, common-cause]
+- id: algebraic-hash
+  topic: structure
+  term: {zh: "代数哈希", en: "Algebraic hash"}
+  short: {zh: "为零知识证明优化的新型哈希，例如 Poseidon、MiMC。", en: "Newer hashes tuned for zero-knowledge proofs, such as Poseidon and MiMC."}
+  long:
+    zh: 代数哈希的结构比 SHA-256 简单，这让它在证明里很快，但也让代数求解攻击更有可能奏效。它们比传统哈希年轻得多，参数仍在调整。
+    en: "Algebraic hashes have a simpler structure than SHA-256, which makes them fast inside proofs but also gives algebraic attacks more to work with. They are much younger than classic hashes and their parameters are still being tuned."
+  algo_ids: [poseidon, mimc]
+  see_also: [hash, zk-proof]
+- id: legacy-algorithm
+  topic: structure
+  term: {zh: "过时算法", en: "Legacy algorithm"}
+  short: {zh: "已知有部分安全性质被攻破的旧算法，例如 SHA-1、MD5、DES。", en: "An old algorithm with known breaks, such as SHA-1, MD5 or DES."}
+  long:
+    zh: 很多仍在用的场景并不依赖被攻破的那个性质（例如只做校验和），但只要有一个场景依赖它，就可能出问题。所以评分把仍在关键位置使用的过时算法算作"现在就存在的问题"。
+    en: Many remaining uses do not depend on the broken property (a checksum, for example), but a single use that does can fail. The scores therefore count a legacy algorithm still used in a critical position as a problem that exists today.
+  algo_ids: [sha-1, md5]
+  see_also: [hash]
+- id: nonce
+  topic: structure
+  term: {zh: "随机数（nonce）", en: "Nonce"}
+  short: {zh: "每次运算都必须不同的一次性数值，重复使用可能泄露密钥。", en: "A one-time value that must differ every time; reusing it can leak keys."}
+  long:
+    zh: ECDSA、FROST 门限签名和 AES-GCM、ChaCha20-Poly1305 等加密方式都要求随机数不重复。历史上多起私钥泄露都来自随机数重用。
+    en: "ECDSA, FROST threshold signatures and ciphers such as AES-GCM and ChaCha20-Poly1305 all require nonces never to repeat. Several real private-key leaks came from nonce reuse."
+  algo_ids: [frost, aes-gcm]
+  see_also: [mpc, signature]
+
+# ---------- evidence ----------
+- id: official-claim
+  topic: evidence
+  term: {zh: "官方声明", en: "Official statement"}
+  short: {zh: "项目文档或代码中明确写出的算法选择，附带原文引用。", en: "An algorithm choice stated by the project, with a verbatim quote."}
+  long:
+    zh: 每条声明都带有固定提交的链接和原文摘录，人工核对过。它能直接证明项目用到了这个算法。
+    en: Each statement carries a link pinned to a commit and a verbatim quote, and has been checked by hand. It directly shows the project uses the algorithm.
+  see_also: [evidence-coverage]
+- id: manifest
+  topic: evidence
+  term: {zh: "依赖清单", en: "Dependency manifest"}
+  short: {zh: "记录项目依赖哪些外部包的文件，例如 package.json、Cargo.toml、go.mod。", en: "A file listing a project's packages, e.g. package.json or Cargo.toml."}
+  long:
+    zh: 扫描器在固定提交上解析这些文件（支持 JavaScript、Rust、Go、Python、Java、Swift 等格式），再把依赖和加密库目录对照。解析不了或被跳过的清单会降低证据覆盖度。
+    en: "The scanner parses these files at a pinned commit (JavaScript, Rust, Go, Python, Java, Swift and more) and matches the packages against the library catalogue. Manifests it cannot parse or has to skip lower the evidence coverage."
+  see_also: [dependency, evidence-coverage]
+- id: source-match
+  topic: evidence
+  term: {zh: "源码确认", en: "Source-code match"}
+  short: {zh: "在项目源码里直接找到调用某个算法的代码。", en: "Code in the project's source that directly calls an algorithm."}
+  long:
+    zh: 代码扫描分几层：路径规则（T0）、远程搜索（T1）、本地匹配（T2）和语法树确认（T3）。只有 T3 确认的命中才算"源码确认"，测试和文档里的代码不计入。
+    en: "Code scanning has several tiers: path rules (T0), remote search (T1), local matching (T2) and syntax-tree confirmation (T3). Only T3 hits count as source matches, and code in tests or docs is ignored."
+  see_also: [reachability, production-scope]
+- id: onchain-evidence
+  topic: evidence
+  term: {zh: "链上证据", en: "On-chain evidence"}
+  short: {zh: "从已部署合约的字节码或链的系统调用里读出的算法使用。", en: "Algorithm use read from deployed contract bytecode or a chain's system calls."}
+  long:
+    zh: 链上证据说明算法真的在生产环境里运行，是最直接的证据之一。它对应的位置是"协议层"。
+    en: On-chain evidence shows the algorithm really runs in production, which makes it one of the most direct kinds of evidence. Its position is the protocol itself.
+  see_also: [smart-contract]
+- id: reachability
+  topic: evidence
+  term: {zh: "可达性", en: "Reachability"}
+  short: {zh: "找到的密码学代码是否会被程序入口真正调用到。", en: "Whether the crypto code found is actually reached from an entry point."}
+  long:
+    zh: 对 Rust、Go、Solidity 和 JavaScript 仓库，扫描器会检查命中所在的模块是否能从入口到达。被判为不可达的源码命中不参与评分。
+    en: For Rust, Go, Solidity and JavaScript repositories, the scanner checks whether the module holding a hit can be reached from an entry point. Source hits found unreachable do not count in the scores.
+  see_also: [source-match]
+- id: production-scope
+  topic: evidence
+  term: {zh: "生产范围", en: "Production scope"}
+  short: {zh: "只看真正上线运行的代码，测试、文档和开发工具不算。", en: "Only code that ships counts; tests, docs and developer tooling do not."}
+  long:
+    zh: 评分只使用生产范围的证据。测试代码、示例、构建脚本和开发依赖里的密码学不会让项目的分数变差。
+    en: The scores use production evidence only. Cryptography in tests, examples, build scripts or development dependencies never makes a project's score worse.
+  see_also: [dependency, source-match]
+- id: multi-algo-library
+  topic: evidence
+  term: {zh: "多算法库", en: "Multi-algorithm library"}
+  short: {zh: "同时提供多种算法的加密库，只凭依赖它无法知道项目用了哪一种。", en: "A library with many algorithms; depending on it shows no specific one."}
+  long:
+    zh: 例如 OpenSSL、ring、golang.org/x/crypto。只有当同一仓库的源码或官方声明能证明项目确实用到其中某个算法时，评分才把这个库算作该算法的提供者。
+    en: "Examples are OpenSSL, ring and golang.org/x/crypto. The scores only count such a library as the provider of an algorithm when the same repository's source or an official statement shows the project really uses it."
+  see_also: [crypto-library, single-point]
+
+# ---------- scoring ----------
+- id: dimensions
+  topic: scoring
+  term: {zh: "四个维度", en: "The four dimensions"}
+  short: {zh: "量子风险 Q、单点依赖 S、算法脆弱 F 三个风险维度，加上证据覆盖度 C。", en: "Risk dimensions Q, S and F, plus evidence coverage C."}
+  long:
+    zh: Q、S、F 是 0–100 的风险分，越高越差；它们合成总体风险 R。C 是证据覆盖度，越高越好，它不改变 R，只决定我们对结果有多确定。
+    en: "Q, S and F are risk points from 0 to 100, higher is worse, and they combine into the overall risk R. C is evidence coverage, higher is better; it does not change R, only how sure we are about it."
+  see_also: [quantum-risk, single-point, fragility, evidence-coverage, risk-points]
+- id: risk-points
+  topic: scoring
+  term: {zh: "风险分", en: "Risk points"}
+  short: {zh: "0–100 的分数，表示规划期内关键功能失效的期望损失比例。", en: "0-100: expected share of critical function lost in the planning horizon."}
+  long:
+    zh: 风险分由事件的规划可能性和失效损失算出。不同事件按"至少发生一个"的概率合成，所以总体风险 R 永远不低于任何一个维度，也不会超过 100。
+    en: "Risk points come from each event's planning likelihood and the damage it causes. Events combine as the probability that at least one happens, so the overall risk R is never below any single dimension and never above 100."
+  see_also: [planning-likelihood, dimensions]
+- id: quantum-risk
+  topic: scoring
+  term: {zh: "量子风险（Q）", en: "Quantum risk (Q)"}
+  short: {zh: "量子计算机出现时，项目关键功能会受多大影响。", en: "How much of the project's critical function a quantum computer would break."}
+  long:
+    zh: 量子计算机出现是所有项目共同面对的一个事件，所以 Q 对几乎所有项目都接近 30。它不能用来区分项目，报告卡另外显示"需要迁移的位置"数，反映迁移工作量的差别。
+    en: A quantum computer appearing is one event that all projects share, so Q is close to 30 for almost every project. It does not separate projects; the report card also shows the number of places to migrate, which reflects how much migration work differs.
+  see_also: [quantum, migration, common-cause]
+- id: single-point
+  topic: scoring
+  term: {zh: "单点依赖（S）", en: "Single point of dependency (S)"}
+  short: {zh: "某个算法只由一个外部库提供，库出问题时项目没有现成的替代。", en: "An algorithm comes from one external library with no ready replacement."}
+  long:
+    zh: 如果一个原语有两个以上的实现（另一个库、标准库或项目自己的实现），一个库出问题时还能换用，就不算单点。抗量子算法的单一提供库只作提示，不计分。
+    en: "If a primitive has two or more implementations (another library, the standard library or the project's own code), the project can switch when one breaks, so it is not a single point. A sole library for a post-quantum algorithm is shown as a note only."
+  see_also: [crypto-library, multi-algo-library]
+- id: fragility
+  topic: scoring
+  term: {zh: "算法脆弱（F）", en: "Algorithm fragility (F)"}
+  short: {zh: "已被攻破、依赖可信设置或数学仍在研究中的算法带来的风险。", en: "Risk from broken algorithms, trusted setups or maths still under study."}
+  long:
+    zh: 每个脆弱原因算一个事件：过时算法、可信设置、随机数重用各按算法计；同一类数学攻击（例如针对配对曲线）只算一次，因为它会同时影响所有同类算法。
+    en: "Each cause of fragility is one event: legacy algorithms, trusted setups and nonce reuse count per algorithm, while one class of mathematical attack, such as attacks on pairing curves, counts once because it hits all such algorithms together."
+  see_also: [legacy-algorithm, trusted-setup, common-cause]
+- id: evidence-coverage
+  topic: scoring
+  term: {zh: "证据覆盖度（C）", en: "Evidence coverage (C)"}
+  short: {zh: "如果项目里有问题，我们的扫描有多大可能发现它。越高越好。", en: "How likely our scans are to find a problem if there is one. Higher is better."}
+  long:
+    zh: C 按仓库计算：依赖清单是否完整解析、是否做过源码扫描，再按仓库位置的重要性加权。不可访问的仓库也计入分母。C 低于 40 时不显示等级。
+    en: C is computed per repository, from whether its manifests were fully parsed and whether it had a source scan, weighted by how important the repository's position is. Unreachable repositories still count. Below 40 no grade is shown.
+  see_also: [confidence, manifest, source-match]
+- id: grade
+  topic: scoring
+  term: {zh: "等级", en: "Grade"}
+  short: {zh: "A 到 E，按离总体风险 R 最近的参考情形确定，A 最好。", en: "A to E, set by the reference profile closest to the overall risk R; A is best."}
+  long:
+    zh: 等级不按项目分布切分，而是按固定含义：B 是"只有量子风险"，C、D、E 分别是在此之上还相当于有 1、2、4 个以上标准问题。"?" 表示证据不足或只有间接线索。
+    en: "Grades are not cut from the distribution; each has a fixed meaning. B is quantum risk only, and C, D and E add about one, two and four or more standard issues on top. '?' means the evidence is too thin or only indirect."
+  see_also: [reference-profile, standard-issue]
+- id: reference-profile
+  topic: scoring
+  term: {zh: "参考情形", en: "Reference profile"}
+  short: {zh: "每个等级对应的一个典型情形，它的风险分由同一组常量算出。", en: "A typical situation per grade, scored with the same constants."}
+  long:
+    zh: 五个参考情形是：没有确认的关键暴露（A）、只有量子风险（B）、量子风险加 1 个标准问题（C）、加 2 个（D）、加 4 个（E）。相邻两个参考情形风险分的中点就是等级分界。
+    en: "The five reference profiles are: no confirmed critical exposure (A), quantum risk only (B), quantum risk plus one standard issue (C), plus two (D) and plus four (E). The midpoints between neighbouring profiles are the grade boundaries."
+  see_also: [grade, standard-issue]
+- id: standard-issue
+  topic: scoring
+  term: {zh: "标准问题", en: "Standard issue"}
+  short: {zh: "评分的计量单位：一个外部库独占了节点客户端里的签名功能。", en: "Unit of the scale: one library alone provides signing in the node."}
+  long:
+    zh: 标准问题的风险分由库出问题的规划可能性、直接依赖的使用概率和签名、节点的权重相乘得到（0.2 × 0.8 × 1 × 1 = 0.16）。等级说"相当于有 2 个标准问题"，指项目的总风险和这样的情形相当。
+    en: "A standard issue's risk comes from multiplying the library-incident likelihood, the usage probability of a direct dependency and the weights of signing and the node (0.2 x 0.8 x 1 x 1 = 0.16). A grade saying 'about two standard issues' means the project's overall risk matches that situation."
+  see_also: [reference-profile, single-point]
+- id: planning-likelihood
+  topic: scoring
+  term: {zh: "规划可能性", en: "Planning likelihood"}
+  short: {zh: "为风险规划设定的事件可能性，不是对未来的预测。", en: "An assumed likelihood used for risk planning, not a forecast."}
+  long:
+    zh: 例如"10 年内出现能破解公钥密码的量子计算机"设为 0.3，"一个外部加密库出现需要紧急修复的严重漏洞"设为 0.2。所有常量和含义都公开在方法页，可以讨论和修改。
+    en: "For example, a quantum computer able to break public-key cryptography within 10 years is set to 0.3, and an external crypto library needing an emergency fix to 0.2. All constants and their meanings are published on the methodology page and open to discussion."
+  see_also: [risk-points]
+- id: common-cause
+  topic: scoring
+  term: {zh: "共同原因", en: "Common cause"}
+  short: {zh: "一个原因同时影响多个算法时，只算一次。", en: "When one cause hits several algorithms at once, it counts once."}
+  long:
+    zh: 量子计算机会同时破解所有 Shor 可破的算法；针对配对曲线的攻击进展会同时影响所有配对类算法。把它们当成一个事件，避免同一个原因被重复计分。
+    en: A quantum computer breaks every Shor-vulnerable algorithm at once, and progress against pairing curves hits every pairing algorithm at once. Treating each as one event stops the same cause from being counted several times.
+  see_also: [quantum-risk, fragility, pairing]
+- id: confidence
+  topic: scoring
+  term: {zh: "置信度", en: "Confidence"}
+  short: {zh: "我们对评分结果有多确定：高、中或证据不足。", en: "How sure we are about the score: high, medium or too little evidence."}
+  long:
+    zh: 覆盖度 C 至少 70，并且关键算法有两类以上独立证据或有官方声明、链上证据时为"高"；C 至少 40 为"中"；更低时为"证据不足"，不显示等级。
+    en: "Confidence is high when coverage C is at least 70 and the key algorithms have two independent kinds of evidence or an official statement or on-chain evidence; medium when C is at least 40; below that the evidence is too thin and no grade is shown."
+  see_also: [evidence-coverage]
+- id: assessment-scope
+  topic: scoring
+  term: {zh: "评估范围", en: "Assessment scope"}
+  short: {zh: "等级只描述公开仓库里能看到的部分；只有 SDK 的机构标为\"仅 SDK\"。", en: "Grades cover only public repositories; some are marked 'SDK only'."}
+  long:
+    zh: 如果一个机构公开的仓库全部是 SDK、服务或辅助代码，也没有链上目标，它的等级会写成"B（仅 SDK）"这样的形式。机构内部系统不在评估范围内。
+    en: "If all of an institution's public repositories are SDKs, services or helper code and it has no on-chain targets, its grade reads like 'B (SDK only)'. The institution's internal systems are outside the assessment."
+  see_also: [sdk, open-source]

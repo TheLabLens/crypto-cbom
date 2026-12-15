@@ -1,0 +1,186 @@
+# Plain-language explanation templates (design section 6.10), rendered by cbom/explain.py.
+# {placeholders} are filled per project; the codes and the placeholders each may use are listed in
+# cbom/explain.py PLACEHOLDERS. [[term:id|label]] links a glossary term from data/kb/glossary.yaml.
+
+# Position names used for {where}.
+zones:
+  protocol: {zh: "协议层", en: "the protocol itself"}
+  node_client: {zh: "节点客户端", en: "the node client"}
+  contracts: {zh: "智能合约", en: "the smart contracts"}
+  sdk: {zh: "SDK", en: "the SDK"}
+  wallet: {zh: "钱包", en: "the wallet"}
+  key_management: {zh: "密钥管理系统", en: "the key-management system"}
+  proof_system: {zh: "证明系统", en: "the proof system"}
+  crypto_library: {zh: "加密库", en: "the crypto library"}
+  service: {zh: "后端服务", en: "the backend service"}
+  other: {zh: "其他代码", en: "other code"}
+
+# "What it affects": function class x position, with a default per class.
+impact:
+  sign:
+    protocol: {zh: "协议层的交易和区块签名。", en: "Signatures on the protocol's transactions and blocks."}
+    node_client: {zh: "验证区块和交易是否由合法的账户签发。", en: "Checking that blocks and transactions were signed by the right accounts."}
+    contracts: {zh: "合约中的授权、多签和许可签名。", en: "Authorisation, multisig and permit signatures in contracts."}
+    wallet: {zh: "用户转账授权。", en: "Authorising user transfers."}
+    key_management: {zh: "托管私钥的分片签名。", en: "Threshold signing with custodied keys."}
+    crypto_library: {zh: "加密库提供给上层代码的签名功能。", en: "The signing functions the crypto library offers to other code."}
+    sdk: {zh: "应用通过 SDK 发起的签名和登录。", en: "Signing and login done through the SDK."}
+    service: {zh: "后端服务里的签名和身份认证。", en: "Signing and authentication in backend services."}
+    _default: {zh: "数字签名相关的功能。", en: "Features that rely on digital signatures."}
+  key_exchange:
+    node_client: {zh: "节点之间加密通信的密钥协商。", en: "Key agreement for encrypted connections between nodes."}
+    wallet: {zh: "钱包和应用之间加密通道的密钥协商。", en: "Key agreement for encrypted channels between wallets and apps."}
+    key_management: {zh: "密钥分片在参与方之间的安全传输。", en: "Secure transport of key shares between parties."}
+    _default: {zh: "加密通信的密钥协商。", en: "Key agreement for encrypted communication."}
+  proof:
+    proof_system: {zh: "证明的正确性，例如隐私交易或 L2 状态证明。", en: "The soundness of proofs such as private transactions or L2 state proofs."}
+    node_client: {zh: "节点对零知识证明的验证。", en: "Verification of zero-knowledge proofs by the node."}
+    contracts: {zh: "合约对零知识证明的验证。", en: "Verification of zero-knowledge proofs by contracts."}
+    _default: {zh: "零知识证明的正确性。", en: "The soundness of zero-knowledge proofs."}
+  commitment:
+    protocol: {zh: "协议层的数据承诺，例如数据可用性证明。", en: "Data commitments in the protocol, such as data-availability proofs."}
+    node_client: {zh: "证明链上状态数据没有被篡改。", en: "Proving that on-chain state data has not been tampered with."}
+    _default: {zh: "数据承诺和完整性证明。", en: "Data commitments and integrity proofs."}
+  hash:
+    node_client: {zh: "区块、交易和状态数据的哈希校验。", en: "Hash checks on blocks, transactions and state."}
+    contracts: {zh: "合约里的哈希计算，例如地址和消息摘要。", en: "Hashing in contracts, such as addresses and message digests."}
+    _default: {zh: "数据完整性校验。", en: "Data integrity checks."}
+  encryption:
+    wallet: {zh: "钱包里私钥和数据的加密保存。", en: "Encrypted storage of keys and data in the wallet."}
+    _default: {zh: "数据加密。", en: "Data encryption."}
+  other:
+    node_client: {zh: "节点里用到的配对运算等密码学基础运算。", en: "Basic cryptographic operations such as pairings in the node."}
+    _default: {zh: "其他密码学基础运算。", en: "Other cryptographic building blocks."}
+  key_derivation:
+    wallet: {zh: "从助记词派生钱包密钥。", en: "Deriving wallet keys from the recovery phrase."}
+    _default: {zh: "密钥派生和消息认证。", en: "Key derivation and message authentication."}
+
+codes:
+  # Grade meaning (one sentence next to the badge).
+  g.A:
+    zh: 没有确认关键功能里存在密码学暴露。
+    en: No confirmed cryptographic exposure was found in a critical function.
+  g.B:
+    zh: 只有量子计算这一行业共同风险，没有其他明显问题。
+    en: Only the industry-wide quantum risk; no other notable issue.
+  g.C:
+    zh: 除了量子这一行业共同风险，还相当于有 1 个[[term:standard-issue|标准问题]]。
+    en: Besides the industry-wide quantum risk, it carries about one [[term:standard-issue|standard issue]].
+  g.D:
+    zh: 除了量子这一行业共同风险，还相当于有 2 个[[term:standard-issue|标准问题]]。
+    en: Besides the industry-wide quantum risk, it carries about two [[term:standard-issue|standard issues]].
+  g.E:
+    zh: 除了量子这一行业共同风险，还相当于有 4 个或更多[[term:standard-issue|标准问题]]。
+    en: Besides the industry-wide quantum risk, it carries about four or more [[term:standard-issue|standard issues]].
+
+  # Where it is stuck (problems that exist today).
+  s.single_lib:
+    zh: "{where}里，{algo} 只由一个外部库 {lib} 提供（[[term:single-point|单点依赖]]），本数据集里另外还有 {users} 个项目也依赖它。这个库出问题时，项目只能等上游修复。"
+    en: "In {where}, {algo} comes from a single external library, {lib} (a [[term:single-point|single point of dependency]]); the dataset lists {users} more project(s) that depend on it. If that library breaks, the project has to wait for an upstream fix."
+  s.single_lib_sole:
+    zh: "{where}里，{algo} 只由一个外部库 {lib} 提供（[[term:single-point|单点依赖]]）。这个库出问题时，项目只能等上游修复。"
+    en: "In {where}, {algo} comes from a single external library, {lib} (a [[term:single-point|single point of dependency]]). If that library breaks, the project has to wait for an upstream fix."
+  f.legacy:
+    zh: "{where}还在使用 {algo}，它的部分安全性质已经被攻破（[[term:legacy-algorithm|过时算法]]）。"
+    en: "{algo} is still used in {where}, and some of its security properties are already broken (a [[term:legacy-algorithm|legacy algorithm]])."
+  q.shor_signature:
+    zh: "目前最主要的问题是量子风险：{where}使用[[term:signature|签名]]方案 {algo}，足够强大的[[term:quantum|量子计算机]]可以伪造这种签名。"
+    en: "The main issue today is quantum risk: {algo}, the [[term:signature|signature]] scheme used in {where}, could be forged by a large enough [[term:quantum|quantum computer]]."
+  q.shor_key_exchange:
+    zh: "目前最主要的问题是量子风险：{where}用 {algo} 做[[term:key-exchange|密钥协商]]，足够强大的[[term:quantum|量子计算机]]可以算出协商出的密钥。"
+    en: "The main issue today is quantum risk: keys agreed with {algo} in {where} ([[term:key-exchange|key exchange]]) could be recovered by a large enough [[term:quantum|quantum computer]]."
+  q.shor_other:
+    zh: "目前最主要的问题是量子风险：{where}依赖 {algo}，它的安全性建立在[[term:quantum|量子计算机]]可以解决的数学难题上。"
+    en: "The main issue today is quantum risk: {algo}, used in {where}, rests on maths a [[term:quantum|quantum computer]] could solve."
+  none.stuck:
+    zh: 在确认的证据里，没有发现关键功能只依赖单个外部库，也没有发现仍在使用已被攻破的算法。
+    en: The confirmed evidence shows no critical function that relies on a single external library or on an algorithm that is already broken.
+
+  # What it affects.
+  none.affected:
+    zh: 确认的证据里没有会明显受影响的关键功能。
+    en: The confirmed evidence shows no critical function that would be clearly affected.
+
+  # What may become fragile in the future.
+  q.baseline:
+    zh: "和几乎所有区块链项目一样，它的关键功能依赖[[term:quantum|量子计算机]]可以破解的算法，共有 {surface} 处需要[[term:migration|迁移]]到[[term:pqc|抗量子密码]]。"
+    en: "Like almost every blockchain project, its critical functions rely on algorithms a [[term:quantum|quantum computer]] could break; the number of places that would need to [[term:migration|migrate]] to [[term:pqc|post-quantum cryptography]] is {surface}."
+  q.baseline_ready:
+    zh: "它已经在部分功能里同时使用[[term:pqc|抗量子算法]]（[[term:hybrid|混合过渡]]），但旧算法仍在使用，共有 {surface} 处还要完成[[term:migration|迁移]]。"
+    en: "It already runs [[term:pqc|post-quantum algorithms]] alongside the old ones in some functions (a [[term:hybrid|hybrid transition]]), but the old algorithms are still in use; the number of places that still need to [[term:migration|migrate]] is {surface}."
+  f.cause_pairing:
+    zh: "项目里的{algos}建立在[[term:pairing|配对友好曲线]]上。针对这类曲线的攻击一旦取得进展，这些算法会同时受到影响（[[term:common-cause|共同原因]]）。"
+    en: "The project's algorithms on [[term:pairing|pairing-friendly curves]] ({algos}) would all be affected at once by progress in attacks on these curves (a [[term:common-cause|common cause]])."
+  f.cause_lattice:
+    zh: "项目里的{algos}建立在[[term:lattice|格问题]]上。格问题的求解方法（包括机器学习辅助的方法）一旦取得进展，这些算法会同时受到影响（[[term:common-cause|共同原因]]）。"
+    en: "The project's algorithms based on [[term:lattice|lattice problems]] ({algos}) would all be affected at once by progress in solving lattice problems, including machine-learning-assisted attacks (a [[term:common-cause|common cause]])."
+  f.cause_algebraic:
+    zh: "项目里的{algos}属于[[term:algebraic-hash|代数哈希]]。针对这类哈希的代数求解攻击一旦取得进展，它们会同时受到影响（[[term:common-cause|共同原因]]）。"
+    en: "The project's [[term:algebraic-hash|algebraic hashes]] ({algos}) would all be affected at once by progress in algebraic attacks on this kind of hash (a [[term:common-cause|common cause]])."
+  f.parameter_sensitive:
+    zh: "{algo} 的安全性对参数选择很敏感，新的分析方法可能要求更换参数。"
+    en: "The security of {algo} depends closely on its parameters, and new analysis could force a parameter change."
+  f.exploratory_watch:
+    zh: "{algo} 依赖的数学结构仍在被积极研究，新的分析方法可能降低它的安全余量。"
+    en: "The mathematics behind {algo} is still under active research, and new analysis could reduce its safety margin."
+  f.trusted_setup:
+    zh: "{algo} 依赖一次[[term:trusted-setup|可信设置]]。如果当时产生的秘密泄露，证明就可能被伪造。"
+    en: "{algo} depends on a [[term:trusted-setup|trusted setup]]. If the secret produced back then leaked, proofs could be forged."
+  f.nonce_reuse:
+    zh: "{algo} 要求每次运算都使用新的[[term:nonce|随机数]]，实现上一旦重复使用，密钥或明文就可能泄露。"
+    en: "{algo} needs a fresh [[term:nonce|nonce]] every time; if an implementation ever reuses one, keys or plaintext can leak."
+  f.pq_watch:
+    zh: "它采用的[[term:pqc|抗量子算法]] {algos} 还比较新，相关数学仍在研究中。这一点只作提示，不计入分数。"
+    en: "The [[term:pqc|post-quantum algorithms]] it adopted ({algos}) are still new and their mathematics is under active study. This is a note only and does not affect the score."
+  none.fragile:
+    zh: 确认的证据里，没有发现会因为量子计算或密码分析进展而明显变弱的关键功能。
+    en: The confirmed evidence shows no critical function that quantum computing or progress in cryptanalysis would clearly weaken.
+
+  # Informational row (expert view and MCP); not used in the four sections.
+  s.pq_single_lib:
+    zh: "[[term:pqc|抗量子算法]] {algo} 只由一个外部库 {lib} 提供。这一点只作提示，不计入分数。"
+    en: "The [[term:pqc|post-quantum algorithm]] {algo} comes from a single external library, {lib}. This is a note only and does not affect the score."
+
+  # How sure we are.
+  c.high:
+    zh: 证据比较充分：大部分仓库都做过依赖和源码扫描，关键算法有官方声明、链上证据或两类以上的独立证据。
+    en: "The evidence is solid: most repositories had dependency and source scans, and the key algorithms are backed by an official statement, on-chain evidence or two independent kinds of evidence."
+  c.medium:
+    zh: 证据中等：扫描覆盖了相当一部分代码，但关键算法缺少相互印证的独立证据，或者有一部分仓库没有扫完。
+    en: "The evidence is moderate: scans cover a good part of the code, but the key algorithms lack independent corroboration or some repositories were not fully scanned."
+  c.low:
+    zh: 证据不足：扫描覆盖的代码太少，所以暂不给出等级，分数只作参考。
+    en: "The evidence is too thin: scans cover too little of the code, so no grade is shown and the scores are indicative only."
+  c.unconfirmed:
+    zh: 只有间接线索，没有确认项目在关键功能中使用了哪些算法，所以暂不给出等级。
+    en: "There are only indirect clues; we could not confirm which algorithms the project uses in its critical functions, so no grade is shown."
+  c.unscored:
+    zh: 没有找到可以评分的生产证据。
+    en: No production evidence that could be scored was found.
+  c.no_code_scan:
+    zh: "有 {count} 个仓库没有做过[[term:source-match|源码扫描]]，只在源码里出现的用法可能没有被发现。"
+    en: "Repositories without a [[term:source-match|source-code scan]]: {count}. Uses that only show in source code may be missing."
+  c.dep_incomplete:
+    zh: "有 {count} 个仓库的[[term:manifest|依赖清单]]没有完整解析，依赖类证据可能不全。"
+    en: "Repositories whose [[term:manifest|dependency manifests]] were not fully parsed: {count}. Dependency evidence may be incomplete."
+  c.skipped_manifest:
+    zh: "有 {count} 个仓库的部分[[term:manifest|依赖清单]]是动态生成的，没有读取，依赖类证据可能不全。"
+    en: "Repositories with dynamically generated [[term:manifest|dependency manifests]] that were skipped: {count}. Dependency evidence may be incomplete."
+  c.unsupported_manifest:
+    zh: "有 {count} 个仓库里没有我们能解析的[[term:manifest|依赖清单]]。"
+    en: "Repositories without a [[term:manifest|dependency manifest]] we can parse: {count}."
+  c.inactive_repos:
+    zh: "有 {count} 个仓库已删除或已归档，没有扫描，这部分证据缺失。"
+    en: "Repositories that were deleted or archived and not scanned: {count}. That evidence is missing."
+  c.no_corroboration:
+    zh: 关键算法大多只有一类证据，缺少相互印证。
+    en: Most key algorithms have only one kind of evidence, without independent corroboration.
+  c.no_anchor:
+    zh: 没有官方声明或[[term:onchain-evidence|链上证据]]作为锚点。
+    en: There is no official statement or [[term:onchain-evidence|on-chain evidence]] to anchor the findings.
+  c.closed_source_component:
+    zh: "节点源码未公开（{repo} 只发布了运行文件），这部分无法扫描。"
+    en: "The node source is not public ({repo} only ships files for running it), so that part could not be scanned."
+  c.scope_sdk_only:
+    zh: 只评估了公开的 SDK，机构内部系统不在评估范围内（[[term:assessment-scope|评估范围]]）。
+    en: "Only public SDKs were assessed; the institution's internal systems are not covered (see [[term:assessment-scope|assessment scope]])."

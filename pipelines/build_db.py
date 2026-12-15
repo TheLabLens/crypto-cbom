@@ -3,18 +3,23 @@ import json
 import sqlite3
 import sys
 from contextlib import closing
+from datetime import datetime, timezone
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
 import duckdb
 
+from cbom.score import EXPLANATION_COLUMNS, FACTOR_COLUMNS, SCORE_COLUMNS, score_all
 from export_catalog import CATALOG, FIELDS, LISTS, read_rows
 from validate import ROOT, SCHEMA, compile_catalogue
+
+SCHEMA_VERSION = "3"
 
 TABLES = ("projects", "repositories", "algorithms", "crypto_libs", "lib_algorithm_map",
           "repo_lib_deps", "project_algo_claims", "scan_snapshots", "scan_candidates",
           "project_catalog", "repo_relations", "dep_chain_edges", "bench_labels", "code_findings", "onchain_targets", "onchain_findings", "reach_findings",
-          "project_tags", "project_affiliations", "code_scan_coverage")
+          "project_tags", "project_affiliations", "code_scan_coverage",
+          "project_scores", "score_factors", "project_explanations", "meta")
 
 
 def load_project_catalog(source):
@@ -30,6 +35,23 @@ def load_project_catalog(source):
             source.execute(sql, [row[key] for key in FIELDS])
 
 
+def write_scores(source, config):
+    """Score the compiled catalogue with its checked configuration and store the rows and meta."""
+    if config is None:
+        raise ValueError("data/kb/scoring.yaml is missing")
+    rows = score_all(source, config)
+    meta = dict(schema_version=SCHEMA_VERSION, scoring_version=str(rows.meta["scoring_version"]),
+                generated_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                grade_cuts=json.dumps(rows.meta["grade_cuts"]), grade_anchors=json.dumps(rows.meta["grade_anchors"]))
+    with source:
+        for table, columns, values in (("project_scores", SCORE_COLUMNS, rows.scores),
+                                       ("score_factors", FACTOR_COLUMNS, rows.factors),
+                                       ("project_explanations", EXPLANATION_COLUMNS, rows.explanations)):
+            source.executemany(f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({', '.join('?' for _ in columns)})",
+                               values)
+        source.executemany("INSERT INTO meta (key, value) VALUES (?, ?)", sorted(meta.items()))
+
+
 def main():
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
@@ -37,8 +59,9 @@ def main():
         sqlite_path = Path(directory) / "crypto_cbom.sqlite"
         duck_path = Path(directory) / "crypto_cbom.duckdb"
         with closing(sqlite3.connect(sqlite_path)) as source, duckdb.connect(str(duck_path)) as target:
-            compile_catalogue(source)
+            config = compile_catalogue(source)
             load_project_catalog(source)
+            write_scores(source, config)
             target.execute((SCHEMA / "schema.sql").read_text())
             target.execute("BEGIN")
             for table in TABLES:

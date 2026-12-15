@@ -8,6 +8,7 @@ from pathlib import Path
 
 import yaml
 from cbom.scope import classify, is_vendored
+from cbom.score import check_config
 from jsonschema import Draft202012Validator, FormatChecker
 from yaml.nodes import MappingNode, SequenceNode
 
@@ -140,12 +141,60 @@ def load_repo_relations(db, scans):
     return evidence
 
 
+def load_scoring(db, data_dir, checks):
+    """The checked scoring configuration (None without data/kb/scoring.yaml), with the checked explanation
+    templates under "explain". Needs the algorithms table for the semantic checks."""
+    path = data_dir / "kb" / "scoring.yaml"
+    if not path.exists():
+        return None
+    config, marks = read_yaml(path)
+    check(checks["scoring"], config, marks, path)
+    problems = check_config(config, db)
+    if problems:
+        key_path, message = problems[0]
+        found = next(key_path[:n] for n in range(len(key_path), -1, -1) if key_path[:n] in marks)
+        raise ValueError(f"{path}:{marks[found]}: {'.'.join(map(str, key_path))}: {message}")
+    terms = set()
+    path = data_dir / "kb" / "glossary.yaml"
+    if path.exists():
+        glossary, marks = read_yaml(path)
+        check(checks["glossary"], glossary, marks, path)
+        terms = {row["id"] for row in glossary}
+        seen = set()
+        for i, row in enumerate(glossary):
+            line = marks[(i,)]
+            if row["id"] in seen:
+                raise ValueError(f"{path}:{line}: [{i}].id: duplicate term {row['id']!r}")
+            seen.add(row["id"])
+            for other in row.get("see_also", []):
+                if other not in terms:
+                    raise ValueError(f"{path}:{line}: [{i}].see_also: unknown term {other!r}")
+            for algo in row.get("algo_ids", []):
+                if not db.execute("SELECT 1 FROM algorithms WHERE algo_id = ?", (algo,)).fetchone():
+                    raise ValueError(f"{path}:{line}: [{i}].algo_ids: unknown algo_id {algo!r}")
+    path = data_dir / "kb" / "explain.yaml"
+    if path.exists():
+        templates, marks = read_yaml(path)
+        check(checks["explain"], templates, marks, path)
+        for parts, line in sorted(marks.items(), key=lambda kv: kv[1]):
+            value = templates
+            for key in parts:
+                value = value[key]
+            if isinstance(value, str):
+                for term in re.findall(r"\[\[term:([^|\]]+)\|", value):
+                    if term not in terms:
+                        raise ValueError(f"{path}:{line}: {'.'.join(map(str, parts))}: unknown glossary term {term!r}")
+        config = dict(config, explain=templates)
+    return config
+
+
 def compile_catalogue(db, data_dir=DATA):
+    """Validate every catalogue file into `db` and return the checked scoring configuration (or None)."""
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript((SCHEMA / "schema.sql").read_text())
     checks = {}
     for kind in ("algorithms", "libs", "project", "scan", "bench", "kb_paths", "code_finding", "onchain_finding", "reach_finding",
-                 "native_packages", "code_scan"):
+                 "native_packages", "code_scan", "scoring", "explain", "glossary"):
         schema = json.loads((SCHEMA / f"{kind}.schema.json").read_text())
         Draft202012Validator.check_schema(schema)
         checks[kind] = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -168,6 +217,7 @@ def compile_catalogue(db, data_dir=DATA):
             tags = tags.split(",")
         row["risk_tags"] = ",".join(dict.fromkeys(tag.strip() for tag in tags if tag.strip()))
         insert(db, "algorithms", row, path, marks, (i,))
+    config = load_scoring(db, data_dir, checks)
 
     for path in sorted((data_dir / "libs").glob("*.yaml")):
         libs, marks = read_yaml(path)
@@ -388,6 +438,7 @@ def compile_catalogue(db, data_dir=DATA):
         if invalid:
             raise ValueError(f"{edges}: edge lacks matching pinned evidence: {invalid}")
     db.commit()
+    return config
 
 
 def main():

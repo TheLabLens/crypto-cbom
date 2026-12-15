@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plain-language explanation templates (data/kb/explain.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["zones", "impact", "codes"],
+  "$defs": {
+    "text": {"type": "object", "additionalProperties": false, "required": ["zh", "en"],
+             "properties": {"zh": {"type": "string", "minLength": 1}, "en": {"type": "string", "minLength": 1}}},
+    "impact": {"type": "object", "required": ["_default"], "additionalProperties": {"$ref": "#/$defs/text"},
+               "propertyNames": {"enum": ["_default", "protocol", "node_client", "contracts", "sdk", "wallet",
+                                          "key_management", "proof_system", "crypto_library", "service", "other"]}}
+  },
+  "properties": {
+    "zones": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "node_client", "contracts", "sdk", "wallet", "key_management", "proof_system",
+                   "crypto_library", "service", "other"],
+      "properties": {
+        "protocol": {"$ref": "#/$defs/text"}, "node_client": {"$ref": "#/$defs/text"},
+        "contracts": {"$ref": "#/$defs/text"}, "sdk": {"$ref": "#/$defs/text"}, "wallet": {"$ref": "#/$defs/text"},
+        "key_management": {"$ref": "#/$defs/text"}, "proof_system": {"$ref": "#/$defs/text"},
+        "crypto_library": {"$ref": "#/$defs/text"}, "service": {"$ref": "#/$defs/text"}, "other": {"$ref": "#/$defs/text"}
+      }
+    },
+    "impact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sign", "key_exchange", "proof", "commitment", "hash", "encryption", "other", "key_derivation"],
+      "properties": {
+        "sign": {"$ref": "#/$defs/impact"}, "key_exchange": {"$ref": "#/$defs/impact"},
+        "proof": {"$ref": "#/$defs/impact"}, "commitment": {"$ref": "#/$defs/impact"},
+        "hash": {"$ref": "#/$defs/impact"}, "encryption": {"$ref": "#/$defs/impact"},
+        "other": {"$ref": "#/$defs/impact"}, "key_derivation": {"$ref": "#/$defs/impact"}
+      }
+    },
+    "codes": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z]+\\.[A-Za-z_]+$"},
+      "additionalProperties": {"$ref": "#/$defs/text"}
+    }
+  }
+}
