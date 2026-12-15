@@ -105,7 +105,7 @@ CREATE TABLE project_tags (
 CREATE TABLE project_affiliations (
     project_id TEXT NOT NULL REFERENCES projects(project_id),
     related_project_id TEXT NOT NULL REFERENCES projects(project_id),
-    relation TEXT NOT NULL CHECK (relation IN ('operated_by','built_by','spun_out_of')),
+    relation TEXT NOT NULL CHECK (relation IN ('operated_by','built_by','spun_out_of','owned_by')),
     source_url TEXT NOT NULL,
     PRIMARY KEY (project_id, related_project_id, relation)
 );

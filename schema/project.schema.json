@@ -98,7 +98,8 @@
             "enum": [
               "operated_by",
               "built_by",
-              "spun_out_of"
+              "spun_out_of",
+              "owned_by"
             ]
           },
           "source_url": {
