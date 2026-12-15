@@ -14,6 +14,10 @@ import { useStore } from '../store'
 import { palette } from '../theme'
 import { MixBar, quantumMix } from './Projects'
 
+/** Host name of a reference URL, or the raw string when it does not parse. */
+function hostOf(u: string) {
+  try { return new URL(u).hostname || u } catch { return u }
+}
 export default function ProjectPage({ id }: { id: string }) {
   const idx = useAsync(loadIndexed, [])
   const detail = useAsync(() => loadProject(id), [id])
@@ -93,7 +97,7 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
               <li key={l.id}>
                 <span className="cell-strong">{l.summary}</span>
                 <span className="faint small"> · {l.published} · {t(`kind.${l.affected_kind === 'algorithm' ? 'primitive' : l.affected_kind === 'repository' ? 'repo' : 'library'}`)}</span>
-                <div className="small">{l.references.map((u) => <a key={u} href={u} style={{ marginRight: 14 }}>{new URL(u).hostname}</a>)}</div>
+                <div className="small">{l.references.map((u) => <a key={u} href={u} style={{ marginRight: 14 }}>{hostOf(u)}</a>)}</div>
               </li>
             ))}
           </ul>

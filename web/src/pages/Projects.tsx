@@ -47,12 +47,18 @@ export default function ProjectsPage() {
   const { t, lang, category, num } = useT()
   const { query } = useRoute()
   const [q, setQ] = useState('')
-  const [cat, setCat] = useState(query.get('type') ?? 'all')
-  const [purpose, setPurpose] = useState(query.get('purpose') ?? 'all')
-  const [tag, setTag] = useState(query.get('tag') ?? 'all')
-  const [grade, setGrade] = useState(query.get('grade') ?? 'all')
-  const [scope, setScope] = useState(query.get('scope') ?? 'all')
-  const [scanned, setScanned] = useState(query.get('code') === '1')
+  // Filters are read from and written back to the query, so filtered views can be shared.
+  const cat = query.get('type') ?? 'all', purpose = query.get('purpose') ?? 'all', tag = query.get('tag') ?? 'all'
+  const grade = query.get('grade') ?? 'all', scope = query.get('scope') ?? 'all', scanned = query.get('code') === '1'
+  const setParam = (k: string, v: string | null) => {
+    const next = new URLSearchParams(query)
+    if (v === null || v === 'all') next.delete(k)
+    else next.set(k, v)
+    navigate(href(lang, 'projects', '', next.toString() ? Object.fromEntries(next) : undefined), true)
+  }
+  const setCat = (v: string) => setParam('type', v), setPurpose = (v: string) => setParam('purpose', v)
+  const setTag = (v: string) => setParam('tag', v), setGrade = (v: string) => setParam('grade', v)
+  const setScope = (v: string) => setParam('scope', v), setScanned = (on: boolean) => setParam('code', on ? '1' : null)
   const rows = useMemo(() => {
     if (!data) return []
     const tax = data.summary.taxonomy

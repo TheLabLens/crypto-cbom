@@ -20,6 +20,8 @@ function constText(v: unknown, lang: 'zh' | 'en'): string {
 
 // One-constant sensitivity of the scoring_version 1 grades, from the R3 calibration on the same database
 // (grade counts A/B/C/D/E among scored projects, number of projects whose grade changes, sample grades).
+// Not recomputed by the export: the page states the version and date it comes from.
+const SENSITIVITY_FROM = { v: 1, date: '2026-12-16', n: 247 }
 const SENSITIVITY: [string, string, string, string][] = [
   ['base', '8/57/58/65/43', '—', 'D / D / C / C / C'],
   ['lq02', '7/56/60/65/43', '3', 'D / D / C / C / C'],
@@ -117,7 +119,7 @@ function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
             <tr key={k}><td>{t(`ms.sens.${k}`)}</td><td className="r num">{d}</td><td className="r num">{n}</td><td className="r num">{sample}</td></tr>
           ))}</tbody>
         </table>
-        <p className="faint small">{t('ms.sens.note')}</p>
+        <p className="faint small">{t('ms.sens.note', SENSITIVITY_FROM)}</p>
       </Section>
 
       <Section kicker={t('ms.k.const')} title={t('ms.const')} lede={t('ms.const.d', { v: s.scoring_version, at: s.generated_at })}>

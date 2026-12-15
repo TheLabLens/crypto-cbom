@@ -60,7 +60,7 @@ export default function ScoresPage() {
         axisLabel: { color: pal.text2, customValues: data.categories.map((_, i) => i), formatter: (v: number) => category(data.categories[Math.round(v)]) },
         axisTick: { customValues: data.categories.map((_, i) => i) },
         splitLine: { show: false }, axisLine: { lineStyle: { color: pal.lineStrong } } },
-      series: groups.map((k, i) => ({
+      series: [...groups.map((k) => ({
         name: k === '?' ? t('grade.none') : t('grade.aria', { g: k }), type: 'scatter', symbolSize: 10,
         itemStyle: { color: pal.grade[k], opacity: 0.9 },
         emphasis: { scale: 1.6 },
@@ -68,8 +68,9 @@ export default function ScoresPage() {
           value: [q.s.r, q.y], pid: q.p.id,
           ...(q.s.scope === 'sdk_only' ? { symbol: 'circle', itemStyle: { color: 'transparent', borderColor: pal.grade[k], borderWidth: 2 } } : {}),
         })),
-        ...(i === 0 ? { markLine: { symbol: 'none', silent: false, data: [...refLines, ...cutLines] } } : {}),
       })),
+      // Unnamed and absent from the legend, so no legend toggle hides the lines.
+      { type: 'scatter', data: [], markLine: { symbol: 'none', silent: false, data: [...refLines, ...cutLines] } }],
     }
   }, [data, points, category, t, mode])
   if (!data) return <Loading error={error} />
