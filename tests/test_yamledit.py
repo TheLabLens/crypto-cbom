@@ -88,6 +88,8 @@ def test_every_project_file_accepts_an_appended_repository(path):
         cut = new.index("- repo_id: demo/acme/new\n")
         assert new[:cut] == text[:cut]
         assert new[cut:].split("\n", 6)[-1] == text[cut:]
+        old = data["repositories"][0].get("purpose")
         first = yamledit.set_field(text, ("repositories", 0), "purpose", "other", location_map, after="role")
         assert yaml.safe_load(first)["repositories"][0]["purpose"] == "other"
-        assert len(first) == len(text) + len("  purpose: other\n")
+        # An existing value is replaced in place; a missing one becomes one new line.
+        assert len(first) == len(text) + (len("other") - len(old) if old else len("  purpose: other\n"))
