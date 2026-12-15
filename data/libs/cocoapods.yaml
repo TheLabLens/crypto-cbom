@@ -1,0 +1,60 @@
+- lib_id: pkg:cocoapods/CryptoSwift
+  name: CryptoSwift
+  pkg_ecosystem: cocoapods
+  repo_url: https://github.com/krzyzanowskim/CryptoSwift
+  description: Pure-Swift cryptography algorithms
+  mappings:
+  - algo_id: aes
+    confidence: medium
+    evidence_url: https://github.com/krzyzanowskim/CryptoSwift#features
+  - algo_id: sha-256
+    confidence: medium
+    evidence_url: https://github.com/krzyzanowskim/CryptoSwift#features
+  - algo_id: sha-512
+    confidence: medium
+    evidence_url: https://github.com/krzyzanowskim/CryptoSwift#features
+  - algo_id: chacha20-poly1305
+    confidence: medium
+    evidence_url: https://github.com/krzyzanowskim/CryptoSwift#features
+  - algo_id: hmac
+    confidence: medium
+    evidence_url: https://github.com/krzyzanowskim/CryptoSwift#features
+  - algo_id: pbkdf2
+    confidence: medium
+    evidence_url: https://github.com/krzyzanowskim/CryptoSwift#features
+  - algo_id: hkdf
+    confidence: medium
+    evidence_url: https://github.com/krzyzanowskim/CryptoSwift#features
+  - algo_id: scrypt
+    confidence: medium
+    evidence_url: https://github.com/krzyzanowskim/CryptoSwift#features
+  - algo_id: rsa
+    confidence: medium
+    evidence_url: https://github.com/krzyzanowskim/CryptoSwift#features
+  is_multi_algo: 1
+- lib_id: pkg:cocoapods/OpenSSL-Universal
+  name: OpenSSL-Universal
+  pkg_ecosystem: cocoapods
+  repo_url: https://github.com/krzyzanowskim/OpenSSL
+  description: Prebuilt OpenSSL for Apple platforms
+  mappings:
+  - algo_id: aes
+    confidence: medium
+    evidence_url: https://github.com/openssl/openssl
+  - algo_id: rsa
+    confidence: medium
+    evidence_url: https://raw.githubusercontent.com/openssl/openssl/HEAD/doc/man7/EVP_SIGNATURE-RSA.pod
+  is_multi_algo: 1
+- lib_id: pkg:cocoapods/secp256k1Swift
+  name: secp256k1Swift
+  pkg_ecosystem: cocoapods
+  repo_url: https://github.com/blocto/secp256k1.swift
+  description: Swift bindings to libsecp256k1 (ECDSA and Schnorr)
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://github.com/blocto/secp256k1.swift
+  - algo_id: bip340
+    confidence: high
+    evidence_url: https://github.com/blocto/secp256k1.swift
+  is_multi_algo: 1

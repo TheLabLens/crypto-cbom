@@ -194,3 +194,39 @@
     evidence_url: https://raw.githubusercontent.com/ethereum/py_ecc/HEAD/py_ecc/bls/ciphersuites.py
     module_or_feature: bls.ciphersuites
   is_multi_algo: 1
+- lib_id: pkg:pypi/rsa
+  name: rsa
+  pkg_ecosystem: pypi
+  repo_url: https://github.com/sybrenstuvel/python-rsa
+  mappings:
+  - algo_id: rsa
+    confidence: high
+    evidence_url: https://pypi.org/project/rsa
+- lib_id: pkg:pypi/pysha3
+  name: pysha3
+  pkg_ecosystem: pypi
+  repo_url: https://github.com/tiran/pysha3
+  mappings:
+  - algo_id: keccak-256
+    confidence: high
+    evidence_url: https://pypi.org/project/pysha3
+  - algo_id: sha3-256
+    confidence: high
+    evidence_url: https://pypi.org/project/pysha3
+  is_multi_algo: 1
+- lib_id: pkg:pypi/secp256k1
+  name: secp256k1
+  pkg_ecosystem: pypi
+  repo_url: https://github.com/rustyrussell/secp256k1-py
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://pypi.org/project/secp256k1
+- lib_id: pkg:pypi/poseidon-py
+  name: poseidon-py
+  pkg_ecosystem: pypi
+  repo_url: https://github.com/drknzz/poseidon-py
+  mappings:
+  - algo_id: poseidon
+    confidence: high
+    evidence_url: https://pypi.org/project/poseidon-py

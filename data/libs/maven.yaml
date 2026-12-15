@@ -1,0 +1,98 @@
+- lib_id: pkg:maven/org.bouncycastle/bcprov-jdk18on
+  name: bcprov-jdk18on
+  pkg_ecosystem: maven
+  repo_url: https://github.com/bcgit/bc-java
+  description: Bouncy Castle lightweight crypto API and JCA/JCE provider
+  mappings:
+  - algo_id: aes
+    confidence: medium
+    evidence_url: https://www.bouncycastle.org/documentation/specification_interoperability/
+  - algo_id: sha-256
+    confidence: medium
+    evidence_url: https://www.bouncycastle.org/documentation/specification_interoperability/
+  - algo_id: rsa
+    confidence: medium
+    evidence_url: https://www.bouncycastle.org/documentation/specification_interoperability/
+  - algo_id: ecdsa
+    confidence: medium
+    evidence_url: https://www.bouncycastle.org/documentation/specification_interoperability/
+  is_multi_algo: 1
+- lib_id: pkg:maven/org.bouncycastle/bcprov-jdk15on
+  name: bcprov-jdk15on
+  pkg_ecosystem: maven
+  repo_url: https://github.com/bcgit/bc-java
+  description: Bouncy Castle provider, build for JDK 1.5 to 1.8 (up to 1.70)
+  mappings:
+  - algo_id: aes
+    confidence: medium
+    evidence_url: https://www.bouncycastle.org/documentation/specification_interoperability/
+  - algo_id: sha-256
+    confidence: medium
+    evidence_url: https://www.bouncycastle.org/documentation/specification_interoperability/
+  - algo_id: rsa
+    confidence: medium
+    evidence_url: https://www.bouncycastle.org/documentation/specification_interoperability/
+  - algo_id: ecdsa
+    confidence: medium
+    evidence_url: https://www.bouncycastle.org/documentation/specification_interoperability/
+  is_multi_algo: 1
+- lib_id: pkg:maven/org.web3j/crypto
+  name: crypto
+  pkg_ecosystem: maven
+  repo_url: https://github.com/LFDT-web3j/web3j
+  description: web3j key pairs, secp256k1 signing and BIP-32 derivation
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://github.com/LFDT-web3j/web3j/blob/main/crypto/src/main/java/org/web3j/crypto/Sign.java
+  - algo_id: bip32
+    confidence: high
+    evidence_url: https://github.com/LFDT-web3j/web3j/blob/main/crypto/src/main/java/org/web3j/crypto/Bip32ECKeyPair.java
+  is_multi_algo: 1
+- lib_id: pkg:maven/org.hyperledger.besu/secp256k1
+  name: secp256k1
+  pkg_ecosystem: maven
+  repo_url: https://github.com/besu-eth/besu-native
+  description: JNI bindings to bitcoin-core libsecp256k1 used by Besu
+  mappings:
+  - algo_id: ecdsa-secp256k1
+    confidence: high
+    evidence_url: https://github.com/besu-eth/besu-native/tree/main/secp256k1
+- lib_id: pkg:maven/io.jsonwebtoken/jjwt-impl
+  name: jjwt-impl
+  pkg_ecosystem: maven
+  repo_url: https://github.com/jwtk/jjwt
+  description: JJWT signing and encryption implementation
+  mappings:
+  - algo_id: hmac
+    confidence: medium
+    evidence_url: https://github.com/jwtk/jjwt/blob/master/README.adoc
+  - algo_id: rsa
+    confidence: medium
+    evidence_url: https://github.com/jwtk/jjwt/blob/master/README.adoc
+  - algo_id: ecdsa
+    confidence: medium
+    evidence_url: https://github.com/jwtk/jjwt/blob/master/README.adoc
+  - algo_id: ed25519
+    confidence: medium
+    evidence_url: https://github.com/jwtk/jjwt/blob/master/README.adoc
+  is_multi_algo: 1
+- lib_id: pkg:maven/com.google.crypto.tink/tink
+  name: tink
+  pkg_ecosystem: maven
+  repo_url: https://github.com/tink-crypto/tink-java
+  description: Google Tink for Java
+  mappings:
+  - algo_id: aes-gcm
+    confidence: medium
+    evidence_url: https://developers.google.com/tink/supported-key-types
+  - algo_id: hmac
+    confidence: medium
+    evidence_url: https://developers.google.com/tink/supported-key-types
+  - algo_id: ecdsa
+    confidence: medium
+    evidence_url: https://developers.google.com/tink/supported-key-types
+  - algo_id: ed25519
+    confidence: medium
+    evidence_url: https://developers.google.com/tink/supported-key-types
+  is_multi_algo: 1
