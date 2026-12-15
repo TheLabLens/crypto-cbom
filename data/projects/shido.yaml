@@ -7,6 +7,7 @@ repositories:
 - repo_id: shido/shidoglobal/shidochain
   repo_url: https://github.com/shidoglobal/shidochain
   role: other
+  is_active: 0
 - repo_id: shido/shidoglobal/cosmos-sdk
   repo_url: https://github.com/ShidoGlobal/cosmos-sdk
   role: sdk

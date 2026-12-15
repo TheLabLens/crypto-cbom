@@ -7,4 +7,5 @@ repositories:
 - repo_id: meson/mesonfi/meson-contracts-solidity
   repo_url: https://github.com/mesonfi/meson-contracts-solidity
   role: other
+  is_active: 0
 claims: []

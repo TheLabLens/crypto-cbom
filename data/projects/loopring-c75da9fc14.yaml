@@ -7,4 +7,5 @@ repositories:
 - repo_id: loopring-c75da9fc14/loopring/protocols
   repo_url: https://github.com/loopring/protocols
   role: other
+  is_active: 0
 claims: []

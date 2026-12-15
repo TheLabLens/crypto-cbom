@@ -6,4 +6,5 @@ repositories:
 - repo_id: lit-protocol/lit-protocol/js-sdk
   repo_url: https://github.com/lit-protocol/js-sdk
   role: other
+  is_active: 0
 claims: []

@@ -7,4 +7,5 @@ repositories:
 - repo_id: zkmove/young-rocks/zkmove
   repo_url: https://github.com/young-rocks/zkmove
   role: other
+  is_active: 0
 claims: []

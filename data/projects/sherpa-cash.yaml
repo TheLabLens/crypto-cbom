@@ -6,4 +6,5 @@ repositories:
 - repo_id: sherpa-cash/sherpa-cash/sherpa-relayer
   repo_url: https://github.com/sherpa-cash/sherpa-relayer
   role: other
+  is_active: 0
 claims: []

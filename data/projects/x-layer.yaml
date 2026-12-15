@@ -7,6 +7,7 @@ repositories:
 - repo_id: x-layer/okx/xlayer-erigon
   repo_url: https://github.com/okx/xlayer-erigon
   role: other
+  is_active: 0
 - repo_id: x-layer/okx/xlayer-toolkit
   repo_url: https://github.com/okx/xlayer-toolkit
   role: sdk
