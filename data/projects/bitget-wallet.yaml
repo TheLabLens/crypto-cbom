@@ -24,4 +24,20 @@ repositories:
   purpose: contracts
   primary_lang: Rust
   default_branch: main
-claims: []
+claims:
+- claim_id: bitget-wallet/fees-keccak
+  algo_id: keccak-256
+  repo_id: bitget-wallet/bitgetwallet/bkswapv2
+  usage_context: Fee contract hashes the signed nonce message with Keccak-256.
+  source_type: manual_review
+  evidence_url: https://github.com/bitgetwallet/bkswapv2/blob/3d05e73c146d93056e989b94378aa63517e394da/contracts/BKFees.sol#L95-L95
+  verbatim_quote: bytes32 msgHash = keccak256(abi.encodePacked(_nonceHash, block.chainid, address(this)));
+  confidence: high
+- claim_id: bitget-wallet/fees-signer
+  algo_id: ecdsa-secp256k1
+  repo_id: bitget-wallet/bitgetwallet/bkswapv2
+  usage_context: Fee contract recovers the ECDSA signer of the Ethereum signed message.
+  source_type: manual_review
+  evidence_url: https://github.com/bitgetwallet/bkswapv2/blob/3d05e73c146d93056e989b94378aa63517e394da/contracts/BKFees.sol#L105-L105
+  verbatim_quote: address signer_ = finalMsgHash.recover(_signature);
+  confidence: high

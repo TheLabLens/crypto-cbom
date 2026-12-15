@@ -46,4 +46,20 @@ repositories:
   purpose: sdk
   primary_lang: TypeScript
   default_branch: main
-claims: []
+claims:
+- claim_id: coinbase/mpc-ecdsa
+  algo_id: ecdsa
+  repo_id: coinbase/coinbase/cb-mpc
+  usage_context: cb-mpc implements multi-party ECDSA key generation and signing.
+  source_type: manual_review
+  evidence_url: https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/protocol/ecdsa_mp.h#L9-L9
+  verbatim_quote: namespace coinbase::mpc::ecdsampc {
+  confidence: high
+- claim_id: coinbase/mpc-eddsa
+  algo_id: ed25519
+  repo_id: coinbase/coinbase/cb-mpc
+  usage_context: cb-mpc implements two-party EdDSA signing.
+  source_type: manual_review
+  evidence_url: https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/protocol/eddsa.h#L6-L6
+  verbatim_quote: namespace coinbase::mpc::eddsa2pc {
+  confidence: medium

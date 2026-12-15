@@ -27,4 +27,20 @@ repositories:
   purpose: service
   primary_lang: C
   default_branch: master
-claims: []
+claims:
+- claim_id: trezor/firmware-secp256k1
+  algo_id: ecdsa-secp256k1
+  repo_id: trezor/trezor/trezor-firmware
+  usage_context: Firmware crypto library registers the secp256k1 curve for ECDSA signing.
+  source_type: manual_review
+  evidence_url: https://github.com/trezor/trezor-firmware/blob/7661efdaaccfb548edd40c2760092f370f1eac09/crypto/curves.c#L25-L25
+  verbatim_quote: const char SECP256K1_NAME[] = "secp256k1";
+  confidence: high
+- claim_id: trezor/firmware-ed25519
+  algo_id: ed25519
+  repo_id: trezor/trezor/trezor-firmware
+  usage_context: Firmware crypto library implements Ed25519 signing.
+  source_type: manual_review
+  evidence_url: https://github.com/trezor/trezor-firmware/blob/7661efdaaccfb548edd40c2760092f370f1eac09/crypto/ed25519-donna/ed25519.h#L24-L24
+  verbatim_quote: void ed25519_sign(const unsigned char *m, size_t mlen, const ed25519_secret_key sk, ed25519_signature RS);
+  confidence: high

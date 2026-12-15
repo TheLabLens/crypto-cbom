@@ -27,4 +27,28 @@ repositories:
   purpose: key_management
   primary_lang: JavaScript
   default_branch: main
-claims: []
+claims:
+- claim_id: bitget/api-hmac
+  algo_id: hmac
+  repo_id: bitget/bitgetlimited/v3-bitget-api-sdk
+  usage_context: Python SDK signs requests with HMAC-SHA256.
+  source_type: manual_review
+  evidence_url: https://github.com/BitgetLimited/v3-bitget-api-sdk/blob/9e6ee012ded8f4430ad44243e33829f571b1adb5/bitget-python-sdk-api/bitget/utils.py#L13-L13
+  verbatim_quote: mac = hmac.new(bytes(secret_key, encoding='utf8'), bytes(message, encoding='utf-8'), digestmod='sha256')
+  confidence: high
+- claim_id: bitget/api-key-rsa
+  algo_id: rsa
+  repo_id: bitget/bitgetlimited/api-rsa-generator
+  usage_context: Generator creates RSA key pairs for API keys.
+  source_type: manual_review
+  evidence_url: https://github.com/BitgetLimited/api-rsa-generator/blob/830ddde86722645785d781ecfa7caa024d2eb292/src/App.js#L62-L62
+  verbatim_quote: You can generate an RSA PKCS#8 private key and public key of 2048-bit(recommend) or 4096-bit.
+  confidence: high
+- claim_id: bitget/por-sha256
+  algo_id: sha-256
+  repo_id: bitget/bitgetlimited/proof-of-reserves
+  usage_context: Proof-of-reserves Merkle tree hashes nodes with SHA-256, truncated to 16 hex characters.
+  source_type: manual_review
+  evidence_url: https://github.com/BitgetLimited/proof-of-reserves/blob/20e22c5819b8b675be37f51a07deec69b1290fc0/src/main/java/com/upex/util/MerkelTreeUtils.java#L27-L27
+  verbatim_quote: return EncryptionUtils.sha256(merkelHash.toString()).substring(0, 16);
+  confidence: high

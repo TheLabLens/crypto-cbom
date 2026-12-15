@@ -33,4 +33,21 @@ repositories:
   purpose: sdk
   primary_lang: Python
   default_branch: master
-claims: []
+claims:
+- claim_id: fireblocks/mpc-ecdsa
+  algo_id: ecdsa
+  repo_id: fireblocks/fireblocks/mpc-lib
+  usage_context: MPC library implements the CMP threshold ECDSA protocol.
+  source_type: manual_review
+  evidence_url: https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/README.md#L3-L3
+  verbatim_quote: Covered algorithms include [MPC CMP](https://eprint.iacr.org/2020/492) for ECDSA signatures (online and
+    offline variants), online EdDSA signatures and offline asymmetric EdDSA.
+  confidence: high
+- claim_id: fireblocks/frost-ed25519
+  algo_id: ed25519
+  repo_id: fireblocks/fireblocks/mpc-lib
+  usage_context: FROST cosigner uses the Ed25519 curve for EdDSA signing.
+  source_type: manual_review
+  evidence_url: https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/frost_cosigner.h#L79-L79
+  verbatim_quote: 'algorithm == EDDSA_ED25519 ? _ed25519.get() :'
+  confidence: high

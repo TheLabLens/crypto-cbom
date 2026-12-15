@@ -33,4 +33,28 @@ repositories:
   purpose: proof_system
   primary_lang: Java
   default_branch: main
-claims: []
+claims:
+- claim_id: bybit/api-rsa
+  algo_id: rsa
+  repo_id: bybit/bybit-exchange/pybit
+  usage_context: pybit signs requests with RSA PKCS#1 v1.5 when RSA authentication is enabled.
+  source_type: manual_review
+  evidence_url: https://github.com/bybit-exchange/pybit/blob/9253a5cc4dde67293bd19da99c750edf4f769a1d/pybit/_http_manager.py#L59-L59
+  verbatim_quote: PKCS1_v1_5.new(RSA.importKey(secret)).sign(
+  confidence: high
+- claim_id: bybit/api-rsa-sha256
+  algo_id: sha-256
+  repo_id: bybit/bybit-exchange/pybit
+  usage_context: The RSA request signature is computed over a SHA-256 digest of the parameters.
+  source_type: manual_review
+  evidence_url: https://github.com/bybit-exchange/pybit/blob/9253a5cc4dde67293bd19da99c750edf4f769a1d/pybit/_http_manager.py#L57-L57
+  verbatim_quote: hash = SHA256.new(param_str.encode("utf-8"))
+  confidence: high
+- claim_id: bybit/por-sha256
+  algo_id: sha-256
+  repo_id: bybit/bybit-exchange/merkle-proof
+  usage_context: Proof-of-reserves Merkle path hashes each node with SHA-256.
+  source_type: manual_review
+  evidence_url: https://github.com/bybit-exchange/merkle-proof/blob/ea06e35b93e3ef9fb581fc64f45704e65da16f8e/src/main/java/com/bybit/merkle/Path.java#L59-L59
+  verbatim_quote: String s = CryptoUtil.sha256Str(data);
+  confidence: high

@@ -45,4 +45,20 @@ repositories:
   purpose: node_client
   primary_lang: Rust
   default_branch: main
-claims: []
+claims:
+- claim_id: hyperliquid/action-keccak
+  algo_id: keccak-256
+  repo_id: hyperliquid/hyperliquid-dex/hyperliquid-python-sdk
+  usage_context: SDK hashes the serialized L1 action with Keccak-256 before signing.
+  source_type: manual_review
+  evidence_url: https://github.com/hyperliquid-dex/hyperliquid-python-sdk/blob/8d8e554faf30b53be91deb69679aba4ee8cdf626/hyperliquid/utils/signing.py#L185-L185
+  verbatim_quote: return keccak(data)
+  confidence: high
+- claim_id: hyperliquid/action-signature
+  algo_id: ecdsa-secp256k1
+  repo_id: hyperliquid/hyperliquid-dex/hyperliquid-python-sdk
+  usage_context: SDK signs EIP-712 typed data with an Ethereum (secp256k1) account.
+  source_type: manual_review
+  evidence_url: https://github.com/hyperliquid-dex/hyperliquid-python-sdk/blob/8d8e554faf30b53be91deb69679aba4ee8cdf626/hyperliquid/utils/signing.py#L454-L454
+  verbatim_quote: signed = wallet.sign_message(structured_data)
+  confidence: high

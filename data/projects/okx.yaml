@@ -52,4 +52,36 @@ repositories:
   purpose: contracts
   primary_lang: Solidity
   default_branch: main
-claims: []
+claims:
+- claim_id: okx/threshold-ecdsa
+  algo_id: ecdsa
+  repo_id: okx/okx/threshold-lib
+  usage_context: Threshold library implements {2,n}-threshold ECDSA signing (Lindell 17 two-party protocol).
+  source_type: manual_review
+  evidence_url: https://github.com/okx/threshold-lib/blob/11479a076fe94504dbe28ac3c086f9e46c1694d5/README.md#L3-L3
+  verbatim_quote: This library is a Golang implementation of {2,n}-threshold ECDSA and Ed25519.
+  confidence: high
+- claim_id: okx/threshold-ed25519
+  algo_id: ed25519
+  repo_id: okx/okx/threshold-lib
+  usage_context: Threshold library implements two-party Ed25519 signing.
+  source_type: manual_review
+  evidence_url: https://github.com/okx/threshold-lib/blob/11479a076fe94504dbe28ac3c086f9e46c1694d5/README.md#L3-L3
+  verbatim_quote: This library is a Golang implementation of {2,n}-threshold ECDSA and Ed25519.
+  confidence: high
+- claim_id: okx/por-v2-poseidon
+  algo_id: poseidon
+  repo_id: okx/okx/proof-of-reserves-v2
+  usage_context: Proof-of-reserves v2 Merkle sum tree hashes nodes with Plonky2 Poseidon.
+  source_type: manual_review
+  evidence_url: https://github.com/okx/proof-of-reserves-v2/blob/eebb640ba7b6b509a5e24b2a174d0c606ffec497/crates/zk-por-core/src/merkle_proof.rs#L207-L207
+  verbatim_quote: PoseidonHash::hash_no_pad(inputs.as_slice())
+  confidence: high
+- claim_id: okx/wallet-secp256k1
+  algo_id: ecdsa-secp256k1
+  repo_id: okx/okx/js-wallet-sdk
+  usage_context: Wallet SDK crypto library signs with ECDSA over secp256k1.
+  source_type: manual_review
+  evidence_url: https://github.com/okx/js-wallet-sdk/blob/8d5e8089d8e7cabff732d181433dd2d6884273d7/bu-packages/crypto-lib/src/bip32/api.ts#L285-L285
+  verbatim_quote: 'return secp256k1.sign(message, seckey, { canonical: true }).toBytes()'
+  confidence: high

@@ -51,4 +51,44 @@ repositories:
   purpose: key_management
   primary_lang: JavaScript
   default_branch: main
-claims: []
+claims:
+- claim_id: binance/por-groth16
+  algo_id: groth16
+  repo_id: binance/binance/zkmerkle-proof-of-solvency
+  usage_context: Proof-of-solvency verifier checks Groth16 proofs over BN254.
+  source_type: manual_review
+  evidence_url: https://github.com/binance/zkmerkle-proof-of-solvency/blob/37aa191eaf2da7814433c906475ad87e9d05f684/src/verifier/main.go#L33-L33
+  verbatim_quote: vk := groth16.NewVerifyingKey(ecc.BN254)
+  confidence: high
+- claim_id: binance/por-poseidon
+  algo_id: poseidon
+  repo_id: binance/binance/zkmerkle-proof-of-solvency
+  usage_context: Proof-of-solvency witness generator hashes account commitments with Poseidon (gnark-crypto BN254 field).
+  source_type: manual_review
+  evidence_url: https://github.com/binance/zkmerkle-proof-of-solvency/blob/37aa191eaf2da7814433c906475ad87e9d05f684/src/witness/witness/witness.go#L139-L139
+  verbatim_quote: poseidonHasher := poseidon.NewPoseidon()
+  confidence: high
+- claim_id: binance/api-key-ed25519
+  algo_id: ed25519
+  repo_id: binance/binance/asymmetric-key-generator
+  usage_context: Generator creates Ed25519 key pairs for API keys.
+  source_type: manual_review
+  evidence_url: https://github.com/binance/asymmetric-key-generator/blob/7982d772d9854e9cbec21c8c5881b7f0d5c1e9df/src/generate.js#L42-L42
+  verbatim_quote: return generateKeyPairSync("ed25519", {
+  confidence: high
+- claim_id: binance/api-key-rsa
+  algo_id: rsa
+  repo_id: binance/binance/asymmetric-key-generator
+  usage_context: Generator creates RSA key pairs (2048 or 4096 bits) for API keys.
+  source_type: manual_review
+  evidence_url: https://github.com/binance/asymmetric-key-generator/blob/7982d772d9854e9cbec21c8c5881b7f0d5c1e9df/src/generate.js#L28-L28
+  verbatim_quote: return generateKeyPairSync("rsa", {
+  confidence: high
+- claim_id: binance/api-request-hmac
+  algo_id: hmac
+  repo_id: binance/binance/binance-connector-python
+  usage_context: Connector signs REST requests with HMAC-SHA256 of the query payload.
+  source_type: manual_review
+  evidence_url: https://github.com/binance/binance-connector-python/blob/185d7ade215c5c4ebbd55ed1f0a9b1bdcb5e04c9/common/src/binance_common/utils.py#L135-L135
+  verbatim_quote: Generates an HMAC-SHA256 hash of the provided payload using the given API secret.
+  confidence: high

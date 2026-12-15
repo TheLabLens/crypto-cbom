@@ -41,4 +41,20 @@ repositories:
   purpose: crypto_library
   primary_lang: C
   default_branch: master
-claims: []
+claims:
+- claim_id: ledger/eth-app-secp256k1
+  algo_id: ecdsa-secp256k1
+  repo_id: ledger/ledgerhq/app-ethereum
+  usage_context: Ethereum device app signs transactions with ECDSA on secp256k1 using a BIP32-derived key.
+  source_type: manual_review
+  evidence_url: https://github.com/LedgerHQ/app-ethereum/blob/692cf0f760171281234b75ae353ad1aa9e03cded/src/features/sign_tx/ui_common_sign_tx.c#L14-L14
+  verbatim_quote: CX_ASSERT(bip32_derive_ecdsa_sign_rs_hash_256(CX_CURVE_256K1,
+  confidence: high
+- claim_id: ledger/sdk-ecdsa
+  algo_id: ecdsa
+  repo_id: ledger/ledgerhq/ledger-secure-sdk
+  usage_context: Secure SDK exposes ECDSA signing to device apps.
+  source_type: manual_review
+  evidence_url: https://github.com/LedgerHQ/ledger-secure-sdk/blob/a4e2abd33bebc6c7344f96c51f8b66368c4d2233/lib_cxng/include/lcx_ecdsa.h#L91-L91
+  verbatim_quote: WARN_UNUSED_RESULT cx_err_t cx_ecdsa_sign_no_throw(const cx_ecfp_private_key_t *pvkey,
+  confidence: high

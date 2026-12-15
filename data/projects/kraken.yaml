@@ -33,4 +33,20 @@ repositories:
   purpose: sdk
   primary_lang: Rust
   default_branch: main
-claims: []
+claims:
+- claim_id: kraken/api-hmac-sha512
+  algo_id: hmac
+  repo_id: kraken/krakenfx/api-go
+  usage_context: Go client signs private REST requests with HMAC-SHA512 keyed by the decoded API secret.
+  source_type: manual_review
+  evidence_url: https://github.com/krakenfx/api-go/blob/a8484bc5ec985fd5ce5bcc0580f659727d8f7603/internal/helper/signature.go#L16-L16
+  verbatim_quote: hmacHash := hmac.New(sha512.New, keyDecoded)
+  confidence: high
+- claim_id: kraken/api-sha256
+  algo_id: sha-256
+  repo_id: kraken/krakenfx/api-go
+  usage_context: Spot request signature hashes the nonce and body with SHA-256 before the HMAC.
+  source_type: manual_review
+  evidence_url: https://github.com/krakenfx/api-go/blob/a8484bc5ec985fd5ce5bcc0580f659727d8f7603/pkg/spot/rest.go#L1070-L1070
+  verbatim_quote: sha256Hash := sha256.New()
+  confidence: high

@@ -27,4 +27,20 @@ repositories:
   purpose: key_management
   primary_lang: TypeScript
   default_branch: master
-claims: []
+claims:
+- claim_id: bitgo/dkls-secp256k1
+  algo_id: ecdsa-secp256k1
+  repo_id: bitgo/bitgo/bitgojs
+  usage_context: BitGoJS DKLs threshold ECDSA key shares use secp256k1.
+  source_type: manual_review
+  evidence_url: https://github.com/BitGo/BitGoJS/blob/f9916b4a24dc74651dca273844c465dbda05ef13/modules/sdk-lib-mpc/src/tss/ecdsa-dkls/types.ts#L207-L207
+  verbatim_quote: 'Sizes: 32-byte scalars and chain code, 33-byte compressed secp256k1 points.'
+  confidence: medium
+- claim_id: bitgo/multisig-ecrecover
+  algo_id: ecdsa-secp256k1
+  repo_id: bitgo/bitgo/eth-multisig-v4
+  usage_context: Multisig wallet contract verifies the second signer with ecrecover.
+  source_type: manual_review
+  evidence_url: https://github.com/BitGo/eth-multisig-v4/blob/591c84853dae9472c38c07c7ac51cf1f1589c86a/contracts/WalletSimple.sol#L18-L18
+  verbatim_quote: Typically used in a 2-of-3 signing configuration. Uses ecrecover to allow for 2 signatures in a single transaction.
+  confidence: high
