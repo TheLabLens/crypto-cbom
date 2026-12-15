@@ -22,9 +22,9 @@
 </p>
 <p>
 <!-- AUTO_PREVIEW_START -->
-<img alt="Projects: 235" src="https://img.shields.io/badge/Projects-235-087e78">
-<img alt="Repos: 591" src="https://img.shields.io/badge/Repos-591-087e78">
-<img alt="Crypto Libs: 875" src="https://img.shields.io/badge/Crypto%20Libs-875-087e78">
+<img alt="Projects: 247" src="https://img.shields.io/badge/Projects-247-087e78">
+<img alt="Repos: 647" src="https://img.shields.io/badge/Repos-647-087e78">
+<img alt="Crypto Libs: 888" src="https://img.shields.io/badge/Crypto%20Libs-888-087e78">
 <img alt="Primitives: 135" src="https://img.shields.io/badge/Primitives-135-087e78">
 <!-- AUTO_PREVIEW_END -->
 <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-263a5e">
@@ -33,7 +33,7 @@
 <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-263a5e">
 </p>
 
-<p><a href="https://thelablens.github.io/crypto-cbom/">Live Explorer</a> · <a href="#quick-start">Quick Start</a> · <a href="#pluggable-sql-lenses">SQL Lenses</a> · <a href="#how-it-fits-together">Architecture</a> · <a href="#contributing">Contributing</a> · <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></p>
+<p><a href="https://thelablens.github.io/crypto-cbom/">Live Explorer</a> · <a href="#report-cards-and-scores">Report Cards</a> · <a href="#mcp-server">MCP</a> · <a href="#quick-start">Quick Start</a> · <a href="#pluggable-sql-lenses">SQL Lenses</a> · <a href="#how-it-fits-together">Architecture</a> · <a href="#contributing">Contributing</a> · <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/preview-flow-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/preview-flow-light.svg">
@@ -42,22 +42,23 @@
 
 </div>
 
-## Dataset release · 2026-12-08 (v2)
+## Dataset release · 2026-12-16 (v3)
 
-Version 2 adds code-layer and on-chain evidence to the dependency scan. Every repository was downloaded at its pinned commit and scanned for crypto API calls, algorithm constants and file paths; 20 projects also have their deployed EVM contracts and Solana programs analysed.
+Version 3 turns the catalogue into a platform that people outside cryptography can use. Every project now has a report card with a grade from A to E and a plain-language explanation, projects are sorted by institution type and repositories by purpose, exchanges and custodians join the catalogue, anyone can submit a lead through an Issue form, and AI assistants can query the database through a local MCP server.
 
 | Evidence | Result |
 | --- | --- |
-| Projects · repositories | 235 core projects, 591 repository records; 571 distinct snapshots downloaded |
-| Dependencies | 50,474 repository → crypto library observations (875 mapped libraries) and 47,413 lockfile edges |
-| Source code | 61,396 code findings; confirmed (outside comments) source evidence for 218 projects in 522 repositories |
-| Reachability | 12,381 Rust and Go findings checked against the crate and import graphs; 1,077 sit in code no entry point reaches |
-| On chain | 30 registered targets (21 Ethereum contracts, 9 Solana programs) with 114 findings |
+| Projects · repositories | 247 projects in 10 institution types (79 L1, 38 L2, 30 Bridge, 28 ZK, 22 DeFi, 21 Wallet, 19 Infra, 7 CEX, 2 Custody/MPC, 1 Other); 647 repository records, each with a purpose; 645 pinned snapshots |
+| Dependencies | 54,837 repository → crypto library observations (888 mapped libraries) and 57,419 lockfile edges, now also from Python, Maven, Gradle, CocoaPods and CMake manifests |
+| Source code | 67,404 code findings; confirmed source evidence for 231 projects in 574 repositories |
+| Reachability | 14,149 Rust and Go findings checked against the crate and import graphs; 1,254 sit in code no entry point reaches |
+| On chain | 36 registered targets (21 Ethereum and 6 BNB Chain contracts, 9 Solana programs) with 122 findings |
+| Scores | 231 graded projects: 8 A, 57 B, 58 C, 65 D, 43 E; 16 more have no grade because the evidence is too thin to score |
 | Benchmark | 51 projects with 561 reviewed positive and 211 reviewed negative labels |
 
-Source scanning finds 634 project–primitive pairs that no production dependency explains, such as vendored C libraries, circuits and Solidity precompile calls. On the benchmark, confirmed source matches reach 99.5% recall at 90.1% precision, compared with 87.0% and 76.5% for production dependencies. Labels were reviewed starting from scanner output, so source recall is probably overstated. [Benchmark report](reports/bench/v2-release.md) · [Label format and review](data/bench/README.md)
+On the benchmark, confirmed source matches reach 99.5% recall at 90.1% precision, compared with 87.0% and 76.5% for production dependencies. Labels were reviewed starting from scanner output, so source recall is probably overstated. [Benchmark report](reports/bench/v2-release.md) · [Label format and review](data/bench/README.md)
 
-Download `crypto_cbom.duckdb`, `crypto_cbom.sqlite` and the per-project CycloneDX 1.6 CBOMs from the [release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v2-2026-12-08). Mappings describe what a library or code path can do; whether a given execution path calls it still depends on versions, features and call paths.
+Download `crypto_cbom.duckdb`, `crypto_cbom.sqlite`, the per-project CycloneDX 1.6 CBOMs (`crypto-cbom-cyclonedx-1.6.zip`) and `SHA256SUMS` from the [release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v3-2026-12-16), or run `cbom db download`. The [v2 release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v2-2026-12-08) is still available. Mappings describe what a library or code path can do; whether a given execution path calls it still depends on versions, features and call paths.
 
 ## Who is it for?
 
@@ -65,6 +66,7 @@ Download `crypto_cbom.duckdb`, `crypto_cbom.sqlite` and the per-project CycloneD
 - **Protocol engineers** can follow a package back to the manifest, version and commit that brought it into a client.
 - **Post-quantum migration teams** can start with a Shor-vulnerable primitive and trace which projects may need review.
 - **Ecosystem researchers** can find protocols that depend on the same library across chains.
+- **Exchanges, foundations and investors** can read a project's report card in plain language: which cryptography it relies on, where it is stuck, and what may become fragile as cryptography develops.
 
 ## Quick start
 
@@ -101,14 +103,34 @@ Rules and mappings live in one knowledge base: [API rules](data/kb/api_rules.yam
 **Build path** · YAML / JSONL → schema validation → DuckDB / SQLite → `cbom export site` (sharded JSON) and `cbom export cyclonedx` → web explorer
 
 <!-- SNAPSHOT_START -->
-The explorer has **1,245 nodes and 51,948 edges**, including 50,474 dependency observations, 1,449 implementation mappings and 25 official claims. Expanding the repository layer gives **1,836 nodes and 52,539 edges**.
+The explorer has **1,270 nodes and 56,379 edges**, including 54,837 dependency observations, 1,486 implementation mappings and 56 official claims. Expanding the repository layer gives **1,917 nodes and 57,026 edges**.
 <!-- SNAPSHOT_END -->
 
 ## What it does
 
 ### Evidence atlas
 
-The [explorer](https://thelablens.github.io/crypto-cbom/) draws every family, primitive, library and project as concentric rings in WebGL. Node size follows weight, edges carry the evidence kind, and selecting a node lights up its neighbourhood. Sixteen further pages cover the project × primitive matrix, evidence flow, quantum risk, shared dependencies, on-chain deployments, lenses and the benchmark, in Chinese and English.
+The [explorer](https://thelablens.github.io/crypto-cbom/) draws every family, primitive, library and project as concentric rings in WebGL. Node size follows weight, edges carry the evidence kind, and selecting a node lights up its neighbourhood. Further pages cover the directory, report cards, scores, single points of failure, the project × primitive matrix, evidence flow, quantum and AI/math risk, on-chain deployments, lenses, a glossary and a beginner's guide, in Chinese and English. A plain mode (the default) hides rule ids, commits and package URLs and explains terms on hover; the expert mode shows them.
+
+### Directory: institution type × repository purpose
+
+Projects are grouped by institution type: L1, L2, Bridge, DeFi, CEX, Wallet, Custody/MPC, Infra, ZK, Privacy and Other. Each repository has a purpose: node client, contracts, SDK, wallet, key management, proof system, crypto library, service or other. The [directory](https://thelablens.github.io/crypto-cbom/#/en/directory) shows both axes as a heatmap, so the open-source parts of an exchange (its SDKs, MPC libraries, proof-of-reserves tools and chains) sit apart from an L1 node client. Tags such as `mpc`, `proof_of_reserves` or `hardware_wallet` and affiliations such as Base → Coinbase or X Layer → OKX link related projects.
+
+### Report cards and scores
+
+Every project has a [report card](https://thelablens.github.io/crypto-cbom/#/en/project/ethereum) with a grade from A (best) to E, what the grade means, the four scores below and an explanation of where the project is stuck and what may become fragile.
+
+The scores come from a failure-scenario model in the style of a fault tree (IEC 61025). It asks which events in a 10-year planning horizon could break a project's key cryptographic functions, such as signing in a node client, and how much each failure would cost:
+
+| Score | Question |
+| --- | --- |
+| Q · quantum | How much breaks if a quantum computer can run Shor's algorithm? |
+| S · single points | How much breaks if a library the project relies on alone for a function needs an emergency fix? |
+| F · fragility | How much breaks if a class of cryptanalysis advances (pairing attacks, lattice solvers, algebraic attacks on hashes) or a legacy algorithm fails? |
+| C · coverage | How likely would our scans have found a problem? C sets the confidence and does not change the risk. |
+
+Events combine as independent causes into a risk R from 0 to 100, so a good score on one axis never offsets a bad one, and a common cause such as quantum counts once. Each grade is a reference case: A has no confirmed exposure of a key function, B has only the quantum risk that the whole industry shares, and C, D and E add one, two, or four or more standard problems on top. Only production evidence counts. Projects whose public repositories are only SDKs are marked "SDK only", because the institution's internal systems are out of view. The likelihoods are planning assumptions, not predictions. Every constant lives in [data/kb/scoring.yaml](data/kb/scoring.yaml), and the [method page](https://thelablens.github.io/crypto-cbom/#/en/method) shows the formulas, the constants, the grade cuts and the current distribution.
+
 
 ### Queryable database
 
@@ -139,7 +161,7 @@ cbom db download      # latest release database to ~/.cache/crypto-cbom/crypto_c
 cbom mcp              # or: cbom mcp --db dist/crypto_cbom.sqlite after `make build-db`
 ```
 
-The server uses the first database it finds: `--db PATH`, `$CBOM_DB`, `dist/crypto_cbom.sqlite` in the working directory or a parent, then `~/.cache/crypto-cbom/crypto_cbom.sqlite`. `cbom mcp --download` fetches the release first. The database must come from this version (schema 3, with scores); until a v3 release is published, build it with `make build-db`.
+The server uses the first database it finds: `--db PATH`, `$CBOM_DB`, `dist/crypto_cbom.sqlite` in the working directory or a parent, then `~/.cache/crypto-cbom/crypto_cbom.sqlite`. `cbom mcp --download` fetches the release first. The database must come from version 3 or later (schema 3, with scores); `cbom db download` refuses the older v2 release.
 
 | Tool | Returns |
 | --- | --- |
@@ -173,7 +195,18 @@ A lens is a SQL file in [queries/lenses/](queries/lenses/) that selects projects
 
 ## Contributing
 
-Start with a [project record](data/projects/solana.yaml), a [library mapping](data/libs/cargo.yaml) or a [SQL lens](queries/lenses/). Include the evidence a reviewer needs to reproduce your change.
+crypto-cbom is an open project and contributions are welcome. You do not need to know the code base to send a lead:
+
+| You have | Use |
+| --- | --- |
+| A project or GitHub repository that should be catalogued | [New project or repository](https://github.com/TheLabLens/crypto-cbom/issues/new?template=intake-project.yml) |
+| A repository that uses a library for a cryptographic algorithm | [Open-source dependency lead](https://github.com/TheLabLens/crypto-cbom/issues/new?template=intake-dependency.yml) |
+| A public advisory, CVE or audit finding about a catalogued project | [Public security lead](https://github.com/TheLabLens/crypto-cbom/issues/new?template=intake-security.yml) |
+| A wrong library mapping, repository purpose, project category or claim | [Mapping correction](https://github.com/TheLabLens/crypto-cbom/issues/new?template=intake-mapping.yml) |
+
+A bot checks each form with `cbom intake`, verifies repositories with the GitHub API and compiles the lead into a draft change. After a maintainer accepts it, the bot pushes a branch and comments a link that opens the pull request. [CONTRIBUTING.md](CONTRIBUTING.md) describes the review in full. Undisclosed vulnerabilities never go into an Issue: see [SECURITY.md](SECURITY.md).
+
+For code, a [SQL lens](queries/lenses/) or a larger data change such as a [project record](data/projects/solana.yaml) or a [library mapping](data/libs/cargo.yaml), open a pull request with the evidence a reviewer needs to reproduce your change.
 
 <details>
 <summary>Data conventions and pull request checks</summary>

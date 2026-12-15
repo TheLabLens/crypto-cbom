@@ -22,9 +22,9 @@
 </p>
 <p>
 <!-- AUTO_PREVIEW_START -->
-<img alt="Projects: 235" src="https://img.shields.io/badge/Projects-235-087e78">
-<img alt="Repos: 591" src="https://img.shields.io/badge/Repos-591-087e78">
-<img alt="Crypto Libs: 875" src="https://img.shields.io/badge/Crypto%20Libs-875-087e78">
+<img alt="Projects: 247" src="https://img.shields.io/badge/Projects-247-087e78">
+<img alt="Repos: 647" src="https://img.shields.io/badge/Repos-647-087e78">
+<img alt="Crypto Libs: 888" src="https://img.shields.io/badge/Crypto%20Libs-888-087e78">
 <img alt="Primitives: 135" src="https://img.shields.io/badge/Primitives-135-087e78">
 <!-- AUTO_PREVIEW_END -->
 <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-263a5e">
@@ -33,7 +33,7 @@
 <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-263a5e">
 </p>
 
-<p><a href="https://thelablens.github.io/crypto-cbom/">Live Explorer</a> · <a href="#快速开始">快速开始</a> · <a href="#可插拔-sql-透镜">SQL 透镜</a> · <a href="#架构与数据流">架构</a> · <a href="#参与贡献">参与贡献</a> · <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></p>
+<p><a href="https://thelablens.github.io/crypto-cbom/">Live Explorer</a> · <a href="#报告卡与评分">报告卡</a> · <a href="#mcp-服务器">MCP</a> · <a href="#快速开始">快速开始</a> · <a href="#可插拔-sql-透镜">SQL 透镜</a> · <a href="#架构与数据流">架构</a> · <a href="#参与贡献">参与贡献</a> · <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/preview-flow-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/preview-flow-light.svg">
@@ -42,22 +42,23 @@
 
 </div>
 
-## 数据发布 · 2026-12-08（v2）
+## 数据发布 · 2026-12-16（v3）
 
-v2 在依赖扫描之外增加了代码层和链上证据。所有仓库都按固定提交下载并扫描了加密 API 调用、算法常量和文件路径；其中 20 个项目还分析了已部署的 EVM 合约和 Solana 程序。
+v3 把目录变成了不懂密码学的人也能用的平台：每个项目都有报告卡，给出 A 到 E 的等级和通俗解释；项目按机构类型、仓库按用途分类；交易所和托管机构加入目录；任何人都可以通过 Issue 表单提交线索；AI 助手可以通过本地 MCP 服务器查询数据库。
 
 | 证据 | 结果 |
 | --- | --- |
-| 项目 · 仓库 | 235 个核心项目，591 条仓库记录；下载了 571 个不同的源码快照 |
-| 依赖 | 50,474 条仓库 → 加密库观测（875 个已映射库），47,413 条锁文件依赖边 |
-| 源码 | 61,396 条代码发现；218 个项目、522 个仓库有排除注释后确认的源码证据 |
-| 可达性 | 12,381 条 Rust 与 Go 发现按 crate 图和导入图检查，其中 1,077 条位于没有入口能到达的代码 |
-| 链上 | 30 个登记目标（21 个以太坊合约、9 个 Solana 程序），114 条发现 |
+| 项目 · 仓库 | 247 个项目，分属 10 种机构类型（L1 79、L2 38、Bridge 30、ZK 28、DeFi 22、Wallet 21、Infra 19、CEX 7、托管/MPC 2、Other 1）；647 条仓库记录，每条都标注了用途；645 个固定提交的快照 |
+| 依赖 | 54,837 条仓库 → 加密库观测（888 个已映射库），57,419 条锁文件依赖边，新增 Python、Maven、Gradle、CocoaPods 和 CMake 清单的解析 |
+| 源码 | 67,404 条代码发现；231 个项目、574 个仓库有确认的源码证据 |
+| 可达性 | 14,149 条 Rust 与 Go 发现按 crate 图和导入图检查，其中 1,254 条位于没有入口能到达的代码 |
+| 链上 | 36 个登记目标（21 个以太坊合约、6 个 BNB Chain 合约、9 个 Solana 程序），122 条发现 |
+| 评分 | 231 个项目有等级：A 8、B 57、C 58、D 65、E 43；另有 16 个项目证据太少，没有给出等级 |
 | 基准集 | 51 个项目，561 条人工复核的正标注和 211 条负标注 |
 
-源码扫描找到了 634 个生产依赖无法解释的（项目，原语）组合，例如复制进仓库的 C 库、电路和 Solidity 预编译调用。在基准集上，确认的源码匹配召回率 99.5%、精确率 90.1%；生产依赖分别为 87.0% 和 76.5%。标注是从扫描结果出发复核的，源码召回率可能偏高。[基准报告](reports/bench/v2-release.md) · [标注格式与复核说明](data/bench/README.md)
+在基准集上，确认的源码匹配召回率 99.5%、精确率 90.1%；生产依赖分别为 87.0% 和 76.5%。标注是从扫描结果出发复核的，源码召回率可能偏高。[基准报告](reports/bench/v2-release.md) · [标注格式与复核说明](data/bench/README.md)
 
-可从 [Release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v2-2026-12-08) 下载 `crypto_cbom.duckdb`、`crypto_cbom.sqlite` 以及每个项目的 CycloneDX 1.6 CBOM。映射说明库或代码具备的能力；某条执行路径是否实际调用，仍取决于版本、功能开关和调用路径。
+可从 [Release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v3-2026-12-16) 下载 `crypto_cbom.duckdb`、`crypto_cbom.sqlite`、每个项目的 CycloneDX 1.6 CBOM（`crypto-cbom-cyclonedx-1.6.zip`）和 `SHA256SUMS`，也可以运行 `cbom db download`。[v2 Release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v2-2026-12-08) 仍可下载。映射说明库或代码具备的能力；某条执行路径是否实际调用，仍取决于版本、功能开关和调用路径。
 
 ## 谁适合使用？
 
@@ -65,6 +66,7 @@ v2 在依赖扫描之外增加了代码层和链上证据。所有仓库都按�
 - **协议工程团队**可以从一个包追溯到引入它的客户端、依赖清单、版本和提交。
 - **抗量子迁移评估者**可以从受 Shor 算法影响的原语出发，找出需要优先复核的项目。
 - **生态研究者**可以查看不同链上的哪些协议依赖同一个加密库。
+- **交易所、基金会和投资者**可以用通俗的报告卡了解一个项目依赖哪些密码学、卡在哪里，以及随着密码学发展哪些部分可能变脆弱。
 
 ## 快速开始
 
@@ -101,14 +103,34 @@ flowchart LR
 **构建流程** · YAML / JSONL → Schema 校验 → DuckDB / SQLite → `cbom export site`（分片 JSON）与 `cbom export cyclonedx` → Web 浏览器
 
 <!-- SNAPSHOT_START -->
-三列图有 **1,245 个节点、51,948 条边**，其中有 50,474 条依赖观测、1,449 条实现映射、25 条官方声明。展开仓库层后，完整图有 **1,836 个节点、52,539 条边**。
+三列图有 **1,270 个节点、56,379 条边**，其中有 54,837 条依赖观测、1,486 条实现映射、56 条官方声明。展开仓库层后，完整图有 **1,917 个节点、57,026 条边**。
 <!-- SNAPSHOT_END -->
 
 ## 核心能力
 
 ### 证据星图
 
-[在线浏览器](https://thelablens.github.io/crypto-cbom/)用 WebGL 把所有算法族、原语、实现库和项目画成同心环。节点大小代表权重，连线颜色代表证据类型，选中节点会点亮它的关联节点。另有十六个页面覆盖项目 × 原语矩阵、证据流、量子风险、共享依赖、链上部署、透镜和基准评测，支持中英双语。
+[在线浏览器](https://thelablens.github.io/crypto-cbom/)用 WebGL 把所有算法族、原语、实现库和项目画成同心环。节点大小代表权重，连线颜色代表证据类型，选中节点会点亮它的关联节点。其他页面包括目录、报告卡、评分、单点依赖、项目 × 原语矩阵、证据流、量子与 AI/数学风险、链上部署、透镜、术语表和入门指南，支持中英双语。通俗模式（默认）隐藏规则 ID、提交号和包 URL，术语可以悬停查看解释；专业模式显示这些细节。
+
+### 目录：机构类型 × 仓库用途
+
+项目按机构类型分组：L1、L2、Bridge、DeFi、CEX、Wallet、托管/MPC、Infra、ZK、Privacy 和 Other。每个仓库标注一种用途：节点客户端、合约、SDK、钱包、密钥管理、证明系统、密码库、服务或其他。[目录页](https://thelablens.github.io/crypto-cbom/#/zh/directory)用热力图同时展示这两个维度，交易所的开源部分（SDK、MPC 库、储备金证明工具和自有链）不会和 L1 的节点客户端混在一起。`mpc`、`proof_of_reserves`、`hardware_wallet` 等标签，以及 Base → Coinbase、X Layer → OKX 这样的机构关联，把相关项目连在一起。
+
+### 报告卡与评分
+
+每个项目都有一张[报告卡](https://thelablens.github.io/crypto-cbom/#/zh/project/ethereum)，给出 A（最好）到 E 的等级及其含义、下面四个分数，以及一段说明：项目卡在哪里，哪些部分将来可能变脆弱。
+
+分数来自参照故障树（IEC 61025）的失效情景模型。它只问：在 10 年的规划期里，哪些事件会让项目的关键密码学功能失效（例如节点客户端里的签名），失效时损失多大：
+
+| 分数 | 回答的问题 |
+| --- | --- |
+| Q · 量子 | 量子计算机能运行 Shor 算法时，有多少功能失效？ |
+| S · 单点 | 项目在某个功能上只依赖的一个库需要紧急修复时，有多少功能失效？ |
+| F · 脆弱 | 某一类密码分析取得进展（配对攻击、格问题求解、针对哈希的代数攻击），或者某个过时算法失效时，有多少功能失效？ |
+| C · 覆盖度 | 如果项目里有问题，我们的扫描有多大可能发现？C 只决定置信度，不改变风险。 |
+
+各事件按相互独立的原因合成 0 到 100 的风险分 R，一个维度好不能抵消另一个维度坏，量子这样的共同原因只算一次。每个等级对应一个参考情形：A 没有确认的关键功能暴露，B 只有全行业共同面对的量子风险，C、D、E 在此之外分别相当于 1 个、2 个、4 个及以上标准问题。只有生产证据计入。公开仓库只有 SDK 的项目标为"仅 SDK"，因为机构内部系统不在可见范围内。各种可能性是规划假设，不是预测。所有常量都在 [data/kb/scoring.yaml](data/kb/scoring.yaml) 中，[方法页](https://thelablens.github.io/crypto-cbom/#/zh/method)展示公式、常量、等级分界和当前的等级分布。
+
 
 ### 可查询的数据库
 
@@ -139,7 +161,7 @@ cbom db download      # 下载最新发布的数据库到 ~/.cache/crypto-cbom/c
 cbom mcp              # 或者在 `make build-db` 之后运行 cbom mcp --db dist/crypto_cbom.sqlite
 ```
 
-服务器使用找到的第一个数据库：`--db PATH`、`$CBOM_DB`、当前目录或其上级目录中的 `dist/crypto_cbom.sqlite`，最后是 `~/.cache/crypto-cbom/crypto_cbom.sqlite`。`cbom mcp --download` 会先下载最新发布的数据库。数据库必须是当前版本（schema 3，带评分）；v3 发布之前，请用 `make build-db` 自行构建。
+服务器使用找到的第一个数据库：`--db PATH`、`$CBOM_DB`、当前目录或其上级目录中的 `dist/crypto_cbom.sqlite`，最后是 `~/.cache/crypto-cbom/crypto_cbom.sqlite`。`cbom mcp --download` 会先下载最新发布的数据库。数据库必须是 v3 或更新的版本（schema 3，带评分）；`cbom db download` 会拒绝旧的 v2 Release。
 
 | 工具 | 返回内容 |
 | --- | --- |
@@ -173,7 +195,18 @@ cbom mcp              # 或者在 `make build-db` 之后运行 cbom mcp --db dis
 
 ## 参与贡献
 
-可以从一条[项目记录](data/projects/solana.yaml)、一条[库与原语映射](data/libs/cargo.yaml)或一个 [SQL 透镜](queries/lenses/)入手。请附上能让审核者复核此次变更的证据。
+crypto-cbom 是一个开源项目，欢迎任何人参与。提交线索不需要了解代码：
+
+| 你有 | 使用 |
+| --- | --- |
+| 一个应该收录的项目或 GitHub 仓库 | [新项目或仓库](https://github.com/TheLabLens/crypto-cbom/issues/new?template=intake-project.yml) |
+| 一个仓库用某个库实现某种密码算法 | [开源依赖线索](https://github.com/TheLabLens/crypto-cbom/issues/new?template=intake-dependency.yml) |
+| 关于已收录项目的公开安全公告、CVE 或审计发现 | [公开安全线索](https://github.com/TheLabLens/crypto-cbom/issues/new?template=intake-security.yml) |
+| 错误的库映射、仓库用途、项目类型或声明 | [映射更正](https://github.com/TheLabLens/crypto-cbom/issues/new?template=intake-mapping.yml) |
+
+机器人用 `cbom intake` 检查每份表单，通过 GitHub API 核实仓库，并把线索编译成一份草稿改动。维护者接受后，机器人推送分支，并在 Issue 里留下打开 PR 的链接。完整的审阅流程见 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)。未公开的漏洞不要写进 Issue，请看 [SECURITY.md](SECURITY.md)。
+
+代码、[SQL 透镜](queries/lenses/)或较大的数据改动（例如[项目记录](data/projects/solana.yaml)、[库与原语映射](data/libs/cargo.yaml)）请直接提 PR，并附上能让审核者复核此次变更的证据。
 
 <details>
 <summary>数据约定与 PR 检查</summary>
