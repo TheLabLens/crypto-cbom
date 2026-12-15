@@ -358,7 +358,7 @@ CREATE TABLE project_explanations (
     refs TEXT NOT NULL,                  -- JSON array of 'kind:id' references in the text
     PRIMARY KEY (project_id, lang, section, position)
 );
--- Build metadata: schema_version, scoring_version, generated_at, grade_cuts and grade_anchors (JSON).
+-- Build metadata: schema_version, scoring_version, generated_at; grade_cuts, grade_anchors and scoring_constants (JSON).
 CREATE TABLE meta (
     key TEXT NOT NULL PRIMARY KEY,
     value TEXT NOT NULL

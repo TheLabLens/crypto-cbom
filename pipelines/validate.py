@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 from cbom.scope import classify, is_vendored
-from cbom.score import check_config
+from cbom.score import check_config, config_codes
 from jsonschema import Draft202012Validator, FormatChecker
 from yaml.nodes import MappingNode, SequenceNode
 
@@ -143,49 +143,53 @@ def load_repo_relations(db, scans):
 
 def load_scoring(db, data_dir, checks):
     """The checked scoring configuration (None without data/kb/scoring.yaml), with the checked explanation
-    templates under "explain". Needs the algorithms table for the semantic checks."""
-    path = data_dir / "kb" / "scoring.yaml"
-    if not path.exists():
+    templates under "explain". Needs the algorithms table for the semantic checks. With scoring.yaml present,
+    glossary.yaml and explain.yaml are required."""
+    scoring = data_dir / "kb" / "scoring.yaml"
+    if not scoring.exists():
         return None
-    config, marks = read_yaml(path)
-    check(checks["scoring"], config, marks, path)
+    for name in ("glossary.yaml", "explain.yaml"):
+        if not (data_dir / "kb" / name).exists():
+            raise ValueError(f"{data_dir / 'kb' / name}: missing (kb/scoring.yaml needs it to explain the scores)")
+    config, scoring_marks = read_yaml(scoring)
+    check(checks["scoring"], config, scoring_marks, scoring)
+    def config_error(key_path, message):
+        found = next(key_path[:n] for n in range(len(key_path), -1, -1) if key_path[:n] in scoring_marks)
+        return ValueError(f"{scoring}:{scoring_marks[found]}: {'.'.join(map(str, key_path))}: {message}")
     problems = check_config(config, db)
     if problems:
-        key_path, message = problems[0]
-        found = next(key_path[:n] for n in range(len(key_path), -1, -1) if key_path[:n] in marks)
-        raise ValueError(f"{path}:{marks[found]}: {'.'.join(map(str, key_path))}: {message}")
-    terms = set()
+        raise config_error(*problems[0])
     path = data_dir / "kb" / "glossary.yaml"
-    if path.exists():
-        glossary, marks = read_yaml(path)
-        check(checks["glossary"], glossary, marks, path)
-        terms = {row["id"] for row in glossary}
-        seen = set()
-        for i, row in enumerate(glossary):
-            line = marks[(i,)]
-            if row["id"] in seen:
-                raise ValueError(f"{path}:{line}: [{i}].id: duplicate term {row['id']!r}")
-            seen.add(row["id"])
-            for other in row.get("see_also", []):
-                if other not in terms:
-                    raise ValueError(f"{path}:{line}: [{i}].see_also: unknown term {other!r}")
-            for algo in row.get("algo_ids", []):
-                if not db.execute("SELECT 1 FROM algorithms WHERE algo_id = ?", (algo,)).fetchone():
-                    raise ValueError(f"{path}:{line}: [{i}].algo_ids: unknown algo_id {algo!r}")
+    glossary, marks = read_yaml(path)
+    check(checks["glossary"], glossary, marks, path)
+    terms = {row["id"] for row in glossary}
+    seen = set()
+    for i, row in enumerate(glossary):
+        line = marks[(i,)]
+        if row["id"] in seen:
+            raise ValueError(f"{path}:{line}: [{i}].id: duplicate term {row['id']!r}")
+        seen.add(row["id"])
+        for other in row.get("see_also", []):
+            if other not in terms:
+                raise ValueError(f"{path}:{line}: [{i}].see_also: unknown term {other!r}")
+        for algo in row.get("algo_ids", []):
+            if not db.execute("SELECT 1 FROM algorithms WHERE algo_id = ?", (algo,)).fetchone():
+                raise ValueError(f"{path}:{line}: [{i}].algo_ids: unknown algo_id {algo!r}")
     path = data_dir / "kb" / "explain.yaml"
-    if path.exists():
-        templates, marks = read_yaml(path)
-        check(checks["explain"], templates, marks, path)
-        for parts, line in sorted(marks.items(), key=lambda kv: kv[1]):
-            value = templates
-            for key in parts:
-                value = value[key]
-            if isinstance(value, str):
-                for term in re.findall(r"\[\[term:([^|\]]+)\|", value):
-                    if term not in terms:
-                        raise ValueError(f"{path}:{line}: {'.'.join(map(str, parts))}: unknown glossary term {term!r}")
-        config = dict(config, explain=templates)
-    return config
+    templates, marks = read_yaml(path)
+    check(checks["explain"], templates, marks, path)
+    for parts, line in sorted(marks.items(), key=lambda kv: kv[1]):
+        value = templates
+        for key in parts:
+            value = value[key]
+        if isinstance(value, str):
+            for term in re.findall(r"\[\[term:([^|\]]+)\|", value):
+                if term not in terms:
+                    raise ValueError(f"{path}:{line}: {'.'.join(map(str, parts))}: unknown glossary term {term!r}")
+    for key_path, code in config_codes(config).items():
+        if code not in templates["codes"]:
+            raise config_error(key_path, f"kb/explain.yaml has no template for code {code!r}")
+    return dict(config, explain=templates)
 
 
 def compile_catalogue(db, data_dir=DATA):

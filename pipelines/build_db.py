@@ -42,7 +42,8 @@ def write_scores(source, config):
     rows = score_all(source, config)
     meta = dict(schema_version=SCHEMA_VERSION, scoring_version=str(rows.meta["scoring_version"]),
                 generated_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                grade_cuts=json.dumps(rows.meta["grade_cuts"]), grade_anchors=json.dumps(rows.meta["grade_anchors"]))
+                grade_cuts=json.dumps(rows.meta["grade_cuts"]), grade_anchors=json.dumps(rows.meta["grade_anchors"]),
+                scoring_constants=json.dumps({k: v for k, v in config.items() if k != "explain"}, ensure_ascii=False))
     with source:
         for table, columns, values in (("project_scores", SCORE_COLUMNS, rows.scores),
                                        ("score_factors", FACTOR_COLUMNS, rows.factors),

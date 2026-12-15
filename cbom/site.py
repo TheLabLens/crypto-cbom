@@ -4,7 +4,7 @@ Layout under the output directory (default web/public/data):
   summary.json          catalogue, per-project evidence masks, lenses, headline counts
   libs.json             crypto libraries with mapped primitives and the projects that use them
   project/<id>.json     one project: sources, components, evidence per primitive, score and explanations
-  methodology.json      benchmark scores, scan coverage, scoring method (meta + data/kb/scoring.yaml)
+  methodology.json      benchmark scores, scan coverage, scoring method (meta, incl. the scoring constants)
   glossary.json         bilingual glossary (data/kb/glossary.yaml)
 
 Evidence masks are bit sets per (project, primitive):
@@ -157,7 +157,7 @@ def _methodology_scoring(meta, scores, projects):
         scoring_version=int(meta["scoring_version"]), schema_version=meta["schema_version"],
         generated_at=meta["generated_at"], grade_cuts=json.loads(meta["grade_cuts"]),
         grade_anchors=json.loads(meta["grade_anchors"]),
-        constants=yaml.safe_load((DATA / "kb" / "scoring.yaml").read_text(encoding="utf-8")),
+        constants=json.loads(meta["scoring_constants"]),
         distribution=dict(grades={g: grades[g] for g in GRADES},
                           by_category={c: {g: n[g] for g in GRADES} for c, n in sorted(by_category.items())},
                           statuses={st: sum(r["status"] == st for r in scores.values()) for st in STATUSES}))

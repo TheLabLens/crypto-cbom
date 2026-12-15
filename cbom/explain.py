@@ -113,12 +113,21 @@ def _items(t, ctx):
         for fn in e["functions"]:
             key = (fn["cls"], fn["zone"])
             damage[key] = max(damage.get(key, 0.0), fn["damage"])
-    impacts = []
+    impact = lambda cls, zone: (cls, zone if zone in t["impact"][cls] else "_default")
+    ranked = []
     for (cls, zone), _ in sorted(damage.items(), key=lambda kv: (-kv[1], kv[0])):
-        key = (cls, zone if zone in t["impact"][cls] else "_default")
-        if key not in impacts:
-            impacts.append(key)
-    items += [("affected", "impact", dict(impact=key)) for key in impacts[:3]] or [("affected", "none.affected", {})]
+        if impact(cls, zone) not in ranked:
+            ranked.append(impact(cls, zone))
+    # Each stuck problem keeps the line of its most affected function; the largest losses fill the rest.
+    impacts = []
+    for e in now:
+        if e["functions"]:
+            first = impact(e["functions"][0]["cls"], e["functions"][0]["zone"])
+            if first not in impacts:
+                impacts.append(first)
+    impacts += [key for key in ranked if key not in impacts][:3 - len(impacts)]
+    impacts.sort(key=ranked.index)
+    items += [("affected", "impact", dict(impact=key)) for key in impacts] or [("affected", "none.affected", {})]
 
     fragile = []
     if ctx["surface"] > 0:

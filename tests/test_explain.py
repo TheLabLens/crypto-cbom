@@ -71,16 +71,42 @@ def sample():
     cat.project("closed", "CEX")
     cat.finding(cat.repo("closed", "node", lang="Dockerfile"), "ecdsa-secp256k1")
     cat.project("none")
+    cat.project("busy")                                                # quantum in three places, a sole Merkle library
+    node = cat.repo("busy", "node")
+    cat.dep(node, cat.lib("pkg:cargo/merkle", ["merkle-tree"]))
+    cat.finding(node, "ecdsa-secp256k1")
+    cat.finding(node, "x25519")
+    cat.finding(cat.repo("busy", "wallet", "wallet"), "ecdsa-secp256k1")
+    cat.finding(cat.repo("busy", "contracts", "contracts"), "ecdsa-secp256k1")
     return cat
 
 
-def generate(cat):
+def generate(cat, factors=None):
     rows = score.score_all(cat.db, dict(CONFIG, explain=TEMPLATES))
     status = {r[0]: r[2] for r in rows.scores}
     texts = defaultdict(lambda: defaultdict(list))
     for pid, lang, section, position, text, refs in rows.explanations:
         texts[pid, lang][section].append((text, json.loads(refs)))
+    if factors is not None:
+        for row in rows.factors:
+            factors[row[0]].append(row)
     return status, texts
+
+
+def missing_stuck_impacts(factors, affected, lang):
+    """Impact lines of the stuck events' most affected functions that the affected section lacks.
+    `factors` are one project's score_factors rows in FACTOR_COLUMNS order (design section 6.10)."""
+    stuck = sorted((f for f in factors if (f[1] == "S" or f[4].startswith("legacy:"))
+                    and f[9] >= CONFIG["material_points"]), key=lambda f: (-f[9], f[1], f[4]))[:2]
+    missing = []
+    for f in stuck:
+        functions = json.loads(f[10])
+        if functions:
+            cls, zone = functions[0]["class"], functions[0]["zone"]
+            line = TEMPLATES["impact"][cls].get(zone, TEMPLATES["impact"][cls]["_default"])[lang]
+            if line not in affected:
+                missing.append((f[4], line))
+    return missing
 
 
 def check_text(text, refs, exists):
@@ -122,6 +148,19 @@ def test_generated_text_has_four_sections_in_both_languages():
         assert [len(v) for v in texts[pid, "zh"].values()] == [len(v) for v in texts[pid, "en"].values()]
 
 
+def test_every_stuck_problem_has_an_impact_line():
+    factors = defaultdict(list)
+    status, texts = generate(sample(), factors)
+    commitment = TEMPLATES["impact"]["commitment"]["node_client"]["en"]
+    assert any("pkg:cargo/merkle" in t for t, _ in texts["busy", "en"]["stuck"])
+    assert len(texts["busy", "en"]["affected"]) == 3 and commitment in [t for t, _ in texts["busy", "en"]["affected"]]
+    for pid, st in status.items():
+        for lang in ("zh", "en"):
+            if st != "unscored":
+                affected = [t for t, _ in texts[pid, lang]["affected"]]
+                assert missing_stuck_impacts(factors[pid], affected, lang) == [], (pid, lang)
+
+
 def test_single_library_wording_depends_on_how_many_projects_use_it():
     status, texts = generate(sample())
     shared = " ".join(t for t, _ in texts["a", "en"]["stuck"])
@@ -160,3 +199,11 @@ def test_built_database_has_complete_explanations():
     for pid in scored:
         for lang in ("zh", "en"):
             assert FOUR <= sections[pid, lang], (pid, lang)
+    factors, affected = defaultdict(list), defaultdict(list)
+    for row in db.execute(f"SELECT {', '.join(score.FACTOR_COLUMNS)} FROM score_factors"):
+        factors[row[0]].append(row)
+    for pid, lang, text in db.execute("SELECT project_id, lang, text FROM project_explanations WHERE section = 'affected'"):
+        affected[pid, lang].append(text)
+    for pid in scored:
+        for lang in ("zh", "en"):
+            assert missing_stuck_impacts(factors[pid], affected[pid, lang], lang) == [], (pid, lang)

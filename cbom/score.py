@@ -87,6 +87,19 @@ def grade_of(r_points, cuts):
     return next((g for g in GRADES[:-1] if tenths < cuts[g]), GRADES[-1])
 
 
+def cause_code(tag):
+    """Explanation code of the fragility event for one cause tag (f.cause_<first segment>)."""
+    return "f.cause_" + tag.split("_")[0]
+
+
+def config_codes(config):
+    """{key_path: explanation code} for the codes that depend on the configuration, so validate can check
+    that explain.yaml has a template for each."""
+    codes = {("fragility_causes", tag): cause_code(tag) for tag in config["fragility_causes"]}
+    codes.update({("fragility", "ai_math", status): "f." + status for status in config["fragility"]["ai_math"]})
+    return codes
+
+
 def check_config(config, db):
     """Semantic checks of a schema-valid scoring configuration; returns [(key_path, message)]."""
     problems, tags, prims = [], set(), set()
@@ -328,7 +341,7 @@ def _score_project(cat, pid):
             per_algo[a] = max(per_algo.get(a, 0.0), de)
         kind, key = eid.split(":", 1)
         if kind == "cause":
-            code = "f.cause_" + key.split("_")[0]
+            code = cause_code(key)
         elif kind == "math":
             code = "f." + algos[key]["ai"]
         else:
@@ -363,6 +376,9 @@ def _score_project(cat, pid):
             s_code = 1.0 if rid in cat.code_cov else 0.0
             cov = combine([dd * s_dep, dc * s_code]) / norm
             total += weight * cov
+            if repo["purpose"] == "node_client" and repo["lang"] in cfg["closed_source_langs"]:
+                gaps["c.closed_source_component"]["count"] += 1
+                gaps["c.closed_source_component"]["repo"] = gaps["c.closed_source_component"]["repo"] or rid
             if repo["active"] == 0:
                 gaps["c.inactive_repos"]["loss"] += weight * (1 - cov)
                 gaps["c.inactive_repos"]["count"] += 1
@@ -375,9 +391,6 @@ def _score_project(cat, pid):
                         "c.unsupported_manifest" if status == "no_manifest" else "c.dep_incomplete")
                 gaps[code]["loss"] += weight * (combine([dd, dc * s_code]) / norm - cov)
                 gaps[code]["count"] += 1
-            if repo["purpose"] == "node_client" and repo["lang"] in cfg["closed_source_langs"]:
-                gaps["c.closed_source_component"]["count"] += 1
-                gaps["c.closed_source_component"]["repo"] = gaps["c.closed_source_component"]["repo"] or rid
         c = 100 * total / wsum
         for g in gaps.values():
             g["loss"] = 100 * g["loss"] / wsum

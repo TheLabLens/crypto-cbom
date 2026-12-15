@@ -411,6 +411,14 @@ def test_coverage_is_weighted_by_position_and_counts_inactive_repositories():
     assert r["c"] == 50.0 and [f["code"] for f in r["factors"] if f["dimension"] == "C"][0] == "c.inactive_repos"
 
 
+def test_closed_source_node_repositories_are_flagged_even_when_inactive():
+    cat = Catalogue()
+    cat.claim(node(cat).split("/")[0], "ecdsa-secp256k1")
+    cat.repo("p", "closed", "node_client", active=0, lang="Dockerfile", status="failed", code=False)
+    gaps = [f["code"] for f in one(cat)["factors"] if f["dimension"] == "C"]
+    assert "c.inactive_repos" in gaps and "c.closed_source_component" in gaps
+
+
 def test_projects_without_repositories():
     cat = Catalogue()
     cat.project("p")
@@ -551,6 +559,27 @@ def test_compile_catalogue_reports_unknown_cause_tags_with_their_line(data):
     error = compile_error(data, text)
     # Marks point at the value node, as in every validate error: here the first line of the nested mapping.
     assert f"kb/scoring.yaml:{line_of(text, 'lattice_mlx:') + 1}: fragility_causes.lattice_mlx: " in error
+
+
+def test_compile_catalogue_reports_cause_tags_without_an_explanation_template(data):
+    text = (ROOT / "data" / "kb" / "scoring.yaml").read_text()
+    (data / "kb" / "scoring.yaml").write_text(text)
+    explain_path = data / "kb" / "explain.yaml"
+    templates = yaml.safe_load(explain_path.read_text())
+    del templates["codes"]["f.cause_lattice"]
+    explain_path.write_text(yaml.safe_dump(templates, allow_unicode=True))
+    with pytest.raises(ValueError) as exc:
+        validate.compile_catalogue(sqlite3.connect(":memory:"), data)
+    assert (f"kb/scoring.yaml:{line_of(text, '  lattice_ml:') + 1}: fragility_causes.lattice_ml: "
+            "kb/explain.yaml has no template for code 'f.cause_lattice'") in str(exc.value)
+
+
+@pytest.mark.parametrize("name", ["explain.yaml", "glossary.yaml"])
+def test_compile_catalogue_requires_the_explanation_files(data, name):
+    shutil.copy(ROOT / "data" / "kb" / "scoring.yaml", data / "kb" / "scoring.yaml")
+    (data / "kb" / name).unlink()
+    with pytest.raises(ValueError, match=f"kb/{name}: missing"):
+        validate.compile_catalogue(sqlite3.connect(":memory:"), data)
 
 
 def test_shipped_configuration_matches_its_schema():
