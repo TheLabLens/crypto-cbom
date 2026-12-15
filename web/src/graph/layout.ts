@@ -1,6 +1,7 @@
 // Polar ring layout. Each node sits on its ring; its angle comes from a seed (family sector) or
-// the weighted circular mean of its neighbours on inner rings. Overlaps are removed by relaxing
-// angles along each ring, and crowded rings are split into concentric lanes. The relaxation is
+// the weighted circular mean of its neighbours on inner rings, and unseeded rings are then spread
+// evenly round the whole circle. Overlaps are removed by relaxing angles along each ring, and
+// crowded rings are split into concentric lanes. The relaxation is
 // streamed frame by frame through onFrame so nodes visibly settle into place.
 // Pure module without imports, so node:test can load it directly.
 export interface LayoutInput {
@@ -20,40 +21,36 @@ export function layoutRings(input: LayoutInput, onFrame?: (positions: Float32Arr
   const rings = Math.max(...ring) + 1
   const adj: number[][] = Array.from({ length: n }, () => [])
   for (let i = 0; i < links.length; i += 2) { adj[links[i]].push(links[i + 1]); adj[links[i + 1]].push(links[i]) }
-  // 1. target angles, inside out
+  // 1. target angles, ring by ring from the inside out, so each ring sees the final angles of the
+  // rings inside it. Nodes on rings of radius < 2 (the project root) have no direction and do not
+  // take part in the circular means.
   const target = new Float64Array(n).fill(NaN)
   for (let r = 0; r < rings; r++) {
     const members = [...Array(n).keys()].filter((i) => ring[i] === r)
-    members.forEach((i, k) => {
-      if (!Number.isNaN(sector[i])) { target[i] = sector[i]; return }
+    const pending: number[] = []
+    for (const i of members) {
+      if (!Number.isNaN(sector[i])) { target[i] = sector[i]; continue }
       let sx = 0, sy = 0
-      for (const j of adj[i]) if (ring[j] < r && !Number.isNaN(target[j])) { const w = 1 + radius[j] * 0.05; sx += Math.cos(target[j]) * w; sy += Math.sin(target[j]) * w }
-      if (!sx && !sy) for (const j of adj[i]) if (ring[j] > r) { /* outer-only nodes are placed in a second pass */ }
-      target[i] = sx || sy ? Math.atan2(sy, sx) : (k / Math.max(1, members.length)) * TAU
-    })
-  }
-  // Nodes whose only neighbours are outside them take the mean of those.
-  for (let i = 0; i < n; i++) {
-    if (!Number.isNaN(sector[i])) continue
-    if (adj[i].some((j) => ring[j] < ring[i])) continue
+      for (const j of adj[i]) if (ring[j] < r && radii[ring[j]] >= 2 && !Number.isNaN(target[j])) { const w = 1 + radius[j] * 0.05; sx += Math.cos(target[j]) * w; sy += Math.sin(target[j]) * w }
+      if (Math.hypot(sx, sy) > 1e-9) target[i] = Math.atan2(sy, sx)
+      else pending.push(i)
+    }
+    // Nodes without a directed inner neighbour are spaced evenly round the circle.
+    pending.forEach((i, k) => { target[i] = (k / pending.length) * TAU })
+    // Spread the unseeded nodes over the whole circle in target order: equal slots for small rings,
+    // radius-weighted slots from 12 nodes on, rotated to stay as close as possible to the targets.
+    if (radii[r] < 2) continue
+    const ids = members.filter((i) => Number.isNaN(sector[i]))
+    if (ids.length < 2) continue
+    ids.sort((a, b) => wrap(target[a]) - wrap(target[b]) || a - b)
+    const w = ids.length < 12 ? ids.map(() => 1) : ids.map((i) => radius[i])
+    const total = w.reduce((sum, x) => sum + x, 0)
+    let acc = 0
+    const slot = w.map((x) => { const c = ((acc + x / 2) / total) * TAU; acc += x; return c })
     let sx = 0, sy = 0
-    for (const j of adj[i]) { sx += Math.cos(target[j]); sy += Math.sin(target[j]) }
-    if (sx || sy) target[i] = Math.atan2(sy, sx)
-  }
-  // Spread each ring over the whole circle while keeping neighbour order, so dense sectors open up.
-  for (let r = 0; r < rings; r++) {
-    const ids = [...Array(n).keys()].filter((i) => ring[i] === r && Number.isNaN(sector[i]))
-    if (ids.length < 8) continue
-    ids.sort((a, b) => wrap(target[a]) - wrap(target[b]))
-    let sx = 0, sy = 0
-    ids.forEach((i, k) => { const d = wrap(target[i]) - (k + 0.5) / ids.length * TAU; sx += Math.cos(d); sy += Math.sin(d) })
+    ids.forEach((i, k) => { const d = wrap(target[i]) - slot[k]; sx += Math.cos(d); sy += Math.sin(d) })
     const offset = Math.atan2(sy, sx)
-    ids.forEach((i, k) => {
-      const eq = (k + 0.5) / ids.length * TAU + offset
-      let d = eq - target[i]
-      d = Math.atan2(Math.sin(d), Math.cos(d))
-      target[i] = target[i] + d * 0.7
-    })
+    ids.forEach((i, k) => { target[i] = wrap(slot[k] + offset) })
   }
   // 2. lanes per ring and angular relaxation
   const angle = Float64Array.from(target, (a) => wrap(a))

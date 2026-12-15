@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useStore } from '../store'
 import { GraphRenderer, type Hit, type RLink, type RNode, type RRing } from './renderer'
-import type { LayoutInput } from './layout'
+import { layoutRings, type LayoutInput } from './layout'
 
 export interface CanvasGraph {
   nodes: (RNode & { band: number; sector?: number })[]
@@ -61,12 +61,26 @@ export const GraphCanvas = forwardRef<GraphHandle, {
     })
     r.setPositions(seed)
     r.fit(0.92)
+    const done = () => {
+      performance.mark('cbom:layout:done')
+      performance.measure('cbom:layout', 'cbom:layout:start', 'cbom:layout:done')
+    }
     const worker = new Worker(new URL('./layout.worker.ts', import.meta.url), { type: 'module' })
     worker.onmessage = (e: MessageEvent<{ positions: Float32Array; done: boolean; progress: number }>) => {
       r.setPositions(e.data.positions)
       handlers.current.onProgress?.(e.data.progress)
-      if (e.data.done) worker.terminate()
+      if (e.data.done) { done(); worker.terminate() }
     }
+    // If the worker cannot start or crashes, lay out once on the main thread without animation.
+    worker.onerror = (e) => {
+      e.preventDefault()
+      worker.terminate()
+      console.warn('cbom: layout worker failed, laying out on the main thread', e.message)
+      r.setPositions(layoutRings(input))
+      handlers.current.onProgress?.(1)
+      done()
+    }
+    performance.mark('cbom:layout:start')
     worker.postMessage(input)
     return () => worker.terminate()
   }, [r, graph, ticks])

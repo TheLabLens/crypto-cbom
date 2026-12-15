@@ -2,6 +2,7 @@
 import { componentEvidence, componentLabel, EV, type EvidenceKey, type Indexed, type ProjectDetail } from '../data'
 import type { Palette } from '../theme'
 import type { CanvasGraph } from './GraphCanvas'
+import { familySectors } from './layout'
 import { SHAPE } from './renderer'
 
 export interface Atlas { nodes: [number, string, string, number, string, string | null][]; links: number[] }
@@ -22,20 +23,22 @@ export const ATLAS_RADII = [190, 600, 1120, 1720]
 
 export function atlasGraph(a: Atlas, pal: Palette, ringLabels: string[], familyLabel: (id: string) => string = (id) => id): AtlasGraph {
   const families = a.nodes.filter((n) => n[0] === 0).map((n) => n[1])
-  const famAngle = new Map(families.map((f, i) => [f, (i / families.length) * Math.PI * 2 - Math.PI / 2]))
-  const famWidth = (Math.PI * 2) / Math.max(1, families.length)
+  // Sector width grows with sqrt(primitive count), so small families are not left with empty arcs.
+  const sectors = familySectors(families.map((f) => a.nodes.filter((n) => n[0] === 1 && n[4] === f).length))
+  const famIndex = new Map(families.map((f, i) => [f, i]))
   const seen = new Map<string, number>()
   const nodes: GNode[] = a.nodes.map(([type, , label, weight, group, extra]) => {
     const w = Math.max(0, weight)
     switch (type) {
       case 0: {
         const c = pal.family(group)
-        return { label: familyLabel(group), band: 0, sector: famAngle.get(group), size: 26 + Math.min(22, Math.sqrt(w) * 0.45), shape: SHAPE.ring, fill: c, rim: c, labelPriority: 3 }
+        return { label: familyLabel(group), band: 0, sector: famIndex.has(group) ? sectors.center[famIndex.get(group)!] : undefined, size: 26 + Math.min(22, Math.sqrt(w) * 0.45), shape: SHAPE.ring, fill: c, rim: c, labelPriority: 3 }
       }
       case 1: {
         const k = seen.get(group) ?? 0
         seen.set(group, k + 1)
-        const sector = (famAngle.get(group) ?? 0) + (((k * 0.618) % 1) - 0.5) * famWidth * 0.85
+        const f = famIndex.get(group)
+        const sector = f === undefined ? 0 : sectors.seed(f, k)
         return { label, band: 1, sector, size: 6 + Math.sqrt(w) * 1.7, shape: SHAPE.halo, fill: pal.family(group), rim: pal.q[extra ?? 'unknown'], labelPriority: 1.6 }
       }
       case 2:
