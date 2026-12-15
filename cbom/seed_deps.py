@@ -10,13 +10,12 @@ import gzip
 import hashlib
 import json
 import subprocess
+import sys
 
 from cbom import fetch, targets
-from cbom.paths import DATA
+from cbom.paths import DATA, PipelineUnavailable, load_pipeline
 
 CACHE = DATA / "staging" / "dependencies" / "full"
-FORMATS = set("Cargo.lock Cargo.toml go.mod go.sum package.json package-lock.json pnpm-lock.yaml yarn.lock "
-              ".gitmodules foundry.toml remappings.txt".split())
 
 
 def _write(path, data: bytes):
@@ -27,6 +26,8 @@ def _write(path, data: bytes):
 
 
 def seed(repo):
+    # Same manifest rules and tree cache key as pipelines/scan_deps.py.
+    rules = load_pipeline("dependency_manifests")
     snap = fetch.snapshot_dir(repo.slug, repo.commit)
     if not snap.exists():
         return 0, 0
@@ -36,7 +37,7 @@ def seed(repo):
     for rec in filter(None, out.split("\0")):
         meta, path = rec.split("\t", 1)
         mode, kind, oid = meta.split()
-        if kind != "blob" or path.rsplit("/", 1)[-1] not in FORMATS:
+        if kind != "blob" or not rules.is_manifest(path):
             continue
         entries[path] = [oid, mode]
         dest = CACHE / "blobs" / oid[:2] / f"{oid}.gz"
@@ -51,11 +52,17 @@ def seed(repo):
         _write(dest, gzip.compress(data, compresslevel=1, mtime=0))
         blobs += 1
     _write(CACHE / "pins" / f"{slug}.json", json.dumps(repo.commit).encode())
-    _write(CACHE / "trees" / slug / f"{repo.commit}.json", json.dumps(entries, separators=(",", ":")).encode())
+    _write(CACHE / "trees" / rules.RULES_DIGEST / slug / f"{repo.commit}.json",
+           json.dumps(entries, separators=(",", ":")).encode())
     return 1, blobs
 
 
 def run(args):
+    try:
+        load_pipeline("dependency_manifests")
+    except PipelineUnavailable as exc:
+        print(f"seed deps: {exc}", file=sys.stderr)
+        return 2
     repos = {r.slug.lower(): r for r in targets.repos() if r.commit}
     seeded = blobs = 0
     for r in repos.values():

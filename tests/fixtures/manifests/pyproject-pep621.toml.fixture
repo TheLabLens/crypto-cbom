@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61", "cryptography"]
+
+[project]
+name = "demo"
+dependencies = [
+  "cryptography>=42",
+  "PyNaCl",
+  "web3 @ git+https://github.com/ethereum/web3.py@v6.0.0",
+]
+
+[project.optional-dependencies]
+fast = ["coincurve>=18"]
+test = ["pytest"]
+docs = ["sphinx"]

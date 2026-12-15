@@ -1,0 +1,24 @@
+PODS:
+  - CryptoSwift (1.8.0)
+  - Firebase/Core (10.0.0):
+    - Firebase/CoreOnly
+    - FirebaseAnalytics (= 10.0.0)
+  - Firebase/CoreOnly (10.0.0):
+    - FirebaseCore (= 10.0.0)
+  - FirebaseAnalytics (10.0.0)
+  - FirebaseCore (10.0.0)
+  - LocalKit (0.1.0):
+    - CryptoSwift
+  - secp256k1.swift (0.1.4)
+
+DEPENDENCIES:
+  - CryptoSwift (~> 1.8)
+  - Firebase/Core
+  - LocalKit (from `../LocalKit`)
+  - secp256k1.swift
+
+EXTERNAL SOURCES:
+  LocalKit:
+    :path: "../LocalKit"
+
+COCOAPODS: 1.12.1

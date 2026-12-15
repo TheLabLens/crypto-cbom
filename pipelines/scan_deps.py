@@ -1,4 +1,5 @@
-"""Scan all tracked dependency manifests at a pinned GitHub commit; --cached resumes pinned revisions."""
+"""Scan all tracked dependency manifests at a pinned GitHub commit; --cached resumes pinned revisions,
+--pin-from-scope rescans the commits already recorded in data/scans/scope.json."""
 import argparse
 import base64
 from collections import Counter, defaultdict
@@ -9,22 +10,22 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
+import sys
 import threading
 import time
 from urllib.parse import quote
+import zlib
 
 import requests
 import yaml
 
+from dependency_manifests import RULES_DIGEST, is_manifest
 from discover_project_repos import auth
 from ingest_ecosystems import atomic
 from validate import DATA
 
 CACHE = DATA / "staging/dependencies/full"
 SCANS = DATA / "scans"
-FORMATS = set(
-    "Cargo.lock Cargo.toml go.mod go.sum package.json package-lock.json pnpm-lock.yaml yarn.lock .gitmodules foundry.toml remappings.txt".split()
-)
 LOCAL = threading.local()
 TOKEN = None
 LOCK = threading.Lock()
@@ -96,8 +97,21 @@ def pin(slug, cached):
     return sha
 
 
+class FetchError(ValueError):
+    """A manifest blob (or symlink target) could not be obtained."""
+
+
+class ManifestDecodeError(ValueError):
+    """A manifest blob with a verified hash is not UTF-8 text."""
+
+
+def tree_path(slug, sha):
+    # Trees are filtered by is_manifest, so the rule digest is part of the key.
+    return CACHE / "trees" / RULES_DIGEST / slug / (sha + ".json")
+
+
 def manifest_tree(slug, sha):
-    path = CACHE / "trees" / slug / (sha + ".json")
+    path = tree_path(slug, sha)
     if path.exists():
         return json.loads(path.read_bytes())
     entries = {}
@@ -113,7 +127,7 @@ def manifest_tree(slug, sha):
                 if item["type"] == "tree":
                     walk(item["sha"], prefix + item["path"] + "/")
         for item in tree["tree"]:
-            if item["type"] == "blob" and item["path"].rsplit("/", 1)[-1] in FORMATS:
+            if item["type"] == "blob" and is_manifest(prefix + item["path"]):
                 entries[prefix + item["path"]] = [item["sha"], item["mode"]]
 
     walk(sha)
@@ -125,7 +139,7 @@ def blob_path(oid):
     return CACHE / "blobs" / oid[:2] / (oid + ".gz")
 
 
-def read_blob(slug, sha, path, oid):
+def fetch_blob(slug, sha, path, oid):
     dest = blob_path(oid)
     if not dest.exists():
         try:
@@ -147,7 +161,25 @@ def read_blob(slug, sha, path, oid):
             raise ValueError("Git blob SHA mismatch")
         with atomic(dest, "wb") as f:
             f.write(gzip.compress(data, compresslevel=1, mtime=0))
-    return gzip.decompress(dest.read_bytes()).decode("utf-8-sig")
+
+
+def load_blob(oid):
+    dest = blob_path(oid)
+    try:
+        return gzip.decompress(dest.read_bytes())
+    except (OSError, EOFError, zlib.error) as exc:
+        raise OSError(f"unreadable blob cache {dest} (delete it and rerun): {exc}") from exc
+
+
+def decode_manifest(data):
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise ManifestDecodeError(f"not UTF-8 at byte {exc.start}") from exc
+    # ASCII-only UTF-16 without a BOM is valid UTF-8 with NULs in between; no manifest has NULs.
+    if "\x00" in text:
+        raise ManifestDecodeError(f"NUL byte at char {text.index(chr(0))}")
+    return text
 
 
 def projects():
@@ -165,13 +197,13 @@ def error(exc):
     return type(exc).__name__ + ": " + str(exc)[:300]
 
 
-def prepare(slugs, cached, workers):
+def prepare(slugs, cached, workers, pins=None):
     trees = {}
 
     def one(slug):
         sha = None
         try:
-            sha = pin(slug, cached)
+            sha = (pins or {}).get(slug) or pin(slug, cached)
             return sha, manifest_tree(slug, sha), None
         except Exception as exc:
             return sha, {}, error(exc)
@@ -195,7 +227,7 @@ def download(trees, workers):
     def one(arg):
         oid, (slug, sha, path) = arg
         try:
-            read_blob(slug, sha, path, oid)
+            fetch_blob(slug, sha, path, oid)
         except Exception as exc:
             return oid, error(exc)
 
@@ -216,7 +248,7 @@ def download(trees, workers):
     return errors
 
 
-def scan_repo(slug, tree, downloads, candidate, known):
+def scan_repo(slug, tree, downloads, candidate, known, aliases=None):
     from dependency_manifests import modules, npm_id, parse
     import posixpath
     import tomllib
@@ -230,28 +262,52 @@ def scan_repo(slug, tree, downloads, candidate, known):
         candidate_manifests={},
         parsed_manifest_count=0,
         errors={},
+        error_kinds={},
+        skipped={},
     )
     if tree_error:
         scope.update(status="failed", reason=tree_error)
         return scope, [], []
     issues = scope["errors"]
+    kinds = scope["error_kinds"]
+
+    def fail(path, exc):
+        # The only writer of errors: the kind follows the exception type, never its text.
+        issues[path] = error(exc)
+        kinds[path] = "fetch" if isinstance(exc, FetchError) else "parse"
 
     def body(path):
         seen = set()
         while path in entries:
             oid, mode = entries[path]
             if path in seen:
-                raise ValueError("Symlink cycle")
+                raise FetchError("Symlink cycle")
             seen.add(path)
             if oid in downloads:
-                raise ValueError(downloads[oid])
-            text = read_blob(slug, sha, path, oid)
+                raise FetchError(downloads[oid])
+            try:
+                fetch_blob(slug, sha, path, oid)
+                data = load_blob(oid)
+            except Exception as exc:
+                raise FetchError(error(exc)) from exc
+            text = decode_manifest(data)
             if mode != "120000":
                 return text
             path = posixpath.normpath(posixpath.join(posixpath.dirname(path), text))
-        raise ValueError(
+        raise FetchError(
             "Symlink target is outside tracked manifest inventory: " + path
         )
+
+    def read(rel):
+        rel = posixpath.normpath(rel)
+        if rel == ".." or rel.startswith(("../", "/")) or rel not in entries:
+            return None
+        try:
+            return body(rel)
+        except FetchError as exc:
+            if "outside tracked manifest inventory" in str(exc):
+                return None
+            raise
 
     workspaces = {}
     submodules = {}
@@ -280,7 +336,7 @@ def scan_repo(slug, tree, downloads, candidate, known):
                             posixpath.normpath(posixpath.join(directory, sub))
                         ] = pkg
         except Exception as exc:
-            issues[path] = error(exc)
+            fail(path, exc)
 
     hits = Counter()
     records = []
@@ -291,6 +347,7 @@ def scan_repo(slug, tree, downloads, candidate, known):
         observed = set()
         local_records = set()
         local_edges = set()
+        local_skips = []
 
         def add(pkg, ver="", kind="unresolved", dev=None):
             if not candidate(pkg):
@@ -302,6 +359,10 @@ def scan_repo(slug, tree, downloads, candidate, known):
         def edge(parent, child):
             if candidate(child) and parent != child:
                 local_edges.add((parent, child, path))
+
+        def skip(reason):
+            if reason not in local_skips:
+                local_skips.append(reason)
 
         directory = posixpath.dirname(path)
 
@@ -329,6 +390,11 @@ def scan_repo(slug, tree, downloads, candidate, known):
                     add(pkg, "", "direct")
 
         try:
+            text = body(path)
+        except Exception as exc:
+            fail(path, exc)
+            continue
+        try:
             workspace = next(
                 (
                     workspaces[str(p) if str(p) != "." else ""]
@@ -345,17 +411,23 @@ def scan_repo(slug, tree, downloads, candidate, known):
             )
             parse(
                 posixpath.basename(path),
-                body(path),
+                text,
                 parent_repo,
                 add,
                 edge,
                 workspace,
                 remap,
                 submodule_parent=(path == ".gitmodules" or bool(module_parent)),
+                path=path,
+                read=read,
+                aliases=aliases,
+                skip=skip,
             )
         except Exception as exc:
-            issues[path] = error(exc)
+            fail(path, exc)
             continue
+        if local_skips:
+            scope["skipped"][path] = "; ".join(local_skips)[:300]
         hits.update(observed)
         scope["parsed_manifest_count"] += 1
         records.extend(
@@ -375,11 +447,39 @@ def scan_repo(slug, tree, downloads, candidate, known):
         )
     else:
         scope.update(status="complete", reason=None if records else "no_mapped_library")
+    assert set(kinds) == set(issues)
     return (
         scope,
         sorted(records, key=lambda r: (r[-1], r[0], r[1], r[2], str(r[3]))),
         sorted(edges),
     )
+
+
+LEVEL = {"complete": 0, "no_manifest": 0, "partial": 1, "failed": 2}
+
+
+def worsened(old, new):
+    before, after = old.get("status", "complete"), new["status"]
+    return LEVEL[after] > LEVEL[before] or (before == "complete" and after == "no_manifest")
+
+
+def first_error(scope):
+    errors = scope.get("errors") or {}
+    if errors:
+        path = min(errors)
+        return f"{path}: {errors[path]}"
+    return str(scope.get("reason"))
+
+
+def refusal(scope):
+    """Why --accept-partial cannot accept this scan, or None when it only has parse errors."""
+    if scope["status"] != "partial":
+        return "status=" + scope["status"]
+    if scope.get("truncated"):
+        return "truncated"
+    kinds = scope.get("error_kinds", {})
+    fetch = sorted(p for p in scope.get("errors", {}) if kinds.get(p) != "parse")
+    return "fetch error: " + fetch[0] if fetch else None
 
 
 def main():
@@ -398,24 +498,90 @@ def main():
         help="resume cached commit pins; missing pins are resolved online",
     )
     cli.add_argument(
+        "--pin-from-scope",
+        action="store_true",
+        help="rescan the sha recorded in data/scans/scope.json; skip is_active: 0 repositories",
+    )
+    cli.add_argument(
+        "--pin-new",
+        action="store_true",
+        help="with --pin-from-scope: pin repositories missing from scope.json to their HEAD",
+    )
+    cli.add_argument(
+        "--accept-partial",
+        action="append",
+        default=[],
+        metavar="REPO_ID",
+        help="with --pin-from-scope: accept a partial scan whose errors are all parse errors",
+    )
+    cli.add_argument(
         "--workers", type=int, default=16, choices=range(1, 33), metavar="1..32"
     )
     args = cli.parse_args()
-    TOKEN = auth()
+    if args.pin_new and not args.pin_from_scope:
+        cli.error("--pin-new requires --pin-from-scope")
+    if args.accept_partial and not args.pin_from_scope:
+        cli.error("--accept-partial requires --pin-from-scope")
+    if args.pin_from_scope and args.cached:
+        cli.error("--pin-from-scope cannot be combined with --cached")
     repos = defaultdict(list)
+    inactive = set()
     for project_id, repo in projects():
         if args.project and project_id != args.project:
             continue
+        if args.pin_from_scope and repo.get("is_active") == 0:
+            inactive.add(repo["repo_id"])
+            continue
         repos[repo["repo_url"].split("github.com/")[1].lower()].append(repo["repo_id"])
-    if args.project and not repos:
+    if args.project and not repos and not inactive:
         cli.error(f"no repositories for project {args.project!r}")
-    trees = prepare(sorted(repos), args.cached, args.workers)
+    selected = {rid for ids in repos.values() for rid in ids}
+    accept = set(args.accept_partial)
+    for rid in sorted(accept - selected):
+        cli.error(f"--accept-partial {rid}: not an active repository in this scan")
+    previous_scope = SCANS / "scope.json"
+    old = (
+        json.loads(previous_scope.read_bytes())
+        if (args.project or args.pin_from_scope) and previous_scope.exists()
+        else {}
+    )
+    pins = {}
+    if args.pin_from_scope:
+        # Decide every pin before any GitHub request: a rescan never falls back to HEAD.
+        problems = []
+        for slug, rids in sorted(repos.items()):
+            shas = set()
+            for rid in sorted(rids):
+                if rid not in old:
+                    if not args.pin_new:
+                        problems.append(f"{rid}: no scope.json record (first pin needs --pin-new)")
+                elif not old[rid].get("sha"):
+                    problems.append(f"{rid}: scope.json record has no sha")
+                else:
+                    shas.add(old[rid]["sha"])
+            if len(shas) > 1:
+                problems.append(f"{slug}: conflicting pinned shas {sorted(shas)}")
+            elif shas:
+                pins[slug] = shas.pop()
+        if problems:
+            for line in problems:
+                print(line, file=sys.stderr)
+            raise SystemExit(1)
+        for rid in sorted(inactive):
+            print(f"skipped inactive repository: {rid}", flush=True)
+    TOKEN = auth()
+    trees = prepare(sorted(repos), args.cached, args.workers, pins)
     downloads = download(trees, args.workers)
     candidate = lru_cache(maxsize=131072)(classifier())
     known = {
         l["lib_id"]
         for p in (DATA / "libs").glob("*.yaml")
         for l in yaml.safe_load(p.read_bytes())
+    }
+    native = DATA / "kb/native_packages.yaml"
+    aliases = {
+        row["name"].lower(): row["lib_id"]
+        for row in (yaml.safe_load(native.read_bytes()) if native.exists() else None) or []
     }
     # Immutable commit and parser/catalog fingerprints make parsed checkpoints reusable
     # across interruptions without masking changed classification rules or partial failures.
@@ -427,6 +593,7 @@ def main():
         *sorted((DATA / "libs").glob("*.yaml")),
         DATA / "reviewed/reviewed_noncore.tsv",
         DATA / "staging/libs/candidate_libs.yaml",
+        native,
     ]:
         if file.exists():
             fingerprint.update(file.read_bytes())
@@ -437,8 +604,8 @@ def main():
         with (folder / "manifests.jsonl").open("w") as mf, (
             folder / "dep_chain_edges.jsonl"
         ).open("w") as ef:
-            if args.project:
-                selected = {rid for ids in repos.values() for rid in ids}
+            if args.project or args.pin_from_scope:
+                # Rows of repositories outside this scan (other projects, inactive ones) are kept.
                 for output in (mf, ef):
                     previous = SCANS / Path(output.name).name
                     if previous.exists():
@@ -457,7 +624,7 @@ def main():
                     )
                 else:
                     scope, records, edges = scan_repo(
-                        slug, trees[slug], downloads, candidate, known
+                        slug, trees[slug], downloads, candidate, known, aliases
                     )
                     if scope["status"] in {"complete", "no_manifest"}:
                         with atomic(checkpoint, "wb") as f:
@@ -470,6 +637,8 @@ def main():
                                     mtime=0,
                                 )
                             )
+                for path, reason in sorted(scope.get("skipped", {}).items()):
+                    print(f"skipped part of {slug}/{path}: {reason}", flush=True)
                 for rid in sorted(repos[slug]):
                     scopes[rid] = scope
                     sha = scope["sha"]
@@ -505,13 +674,42 @@ def main():
                         )
                 if n % 100 == 0:
                     print(f"Parsed {n}/{len(repos)} repositories", flush=True)
+        # Both checks run before anything is written; the temporary folder is then discarded.
+        flagged = set()
+        if args.pin_from_scope:
+            worse = []
+            for rid, scope in sorted(scopes.items()):
+                if rid in old and worsened(old[rid], scope):
+                    flagged.add(rid)
+                    line = f"{rid}: {old[rid].get('status', 'complete')} -> {scope['status']}: {first_error(scope)}"
+                    if rid not in accept:
+                        worse.append(line)
+                    elif why := refusal(scope):
+                        worse.append(f"{line}; accept-partial refused: {why}")
+            if worse:
+                for line in worse:
+                    print(line, file=sys.stderr)
+                raise SystemExit(1)
         if args.project:
-            failures = {rid: s for rid, s in scopes.items() if s["status"] in {"partial", "failed"}}
+            failures, refused = {}, []
+            for rid, scope in sorted(scopes.items()):
+                if scope["status"] in {"partial", "failed"}:
+                    flagged.add(rid)
+                    if rid not in accept:
+                        failures[rid] = scope
+                    elif why := refusal(scope):
+                        failures[rid] = scope
+                        refused.append(f"{rid}: accept-partial refused: {why}")
+            for line in refused:
+                print(line, file=sys.stderr)
             if failures:
                 raise SystemExit(f"Incomplete scan: {failures}")
-        previous_scope = SCANS / "scope.json"
-        prior = json.loads(previous_scope.read_bytes()) if args.project and previous_scope.exists() else {}
-        store_json(folder / "scope.json", prior | scopes)
+        for rid in sorted(accept):
+            if rid in flagged:
+                print(f"accepted partial: {rid} ({len(scopes[rid]['errors'])} parse errors)", flush=True)
+            else:
+                print(f"accept-partial unused: {rid}", file=sys.stderr)
+        store_json(folder / "scope.json", old | scopes)
         for path in folder.iterdir():
             path.replace(SCANS / path.name)
     print("scan:", dict(Counter(s["status"] for s in scopes.values())))

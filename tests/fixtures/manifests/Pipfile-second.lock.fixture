@@ -1,0 +1,5 @@
+{
+    "_meta": {"pipfile-spec": 6},
+    "default": {"coincurve": {"version": "==19.0.1"}, "cffi": {"version": "==1.16.0"}},
+    "develop": {}
+}

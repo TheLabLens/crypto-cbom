@@ -1,0 +1,13 @@
+[metadata]
+name = demo
+
+[options]
+install_requires =
+    cryptography>=3.4
+    ecdsa
+tests_require = pytest
+
+[options.extras_require]
+fast = coincurve
+dev =
+    black

@@ -1,0 +1,16 @@
+# CMake find_package(<name>) and pkg_check_modules(<VAR> <module>) names for catalogued native
+# libraries. Lookup is case-insensitive; names that are not listed are ignored by the scanner.
+- name: OpenSSL
+  lib_id: pkg:github/openssl/openssl
+- name: Sodium
+  lib_id: pkg:github/jedisct1/libsodium
+- name: libsodium
+  lib_id: pkg:github/jedisct1/libsodium
+- name: secp256k1
+  lib_id: pkg:github/bitcoin-core/secp256k1
+- name: libsecp256k1
+  lib_id: pkg:github/bitcoin-core/secp256k1
+- name: blst
+  lib_id: pkg:github/supranational/blst
+- name: c-kzg-4844
+  lib_id: pkg:github/ethereum/c-kzg-4844

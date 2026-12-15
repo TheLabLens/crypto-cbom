@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "demo"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+eth-hash = {version = "^0.5", extras = ["pycryptodome"]}
+pycryptodome = "^3.19"
+local = {path = "../local"}
+fork = {git = "https://github.com/acme/fork.git", rev = "abc123"}
+
+[tool.poetry.group.main.dependencies]
+bip32 = "^3"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7"
+
+[tool.poetry.dev-dependencies]
+black = "*"
+
+[tool.pdm.dev-dependencies]
+lint = ["flake8>=6"]

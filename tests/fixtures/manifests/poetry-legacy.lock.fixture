@@ -1,0 +1,11 @@
+[[package]]
+name = "eth-hash"
+version = "0.3.3"
+category = "main"
+optional = false
+
+[[package]]
+name = "pytest"
+version = "6.2.5"
+category = "dev"
+optional = false

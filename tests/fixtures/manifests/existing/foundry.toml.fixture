@@ -1,0 +1,7 @@
+[profile.default]
+src = "src"
+remappings = ["@oz/=lib/openzeppelin-contracts/contracts/"]
+
+[dependencies]
+forge-std = { git = "https://github.com/foundry-rs/forge-std", version = "1.7.0" }
+solady = "0.0.150"

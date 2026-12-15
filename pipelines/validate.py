@@ -112,7 +112,8 @@ def compile_catalogue(db, data_dir=DATA):
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript((SCHEMA / "schema.sql").read_text())
     checks = {}
-    for kind in ("algorithms", "libs", "project", "scan", "bench", "kb_paths", "code_finding", "onchain_finding", "reach_finding"):
+    for kind in ("algorithms", "libs", "project", "scan", "bench", "kb_paths", "code_finding", "onchain_finding", "reach_finding",
+                 "native_packages"):
         schema = json.loads((SCHEMA / f"{kind}.schema.json").read_text())
         Draft202012Validator.check_schema(schema)
         checks[kind] = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -152,6 +153,18 @@ def compile_catalogue(db, data_dir=DATA):
                 parts = (i, "mappings", j)
                 reference("algorithms", "algo_id", "algo_id", row)
                 insert(db, "lib_algorithm_map", dict(row, lib_id=lib["lib_id"]), path, marks, parts)
+
+    path = data_dir / "kb" / "native_packages.yaml"
+    if path.exists():
+        aliases, marks = read_yaml(path)
+        check(checks["native_packages"], aliases, marks, path)
+        names = set()
+        for i, row in enumerate(aliases):
+            parts = (i,)
+            require(row["name"].lower() not in names, "name", "duplicate name (case-insensitive)")
+            names.add(row["name"].lower())
+            found = db.execute("SELECT 1 FROM crypto_libs WHERE lib_id = ?", (row["lib_id"],)).fetchone()
+            require(found, "lib_id", "unknown library")
 
     for path in sorted((data_dir / "projects").glob("*.yaml")):
         project, marks = read_yaml(path)
@@ -267,10 +280,12 @@ def compile_catalogue(db, data_dir=DATA):
                 raise ValueError(f"{scope}: inconsistent complete status for {rid}")
             try:
                 db.execute("""INSERT INTO scan_snapshots
-                    (repo_id,commit_sha,manifest_count,tree_truncated,scan_status,reason,parsed_manifest_count)
-                    VALUES (?,?,?,?,?,?,?)""",
+                    (repo_id,commit_sha,manifest_count,tree_truncated,scan_status,reason,parsed_manifest_count,
+                     skipped_manifest_count)
+                    VALUES (?,?,?,?,?,?,?,?)""",
                     (rid,info["sha"],len(info["manifests"]),int(info["truncated"]),info.get("status","complete"),
-                     info.get("reason"),info.get("parsed_manifest_count",len(info["manifests"]))))
+                     info.get("reason"),info.get("parsed_manifest_count",len(info["manifests"])),
+                     len(info.get("skipped", {}))))
                 db.executemany("INSERT INTO scan_candidates VALUES (?, ?)",
                                ((rid, pkg) for pkg in info["candidates"]))
             except sqlite3.IntegrityError as exc:

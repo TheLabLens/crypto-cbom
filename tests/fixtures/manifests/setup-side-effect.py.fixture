@@ -1,0 +1,7 @@
+# Parsing must never execute this file.
+open("pwned", "w").write("executed")
+raise SystemExit("executed")
+
+from setuptools import setup
+
+setup(name="evil", install_requires=["cryptography"])

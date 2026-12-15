@@ -1,0 +1,15 @@
+# Production requirements
+cryptography>=41.0,<43  # range
+PyNaCl==1.5.0 ; python_version >= "3.8"
+eth_account[extras]~=0.10
+-r requirements/base.txt
+-r missing.txt
+-r constraints.in
+-c constraints.txt
+-e git+https://github.com/ethereum/py-evm#egg=py-evm
+./local/package
+https://example.com/pkg-1.0.tar.gz
+coincurve @ git+https://github.com/ofek/coincurve@v18.0.0
+--index-url https://pypi.org/simple
+ecdsa==0.18.0 \
+    --hash=sha256:deadbeef

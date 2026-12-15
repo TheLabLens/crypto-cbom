@@ -1,0 +1,6 @@
+[tool.poetry.dependencies]
+python = "^3.10"
+eth-hash = "^0.5"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7"

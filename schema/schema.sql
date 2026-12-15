@@ -128,7 +128,9 @@ CREATE TABLE scan_snapshots (
     tree_truncated INTEGER NOT NULL CHECK (tree_truncated IN (0, 1)),
     scan_status TEXT NOT NULL DEFAULT 'complete' CHECK (scan_status IN ('complete','partial','no_manifest','failed')),
     reason TEXT,
-    parsed_manifest_count INTEGER NOT NULL DEFAULT 0 CHECK (parsed_manifest_count >= 0 AND parsed_manifest_count <= manifest_count)
+    parsed_manifest_count INTEGER NOT NULL DEFAULT 0 CHECK (parsed_manifest_count >= 0 AND parsed_manifest_count <= manifest_count),
+    -- Manifests read only in part: dynamic setup.py values, unreadable -r includes or sibling manifests.
+    skipped_manifest_count INTEGER NOT NULL DEFAULT 0 CHECK (skipped_manifest_count >= 0)
 );
 
 CREATE TABLE scan_candidates (

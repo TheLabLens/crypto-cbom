@@ -26,7 +26,9 @@
           "npm",
           "pypi",
           "cpp",
-          "solidity"
+          "solidity",
+          "maven",
+          "cocoapods"
         ]
       },
       "repo_url": {

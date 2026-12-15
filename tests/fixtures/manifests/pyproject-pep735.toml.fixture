@@ -1,0 +1,7 @@
+[project]
+name = "demo"
+dependencies = ["eth-keys"]
+
+[dependency-groups]
+lint = ["ruff"]
+test = ["pytest", {include-group = "lint"}]

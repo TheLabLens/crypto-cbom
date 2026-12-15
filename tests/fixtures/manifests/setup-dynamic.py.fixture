@@ -1,0 +1,6 @@
+import setuptools
+
+with open("requirements.txt") as f:
+    reqs = f.read().splitlines()
+
+setuptools.setup(name="demo", install_requires=reqs)

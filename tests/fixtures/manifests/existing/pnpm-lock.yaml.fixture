@@ -1,0 +1,20 @@
+lockfileVersion: '6.0'
+
+importers:
+  .:
+    dependencies:
+      '@noble/secp256k1':
+        specifier: ^2.0.0
+        version: 2.0.0
+    devDependencies:
+      typescript:
+        specifier: ^5.3.0
+        version: 5.3.3
+
+packages:
+  /@noble/secp256k1@2.0.0:
+    resolution: {integrity: sha512-x}
+    dev: false
+  /typescript@5.3.3:
+    resolution: {integrity: sha512-y}
+    dev: true

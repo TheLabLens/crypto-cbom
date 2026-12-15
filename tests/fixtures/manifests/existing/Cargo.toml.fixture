@@ -1,0 +1,16 @@
+[package]
+name = "demo"
+version = "0.1.0"
+
+[dependencies]
+sha2 = "0.10"
+k256 = { version = "0.13", features = ["ecdsa"] }
+blst = { git = "https://github.com/supranational/blst", rev = "abc" }
+local = { path = "../local" }
+ws = { workspace = true }
+
+[dev-dependencies]
+hex = "0.4"
+
+[target.'cfg(unix)'.dependencies]
+ring = "0.17"

@@ -1,0 +1,10 @@
+from setuptools import setup
+
+REQUIRES = ["cryptography>=41", "pynacl==1.5.0"]
+
+setup(
+    name="demo",
+    install_requires=REQUIRES,
+    extras_require={"test": ["pytest"], "fast": ["coincurve"]},
+    tests_require=["hypothesis"],
+)

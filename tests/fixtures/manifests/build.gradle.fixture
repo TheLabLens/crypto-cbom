@@ -1,0 +1,17 @@
+plugins { id 'java' }
+
+dependencies {
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.77'
+    api group: 'org.web3j', name: 'crypto', version: '4.10.3'
+    implementation libs.tink
+    implementation libs.nimbus.jose
+    implementation libs.missing.alias
+    implementation project(':core')
+    implementation platform('com.google.cloud:libraries-bom:26.0.0')
+    implementation files('libs/local.jar')
+    testImplementation 'junit:junit:4.13.2'
+    debugImplementation "com.squareup.leakcanary:leakcanary-android:2.12"
+    // implementation 'com.commented:out:1.0'
+    /* implementation 'com.block:commented:1.0' */
+    androidTestImplementation libs.bundles.espresso
+}
