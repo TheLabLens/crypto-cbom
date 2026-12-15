@@ -1,12 +1,16 @@
-"""Read, build and merge code-layer findings stored in data/scans/code_findings.jsonl."""
+"""Read, build and merge code-layer findings stored in data/scans/code_findings.jsonl,
+and the per-repository scan coverage in data/scans/code_scans.jsonl."""
 import hashlib
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 from cbom import __version__
 from cbom.paths import DATA
 
 FINDINGS = DATA / "scans" / "code_findings.jsonl"
+CODE_SCANS = DATA / "scans" / "code_scans.jsonl"
+TIER_ORDER = ("T0", "T1", "T2", "T3")
 IDENTITY = ("repo_id", "commit_sha", "path", "line", "tier", "rule_id", "algo_id")
 
 
@@ -45,3 +49,22 @@ def merge(new_rows, scanned, tiers, path: Path = FINDINGS):
             out.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
     tmp.replace(path)
     return len(ordered)
+
+
+def record_scans(scans, tiers, path: Path = CODE_SCANS, scanned_at=None):
+    """Add or update one coverage row per (repo_id, commit), with the union of the tiers run so far.
+
+    A row exists even when the scan found nothing, so zero-hit repositories still count as scanned."""
+    scanned_at = scanned_at or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    rows = {(r["repo_id"], r["commit_sha"]): r for r in read(path)}
+    for repo_id, commit in scans:
+        old = rows.get((repo_id, commit))
+        union = set(tiers) | (set(old["tiers"].split(",")) if old else set())
+        rows[(repo_id, commit)] = dict(repo_id=repo_id, commit_sha=commit,
+                                       tiers=",".join(t for t in TIER_ORDER if t in union), scanned_at=scanned_at)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".jsonl.tmp")
+    with tmp.open("w", encoding="utf-8") as out:
+        for key in sorted(rows):
+            out.write(json.dumps(rows[key], separators=(",", ":")) + "\n")
+    tmp.replace(path)

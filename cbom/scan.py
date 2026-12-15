@@ -62,6 +62,9 @@ def run_scan(args):
         print(f"T2/T3: {len(ready)} snapshots in {time.time() - started:.0f}s (rules {digest})")
 
     total = findings.merge(rows, [r.repo_id for r, _ in ready], stored_tiers) if stored_tiers else len(findings.read())
+    if stored_tiers:
+        # T3 is the confirmation pass of T2, so coverage records the tiers that were requested.
+        findings.record_scans([(r.repo_id, r.commit) for r, _ in ready], stored_tiers & {"T0", "T2"})
     if "T1" in tiers:
         # Remote search covers the repositories that have no local snapshot.
         remote = [r for r in repos if r.repo_id in set(missing)]

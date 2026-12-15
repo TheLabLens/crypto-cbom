@@ -21,7 +21,11 @@ CREATE TABLE IF NOT EXISTS repositories (
     default_branch TEXT,
     last_commit_sha TEXT,
     stars INTEGER,
-    is_active INTEGER CHECK (is_active IN (0, 1))
+    is_active INTEGER CHECK (is_active IN (0, 1)),
+    -- User-facing repository purpose; explicit in YAML or derived from role by validate.derive_purpose.
+    purpose TEXT NOT NULL CHECK (purpose IN ('node_client','contracts','sdk','wallet','key_management',
+                                             'proof_system','crypto_library','service','other')),
+    notes TEXT                            -- why a fork is included, or other curation notes
 );
 
 -- 3. 密码学算法原语标准表
@@ -86,7 +90,24 @@ CREATE TABLE IF NOT EXISTS project_algo_claims (
     evidence_url TEXT NOT NULL,
     confidence TEXT NOT NULL,             -- high / medium / low
     notes TEXT,
-    verbatim_quote TEXT
+    verbatim_quote TEXT,
+    intake_issue INTEGER                  -- GitHub Issue number of an intake-generated claim, else NULL
+);
+
+-- Controlled-vocabulary tags (hardware_wallet, mpc, ...) from project YAML `tags`.
+CREATE TABLE project_tags (
+    project_id TEXT NOT NULL REFERENCES projects(project_id),
+    tag TEXT NOT NULL,
+    PRIMARY KEY (project_id, tag)
+);
+
+-- Sourced links between institutions, e.g. Base operated_by Coinbase.
+CREATE TABLE project_affiliations (
+    project_id TEXT NOT NULL REFERENCES projects(project_id),
+    related_project_id TEXT NOT NULL REFERENCES projects(project_id),
+    relation TEXT NOT NULL CHECK (relation IN ('operated_by','built_by','spun_out_of')),
+    source_url TEXT NOT NULL,
+    PRIMARY KEY (project_id, related_project_id, relation)
 );
 
 -- Each observed project/algorithm pair contributes once, across all recorded commits.
@@ -265,6 +286,14 @@ WITH pairs AS (
 )
 SELECT p.project_id, a.algo_id, a.family, a.ai_math_status
 FROM pairs p JOIN algorithms a USING (algo_id);
+-- Which repositories had a code-layer scan at which commit, including scans with zero findings.
+CREATE TABLE code_scan_coverage (
+    repo_id TEXT NOT NULL REFERENCES repositories(repo_id),
+    commit_sha TEXT NOT NULL,
+    tiers TEXT NOT NULL,                 -- comma-separated, e.g. 'T0,T2'
+    scanned_at TEXT NOT NULL,
+    PRIMARY KEY (repo_id, commit_sha)
+);
 -- L4 (lightweight): whether the crate or Go package holding a confirmed finding is reachable
 -- from an entry point through the workspace crate graph or the package import graph.
 CREATE TABLE reach_findings (

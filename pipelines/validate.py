@@ -14,6 +14,37 @@ from yaml.nodes import MappingNode, SequenceNode
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SCHEMA = ROOT / "schema"
+# Repository purpose derived from the historical scan role when YAML has no explicit `purpose`.
+PURPOSE_BY_ROLE = {"node": "node_client", "execution_client": "node_client", "consensus_client": "node_client",
+                   "contracts": "contracts", "sdk": "sdk", "wallet": "wallet", "prover": "proof_system",
+                   "crypto_core": "crypto_library", "other": "other"}
+CONTRACT_LANGS = {"Solidity", "Vyper", "Move", "Cairo"}
+
+
+def derive_purpose(row):
+    if "purpose" in row:
+        return row["purpose"]
+    if row["role"] == "bridge":
+        return "contracts" if row.get("primary_lang") in CONTRACT_LANGS else "service"
+    return PURPOSE_BY_ROLE[row["role"]]
+
+
+def fail(link, parts, field, message):
+    """Raise `path:line: field: message` for a value saved earlier with its file and marks.
+
+    Unlike the `require` closure in compile_catalogue it reads nothing from an enclosing scope."""
+    marks = link["marks"]
+    line = marks.get(parts + (field,), marks.get(parts, marks[()]))
+    where = "".join(f"[{p}]" if isinstance(p, int) else (f".{p}" if i else p) for i, p in enumerate(parts))
+    raise ValueError(f"{link['path']}:{line}: {where + '.' if where else ''}{field}: {message}")
+
+
+def unverified_repos(data_dir):
+    """Frozen allow-list of repositories without a GitHub verification record; it may only shrink."""
+    path = data_dir / "reviewed" / "unverified_repos.txt"
+    if not path.exists():
+        return set()
+    return {line.strip() for line in path.read_text().splitlines() if line.strip() and not line.startswith("#")}
 
 
 def location_map(node, path, marks, parts=(), parents=frozenset()):
@@ -89,7 +120,7 @@ def load_repo_relations(db, scans):
 
     path = scans / "repo_relations.jsonl"
     if not path.is_file():
-        return
+        return evidence
     for line_no, line in enumerate(path.read_text().splitlines(), 1):
         row = json.loads(line)
         src, dst = row["source_repo_id"], row["target_repo_id"]
@@ -106,6 +137,7 @@ def load_repo_relations(db, scans):
                     or parent != target_name or obs["evidence_url"] != row["evidence_url"]):
                 raise ValueError(f"{path}:{line_no}: missing GitHub parent evidence for {src}")
         insert(db, "repo_relations", row, path, {(): line_no}, ())
+    return evidence
 
 
 def compile_catalogue(db, data_dir=DATA):
@@ -113,7 +145,7 @@ def compile_catalogue(db, data_dir=DATA):
     db.executescript((SCHEMA / "schema.sql").read_text())
     checks = {}
     for kind in ("algorithms", "libs", "project", "scan", "bench", "kb_paths", "code_finding", "onchain_finding", "reach_finding",
-                 "native_packages"):
+                 "native_packages", "code_scan"):
         schema = json.loads((SCHEMA / f"{kind}.schema.json").read_text())
         Draft202012Validator.check_schema(schema)
         checks[kind] = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -166,6 +198,7 @@ def compile_catalogue(db, data_dir=DATA):
             found = db.execute("SELECT 1 FROM crypto_libs WHERE lib_id = ?", (row["lib_id"],)).fetchone()
             require(found, "lib_id", "unknown library")
 
+    pending_links, repo_sources = [], {}
     for path in sorted((data_dir / "projects").glob("*.yaml")):
         project, marks = read_yaml(path)
         check(checks["project"], project, marks, path)
@@ -174,18 +207,39 @@ def compile_catalogue(db, data_dir=DATA):
         require(pid == path.stem, "project_id", "must match filename")
         repos, claims = project.pop("repositories"), project.pop("claims")
         onchain = project.pop("onchain", [])
+        # Links may point at projects whose files sort later, so they are checked once all are loaded.
+        pending_links.append(dict(path=path, marks=marks, project_id=pid, tags=project.pop("tags", []),
+                                  affiliations=project.pop("affiliations", [])))
         insert(db, "projects", project, path, marks, parts)
         for i, row in enumerate(onchain):
             require(row["target_id"].split("/")[0] == pid, "onchain", "target_id must start with the project id")
             insert(db, "onchain_targets", dict(row, project_id=pid), path, marks, ("onchain", i))
         repo_ids = {r["repo_id"] for r in repos}
         for i, row in enumerate(repos):
-            insert(db, "repositories", dict(row, project_id=pid), path, marks, ("repositories", i))
+            insert(db, "repositories", dict(row, project_id=pid, purpose=derive_purpose(row)), path, marks,
+                   ("repositories", i))
+            repo_sources[row["repo_id"]] = (dict(path=path, marks=marks), ("repositories", i), row.get("is_active"))
         for i, row in enumerate(claims):
             parts = ("claims", i)
             require("repo_id" not in row or row["repo_id"] in repo_ids, "repo_id", "outside this project")
             reference("algorithms", "algo_id", "algo_id", row)
             insert(db, "project_algo_claims", dict(row, project_id=pid), path, marks, parts)
+
+    for link in pending_links:
+        pid, seen = link["project_id"], set()
+        for i, tag in enumerate(link["tags"]):
+            insert(db, "project_tags", dict(project_id=pid, tag=tag), link["path"], link["marks"], ("tags", i))
+        for i, row in enumerate(link["affiliations"]):
+            parts, target = ("affiliations", i), row["project_id"]
+            if target == pid:
+                fail(link, parts, "project_id", "must not point at the project itself")
+            if not db.execute("SELECT 1 FROM projects WHERE project_id = ?", (target,)).fetchone():
+                fail(link, parts, "project_id", f"unknown project {target!r}")
+            if (target, row["relation"]) in seen:
+                fail(link, parts, "relation", f"duplicate {row['relation']} link to {target!r}")
+            seen.add((target, row["relation"]))
+            insert(db, "project_affiliations", dict(project_id=pid, related_project_id=target, relation=row["relation"],
+                                                    source_url=row["source_url"]), link["path"], link["marks"], parts)
 
     for path in sorted((data_dir / "bench").glob("*.yaml")):
         bench, marks = read_yaml(path)
@@ -208,10 +262,18 @@ def compile_catalogue(db, data_dir=DATA):
                 also_matches=json.dumps(row.get("also_matches", [])),
                 evidence=json.dumps(row["evidence"], ensure_ascii=False), notes=row.get("notes"),
             ), path, marks, parts)
-    load_repo_relations(db, data_dir / "scans")
+    evidence = load_repo_relations(db, data_dir / "scans")
+    allowed = unverified_repos(data_dir)
+    for rid, (link, parts, active) in repo_sources.items():
+        row = evidence.get(rid)
+        if row is None and rid not in allowed:
+            fail(link, parts, "repo_id", "no verification record in data/scans/repository_evidence.jsonl")
+        if row is not None and row["status"] != 200 and active != 0:
+            fail(link, parts, "repo_id", f"verification record has HTTP status {row['status']}; "
+                                         "mark the entry is_active: 0")
     for path in sorted((data_dir / "scans").glob("*.jsonl")):
         if path.name in {"repo_relations.jsonl", "repository_evidence.jsonl", "dep_chain_edges.jsonl",
-                         "code_findings.jsonl", "onchain_findings.jsonl", "reach_findings.jsonl"}:
+                         "code_findings.jsonl", "onchain_findings.jsonl", "reach_findings.jsonl", "code_scans.jsonl"}:
             continue
         with path.open(encoding="utf-8") as lines:
             for number, line in enumerate(lines, 1):
@@ -262,6 +324,18 @@ def compile_catalogue(db, data_dir=DATA):
                 reference("repositories", "repo_id", "repo_id", row)
                 reference("algorithms", "algo_id", "algo_id", row)
                 insert(db, "code_findings", row, path, marks, parts)
+    path = data_dir / "scans" / "code_scans.jsonl"
+    if path.exists():
+        with path.open(encoding="utf-8") as lines:
+            for number, line in enumerate(lines, 1):
+                parts, marks = (), {(): number}
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError as exc:
+                    raise ValueError(f"{path}:{number}: {exc.msg}") from exc
+                check(checks["code_scan"], row, marks, path)
+                reference("repositories", "repo_id", "repo_id", row)
+                insert(db, "code_scan_coverage", row, path, marks, parts)
     path = data_dir / "scans" / "reach_findings.jsonl"
     if path.exists():
         with path.open(encoding="utf-8") as lines:

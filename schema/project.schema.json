@@ -28,6 +28,8 @@
         "Privacy",
         "Infra",
         "DeFi",
+        "CEX",
+        "Custody",
         "Other"
       ]
     },
@@ -59,6 +61,53 @@
       "type": "string",
       "minLength": 1,
       "format": "date-time"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "hardware_wallet",
+          "proof_of_reserves",
+          "mpc",
+          "onchain_orderbook",
+          "exchange_api",
+          "account_abstraction",
+          "archived_upstream"
+        ]
+      },
+      "uniqueItems": true,
+      "maxItems": 8
+    },
+    "affiliations": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "project_id",
+          "relation",
+          "source_url"
+        ],
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+          },
+          "relation": {
+            "enum": [
+              "operated_by",
+              "built_by",
+              "spun_out_of"
+            ]
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        }
+      }
     },
     "repositories": {
       "type": "array",
@@ -118,6 +167,24 @@
               0,
               1
             ]
+          },
+          "purpose": {
+            "enum": [
+              "node_client",
+              "contracts",
+              "sdk",
+              "wallet",
+              "key_management",
+              "proof_system",
+              "crypto_library",
+              "service",
+              "other"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
           }
         },
         "additionalProperties": false
@@ -183,6 +250,10 @@
           "verbatim_quote": {
             "type": "string",
             "minLength": 1
+          },
+          "intake_issue": {
+            "type": "integer",
+            "minimum": 1
           }
         },
         "additionalProperties": false

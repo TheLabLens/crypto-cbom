@@ -1,0 +1,6 @@
+# Repositories registered without a GitHub verification record (repository_evidence.jsonl).
+# This list is frozen: entries may be removed once verified, never added (tests/test_taxonomy.py).
+four-meme/four-meme-community/four-meme-ai
+four-meme/four-meme-community/fourmeme-docs
+four-meme/four-meme-community/openfour-boost-launchpad
+four-meme/four-meme-community/openfour-docs

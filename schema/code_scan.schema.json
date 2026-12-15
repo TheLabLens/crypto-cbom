@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One code-layer scan of a repository at a commit (data/scans/code_scans.jsonl), written by `cbom scan code`",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "repo_id",
+    "commit_sha",
+    "tiers",
+    "scanned_at"
+  ],
+  "properties": {
+    "repo_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._/-]*$"
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}([a-f0-9]{24})?$"
+    },
+    "tiers": {
+      "type": "string",
+      "pattern": "^T[0-3](,T[0-3])*$"
+    },
+    "scanned_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

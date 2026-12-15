@@ -99,8 +99,11 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                 if masks[p][a] & DEP:
                     masks[p][a] &= ~DEP_NONPROD
 
+        # A project is code-scanned when one of its repositories has a coverage row that includes T2
+        # (T0 alone only looks at file paths).
         code_scanned = {p for (p,) in db.execute(
-            "SELECT DISTINCT r.project_id FROM code_findings f JOIN repositories r USING (repo_id) WHERE f.tier != 'T1'")}
+            """SELECT DISTINCT r.project_id FROM code_scan_coverage c JOIN repositories r USING (repo_id)
+               WHERE ',' || c.tiers || ',' LIKE '%,T2,%'""")}
         reach = defaultdict(lambda: [0, 0, 0])  # project -> [reachable, unreachable]
         for p, ok in db.execute("""SELECT r.project_id, x.reachable FROM reach_findings x JOIN repositories r USING (repo_id)"""):
             reach[p][2 if ok is None else (0 if ok else 1)] += 1
