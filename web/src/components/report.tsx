@@ -1,0 +1,288 @@
+// Report-card building blocks shared by the project page and the guide (design §5.3).
+import { useCallback, useMemo, type ReactNode } from 'react'
+import { motion } from 'motion/react'
+import { GRADES, libName, type Factor, type Grade, type Grading, type Indexed, type ProjectDetail, type ProjectScore, type Scope, type Section } from '../data'
+import { useT } from '../i18n'
+import { href, navigate } from '../router'
+import { useStore } from '../store'
+import type { Palette } from '../theme'
+import { Chart } from './Chart'
+import { Markup } from './Term'
+
+type T = ReturnType<typeof useT>['t']
+
+/** Grade letter on its colour, or "?" when there is no grade; the scope note is written out, not only coloured. */
+export function GradeBadge({ grade, scope, size = 'md' }: { grade: Grade | null; scope?: Scope; size?: 'sm' | 'md' | 'lg' }) {
+  const { t } = useT()
+  const letter = grade ?? '?'
+  const sdk = scope === 'sdk_only'
+  return (
+    <span className={`grade-badge ${size}`} style={{ ['--g' as string]: `var(--grade-${grade ?? 'none'})` }}
+      aria-label={grade ? t('grade.aria', { g: grade }) + (sdk ? ` (${t('scope.sdk_only')})` : '') : t('grade.none')}>
+      <span className="grade-letter" aria-hidden="true">{letter}</span>
+      {sdk && size !== 'sm' && <span className="grade-scope" aria-hidden="true">{t('scope.sdk_only')}</span>}
+    </span>
+  )
+}
+
+/** Stacked strip of grade counts with the letters and numbers written on it. */
+export function GradeStrip({ counts }: { counts: Partial<Record<Grade, number>> }) {
+  const { t, num } = useT()
+  const total = GRADES.reduce((s, g) => s + (counts[g] ?? 0), 0)
+  if (!total) return <span className="faint small">—</span>
+  return (
+    <span className="grade-strip" role="img" aria-label={GRADES.map((g) => `${g} ${counts[g] ?? 0}`).join(', ')}>
+      {GRADES.map((g) => counts[g] ? (
+        <span key={g} style={{ flexGrow: counts[g], ['--g' as string]: `var(--grade-${g})` }} title={`${t('grade.aria', { g })}: ${num(counts[g]!)}`}>
+          <b>{g}</b>{counts[g]! / total > 0.07 && <i>{num(counts[g]!)}</i>}
+        </span>
+      ) : null)}
+    </span>
+  )
+}
+
+/** Horizontal stacked bars of scored projects per grade for each category (scored projects only, as in §6.6). */
+export function GradeByCategory({ idx, height = 340 }: { idx: Indexed; height?: number }) {
+  const { t, category } = useT()
+  const rows = useMemo(() => idx.categories.map((c) => {
+    const n = Object.fromEntries(GRADES.map((g) => [g, 0])) as Record<Grade, number>
+    for (const p of idx.summary.projects) {
+      const s = idx.scores.get(p.id)
+      if (p.category === c && s?.status === 'scored' && s.grade) n[s.grade]++
+    }
+    return { c, n }
+  }), [idx])
+  const option = useCallback((p: Palette) => ({
+    grid: { left: 120, right: 24, top: 34, bottom: 24 },
+    legend: { top: 0, textStyle: { color: p.text2 }, icon: 'roundRect' },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    xAxis: { type: 'value', minInterval: 1, axisLabel: { color: p.text3 }, splitLine: { lineStyle: { color: p.line } } },
+    yAxis: { type: 'category', inverse: true, data: rows.map((r) => category(r.c)), axisLabel: { color: p.text2 }, axisLine: { lineStyle: { color: p.lineStrong } } },
+    series: GRADES.map((g) => ({
+      name: t('grade.aria', { g }), type: 'bar', stack: 'g', barWidth: 16, itemStyle: { color: p.grade[g], borderRadius: 2 },
+      label: { show: true, formatter: (x: { value: number }) => (x.value ? g : ''), color: p.gradeInk, fontSize: 10, fontWeight: 600 },
+      data: rows.map((r) => r.n[g]),
+    })),
+  }), [rows, t, category])
+  return <Chart option={option} height={height} label={t('sc.byCategory')} />
+}
+
+/** Big grade badge, confidence and the one-sentence meaning of the grade (or why there is no grade). */
+export function GradePanel({ score }: { score: ProjectScore | null }) {
+  const { t, lang } = useT()
+  if (!score) return <div className="grade-panel"><GradeBadge grade={null} size="lg" /><p className="muted">{t('status.unscored')}</p></div>
+  const sentence = score.status === 'scored' ? score.explanations[lang]?.grade?.[0] : null
+  return (
+    <div className="grade-panel">
+      <GradeBadge grade={score.grade} scope={score.scope} size="lg" />
+      <div className="grade-text">
+        <span className="tag">{t('rc.grade')}</span>
+        <p className="grade-sentence">{sentence ? <Markup text={sentence} /> : t(`status.${score.status}`)}</p>
+        <span className={`conf conf-${score.confidence}`}>{t('rc.confidence')}: {t(`conf.${score.confidence}`)}</span>
+        {score.scope === 'sdk_only' && <span className="faint small">{t('scope.sdk_only.d')}</span>}
+      </div>
+    </div>
+  )
+}
+
+const SECTIONS: Exclude<Section, 'grade'>[] = ['stuck', 'affected', 'fragile', 'certainty']
+
+/** The four plain-language sections: where it is stuck, what is affected, what may become fragile, how sure we are. */
+export function Explanations({ score }: { score: ProjectScore | null }) {
+  const { t, lang } = useT()
+  const text = score?.explanations[lang] ?? {}
+  return (
+    <div className="explain-grid">
+      {SECTIONS.map((sec, i) => (
+        <motion.article key={sec} className={`explain-card ex-${sec}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: i * 0.06, ease: [0.2, 0.8, 0.2, 1] }}>
+          <h3><span className="explain-num mono">{String(i + 1).padStart(2, '0')}</span>{t(`rc.${sec}`)}</h3>
+          {text[sec]?.length
+            ? <ul>{text[sec]!.map((s, j) => <li key={j}><Markup text={s} /></li>)}</ul>
+            : <p className="faint">{t('rc.noSection')}</p>}
+        </motion.article>
+      ))}
+    </div>
+  )
+}
+
+/** Name of a scoring event in reader terms. */
+export function eventName(f: Factor, idx: Indexed, t: T) {
+  if (f.dim === 'Q') return t('event.quantum')
+  if (f.dim === 'S') return libName(f.lib ?? f.event)
+  const at = f.event.indexOf(':')
+  const kind = f.event.slice(0, at), rest = f.event.slice(at + 1)
+  if (kind === 'cause') return t(`cause.${rest}`)
+  return `${t(`event.${kind}`)} · ${idx.algoById.get(rest)?.name ?? rest}`
+}
+
+function Bar({ value, color, children }: { value: number; color: string; children?: ReactNode }) {
+  return (
+    <span className="dim-track">
+      <motion.span className="dim-fill" style={{ background: color, transformOrigin: 'left' }}
+        initial={{ scaleX: 0 }} animate={{ scaleX: Math.min(1, Math.max(0, value / 100)) }} transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }} />
+      {children}
+    </span>
+  )
+}
+
+/** Q, S, F and R as 0–100 risk bars (R with the five reference cases), C separately, then the main events. */
+export function Dimensions({ score, grading, idx }: { score: ProjectScore; grading: Grading; idx: Indexed }) {
+  const { t, num, lang } = useT()
+  const mode = useStore((s) => s.mode)
+  const fmt = (v: number) => (Number.isInteger(v) ? num(v) : v.toFixed(1))
+  const rows: { k: 'q' | 's' | 'f' | 'r'; v: number; color: string }[] = [
+    { k: 'q', v: score.q, color: 'var(--q-shor)' }, { k: 's', v: score.s, color: 'var(--ev-dep)' },
+    { k: 'f', v: score.f, color: 'var(--ev-search)' }, { k: 'r', v: score.r, color: `var(--grade-${score.grade ?? 'none'})` },
+  ]
+  const factors = score.factors.filter((f) => f.dim !== 'C' && (mode === 'expert' || f.delta > 0))
+    .sort((a, b) => b.delta - a.delta).slice(0, mode === 'expert' ? undefined : 5)
+  return (
+    <div className="dims">
+      <div className="dim-list">
+        {rows.map(({ k, v, color }) => (
+          <div key={k} className={`dim-row dim-${k}`}>
+            <span className="dim-name">{t(`dim.${k}`)}<span className="dim-key mono">{k.toUpperCase()}</span></span>
+            <Bar value={v} color={color}>
+              {k === 'r' && GRADES.map((g) => (
+                <span key={g} className="dim-anchor" style={{ left: `${grading.anchors[g]}%` }} title={t(`ref.${g}`)}>
+                  <span>{g}</span>
+                </span>
+              ))}
+            </Bar>
+            <span className="dim-val num">{fmt(v)}</span>
+            <span className="dim-desc">
+              {t(`dim.${k}.d`)}
+              {k === 'q' && <> {t('dim.q_exposure', { x: fmt(score.q_exposure) })} {t('dim.q_surface', { n: num(score.q_surface) })}</>}
+            </span>
+          </div>
+        ))}
+        <div className="dim-row dim-c">
+          <span className="dim-name">{t('dim.c')}<span className="dim-key mono">C</span></span>
+          <Bar value={score.c} color="var(--accent)" />
+          <span className="dim-val num">{fmt(score.c)}</span>
+          <span className="dim-desc">{t('dim.c.d')}</span>
+        </div>
+      </div>
+      <div className="events">
+        <h3 className="sub-h">{t('rc.events')}</h3>
+        {factors.length ? (
+          <table className="table">
+            <thead><tr>
+              <th>{t('rc.event')}</th><th>{t('rc.functions')}</th>
+              {mode === 'expert' && <th className="r">{t('rc.probability')}</th>}
+              <th className="r">{t('rc.contribution')}</th>
+            </tr></thead>
+            <tbody>{factors.map((f) => (
+              <tr key={`${f.dim}${f.event}`}>
+                <td>
+                  <span className="dim-key mono">{f.dim}</span> {f.dim === 'S' && f.lib
+                    ? <a className="ent" href={href(lang, 'library', f.lib)}>{eventName(f, idx, t)}</a>
+                    : eventName(f, idx, t)}
+                  {mode === 'expert' && <div className="mono faint small">{f.code}</div>}
+                </td>
+                <td className="small muted">{[...new Set(f.functions.map((fn) => `${t(`fn.${fn.class}`)} · ${t(`purpose.${fn.zone}`)}`))].slice(0, 3).join(lang === 'zh' ? '；' : '; ')}</td>
+                {mode === 'expert' && <td className="r num">{f.p == null ? '—' : f.p.toFixed(3)}</td>}
+                <td className="r num">{f.delta.toFixed(1)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        ) : <p className="faint">{t('rc.noEvents')}</p>}
+        <p className="faint small">{t('rc.events.d')}</p>
+      </div>
+    </div>
+  )
+}
+
+const QUANTUM = ['vulnerable_shor', 'vulnerable_grover', 'quantum_safe', 'unknown'] as const
+
+/** Rows are repository purposes, columns quantum status: which primitives each part of the project uses (§5.3 item 4). */
+export function PurposePrimitives({ d, idx }: { d: ProjectDetail; idx: Indexed }) {
+  const { t, lang } = useT()
+  const rows = useMemo(() => {
+    const purposeOf = new Map(d.repos.map((r) => [r.id, r.purpose]))
+    const sets = new Map<string, Set<string>>()
+    const add = (row: string, algos: string[]) => {
+      const s = sets.get(row) ?? sets.set(row, new Set()).get(row)!
+      for (const a of algos) s.add(a)
+    }
+    for (const c of d.components) {
+      if (c.kind === 'onchain') add('onchain', c.algos)
+      else if (c.kind === 'code' || c.production) for (const r of c.repos) add(purposeOf.get(r) ?? 'other', c.algos)
+    }
+    if (d.claims.length) add('protocol', d.claims.map((c) => c.algo_id))
+    const order = [...idx.summary.taxonomy.purposes, 'onchain', 'protocol']
+    return [...sets].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0])).map(([purpose, algos]) => {
+      const byQ = Object.fromEntries(QUANTUM.map((q) => [q, [] as string[]])) as Record<string, string[]>
+      for (const a of algos) { const al = idx.algoById.get(a); if (al) byQ[al.quantum].push(a) }
+      for (const list of Object.values(byQ)) list.sort((x, y) => idx.algoById.get(x)!.name.localeCompare(idx.algoById.get(y)!.name))
+      return { purpose, byQ }
+    })
+  }, [d, idx])
+  if (!rows.length) return <p className="faint">{t('rc.noPrimitives')}</p>
+  return (
+    <div className="pp-wrap">
+      <table className="table pp">
+        <thead><tr><th>{t('rc.purpose')}</th>{QUANTUM.map((q) => <th key={q}><span className="qmark" style={{ ['--c' as string]: `var(--q-${q === 'vulnerable_shor' ? 'shor' : q === 'vulnerable_grover' ? 'grover' : q === 'quantum_safe' ? 'safe' : 'unknown'})` }} />{t(`q.${q}`)}</th>)}</tr></thead>
+        <tbody>{rows.map((r) => (
+          <tr key={r.purpose}>
+            <td className="cell-strong">{t(`purpose.${r.purpose}`)}</td>
+            {QUANTUM.map((q) => (
+              <td key={q} className={`pp-cell pp-${q}`}>
+                {r.byQ[q].length ? r.byQ[q].map((a) => (
+                  <a key={a} className="pp-algo" href={href(lang, 'primitive', a)}>{idx.algoById.get(a)!.name}</a>
+                )) : <span className="faint">—</span>}
+              </td>
+            ))}
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+  )
+}
+
+/** Sankey of the single-library events: repository purpose → library → primitive, sized by contribution to R. */
+export function SinglePointSankey({ score, idx }: { score: ProjectScore | null; idx: Indexed }) {
+  const { t, lang } = useT()
+  const mode = useStore((s) => s.mode)
+  const singles = useMemo(() => (score?.factors ?? []).filter((f) => f.dim === 'S' && f.lib && f.delta > 0), [score])
+  const flows = useMemo(() => {
+    const links = new Map<string, number>()
+    const bump = (k: string, v: number) => links.set(k, (links.get(k) ?? 0) + v)
+    for (const f of singles) {
+      const zones = [...new Set(f.functions.map((fn) => fn.zone))]
+      for (const z of zones) bump(`z:${z}|l:${f.lib}`, f.delta / zones.length)
+      for (const a of f.algos) bump(`l:${f.lib}|a:${a}`, f.delta / f.algos.length)
+    }
+    return [...links]
+  }, [singles])
+  const label = useCallback((id: string) => id.startsWith('z:') ? t(`purpose.${id.slice(2)}`)
+    : id.startsWith('l:') ? libName(id.slice(2)) : idx.algoById.get(id.slice(2))?.name ?? id.slice(2), [t, idx])
+  const option = useCallback((p: Palette) => {
+    const ids = new Set(flows.flatMap(([k]) => k.split('|')))
+    const color = (id: string) => id.startsWith('z:') ? p.accent : id.startsWith('l:') ? p.ev.dep : p.q[idx.algoById.get(id.slice(2))?.quantum ?? 'unknown']
+    return {
+      tooltip: { trigger: 'item', formatter: (x: { dataType: string; data: { source?: string; target?: string; value?: number; name?: string } }) => x.dataType === 'edge'
+        ? `${label(x.data.source!)} → ${label(x.data.target!)}<br/>${mode === 'plain' ? t('rc.sankey.tip') : t('rc.contribution')}: <b>${x.data.value!.toFixed(1)}</b>`
+        : label(x.data.name!) },
+      series: [{
+        type: 'sankey', left: 8, right: 240, top: 12, bottom: 12, nodeWidth: 12, nodeGap: 14, draggable: false,
+        emphasis: { focus: 'adjacency' }, lineStyle: { color: 'gradient', opacity: p.dark ? 0.35 : 0.42, curveness: 0.5 },
+        label: { color: p.text, fontSize: 12, width: 220, overflow: 'break' },
+        data: [...ids].map((id) => ({ name: id, itemStyle: { color: color(id), borderWidth: 0 }, label: { formatter: () => label(id) } })),
+        links: flows.map(([k, v]) => { const [s, tt] = k.split('|'); return { source: s, target: tt, value: +v.toFixed(2) } }),
+      }],
+    }
+  }, [flows, label, idx, mode, t])
+  if (!singles.length) return <p className="notice">{t('rc.noSingle')}</p>
+  const table = {
+    head: [t('rc.purpose'), t('kind.library'), t('kind.primitive'), t('rc.contribution')], align: ['left', 'left', 'left', 'right'] as ('left' | 'right')[],
+    rows: singles.map((f) => [
+      [...new Set(f.functions.map((fn) => t(`purpose.${fn.zone}`)))].join(', '),
+      <a key="l" className="ent" href={href(lang, 'library', f.lib!)}>{libName(f.lib!)}</a>,
+      f.algos.map((a) => idx.algoById.get(a)?.name ?? a).join(', '), f.delta.toFixed(1),
+    ]),
+  }
+  return <Chart option={option} height={Math.max(220, 70 + singles.length * 46)} table={table} label={t('rc.single')}
+    onClick={(x) => { const n = (x.data as { name?: string })?.name; if (n?.startsWith('l:')) navigate(href(lang, 'library', n.slice(2))) }} />
+}

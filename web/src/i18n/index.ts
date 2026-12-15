@@ -10,6 +10,7 @@ const dicts: Record<Lang, Record<Key, string>> = { zh, en }
 const CATEGORY: Record<string, [string, string]> = {
   L1: ['公链 L1', 'Layer 1'], L2: ['二层 L2', 'Layer 2'], Bridge: ['跨链桥', 'Bridges'], ZK: ['零知识', 'ZK'],
   DeFi: ['DeFi', 'DeFi'], Infra: ['基础设施', 'Infrastructure'], Wallet: ['钱包', 'Wallets'], Other: ['其他', 'Other'],
+  CEX: ['中心化交易所', 'Exchanges (CEX)'], Custody: ['托管机构', 'Custodians'], Privacy: ['隐私', 'Privacy'],
 }
 const FAMILY: Record<string, [string, string]> = {
   ECC: ['椭圆曲线', 'Elliptic curve'], Pairing: ['配对', 'Pairing'], Lattice: ['格', 'Lattice'], 'Hash-based': ['哈希', 'Hash-based'],

@@ -45,7 +45,7 @@ export default function OnchainPage() {
   const chains = new Set(view.targets.map((x) => x.chain))
   return (
     <div className="page">
-      <PageHead kicker={t('nav.data')} title={t('oc.title')} lede={t('oc.lede')} />
+      <PageHead kicker={t('nav.explore')} title={t('oc.title')} lede={t('oc.lede')} />
       <StatStrip items={[[view.targets.length, t('stat.onchain')], [chains.size, t('tbl.chain')], [new Set(view.targets.map((x) => x.project)).size, t('stat.projects')], [rows.data!.filter((r) => r.method).length, t('tbl.findings')]]} />
       <DataTable rows={view.targets} columns={cols} rowKey={(r) => r.id} onRow={(r) => navigate(href(lang, 'project', r.project))} initialSort={{ key: 'n', desc: true }} height={560} />
       <Section title={t('oc.methods')}><div className="chart-card"><Chart option={option} height={460} /></div></Section>

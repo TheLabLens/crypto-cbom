@@ -93,11 +93,13 @@ export function Tip({ content, children }: { content: ReactNode; children: React
 }
 export const TipProvider = RTooltip.Provider
 
-export function Accordion({ items }: { items: { value: string; head: ReactNode; body: () => ReactNode }[] }) {
+export function Accordion({ items, defaultValue }: {
+  items: { value: string; head: ReactNode; body: () => ReactNode; id?: string }[]; defaultValue?: string[]
+}) {
   return (
-    <RAccordion.Root type="multiple" className="k-acc">
+    <RAccordion.Root type="multiple" className="k-acc" defaultValue={defaultValue}>
       {items.map((it) => (
-        <RAccordion.Item key={it.value} value={it.value} className="k-acc-item">
+        <RAccordion.Item key={it.value} value={it.value} className="k-acc-item" id={it.id}>
           <RAccordion.Header asChild>
             <div>
               <RAccordion.Trigger className="k-acc-trigger">

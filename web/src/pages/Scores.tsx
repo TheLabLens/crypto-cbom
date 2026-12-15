@@ -1,0 +1,111 @@
+import { useCallback, useMemo } from 'react'
+import { Chart } from '../components/Chart'
+import { GradeBadge, GradeByCategory } from '../components/report'
+import { Term } from '../components/Term'
+import { Loading, PageHead, Section, StatStrip, useAsync } from '../components/ui'
+import { GRADES, loadIndexed } from '../data'
+import { useT } from '../i18n'
+import { href, navigate } from '../router'
+import { useStore } from '../store'
+import type { Palette } from '../theme'
+
+/** Deterministic vertical jitter in [-0.32, 0.32] so points of one category do not sit on one line. */
+function jitter(id: string) {
+  let h = 2166136261
+  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619)
+  return (((h >>> 0) % 1000) / 1000 - 0.5) * 0.64
+}
+
+export default function ScoresPage() {
+  const { data, error } = useAsync(loadIndexed, [])
+  const { t, lang, category, num } = useT()
+  const mode = useStore((s) => s.mode)
+  const points = useMemo(() => {
+    if (!data) return []
+    return data.summary.projects.flatMap((p) => {
+      const s = data.scores.get(p.id)
+      if (!s || s.status === 'unscored') return []
+      return [{ p, s, y: data.categories.indexOf(p.category) + jitter(p.id) }]
+    })
+  }, [data])
+  const option = useCallback((pal: Palette) => {
+    if (!data) return {}
+    const g = data.summary.grading
+    const groups = [...GRADES, '?'] as const
+    const refLines = GRADES.map((k) => ({ xAxis: g.anchors[k], name: k, kind: 'ref',
+      lineStyle: { color: pal.grade[k], type: 'dashed', width: 1.5 }, label: { formatter: `${k}`, color: pal.grade[k], position: 'end' } }))
+    const cutLines = (Object.entries(g.cuts) as [string, number][]).map(([k, v]) => ({ xAxis: v, name: k, kind: 'cut',
+      lineStyle: { color: pal.lineStrong, type: 'solid', width: 1 }, label: { show: false } }))
+    return {
+      grid: { left: 120, right: 40, top: 40, bottom: 48 },
+      legend: { top: 0, textStyle: { color: pal.text2 }, data: groups.map((k) => (k === '?' ? t('grade.none') : t('grade.aria', { g: k }))) },
+      tooltip: {
+        trigger: 'item',
+        formatter: (x: { componentType: string; data: { kind?: string; name?: string; xAxis?: number; pid?: string } }) => {
+          if (x.componentType === 'markLine') {
+            const d = x.data
+            return d.kind === 'ref' ? `<b>${t('sc.ref', { g: d.name! })} · ${d.xAxis}</b><br/>${t(`ref.${d.name}`)}` : t('sc.cut', { v: d.xAxis! })
+          }
+          const pt = points.find((q) => q.p.id === x.data.pid)!
+          const head = `<b>${pt.p.name}</b> · ${category(pt.p.category)}<br/>${pt.s.grade ? t('grade.aria', { g: pt.s.grade }) : t('grade.none')}${pt.s.scope === 'sdk_only' ? ` (${t('scope.sdk_only')})` : ''}`
+          return mode === 'plain'
+            ? `${head}<br/>${t('sc.tipPlain', { r: pt.s.r.toFixed(1) })}`
+            : `${head}<br/>R ${pt.s.r.toFixed(1)} · Q ${pt.s.q} · S ${pt.s.s} · F ${pt.s.f} · C ${pt.s.c}`
+        },
+      },
+      xAxis: { type: 'value', min: 0, max: 100, name: t('sc.x'), nameLocation: 'middle', nameGap: 28, nameTextStyle: { color: pal.text3 },
+        axisLabel: { color: pal.text3 }, axisLine: { onZero: false, lineStyle: { color: pal.lineStrong } }, splitLine: { lineStyle: { color: pal.line } } },
+      // Value axis so points can be jittered within their category band; labels sit on the integer band centres.
+      yAxis: { type: 'value', min: -0.5, max: data.categories.length - 0.5, inverse: true,
+        axisLabel: { color: pal.text2, customValues: data.categories.map((_, i) => i), formatter: (v: number) => category(data.categories[Math.round(v)]) },
+        axisTick: { customValues: data.categories.map((_, i) => i) },
+        splitLine: { show: false }, axisLine: { lineStyle: { color: pal.lineStrong } } },
+      series: groups.map((k, i) => ({
+        name: k === '?' ? t('grade.none') : t('grade.aria', { g: k }), type: 'scatter', symbolSize: 10,
+        itemStyle: { color: pal.grade[k], opacity: 0.9 },
+        emphasis: { scale: 1.6 },
+        data: points.filter((q) => (q.s.grade ?? '?') === k).map((q) => ({
+          value: [q.s.r, q.y], pid: q.p.id,
+          ...(q.s.scope === 'sdk_only' ? { symbol: 'circle', itemStyle: { color: 'transparent', borderColor: pal.grade[k], borderWidth: 2 } } : {}),
+        })),
+        ...(i === 0 ? { markLine: { symbol: 'none', silent: false, data: [...refLines, ...cutLines] } } : {}),
+      })),
+    }
+  }, [data, points, category, t, mode])
+  if (!data) return <Loading error={error} />
+  const dist = Object.fromEntries(GRADES.map((g) => [g, 0])) as Record<string, number>
+  let unscored = 0, ungraded = 0
+  for (const s of data.scores.values()) {
+    if (s.status === 'scored' && s.grade) dist[s.grade]++
+    else if (s.status === 'unscored') unscored++
+    else ungraded++
+  }
+  const sorted = [...points].sort((a, b) => b.s.r - a.s.r)
+  const table = {
+    head: [t('tbl.name'), t('tbl.type'), t('tbl.grade'), t('tbl.risk'), t('filter.scope')], align: ['left', 'left', 'left', 'right', 'left'] as ('left' | 'right')[],
+    rows: sorted.map((q) => [
+      <a key="n" className="cell-strong" href={href(lang, 'project', q.p.id)}>{q.p.name}</a>, category(q.p.category),
+      <GradeBadge key="g" grade={q.s.grade} scope={q.s.scope} size="sm" />, q.s.r.toFixed(1), t(`scope.${q.s.scope}`),
+    ]),
+  }
+  return (
+    <div className="page wide">
+      <PageHead kicker={t('nav.risk')} title={t('page.scores')} lede={t('sc.lede')} />
+      <StatStrip items={[...GRADES.map((g) => [dist[g], t('grade.aria', { g })] as [number, string]), [ungraded, t('grade.none')], [unscored, t('status.unscored.short')]]} />
+      <Section title={t('sc.scatter')} lede={<>{t('sc.scatter.d')} <Term id="reference-profile">{t('sc.refTerm')}</Term></>}>
+        <div className="chart-card">
+          <Chart option={option} height={90 + data.categories.length * 48} table={table} label={t('sc.scatter')}
+            onClick={(x) => { const pid = (x.data as { pid?: string })?.pid; if (pid) navigate(href(lang, 'project', pid)) }} />
+        </div>
+        <div className="ref-legend">
+          {GRADES.map((g) => (
+            <div key={g} className="ref-item"><span className="mono" style={{ color: `var(--grade-${g})` }}>{g} · {num(data.summary.grading.anchors[g])}</span><span className="small muted">{t(`ref.${g}`)}</span></div>
+          ))}
+        </div>
+      </Section>
+      <Section title={t('sc.byCategory')} lede={t('sc.byCategory.d')}>
+        <div className="chart-card"><GradeByCategory idx={data} height={80 + data.categories.length * 34} /></div>
+      </Section>
+    </div>
+  )
+}

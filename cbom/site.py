@@ -93,11 +93,13 @@ def _taxonomy():
     return TAXONOMY
 
 
-def _evidence_status():
+def _evidence():
+    """repo_id -> (verification HTTP status, archived on GitHub) from the latest verification records."""
     path = DATA / "scans" / "repository_evidence.jsonl"
     if not path.exists():
         return {}
-    return {row["repo_id"]: row["status"] for row in map(json.loads, path.read_text().splitlines())}
+    return {row["repo_id"]: (row["status"], bool(row.get("archived")))
+            for row in map(json.loads, path.read_text().splitlines())}
 
 
 def _scores(db):
@@ -176,7 +178,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
     taxonomy = _taxonomy()
     purpose_index = {p: i for i, p in enumerate(taxonomy["purposes"])}
     tag_index = {t: i for i, t in enumerate(taxonomy["tags"])}
-    status = _evidence_status()
+    evidence = _evidence()
     shutil.rmtree(out / "project", ignore_errors=True)
     shutil.rmtree(out / "cyclonedx", ignore_errors=True)
     with closing(sqlite3.connect(db_path)) as db:
@@ -323,7 +325,8 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                             lang=r["primary_lang"], stars=r["stars"], commit=r["commit_sha"], status=r["scan_status"],
                             # Inactive entries and non-200 verification records are unreachable; the
                             # allow-listed repositories without a record count as reachable.
-                            reachable=r["is_active"] != 0 and status.get(r["repo_id"], 200) == 200)
+                            reachable=r["is_active"] != 0 and evidence.get(r["repo_id"], (200,))[0] == 200,
+                            archived=evidence.get(r["repo_id"], (200, False))[1])
                        for r in prepos],
                 onchain=[{k: t[k] for k in ("target_id", "chain", "address", "role", "source_url")} for t in onchain_targets[pid]],
                 code_scanned=pid in code_scanned,

@@ -39,11 +39,16 @@ export default function FlowPage() {
       }],
     }
   }, [flows, data, category, family, t])
-  if (!data) return <Loading error={error} />
+  if (!data || !flows) return <Loading error={error} />
+  const label = (id: string) => id.startsWith('c:') ? category(id.slice(2)) : id.startsWith('e:') ? t(`ev.${id.slice(2)}`) : family(id.slice(2))
+  const table = {
+    head: [t('chart.from'), t('chart.to'), t('chart.value')], align: ['left', 'left', 'right'] as ('left' | 'right')[],
+    rows: flows.map(([k, v]) => { const [a, b] = k.split('|'); return [label(a), label(b), v] }),
+  }
   return (
     <div className="page wide">
       <PageHead kicker={t('nav.explore')} title={t('flow.title')} lede={t('flow.lede')} />
-      <div className="chart-card"><Chart option={option} height={760} /></div>
+      <div className="chart-card"><Chart option={option} height={760} table={table} label={t('flow.title')} /></div>
     </div>
   )
 }

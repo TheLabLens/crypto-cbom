@@ -2,11 +2,13 @@ import { Loading, PageHead, QuantumChip, StatStrip, useAsync } from '../componen
 import { loadIndexed, loadLibs } from '../data'
 import { useT } from '../i18n'
 import { href } from '../router'
+import { useStore } from '../store'
 
 export default function LibraryPage({ id }: { id: string }) {
   const libs = useAsync(loadLibs, [])
   const idx = useAsync(loadIndexed, [])
   const { t, lang, category } = useT()
+  const mode = useStore((s) => s.mode)
   if (!libs.data || !idx.data) return <Loading error={libs.error ?? idx.error} />
   const l = libs.data.find((x) => x.id === id)
   if (!l) return <Loading error={new Error(id)} />
@@ -21,7 +23,7 @@ export default function LibraryPage({ id }: { id: string }) {
   return (
     <div className="page">
       <PageHead kicker={`${t('kind.library')} · ${l.eco}`} title={<span className="mono">{l.name}</span>}>
-        <div className="head-meta"><span className="mono faint">{l.id}</span>{l.repo && <a href={l.repo}>{l.repo.replace('https://', '')}</a>}</div>
+        <div className="head-meta">{mode === 'expert' && <span className="mono faint">{l.id}</span>}{l.repo && <a href={l.repo}>{l.repo.replace('https://', '')}</a>}</div>
         <div className="head-actions"><a className="btn primary" href={href(lang, 'atlas', '', { focus: `library:${l.id}` })}>{t('p.inAtlas')} <span className="arrow">→</span></a></div>
       </PageHead>
       <StatStrip items={[[l.algos.length, t('stat.primitives')], [l.projects.length, t('l.projects')], [l.nonprod.length, t('l.nonprod')]]} />

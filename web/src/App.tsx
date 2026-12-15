@@ -21,8 +21,13 @@ const pages = {
   primitive: lazy(() => import('./pages/Primitive')),
   libraries: lazy(() => import('./pages/Libraries')),
   library: lazy(() => import('./pages/Library')),
-  ecosystems: lazy(() => import('./pages/Ecosystems')),
-  ecosystem: lazy(() => import('./pages/Ecosystem')),
+  directory: lazy(() => import('./pages/Directory')),
+  type: lazy(() => import('./pages/Type')),
+  scores: lazy(() => import('./pages/Scores')),
+  'single-points': lazy(() => import('./pages/SinglePoints')),
+  guide: lazy(() => import('./pages/Guide')),
+  glossary: lazy(() => import('./pages/Glossary')),
+  contribute: lazy(() => import('./pages/Contribute')),
   'ai-math': lazy(() => import('./pages/AiMath')),
   quantum: lazy(() => import('./pages/Quantum')),
   lenses: lazy(() => import('./pages/Lenses')),
@@ -33,6 +38,8 @@ const pages = {
 } as Partial<Record<string, React.LazyExoticComponent<(p: { id: string }) => React.ReactNode>>>
 
 const FULL_BLEED = new Set(['atlas', 'matrix'])
+/** Old routes replaced by the two-dimensional directory; the id (a category) carries over. */
+const REDIRECTS: Partial<Record<string, string>> = { ecosystems: 'directory', ecosystem: 'type' }
 
 export function App() {
   const route = useRoute()
@@ -40,7 +47,9 @@ export function App() {
   const { t } = useT()
 
   useEffect(() => {
+    const target = REDIRECTS[route.page]
     if (!/^#\/(zh|en)\b/.test(location.hash)) navigate(href(lang, route.page, route.id), true)
+    else if (target) navigate(href(route.lang, target, route.id), true)
     else if (route.lang !== lang) setLang(route.lang)
   }, [route, lang, setLang])
   useEffect(() => { window.scrollTo({ top: 0 }) }, [route.page, route.id])
@@ -51,6 +60,7 @@ export function App() {
     document.title = `${label === titleKey ? 'crypto-cbom' : label} · crypto-cbom`
   }, [route.page, t])
 
+  const redirecting = !!REDIRECTS[route.page]
   const Page = pages[route.page]
   const full = FULL_BLEED.has(route.page)
   return (
@@ -64,7 +74,7 @@ export function App() {
             <motion.div key={`${route.page}/${route.id}`} className="route"
               initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}>
-              <Suspense fallback={<Loading />}>{Page ? <Page id={route.id} /> : <Home />}</Suspense>
+              <Suspense fallback={<Loading />}>{redirecting ? <Loading /> : Page ? <Page id={route.id} /> : <Home />}</Suspense>
             </motion.div>
           </AnimatePresence>
         </main>

@@ -7,7 +7,15 @@ export const FAMILY_HUES: Record<string, string> = {
 }
 export const CATEGORY_HUES: Record<string, string> = {
   L1: '#35d6ff', L2: '#2fe0c4', Bridge: '#ffb14a', ZK: '#b48cff', DeFi: '#ff7a9c', Wallet: '#9cf06b', Infra: '#7f9cff', Other: '#8fa3bf',
+  CEX: '#f1cf68', Custody: '#c792ff', Privacy: '#ff6bd6',
 }
+/** Grade colours A–E (teal → yellow → orange-red) and "?" for no grade. Each is ≥4.5:1 against both page
+ *  backgrounds of its theme, and the badge ink is ≥4.5:1 on each fill (checked in the R6 review notes). */
+export const GRADE_HUES = {
+  dark: { A: '#2fe0c4', B: '#8fdc5a', C: '#e9d25a', D: '#ff9f45', E: '#ff6b5b', '?': '#8a94a6' },
+  light: { A: '#04776a', B: '#3f7a12', C: '#866a00', D: '#b5520a', E: '#c22f2b', '?': '#5f6b7e' },
+} as const
+export type GradeKey = keyof typeof GRADE_HUES.dark
 
 export function palette(theme: ThemeName) {
   const dark = theme === 'dark'
@@ -30,6 +38,8 @@ export function palette(theme: ThemeName) {
       vulnerable_shor: dark ? '#ff8f45' : '#d4580d', vulnerable_grover: dark ? '#e9d25a' : '#a68a00',
       quantum_safe: dark ? '#2fe0c4' : '#04897a', unknown: dark ? '#7c879b' : '#8a94a6',
     } as Record<string, string>,
+    grade: GRADE_HUES[theme] as Record<GradeKey, string>,
+    gradeInk: dark ? '#05080d' : '#ffffff',
     family: (f: string) => (dark ? FAMILY_HUES[f] ?? '#8fa3bf' : shade(FAMILY_HUES[f] ?? '#8fa3bf', 0.72)),
     category: (c: string) => (dark ? CATEGORY_HUES[c] ?? '#8fa3bf' : shade(CATEGORY_HUES[c] ?? '#8fa3bf', 0.72)),
   }

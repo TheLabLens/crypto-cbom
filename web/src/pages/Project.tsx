@@ -1,12 +1,14 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Accordion, Switch, Tabs } from '../components/kit'
-import { EvidenceChips, EvidenceLegend, Loading, PageHead, QuantumChip, StatStrip, useAsync } from '../components/ui'
+import { Dimensions, Explanations, GradePanel, PurposePrimitives, SinglePointSankey } from '../components/report'
+import { EvidenceChips, EvidenceLegend, Loading, QuantumChip, Section, StatStrip, useAsync } from '../components/ui'
 import { componentEvidence, componentLabel, loadIndexed, loadProject, type Component, type Indexed, type ProjectDetail } from '../data'
 import { GraphCanvas, type GraphHandle } from '../graph/GraphCanvas'
 import { projectGraph } from '../graph/atlas'
 import type { Hit } from '../graph/renderer'
 import { useT } from '../i18n'
+import { intakeUrl } from '../nav'
 import { href } from '../router'
 import { useStore } from '../store'
 import { palette } from '../theme'
@@ -19,13 +21,148 @@ export default function ProjectPage({ id }: { id: string }) {
   return <ProjectView idx={idx.data} d={detail.data} />
 }
 
+/** "{name}" in a translated template becomes a link. */
+function withLink(template: string, link: ReactNode) {
+  const [a, b = ''] = template.split('{name}')
+  return <>{a}{link}{b}</>
+}
+
 function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
-  const { t, lang, category, family, num } = useT()
+  const { t, lang, category } = useT()
   const p = d.project
+  const score = d.score
   const scannedTargets = new Set(d.components.flatMap((c) => c.kind === 'onchain' ? c.targets : []))
   const fullScan = d.repos.every((r) => r.status === 'complete' || r.status === 'no_manifest')
     && d.onchain.length > 0 && d.onchain.every((o) => scannedTargets.has(o.target_id))
-  const summary = idx.projectById.get(p.project_id)!
+  return (
+    <div className="page report">
+      <header className="page-head rc-top">
+        <div className="rc-title">
+          <span className="kicker">{t('kind.project')} · <a href={href(lang, 'type', p.category)}>{category(p.category)}</a></span>
+          <h1>{p.name}</h1>
+          {p.description && <p className="lede">{p.description}</p>}
+          {(d.tags.length > 0 || d.affiliations.length > 0) && (
+            <div className="rc-tags">
+              {d.tags.map((tag) => <span key={tag} className="chip" style={{ ['--c' as string]: 'var(--accent)' }}>{t(`tag.${tag}`)}</span>)}
+              {d.affiliations.map((a) => (
+                <span key={`${a.direction}${a.project}${a.relation}`} className="rc-aff">
+                  {withLink(t(`rel.${a.relation}.${a.direction}`), <a className="cell-strong" href={href(lang, 'project', a.project)}>{idx.projectById.get(a.project)?.name ?? a.project}</a>)}
+                  <a className="faint small" href={a.url}>{t('rc.source')}</a>
+                </span>
+              ))}
+            </div>
+          )}
+          <div className="head-meta">
+            {p.website_url && <a href={p.website_url}>{new URL(p.website_url).hostname}</a>}
+            {p.docs_url && <a href={p.docs_url}>docs</a>}
+            {p.github_org && <a href={`https://github.com/${p.github_org}`}>github.com/{p.github_org}</a>}
+            <span className={d.code_scanned ? 'accent' : 'faint'}>{d.code_scanned ? t(fullScan ? 'p.scanned' : 'p.sourceOnly') : t('p.notScanned')}</span>
+          </div>
+          <div className="head-actions">
+            <a className="btn primary" href={href(lang, 'atlas', '', { focus: `project:${p.project_id}` })}>{t('p.inAtlas')} <span className="arrow">→</span></a>
+            <a className="btn" href={`./data/cyclonedx/${encodeURIComponent(p.project_id)}.cdx.json`} download>{t('p.cdx')}</a>
+          </div>
+        </div>
+        <GradePanel score={score} />
+      </header>
+
+      <Section kicker={t('rc.k.explain')} title={t('rc.explain')}><Explanations score={score} /></Section>
+
+      {score && score.status !== 'unscored' && (
+        <Section kicker={t('rc.k.dims')} title={t('rc.dims')} lede={t('rc.dims.d')}>
+          <Dimensions score={score} grading={idx.summary.grading} idx={idx} />
+        </Section>
+      )}
+
+      <Section kicker={t('rc.k.purposes')} title={t('rc.purposes')} lede={t('rc.purposes.d')}><PurposePrimitives d={d} idx={idx} /></Section>
+
+      <Section kicker={t('rc.k.single')} title={t('rc.single')} lede={t('rc.single.d')}>
+        <div className="chart-card"><SinglePointSankey score={score} idx={idx} /></div>
+      </Section>
+
+      <ProjectTopology idx={idx} d={d} />
+
+      <EvidenceSection idx={idx} d={d} />
+
+      <Section kicker={t('rc.k.repos')} title={t('p.repos')}><RepoList d={d} /></Section>
+
+      {d.security_leads.length > 0 && (
+        <Section kicker={t('rc.k.leads')} title={t('rc.leads')} lede={t('rc.leads.d')}>
+          <ul className="plain-list">
+            {d.security_leads.map((l) => (
+              <li key={l.id}>
+                <span className="cell-strong">{l.summary}</span>
+                <span className="faint small"> · {l.published} · {t(`kind.${l.affected_kind === 'algorithm' ? 'primitive' : l.affected_kind === 'repository' ? 'repo' : 'library'}`)}</span>
+                <div className="small">{l.references.map((u) => <a key={u} href={u} style={{ marginRight: 14 }}>{new URL(u).hostname}</a>)}</div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section kicker={t('rc.k.lead')} title={t('rc.lead')} lede={t('rc.lead.d')}>
+        <div className="head-actions">
+          <a className="btn" href={intakeUrl('dependency', p.project_id)} target="_blank" rel="noopener noreferrer">{t('ct.dependency')} <span className="arrow">↗</span></a>
+          <a className="btn" href={intakeUrl('security', p.project_id)} target="_blank" rel="noopener noreferrer">{t('ct.security')} <span className="arrow">↗</span></a>
+          <a className="btn" href={intakeUrl('project', p.project_id)} target="_blank" rel="noopener noreferrer">{t('ct.project')} <span className="arrow">↗</span></a>
+          <a className="btn" href={href(lang, 'contribute')}>{t('page.contribute')} <span className="arrow">→</span></a>
+        </div>
+      </Section>
+    </div>
+  )
+}
+
+/** Repositories with purpose and status; archived and unreachable ones are labelled (§5.3 item 7). */
+function RepoList({ d }: { d: ProjectDetail }) {
+  const { t, num } = useT()
+  const mode = useStore((s) => s.mode)
+  return (
+    <table className="table repo-table">
+      <thead><tr>
+        <th>{t('kind.repo')}</th><th>{t('rc.purpose')}</th><th>{t('p.lang')}</th><th>{t('p.status')}</th>
+        {mode === 'expert' && <th>{t('p.commit')}</th>}
+      </tr></thead>
+      <tbody>{d.repos.map((r) => {
+        const state = r.archived ? 'archived' : !r.reachable ? 'gone' : null
+        return (
+          <tr key={r.id} className={state ? 'repo-dead' : undefined}>
+            <td>
+              <a className="cell-strong" href={r.url}>{r.url.replace('https://github.com/', '')}</a>
+              {r.stars ? <span className="faint small"> · ★ {num(r.stars)}</span> : null}
+              {mode === 'expert' && <div className="faint small mono">{r.role}</div>}
+              {r.notes && <div className="faint small">{r.notes}</div>}
+            </td>
+            <td>{t(`purpose.${r.purpose}`)}</td>
+            <td className="muted">{r.lang ?? '—'}</td>
+            <td>{state ? <span className="chip" style={{ ['--c' as string]: 'var(--q-grover)' }}>{t(`repo.${state}`)}</span>
+              : <span className="muted small">{t(`scan.${r.status ?? 'none'}`)}</span>}</td>
+            {mode === 'expert' && <td className="mono small">{r.commit ? <a href={`${r.url}/tree/${r.commit}`}>{r.commit.slice(0, 12)}</a> : '—'}</td>}
+          </tr>
+        )
+      })}</tbody>
+    </table>
+  )
+}
+
+/** Evidence details: collapsed by default in plain mode, open in expert mode (§5.4). */
+function EvidenceSection({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
+  const { t } = useT()
+  const mode = useStore((s) => s.mode)
+  return (
+    <section className="section">
+      <Accordion key={mode} defaultValue={mode === 'expert' ? ['evidence'] : []} items={[{
+        value: 'evidence',
+        head: <span className="acc-head"><span className="kicker">{t('rc.k.evidence')}</span><span className="acc-title">{t('rc.evidence')}</span><span className="faint small">{t('rc.evidence.d')}</span></span>,
+        body: () => <EvidenceTabs idx={idx} d={d} />,
+      }]} />
+    </section>
+  )
+}
+
+function EvidenceTabs({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
+  const { t, lang, family, num } = useT()
+  const mode = useStore((s) => s.mode)
+  const summary = idx.projectById.get(d.project.project_id)!
   const byFamily = useMemo(() => {
     const groups = new Map<string, [string, number][]>()
     for (const [a, m] of Object.entries(d.primitives)) {
@@ -38,115 +175,85 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
   }, [d, idx])
   const compsFor = (algo: string) => d.components.filter((c) => c.algos.includes(algo))
   const claimsFor = (algo: string) => d.claims.filter((c) => c.algo_id === algo)
-
   return (
-    <div className="page">
-      <PageHead kicker={`${t('kind.project')} · ${category(p.category)}`} title={p.name} lede={p.description ?? undefined}>
-        <div className="head-meta">
-          {p.website_url && <a href={p.website_url}>{new URL(p.website_url).hostname}</a>}
-          {p.docs_url && <a href={p.docs_url}>docs</a>}
-          {p.github_org && <a href={`https://github.com/${p.github_org}`}>github.com/{p.github_org}</a>}
-          <span className={d.code_scanned ? 'accent' : 'faint'}>{d.code_scanned ? t(fullScan ? 'p.scanned' : 'p.sourceOnly') : t('p.notScanned')}</span>
-          {d.reach[0] + d.reach[1] + (d.reach_unknown ?? 0) > 0 && <span className="faint mono small">{t('p.reach', { a: d.reach[0], b: d.reach[1] })}{!!d.reach_unknown && t('p.unknown', { n: d.reach_unknown })}</span>}
-        </div>
-        <div className="head-actions">
-          <a className="btn primary" href={href(lang, 'atlas', '', { focus: `project:${p.project_id}` })}>{t('p.inAtlas')} <span className="arrow">→</span></a>
-          <a className="btn" href={`./data/cyclonedx/${encodeURIComponent(p.project_id)}.cdx.json`} download>{t('p.cdx')}</a>
-        </div>
-      </PageHead>
+    <>
       <StatStrip items={[[d.repos.length, t('p.repos')], [d.onchain.length, t('p.onchain')], [Object.keys(d.primitives).length, t('p.primitives')],
         [d.components.length, t('kind.component')], [d.claims.filter((c) => c.source_type === 'official_docs' || c.source_type === 'whitepaper').length, t('p.claims')], [d.claims.length, t('p.tabs.claims')]]} />
       <div className="mix-row"><span className="tag">{t('p.quantumMix')}</span><MixBar mix={quantumMix(idx, summary)} /></div>
-
-      <ProjectTopology idx={idx} d={d} />
-
-      <div className="section">
-        <Tabs tabs={[
-          {
-            value: 'prims', label: t('p.tabs.primitives'), content: (
+      {d.reach[0] + d.reach[1] + (d.reach_unknown ?? 0) > 0 && <p className="faint small">{t('p.reach', { a: d.reach[0], b: d.reach[1] })}{!!d.reach_unknown && t('p.unknown', { n: d.reach_unknown })}</p>}
+      <Tabs tabs={[
+        {
+          value: 'prims', label: t('p.tabs.primitives'), content: (
+            <div>
+              {byFamily.map(([fam, list]) => (
+                <div className="family-block" key={fam}>
+                  <h3><span>{family(fam)}</span><span className="faint num small">{list.length}</span></h3>
+                  <Accordion items={list.map(([a, m]) => {
+                    const al = idx.algoById.get(a)!
+                    return {
+                      value: a,
+                      head: <span className="acc-head"><a href={href(lang, 'primitive', a)} onClick={(e) => e.stopPropagation()} className="cell-strong">{al.name}</a><QuantumChip q={al.quantum} /><EvidenceChips mask={m} /></span>,
+                      body: () => <EvidenceList comps={compsFor(a)} claims={claimsFor(a)} idx={idx} d={d} />,
+                    }
+                  })} />
+                </div>
+              ))}
+            </div>
+          ),
+        },
+        {
+          value: 'sources', label: t('p.tabs.sources'), content: (
+            <div className="two-col">
               <div>
-                {byFamily.map(([fam, list]) => (
-                  <div className="family-block" key={fam}>
-                    <h3><span>{family(fam)}</span><span className="faint num small">{list.length}</span></h3>
-                    <Accordion items={list.map(([a, m]) => {
-                      const al = idx.algoById.get(a)!
-                      return {
-                        value: a,
-                        head: <span className="acc-head"><a href={href(lang, 'primitive', a)} onClick={(e) => e.stopPropagation()} className="cell-strong">{al.name}</a><QuantumChip q={al.quantum} /><EvidenceChips mask={m} /></span>,
-                        body: () => <EvidenceList comps={compsFor(a)} claims={claimsFor(a)} idx={idx} d={d} />,
-                      }
-                    })} />
-                  </div>
-                ))}
-              </div>
-            ),
-          },
-          {
-            value: 'sources', label: t('p.tabs.sources'), content: (
-              <div className="two-col">
-                <div>
-                  <h3 className="sub-h">{t('p.repos')}</h3>
+                <h3 className="sub-h">{t('p.onchain')}</h3>
+                {d.onchain.length ? (
                   <ul className="plain-list">
-                    {d.repos.map((r) => (
-                      <li key={r.id}>
-                        <a href={r.url} className="cell-strong">{r.url.replace('https://github.com/', '')}</a>
-                        <span className="faint small"> · {r.role} · {r.lang ?? '—'}{r.stars ? ` · ★ ${num(r.stars)}` : ''}</span>
-                        {r.commit && <div className="mono faint small">{t('p.commit')} <a href={`${r.url}/tree/${r.commit}`}>{r.commit.slice(0, 12)}</a> · {r.status}</div>}
+                    {d.onchain.map((o) => (
+                      <li key={o.target_id}>
+                        <span className="cell-strong">{o.target_id.split('/')[1]}</span><span className="faint small"> · {o.chain} · {o.role}</span>
+                        <div className="mono small" style={{ wordBreak: 'break-all' }}>{o.address}</div>
+                        <a className="small" href={o.source_url}>{new URL(o.source_url).hostname}</a>
                       </li>
                     ))}
                   </ul>
-                </div>
-                <div>
-                  <h3 className="sub-h">{t('p.onchain')}</h3>
-                  {d.onchain.length ? (
-                    <ul className="plain-list">
-                      {d.onchain.map((o) => (
-                        <li key={o.target_id}>
-                          <span className="cell-strong">{o.target_id.split('/')[1]}</span><span className="faint small"> · {o.chain} · {o.role}</span>
-                          <div className="mono small" style={{ wordBreak: 'break-all' }}>{o.address}</div>
-                          <a className="small" href={o.source_url}>{new URL(o.source_url).hostname}</a>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : <p className="faint">—</p>}
-                </div>
-                {!!d.entry_findings?.length && <details>
-                  <summary>{t('p.entryFindings', { n: d.entry_findings.length })}</summary>
-                  <ul className="plain-list">
-                    {d.entry_findings.map((f, i) => <li key={i}>
-                      <a className="mono small" href={f.url}>{f.path}:{f.line}</a>
-                      <div>{f.algo_id} · {f.scope} · {t(f.reachable === null ? 'p.unresolved' : f.reachable ? 'p.reached' : 'p.unreached')}</div>
-                      {f.entry_unit && <div className="mono faint small">{f.entry_unit}</div>}
-                    </li>)}
-                  </ul>
-                </details>}
+                ) : <p className="faint">—</p>}
               </div>
-            ),
-          },
-          {
-            value: 'claims', label: t('p.tabs.claims'), content: d.claims.length ? (
-              <ul className="plain-list">
-                {d.claims.map((c, i) => (
-                  <li key={i}>
-                    <a className="cell-strong" href={href(lang, 'primitive', c.algo_id)}>{idx.algoById.get(c.algo_id)?.name}</a>
-                    <span className="faint small"> · {c.usage_context} · {c.source_type}</span>
-                    {c.verbatim_quote && <blockquote className="quote">“{c.verbatim_quote}”</blockquote>}
-                    {c.notes && <p className="small muted">{c.notes}</p>}
-                    <a className="small" href={c.evidence_url}>{c.evidence_url}</a>
-                  </li>
-                ))}
-              </ul>
-            ) : <p className="faint">{t('p.noClaims')}</p>,
-          },
-        ]} />
-      </div>
-    </div>
+              {!!d.entry_findings?.length && <details>
+                <summary>{t('p.entryFindings', { n: num(d.entry_findings.length) })}</summary>
+                <ul className="plain-list">
+                  {d.entry_findings.map((f, i) => <li key={i}>
+                    <a className="mono small" href={f.url}>{f.path}:{f.line}</a>
+                    <div>{idx.algoById.get(f.algo_id)?.name ?? f.algo_id} · {f.scope} · {t(f.reachable === null ? 'p.unresolved' : f.reachable ? 'p.reached' : 'p.unreached')}</div>
+                    {mode === 'expert' && f.entry_unit && <div className="mono faint small">{f.entry_unit}</div>}
+                  </li>)}
+                </ul>
+              </details>}
+            </div>
+          ),
+        },
+        {
+          value: 'claims', label: t('p.tabs.claims'), content: d.claims.length ? (
+            <ul className="plain-list">
+              {d.claims.map((c, i) => (
+                <li key={i}>
+                  <a className="cell-strong" href={href(lang, 'primitive', c.algo_id)}>{idx.algoById.get(c.algo_id)?.name}</a>
+                  <span className="faint small"> · {c.usage_context} · {c.source_type}</span>
+                  {c.verbatim_quote && <blockquote className="quote">“{c.verbatim_quote}”</blockquote>}
+                  {c.notes && <p className="small muted">{c.notes}</p>}
+                  <a className="small" href={c.evidence_url}>{c.evidence_url}</a>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="faint">{t('p.noClaims')}</p>,
+        },
+      ]} />
+    </>
   )
 }
 
 function EvidenceList({ comps, claims, idx, d }: { comps: Component[]; claims: ProjectDetail['claims']; idx: Indexed; d: ProjectDetail }) {
   const { t, num } = useT()
-  void idx
+  const mode = useStore((s) => s.mode)
   return (
     <div className="evidence-list">
       {claims.map((c, i) => (
@@ -159,10 +266,12 @@ function EvidenceList({ comps, claims, idx, d }: { comps: Component[]; claims: P
       {comps.map((c) => {
         const ev = componentEvidence(c)
         const { kind, name } = componentLabel(c)
+        // Plain mode names code and on-chain components by their primitives instead of the rule id.
+        const shown = mode === 'expert' || c.kind === 'library' ? name : c.algos.map((a) => idx.algoById.get(a)?.name ?? a).join(', ')
         return (
           <div className="evidence-item" key={`${c.kind}${c.id}`} style={{ ['--c' as string]: `var(--ev-${ev})` }}>
             <span className="tag">{t(`kind.${kind}`)} · {t(`ev.${ev}`)}</span>
-            <span className="mono">{name}</span>
+            <span className="mono">{shown}</span>
             {c.kind === 'library' && <span className="faint small">{c.versions.join(', ')} · {c.repos.map((r) => d.repos.find((x) => x.id === r)?.url.replace('https://github.com/', '') ?? r).join(', ')}</span>}
             {c.kind === 'code' && c.examples.map((e) => (
               <span key={e.url} className="ex">
@@ -172,7 +281,8 @@ function EvidenceList({ comps, claims, idx, d }: { comps: Component[]; claims: P
               </span>
             ))}
             {c.kind === 'code' && c.files > c.examples.length && <span className="faint small">{t('p.files', { n: num(c.files) })}</span>}
-            {c.kind === 'onchain' && c.details.map((x, i) => <span key={i} className="snippet">{x.target} · {x.address.slice(0, 12)}… · #{x.block} · {x.detail}</span>)}
+            {c.kind === 'onchain' && mode === 'expert' && c.details.map((x, i) => <span key={i} className="snippet">{x.target} · {x.address.slice(0, 12)}… · #{x.block} · {x.detail}</span>)}
+            {c.kind === 'onchain' && mode === 'plain' && <span className="faint small">{c.targets.map((x) => x.split('/')[1] ?? x).join(', ')}</span>}
           </div>
         )
       })}
@@ -205,7 +315,7 @@ function ProjectTopology({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
   return (
     <section className="section topo">
       <div className="section-head">
-        <div><span className="kicker">{t('p.topology')}</span><h2>{d.project.name}</h2></div>
+        <div><span className="kicker">{t('p.topology')}</span><h2>{d.project.name}</h2><p>{t('rc.topology.d')}</p></div>
         <Switch checked={nonprod} onChange={setNonprod} label={t('filter.nonprod')} />
       </div>
       <div className="topo-canvas">

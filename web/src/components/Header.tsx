@@ -1,14 +1,15 @@
 import * as NM from '@radix-ui/react-navigation-menu'
+import * as RSwitch from '@radix-ui/react-switch'
 import { GccLogo } from './GccLogo'
 import { useT } from '../i18n'
-import { GROUPS, REPO } from '../nav'
+import { GROUPS, REPO, TYPES } from '../nav'
 import { href, navigate, useRoute } from '../router'
 import { useStore } from '../store'
 
 export function Header() {
   const route = useRoute()
-  const { t, lang } = useT()
-  const { setLang, toggleTheme, setSearchOpen, theme } = useStore()
+  const { t, lang, category } = useT()
+  const { setLang, toggleTheme, setSearchOpen, theme, mode, setMode } = useStore()
   const isMac = navigator.platform.toLowerCase().includes('mac')
   const switchLang = () => {
     const next = lang === 'zh' ? 'en' : 'zh'
@@ -17,6 +18,7 @@ export function Header() {
   }
   const active = (page: string, id?: string) =>
     (page === 'lenses' && route.page === 'lens') || (route.page === page && (!id || route.id === id))
+  const groupActive = (g: (typeof GROUPS)[number]) => g.pages.some((pg) => active(pg.page, pg.id)) || (!!g.types && route.page === 'type')
   return (
     <header className="header">
       <div className="header-brand">
@@ -31,11 +33,11 @@ export function Header() {
         <NM.List className="nm-list">
           {GROUPS.map((g) => (
             <NM.Item key={g.key} value={g.key}>
-              <NM.Trigger className={`nm-trigger${g.pages.some((pg) => active(pg.page, pg.id)) ? ' on' : ''}`}>
+              <NM.Trigger className={`nm-trigger${groupActive(g) ? ' on' : ''}`}>
                 {t(g.key)}<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
               </NM.Trigger>
               <NM.Content className="nm-content">
-                <ul className={g.key === 'nav.risk' ? 'nm-grid nm-risk' : 'nm-grid'}>
+                <ul className="nm-grid">
                   {g.pages.map((pg) => (
                     <li key={pg.key}>
                       <NM.Link asChild active={active(pg.page, pg.id)}>
@@ -47,6 +49,16 @@ export function Header() {
                     </li>
                   ))}
                 </ul>
+                {g.types && (
+                  <div className="nm-types">
+                    <span className="nm-types-label">{t('nav.types')}</span>
+                    {TYPES.map((c) => (
+                      <NM.Link asChild key={c} active={route.page === 'type' && route.id === c}>
+                        <a className="nm-type" href={href(lang, 'type', c)}>{category(c)}</a>
+                      </NM.Link>
+                    ))}
+                  </div>
+                )}
               </NM.Content>
             </NM.Item>
           ))}
@@ -59,6 +71,14 @@ export function Header() {
           <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.5" /></svg>
           <span className="search-text">{t('nav.search')}</span><kbd>{isMac ? '⌘' : 'Ctrl'} K</kbd>
         </button>
+        <label className="mode-switch" title={t(mode === 'plain' ? 'mode.plain.d' : 'mode.expert.d')}>
+          <span className={mode === 'plain' ? 'on' : undefined}>{t('mode.plain')}</span>
+          <RSwitch.Root className="k-switch" checked={mode === 'expert'} aria-label={t('mode.label')}
+            onCheckedChange={(v) => setMode(v ? 'expert' : 'plain')}>
+            <RSwitch.Thumb className="k-switch-thumb" />
+          </RSwitch.Root>
+          <span className={mode === 'expert' ? 'on' : undefined}>{t('mode.expert')}</span>
+        </label>
         <button className="tool-btn" onClick={switchLang}>{t('nav.lang')}</button>
         <a className="tool-btn icon" href={REPO} target="_blank" rel="noopener noreferrer"
           aria-label={t('nav.github')} title={t('nav.github')}>

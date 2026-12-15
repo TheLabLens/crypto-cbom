@@ -1,8 +1,9 @@
 import { lazy, Suspense, useMemo } from 'react'
 import { motion } from 'motion/react'
 import { GccEmblem } from '../components/GccLogo'
+import { GradeByCategory } from '../components/report'
 import { EvidenceLegend, Loading, Reveal, StatStrip, useAsync } from '../components/ui'
-import { EV, loadIndexed, loadMethodology } from '../data'
+import { EV, loadGlossary, loadIndexed, loadMethodology } from '../data'
 import { useT } from '../i18n'
 import { GROUPS } from '../nav'
 import { href } from '../router'
@@ -14,6 +15,7 @@ const PRODUCTION = EV.claim | EV.dep | EV.path | EV.source | EV.onchain | EV.sea
 export function Home() {
   const idx = useAsync(loadIndexed, [])
   const method = useAsync(loadMethodology, [])
+  const glossary = useAsync(loadGlossary, [])
   const { t, lang, num, pct } = useT()
   const setSearchOpen = useStore((s) => s.setSearchOpen)
 
@@ -33,14 +35,21 @@ export function Home() {
     }
     const lensHits = (id: string) => Object.values(summary.lenses.find((l) => l.id === id)?.nodes ?? {}).reduce((s, v) => s + (v?.length ?? 0), 0)
     const recall = method.data?.bench?.tracks['T2+T3 source (confirmed)']?.total.recall
+    const scored = [...idx.data.scores.values()].filter((s) => s.status === 'scored').length
     const m: Record<string, string> = {
+      home: num(c.projects),
+      guide: idx.data.projectById.get('ethereum')?.name ?? '—',
+      glossary: glossary.data ? num(glossary.data.length) : '—',
+      directory: `${num(idx.data.categories.length)} × ${num(summary.taxonomy.purposes.length)}`,
+      scores: num(scored),
+      'single-points': num(summary.single_points.length),
+      contribute: '4',
       atlas: `${num(c.projects + c.libraries + c.primitives)}`,
       matrix: `${num(c.projects)} × ${num(c.primitives)}`,
       flow: num(pairs),
       projects: num(c.projects),
       primitives: num(summary.algorithms.filter((a) => a.projects).length),
       libraries: num(c.libraries),
-      ecosystems: num(idx.data.categories.length),
       quantum: `${num(shor)} / ${num(c.projects)}`,
       'ai-math': num(lensHits('ai_math_watch')),
       shared: num(lensHits('single_point_libs')),
@@ -51,7 +60,7 @@ export function Home() {
       data: 'DuckDB · SQLite',
     }
     return { c, m, date: summary.generated_at.slice(0, 10) }
-  }, [idx.data, method.data, num, pct])
+  }, [idx.data, method.data, glossary.data, num, pct])
 
   if (!metrics) return <Loading error={idx.error} />
   const { c, m } = metrics
@@ -85,6 +94,28 @@ export function Home() {
 
       <div className="page">
         <section className="section first">
+          <div className="entry-grid">
+            {(['find', 'risk', 'join'] as const).map((k, i) => (
+              <Reveal key={k} delay={i * 0.06}>
+                <a className={`entry-card entry-${k}`} href={href(lang, k === 'find' ? 'directory' : k === 'risk' ? 'scores' : 'contribute')}>
+                  <span className="mono accent small">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="entry-title">{t(`home.${k}`)}<span className="arrow">→</span></span>
+                  <span className="muted small">{t(`home.${k}.d`)}</span>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="section-head">
+            <div><span className="kicker">{t('page.scores')}</span><h2>{t('home.grades')}</h2><p>{t('home.grades.d')}</p></div>
+            <a className="btn" href={href(lang, 'scores')}>{t('page.scores')} <span className="arrow">→</span></a>
+          </div>
+          <div className="chart-card"><GradeByCategory idx={idx.data!} height={80 + idx.data!.categories.length * 30} /></div>
+        </section>
+
+        <section className="section">
           <div className="section-head">
             <div><span className="kicker">{t('home.directory')}</span><h2>{t('home.directory.d')}</h2></div>
             <span className="faint mono small">{t('home.release')} · {metrics.date}</span>
