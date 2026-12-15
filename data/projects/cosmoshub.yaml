@@ -25,12 +25,14 @@ repositories:
 - repo_id: cosmoshub/cosmos/iavl
   repo_url: https://github.com/cosmos/iavl
   role: crypto_core
+  purpose: crypto_library
   primary_lang: Go
   default_branch: master
   stars: 446
 - repo_id: cosmoshub/cosmos/ics23
   repo_url: https://github.com/cosmos/ics23
   role: crypto_core
+  purpose: crypto_library
   primary_lang: Rust
   default_branch: master
   stars: 129

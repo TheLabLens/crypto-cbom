@@ -5,6 +5,7 @@ repositories:
 - repo_id: taiko/taikoxyz/taiko-mono
   repo_url: https://github.com/taikoxyz/taiko-mono
   role: other
+  purpose: node_client
   default_branch: main
   stars: 4547
   primary_lang: Rust

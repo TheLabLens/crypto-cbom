@@ -24,6 +24,7 @@ repositories:
 - repo_id: bitpay/bitpay/csharp-bitpay-client
   repo_url: https://github.com/bitpay/csharp-bitpay-client
   role: crypto_core
+  purpose: sdk
   primary_lang: C#
   default_branch: 6.0.x
   stars: 30

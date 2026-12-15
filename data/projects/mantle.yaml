@@ -5,6 +5,7 @@ repositories:
 - repo_id: mantle/mantlenetworkio/mantle
   repo_url: https://github.com/mantlenetworkio/mantle
   role: other
+  purpose: node_client
   default_branch: main
   stars: 254
   primary_lang: Go

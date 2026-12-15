@@ -17,6 +17,7 @@ repositories:
 - repo_id: eigencloud/layr-labs/curvesma.sh
   repo_url: https://github.com/Layr-Labs/curvesma.sh
   role: crypto_core
+  purpose: other
   primary_lang: Python
   default_branch: master
   stars: 2

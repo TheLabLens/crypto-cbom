@@ -11,6 +11,7 @@ repositories:
 - repo_id: bitcoin/bitcoin-core/secp256k1
   repo_url: https://github.com/bitcoin-core/secp256k1
   role: crypto_core
+  purpose: crypto_library
   primary_lang: C
   default_branch: master
   stars: 2518

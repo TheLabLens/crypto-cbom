@@ -7,6 +7,7 @@ repositories:
 - repo_id: zig-chain/zigchain/zigchain
   repo_url: https://github.com/zigchain/zigchain
   role: other
+  purpose: node_client
   is_active: 0
 - repo_id: zig-chain/zigchain/zigchain-registry
   repo_url: https://github.com/ZIGChain/zigchain-registry

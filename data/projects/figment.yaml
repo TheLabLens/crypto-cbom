@@ -6,6 +6,7 @@ repositories:
 - repo_id: figment/figment-networks/cosmos-omnibus
   repo_url: https://github.com/figment-networks/cosmos-omnibus
   role: other
+  purpose: node_client
   default_branch: master
   stars: 0
   primary_lang: Shell

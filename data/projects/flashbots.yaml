@@ -7,6 +7,7 @@ repositories:
 - repo_id: flashbots/flashbots/mev-boost
   repo_url: https://github.com/flashbots/mev-boost
   role: other
+  purpose: service
   default_branch: develop
   stars: 1453
   primary_lang: Go

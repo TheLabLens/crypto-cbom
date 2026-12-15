@@ -11,6 +11,7 @@ repositories:
 - repo_id: cardano/intersectmbo/mithril
   repo_url: https://github.com/IntersectMBO/mithril
   role: crypto_core
+  purpose: service
   primary_lang: Rust
   default_branch: main
   stars: 155

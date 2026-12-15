@@ -13,6 +13,7 @@ repositories:
 - repo_id: pocket-network/pokt-network/smt
   repo_url: https://github.com/pokt-network/smt
   role: crypto_core
+  purpose: crypto_library
   primary_lang: Go
   default_branch: main
   stars: 17

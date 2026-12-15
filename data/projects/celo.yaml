@@ -17,6 +17,7 @@ repositories:
 - repo_id: celo/celo-org/celo-threshold-bls-rs
   repo_url: https://github.com/celo-org/celo-threshold-bls-rs
   role: crypto_core
+  purpose: key_management
   primary_lang: Rust
   default_branch: main
   stars: 82

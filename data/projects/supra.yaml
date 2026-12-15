@@ -6,6 +6,7 @@ repositories:
 - repo_id: supra/entropy-foundation/supra-client
   repo_url: https://github.com/entropy-foundation/supra-client
   role: other
+  purpose: sdk
   default_branch: master
   stars: 4
   primary_lang: Rust
@@ -24,6 +25,7 @@ repositories:
 - repo_id: supra/entropy-foundation/bls-miracl-mcl
   repo_url: https://github.com/Entropy-Foundation/bls-miracl-mcl
   role: crypto_core
+  purpose: crypto_library
   primary_lang: Rust
   default_branch: master
   stars: 1

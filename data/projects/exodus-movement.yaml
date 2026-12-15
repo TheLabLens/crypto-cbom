@@ -11,6 +11,7 @@ repositories:
 - repo_id: exodus-movement/exodusmovement/xpub-converter
   repo_url: https://github.com/ExodusMovement/xpub-converter
   role: crypto_core
+  purpose: crypto_library
   primary_lang: JavaScript
   default_branch: master
   stars: 18

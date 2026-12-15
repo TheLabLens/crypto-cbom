@@ -5,6 +5,7 @@ repositories:
 - repo_id: layerzero-v2/layerzero-labs/layerzero-v2
   repo_url: https://github.com/layerzero-labs/layerzero-v2
   role: other
+  purpose: contracts
   default_branch: main
   stars: 808
   primary_lang: Move

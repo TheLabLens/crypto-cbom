@@ -19,6 +19,7 @@ repositories:
 - repo_id: band-protocol/bandprotocol/falcon
   repo_url: https://github.com/bandprotocol/falcon
   role: crypto_core
+  purpose: service
   primary_lang: Go
   default_branch: main
   stars: 2

@@ -13,6 +13,7 @@ repositories:
 - repo_id: zcash-via-near-intents/defuse-protocol/defuse-frontend
   repo_url: https://github.com/defuse-protocol/defuse-frontend
   role: other
+  purpose: other
   default_branch: main
   stars: 26
   primary_lang: TypeScript

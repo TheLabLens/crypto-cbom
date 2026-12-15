@@ -7,6 +7,7 @@ repositories:
 - repo_id: arbitrum-nova/arbitrumfoundation/docs
   repo_url: https://github.com/arbitrumfoundation/docs
   role: other
+  purpose: other
   default_branch: main
   stars: 102
   primary_lang: MDX

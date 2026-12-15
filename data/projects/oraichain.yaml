@@ -7,6 +7,7 @@ repositories:
 - repo_id: oraichain/oraichain/orai
   repo_url: https://github.com/oraichain/orai
   role: other
+  purpose: node_client
   default_branch: master
   stars: 28
   primary_lang: Go

@@ -5,6 +5,7 @@ repositories:
 - repo_id: unichain/uniswap/unichain-node
   repo_url: https://github.com/uniswap/unichain-node
   role: other
+  purpose: node_client
   default_branch: main
   stars: 203
   primary_lang: Shell

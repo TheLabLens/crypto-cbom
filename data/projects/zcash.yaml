@@ -17,6 +17,7 @@ repositories:
 - repo_id: zcash/zcash/librustzcash
   repo_url: https://github.com/zcash/librustzcash
   role: crypto_core
+  purpose: crypto_library
   primary_lang: Rust
   default_branch: main
   stars: 416
@@ -29,6 +30,7 @@ repositories:
 - repo_id: zcash/zcash/orchard
   repo_url: https://github.com/zcash/orchard
   role: crypto_core
+  purpose: proof_system
   primary_lang: Rust
   default_branch: main
   stars: 81

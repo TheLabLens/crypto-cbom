@@ -23,6 +23,7 @@ repositories:
 - repo_id: filecoin/filecoin-project/bls-signatures
   repo_url: https://github.com/filecoin-project/bls-signatures
   role: crypto_core
+  purpose: crypto_library
   primary_lang: Rust
   default_branch: master
   stars: 82

@@ -7,6 +7,7 @@ repositories:
 - repo_id: lisk/liskhq/lisk-node
   repo_url: https://github.com/liskhq/lisk-node
   role: other
+  purpose: node_client
   default_branch: main
   stars: 15
   primary_lang: Shell

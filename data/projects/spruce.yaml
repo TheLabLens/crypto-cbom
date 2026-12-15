@@ -6,6 +6,7 @@ repositories:
 - repo_id: spruce/spruceid/ssi
   repo_url: https://github.com/spruceid/ssi
   role: other
+  purpose: sdk
   default_branch: main
   stars: 266
   primary_lang: Rust

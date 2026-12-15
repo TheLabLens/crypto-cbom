@@ -5,6 +5,7 @@ repositories:
 - repo_id: thorchain/thorchain/thornode
   repo_url: https://github.com/thorchain/thornode
   role: other
+  purpose: node_client
   default_branch: master
   stars: 49
 - repo_id: thorchain/thorchain/tcswap

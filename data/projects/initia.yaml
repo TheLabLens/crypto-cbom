@@ -13,6 +13,7 @@ repositories:
 - repo_id: initia/initia-labs/cometkms
   repo_url: https://github.com/initia-labs/CometKMS
   role: crypto_core
+  purpose: key_management
   primary_lang: Go
   default_branch: main
   stars: 0

@@ -25,6 +25,7 @@ repositories:
 - repo_id: fluidkey/fluidkey/sara
   repo_url: https://github.com/fluidkey/sara
   role: other
+  purpose: key_management
   default_branch: main
   stars: 3
   primary_lang: TypeScript

@@ -11,6 +11,7 @@ repositories:
 - repo_id: four-meme/four-meme-community/four-meme-ai
   repo_url: https://github.com/four-meme-community/four-meme-ai
   role: other
+  purpose: sdk
   primary_lang: TypeScript
   default_branch: main
   last_commit_sha: 3918818c064878f577159c0a144323d38c55612b
@@ -25,6 +26,7 @@ repositories:
 - repo_id: four-meme/four-meme-community/openfour-boost-launchpad
   repo_url: https://github.com/four-meme-community/openfour-boost-launchpad
   role: other
+  purpose: service
   primary_lang: TypeScript
   default_branch: main
   last_commit_sha: 28f7e38f4c4752f228729699208fa97655c60cac

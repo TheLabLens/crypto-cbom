@@ -11,6 +11,7 @@ repositories:
 - repo_id: axelar/axelarnetwork/tofn
   repo_url: https://github.com/axelarnetwork/tofn
   role: crypto_core
+  purpose: key_management
   primary_lang: Rust
   default_branch: main
   stars: 118

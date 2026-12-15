@@ -6,6 +6,7 @@ repositories:
 - repo_id: status/status-im/status-go
   repo_url: https://github.com/status-im/status-go
   role: other
+  purpose: wallet
   default_branch: develop
   stars: 760
   primary_lang: Go
@@ -18,6 +19,7 @@ repositories:
 - repo_id: status/status-im/nim-blscurve
   repo_url: https://github.com/status-im/nim-blscurve
   role: crypto_core
+  purpose: crypto_library
   primary_lang: Nim
   default_branch: master
   stars: 27

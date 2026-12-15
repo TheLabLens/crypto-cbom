@@ -7,6 +7,7 @@ repositories:
 - repo_id: cronos-zkevm/cronos-labs/cronos-zkevm
   repo_url: https://github.com/cronos-labs/cronos-zkevm
   role: crypto_core
+  purpose: node_client
   default_branch: cronos-v31.3.0
   stars: 9
   primary_lang: Rust

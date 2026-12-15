@@ -7,6 +7,7 @@ repositories:
 - repo_id: curvance/curvance/curvance-cantinacompetition
   repo_url: https://github.com/curvance/curvance-cantinacompetition
   role: other
+  purpose: contracts
   is_active: 0
 - repo_id: curvance/curvance/curvance-contracts
   repo_url: https://github.com/curvance/curvance-contracts

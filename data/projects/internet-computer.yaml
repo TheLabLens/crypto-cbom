@@ -23,6 +23,7 @@ repositories:
 - repo_id: internet-computer/dfinity/vetkeys
   repo_url: https://github.com/dfinity/vetkeys
   role: crypto_core
+  purpose: key_management
   primary_lang: Rust
   default_branch: main
   stars: 21

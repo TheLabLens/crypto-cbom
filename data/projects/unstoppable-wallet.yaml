@@ -24,6 +24,7 @@ repositories:
 - repo_id: unstoppable-wallet/horizontalsystems/hscryptokit.swift
   repo_url: https://github.com/horizontalsystems/HsCryptoKit.Swift
   role: crypto_core
+  purpose: crypto_library
   primary_lang: Swift
   default_branch: main
   stars: 1

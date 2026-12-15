@@ -6,5 +6,6 @@ repositories:
 - repo_id: shadecash/shadecash/shade-core
   repo_url: https://github.com/shadecash/shade-core
   role: other
+  purpose: other
   is_active: 0
 claims: []

@@ -12,6 +12,7 @@ repositories:
 - repo_id: arkworks/arkworks-rs/algebra
   repo_url: https://github.com/arkworks-rs/algebra
   role: crypto_core
+  purpose: crypto_library
   primary_lang: Rust
   default_branch: master
   stars: 897
@@ -24,6 +25,7 @@ repositories:
 - repo_id: arkworks/arkworks-rs/poly-commit
   repo_url: https://github.com/arkworks-rs/poly-commit
   role: crypto_core
+  purpose: crypto_library
   primary_lang: Rust
   default_branch: master
   stars: 444

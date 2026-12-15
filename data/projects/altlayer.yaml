@@ -7,6 +7,7 @@ repositories:
 - repo_id: altlayer/alt-research/avail-alt-da-server
   repo_url: https://github.com/alt-research/avail-alt-da-server
   role: other
+  purpose: service
   default_branch: main
   stars: 0
   primary_lang: Go

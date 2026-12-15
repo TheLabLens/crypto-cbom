@@ -6,6 +6,7 @@ repositories:
 - repo_id: tokenpocket-94ac05886e/tp-lab/tokenpocket
   repo_url: https://github.com/tp-lab/tokenpocket
   role: other
+  purpose: other
   default_branch: master
   stars: 8
   primary_lang: Objective-C

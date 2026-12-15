@@ -5,6 +5,7 @@ repositories:
 - repo_id: metis/metisprotocol/mvm
   repo_url: https://github.com/metisprotocol/mvm
   role: other
+  purpose: node_client
   default_branch: develop
   stars: 40
   primary_lang: Go
