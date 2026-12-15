@@ -3,16 +3,19 @@
 Layout under the output directory (default web/public/data):
   summary.json          catalogue, per-project evidence masks, lenses, headline counts
   libs.json             crypto libraries with mapped primitives and the projects that use them
-  project/<id>.json     one project: sources, components, evidence per primitive
-  methodology.json      benchmark scores and scan coverage
+  project/<id>.json     one project: sources, components, evidence per primitive, score and explanations
+  methodology.json      benchmark scores, scan coverage, scoring method (meta + data/kb/scoring.yaml)
+  glossary.json         bilingual glossary (data/kb/glossary.yaml)
 
 Evidence masks are bit sets per (project, primitive):
   1 official claim, 2 production dependency, 4 non-production dependency only,
   8 T0 path rule, 16 confirmed source match (T3), 32 on-chain finding, 64 remote search match (T1).
 """
+import gzip
 import json
 import re
 import shutil
+import statistics
 import sqlite3
 from collections import Counter, defaultdict
 from contextlib import closing
@@ -20,7 +23,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
+import yaml
+
 from cbom.paths import DATA, DIST, REPORTS, ROOT, SCHEMA, SQLITE_DB
+from cbom.score import GRADES, SCOPES, STATUSES
 
 CLAIM, DEP, DEP_NONPROD, PATH, SOURCE, ONCHAIN, SEARCH = 1, 2, 4, 8, 16, 32, 64
 # Display order of the two classification axes; summary.projects[] refers to purposes and tags by index.
@@ -34,6 +40,8 @@ TAXONOMY = dict(
 )
 LENS_DIR = ROOT / "queries" / "lenses"
 MAX_EXAMPLES = 3
+SINGLE_POINTS = 50
+SECTIONS = ("grade", "stuck", "affected", "fragile", "certainty")
 
 
 def _rows(db, sql, *args):
@@ -90,6 +98,76 @@ def _evidence_status():
     if not path.exists():
         return {}
     return {row["repo_id"]: row["status"] for row in map(json.loads, path.read_text().splitlines())}
+
+
+def _scores(db):
+    """Per-project score rows, factor rows and explanations as stored by build_db (nothing is recomputed)."""
+    scores = {r["project_id"]: r for r in _rows(db, "SELECT * FROM project_scores")}
+    factors = defaultdict(list)
+    for f in _rows(db, """SELECT * FROM score_factors ORDER BY project_id,
+                          CASE dimension WHEN 'Q' THEN 0 WHEN 'S' THEN 1 WHEN 'F' THEN 2 ELSE 3 END, rank"""):
+        factors[f["project_id"]].append(dict(
+            dim=f["dimension"], rank=f["rank"], code=f["code"], event=f["event_id"], algo=f["algo_id"], lib=f["lib_id"],
+            algos=json.loads(f["algos"]), p=f["probability"], delta=f["contribution"], functions=json.loads(f["functions"])))
+    texts = defaultdict(lambda: {lang: {} for lang in ("zh", "en")})
+    for pid, lang, section, text in db.execute(
+            "SELECT project_id, lang, section, text FROM project_explanations ORDER BY project_id, lang, section, position"):
+        texts[pid][lang].setdefault(section, []).append(text)
+    meta = dict(db.execute("SELECT key, value FROM meta"))
+    return scores, factors, texts, meta
+
+
+def _shard_score(row, factors, texts):
+    if row is None:
+        return None
+    keys = ("status", "scope", "grade", "confidence", "q", "s", "f", "c", "r", "q_exposure", "q_surface", "corrob")
+    return dict({k: row[k] for k in keys}, readiness=bool(row["readiness"]), anchor=bool(row["anchor"]),
+                factors=factors, explanations={lang: {sec: texts[lang][sec] for sec in SECTIONS if sec in texts[lang]}
+                                               for lang in texts})
+
+
+def _summary_score(row):
+    """[R, Q, S, F, C, gradeIndex, scopeIndex, statusIndex, q_surface]; R keeps the one decimal the grade uses."""
+    if row is None:
+        return None
+    return [row["r"], round(row["q"]), round(row["s"]), round(row["f"]), round(row["c"]),
+            GRADES.index(row["grade"]) if row["grade"] else None, SCOPES.index(row["scope"]),
+            STATUSES.index(row["status"]), row["q_surface"]]
+
+
+def _single_points(db):
+    """Libraries that most projects depend on alone for a critical function (score_factors S events)."""
+    users = defaultdict(set)
+    for lib, pid in db.execute("""SELECT lib_id, project_id FROM score_factors
+                                  WHERE dimension = 'S' AND code IN ('s.single_lib', 's.single_lib_sole')"""):
+        users[lib].add(pid)
+    top = sorted(users.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:SINGLE_POINTS]
+    return [dict(lib=lib, n=len(ps), projects=sorted(ps)) for lib, ps in top]
+
+
+def _methodology_scoring(meta, scores, projects):
+    """Scoring method for the method page: meta of this build, the constants and the current distribution."""
+    category = {p["project_id"]: p["category"] for p in projects}
+    grades, by_category = Counter(), defaultdict(Counter)
+    for pid, row in scores.items():
+        if row["status"] == "scored":
+            grades[row["grade"]] += 1
+            by_category[category[pid]][row["grade"]] += 1
+    return dict(
+        scoring_version=int(meta["scoring_version"]), schema_version=meta["schema_version"],
+        generated_at=meta["generated_at"], grade_cuts=json.loads(meta["grade_cuts"]),
+        grade_anchors=json.loads(meta["grade_anchors"]),
+        constants=yaml.safe_load((DATA / "kb" / "scoring.yaml").read_text(encoding="utf-8")),
+        distribution=dict(grades={g: grades[g] for g in GRADES},
+                          by_category={c: {g: n[g] for g in GRADES} for c, n in sorted(by_category.items())},
+                          statuses={st: sum(r["status"] == st for r in scores.values()) for st in STATUSES}))
+
+
+def gzip_sizes(out: Path):
+    """Gzip-compressed bytes of summary.json and of every project shard (AC-18 budget)."""
+    size = lambda path: len(gzip.compress(path.read_bytes(), mtime=0))
+    shards = sorted(size(p) for p in (out / "project").glob("*.json"))
+    return dict(summary=size(out / "summary.json"), shard_median=statistics.median(shards), shard_max=shards[-1])
 
 
 def export(out: Path, db_path: Path = SQLITE_DB):
@@ -149,6 +227,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                                 ORDER BY f.repo_id, f.path, f.line, f.rule_id"""):
             row["url"] = _blob(slug[row.pop("repo_id")], row.pop("commit_sha"), row["path"], row["line"])
             entry_findings[row.pop("project_id")].append(row)
+        scores, score_factors, explanations, meta = _scores(db)
         onchain_targets = defaultdict(list)
         for t in _rows(db, "SELECT * FROM onchain_targets ORDER BY target_id"):
             onchain_targets[t["project_id"]].append(t)
@@ -233,6 +312,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                 project={k: proj[k] for k in ("project_id", "name", "category", "ecosystem", "website_url", "docs_url",
                                                 "github_org", "description")},
                 tags=tags[pid], affiliations=links[pid],
+                score=_shard_score(scores.get(pid), score_factors[pid], explanations[pid]),
                 repos=[dict(id=r["repo_id"], url=r["repo_url"], role=r["role"], purpose=r["purpose"], notes=r["notes"],
                             lang=r["primary_lang"], stars=r["stars"], commit=r["commit_sha"], status=r["scan_status"],
                             # Inactive entries and non-200 verification records are unreachable; the
@@ -271,9 +351,14 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                                r["purpose"] for r in repos if r["project_id"] == p["project_id"]).items()),
                            repos=sum(1 for r in repos if r["project_id"] == p["project_id"]),
                            onchain=len(onchain_targets[p["project_id"]]), code=p["project_id"] in code_scanned,
+                           score=_summary_score(scores.get(p["project_id"])),
                            e=[[algo_index[a], m] for a, m in sorted(masks[p["project_id"]].items())])
                       for p in projects],
             lenses=_lenses(db_path.with_suffix(".duckdb")),
+            single_points=_single_points(db),
+            grading=dict(scoring_version=int(meta["scoring_version"]), anchors=json.loads(meta["grade_anchors"]),
+                         cuts=json.loads(meta["grade_cuts"]), grades=list(GRADES), scopes=list(SCOPES),
+                         statuses=list(STATUSES)),
         )
         _write(out / "summary.json", summary)
         _write(out / "libs.json", [dict(id=l["lib_id"], name=l["name"], eco=l["pkg_ecosystem"], repo=l["repo_url"],
@@ -293,9 +378,14 @@ def export(out: Path, db_path: Path = SQLITE_DB):
         _write(out / "methodology.json", dict(
             bench=json.loads(bench.read_text()) if bench.exists() else None,
             coverage=_rows(db, "SELECT scan_status AS status, COUNT(*) AS repos FROM scan_snapshots GROUP BY scan_status"),
+            scoring=_methodology_scoring(meta, scores, projects),
         ))
+        _write(out / "glossary.json", yaml.safe_load((DATA / "kb" / "glossary.yaml").read_text(encoding="utf-8")))
     size = sum(f.stat().st_size for f in out.rglob("*.json"))
     print(f"export site: {len(projects)} project shards, {size / 1e6:.1f} MB under {out}")
+    sizes = gzip_sizes(out)
+    print(f"export site: gzip summary.json {sizes['summary'] / 1024:.1f} KB, project shards median "
+          f"{sizes['shard_median'] / 1024:.1f} KB, max {sizes['shard_max'] / 1024:.1f} KB")
     return 0
 
 
