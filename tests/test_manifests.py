@@ -268,6 +268,18 @@ def test_gradle_kotlin_dsl():
     }
 
 
+def test_gradle_version_catalog_of_a_subdirectory_project():
+    files = {"android/gradle/libs.versions.toml": FILES["gradle/libs.versions.toml"]}
+    records, _, skips = run("build.gradle.kts", "build.gradle.kts.fixture",
+                            "android/app/build.gradle.kts", files=files)
+    assert ("pkg:maven/com.google.crypto.tink/tink", "1.12.0", "direct", 1) in records
+    assert skips == []
+    records, _, skips = run("build.gradle", "build.gradle.fixture", "android/app/build.gradle", files=files)
+    assert skips == ["include_not_found:android/gradle/libs.versions.toml#missing.alias"]
+    _, _, skips = run("build.gradle", "build.gradle.fixture", "ios/build.gradle", files=files)
+    assert skips == ["include_not_found:gradle/libs.versions.toml"]  # not a sibling's catalog
+
+
 def test_gradle_lockfile_with_build_file():
     records, _, skips = run("gradle.lockfile", "gradle.lockfile.fixture", "app/gradle.lockfile")
     assert records == {

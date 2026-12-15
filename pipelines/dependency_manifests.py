@@ -776,28 +776,37 @@ def catalog_entry(entry, versions):
     return group, artifact, str(version)
 
 
-def gradle_decls(body, read, skip):
-    """(group, artifact, version, configuration) declared in a Gradle build file."""
+def gradle_decls(body, read, skip, path=""):
+    """(group, artifact, version, configuration) declared in a Gradle build file.
+
+    libs.x.y references use the nearest gradle/libs.versions.toml at or above the build
+    file's directory: Gradle reads it from the root project, which may be a subdirectory."""
     catalog = []
 
     def lookup(alias):
         if not catalog:
-            text = read(CATALOG)
+            directory = posixpath.dirname(path)
+            while True:
+                where = posixpath.join(directory, CATALOG)
+                if (text := read(where)) is not None or not directory:
+                    break
+                directory = posixpath.dirname(directory)
             if text is None:
-                catalog.append(None)
+                catalog.append((CATALOG, None))
             else:
                 doc = tomllib.loads(text)
                 versions = _dict(doc.get("versions"))
-                catalog.append({
+                catalog.append((where, {
                     re.sub(r"[-_.]", ".", name).lower(): catalog_entry(entry, versions)
                     for name, entry in _dict(doc.get("libraries")).items()
-                })
-        if catalog[0] is None:
-            skip("include_not_found:" + CATALOG)
+                }))
+        where, entries = catalog[0]
+        if entries is None:
+            skip("include_not_found:" + where)
             return None
-        found = catalog[0].get(re.sub(r"[-_.]", ".", alias).lower())
+        found = entries.get(re.sub(r"[-_.]", ".", alias).lower())
         if not found:
-            skip(f"include_not_found:{CATALOG}#{alias}")
+            skip(f"include_not_found:{where}#{alias}")
         return found
 
     out = []
@@ -831,7 +840,7 @@ def gradle_lock(body, path, add, read, skip):
         skip("include_not_found:" + posixpath.join(directory, "build.gradle"))
         manifest = None
     else:
-        manifest = {(g, a) for g, a, _, _ in gradle_decls(build, read, skip)}
+        manifest = {(g, a) for g, a, _, _ in gradle_decls(build, read, skip, path)}
     for line in body.splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
@@ -1026,7 +1035,7 @@ def parse(name, body, repo, add, edge, workspace, remap, submodule_parent=True, 
     elif name == "pom.xml":
         pom(body, add)
     elif name in {"build.gradle", "build.gradle.kts"}:
-        for group, artifact, ver, conf in gradle_decls(body, read, skip):
+        for group, artifact, ver, conf in gradle_decls(body, read, skip, path):
             add(maven_id(group, artifact), ver, "direct", int(gradle_dev(conf)))
     elif name == "gradle.lockfile":
         gradle_lock(body, path, add, read, skip)
