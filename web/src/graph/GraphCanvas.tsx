@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useStore } from '../store'
 import { GraphRenderer, type Hit, type RLink, type RNode, type RRing } from './renderer'
-import type { LayoutInput } from './layout.worker'
+import type { LayoutInput } from './layout'
 
 export interface CanvasGraph {
   nodes: (RNode & { band: number; sector?: number })[]
