@@ -75,7 +75,7 @@ export const GraphCanvas = forwardRef<GraphHandle, {
     worker.onerror = (e) => {
       e.preventDefault()
       worker.terminate()
-      console.warn('cbom: layout worker failed, laying out on the main thread', e.message)
+      console.warn('cbom: layout worker failed, laying out on the main thread', e.message || e.type)
       r.setPositions(layoutRings(input))
       handlers.current.onProgress?.(1)
       done()
