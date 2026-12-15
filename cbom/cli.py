@@ -67,6 +67,26 @@ def main(argv=None):
     db_cmd = db.add_subparsers(dest="db_command", required=True)
     download = db_cmd.add_parser("download", help="download crypto_cbom.sqlite from the latest GitHub Release and check its SHA-256")
     download.add_argument("--dest", metavar="PATH", help="target file (default: ~/.cache/crypto-cbom/crypto_cbom.sqlite)")
+    intake = commands.add_parser("intake", help="check or apply a lead submitted through an intake Issue form "
+                                                "(only in a crypto-cbom checkout)")
+    intake_cmd = intake.add_subparsers(dest="intake_command", required=True)
+    for name, text in (("check", "parse, check, convert in a temporary data copy and compile it; never writes data/"),
+                       ("apply", "the same checks, then write the converted lead into data/ (or --data-dir)")):
+        sub = intake_cmd.add_parser(name, help=text)
+        sub.add_argument("--body-file", required=True, metavar="FILE", help="the Issue body (Markdown)")
+        if name == "apply":
+            sub.add_argument("--issue", required=True, type=int, metavar="N", help="Issue number used in generated ids")
+        kind = sub.add_mutually_exclusive_group()
+        kind.add_argument("--kind", choices=("project", "dependency", "security", "mapping"), help="the lead type")
+        kind.add_argument("--labels", metavar="JSON", help="JSON list of the Issue labels; the type comes from the "
+                          "single intake:<kind> label (default: inferred from the body headings)")
+        sub.add_argument("--offline", action="store_true", help="skip the GitHub API checks of repositories")
+        sub.add_argument("--dry-run", action="store_true", help="print the unified diff of the draft"
+                         + ("" if name == "check" else " and write nothing"))
+        if name == "check":
+            sub.add_argument("--report", metavar="FILE", help="also write the Markdown report to FILE")
+        sub.add_argument("--json", action="store_true", help="print a JSON summary instead of the Markdown report")
+        sub.add_argument("--data-dir", metavar="DIR", help="catalogue data directory (default: data/ of the checkout)")
     args = parser.parse_args(argv)
     try:
         if args.command == "bench":
@@ -79,6 +99,9 @@ def main(argv=None):
         if args.command == "db":
             from cbom import mcp_server
             return mcp_server.run_download(args)
+        if args.command == "intake":
+            from cbom import intake
+            return intake.run(args)
         from cbom import scan as module
         if args.command == "fetch":
             return module.run_fetch(args)

@@ -1,0 +1,90 @@
+name: 开源依赖线索 / Open-source dependency lead
+description: 某个已收录仓库用某个库实现了某种密码学算法 / A registered repository uses a library for a cryptographic algorithm
+title: "[Intake] dependency: "
+labels: [intake, "intake:dependency"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请给出固定提交的代码链接和原文引用，维护者据此核对。机器人会自动检查并回复结果。规则见 [CONTRIBUTING.zh-CN.md](https://github.com/TheLabLens/crypto-cbom/blob/main/CONTRIBUTING.zh-CN.md)。
+        Give a permalink pinned to a commit and the quoted line so a maintainer can verify it. A bot checks the form and replies. Rules: [CONTRIBUTING.md](https://github.com/TheLabLens/crypto-cbom/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: project_id
+    attributes:
+      label: 项目 ID / Project ID
+      description: 已收录的项目。 / An existing project.
+      placeholder: avalanche
+    validations:
+      required: true
+  - type: input
+    id: repo_url
+    attributes:
+      label: 仓库地址 / Repository URL
+      description: 已登记在该项目下的 GitHub 仓库。 / A GitHub repository registered under the project.
+      placeholder: https://github.com/ava-labs/avalanchejs
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: 库 PURL / Library PURL
+      description: 不带版本的 PURL，npm 作用域写成 %40，例如 pkg:npm/%40noble/curves、pkg:cargo/sha2、pkg:github/bitcoin-core/secp256k1。 / A versionless PURL with npm scopes as %40, e.g. pkg:npm/%40noble/curves, pkg:cargo/sha2, pkg:github/bitcoin-core/secp256k1.
+      placeholder: pkg:npm/%40noble/curves
+    validations:
+      required: true
+  - type: dropdown
+    id: pkg_ecosystem
+    attributes:
+      label: 库所属生态 / Library ecosystem
+      description: 库还没有收录、且 PURL 类型不是生态名（例如 pkg:github）时必填。 / Required when the library is not catalogued yet and the PURL type is not an ecosystem name (e.g. pkg:github).
+      options:
+        - cargo
+        - golang
+        - npm
+        - pypi
+        - cpp
+        - solidity
+        - maven
+        - cocoapods
+  - type: input
+    id: algo_ids
+    attributes:
+      label: 算法 ID / Algorithm IDs
+      description: 1–5 个，用逗号分隔，取自 data/algorithms.yaml。 / 1–5, comma-separated, from data/algorithms.yaml.
+      placeholder: bls12-381-signature
+    validations:
+      required: true
+  - type: input
+    id: usage_context
+    attributes:
+      label: 用途说明 / Usage context
+      description: 这个库在项目里做什么，最多 200 个字符。 / What the library does in the project, at most 200 characters.
+      placeholder: BLS signatures and proofs of possession in the JS SDK
+    validations:
+      required: true
+  - type: input
+    id: evidence_permalink
+    attributes:
+      label: 代码固定链接 / Code permalink
+      description: 指向该仓库固定提交的行链接，形如 https://github.com/owner/repo/blob/40 位提交号/path#L10 或 #L10-L12。 / A line link pinned to a commit of that repository, like https://github.com/owner/repo/blob/40-hex-sha/path#L10 or #L10-L12.
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: 原文引用 / Quoted code
+      description: 链接所指的原文，最多 500 个字符。 / The text at the link, at most 500 characters.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 其他证据链接 / Other evidence links
+      description: 可选，每行一个 https 链接，最多 10 条。 / Optional, one https URL per line, at most 10.
+  - type: checkboxes
+    id: license_ack
+    attributes:
+      label: 授权 / License
+      options:
+        - label: 我同意以 CC BY-SA 4.0 授权本次提交的内容 / I license this submission under CC BY-SA 4.0
+          required: true

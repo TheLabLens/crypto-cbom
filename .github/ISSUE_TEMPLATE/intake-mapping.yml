@@ -1,0 +1,58 @@
+name: 映射纠错 / Mapping correction
+description: 修正库的算法映射、仓库用途、项目类型或某条声明 / Correct a library mapping, a repository purpose, a project category or a claim
+title: "[Intake] mapping: "
+labels: [intake, "intake:mapping"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        添加库映射、设置仓库用途和项目类型会自动生成改动；删除和声明修改由维护者手动处理。规则见 [CONTRIBUTING.zh-CN.md](https://github.com/TheLabLens/crypto-cbom/blob/main/CONTRIBUTING.zh-CN.md)。
+        Adding a library mapping and setting a repository purpose or a project category are converted automatically; removals and claim changes are edited by a maintainer. Rules: [CONTRIBUTING.md](https://github.com/TheLabLens/crypto-cbom/blob/main/CONTRIBUTING.md).
+  - type: dropdown
+    id: target_type
+    attributes:
+      label: 纠错对象类型 / Target type
+      options:
+        - lib_mapping
+        - repo_purpose
+        - project_category
+        - claim
+    validations:
+      required: true
+  - type: input
+    id: target_id
+    attributes:
+      label: 对象 ID / Target ID
+      description: lib_mapping 填库 ID（pkg:npm/%40noble/curves），repo_purpose 填仓库 ID（project/owner/repo），project_category 填项目 ID，claim 填声明 ID。 / lib_mapping takes a library ID (pkg:npm/%40noble/curves), repo_purpose a repository ID (project/owner/repo), project_category a project ID, claim a claim ID.
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: 操作 / Action
+      description: lib_mapping 用 add 或 remove；repo_purpose 和 project_category 用 set 或 remove；claim 可用任意操作。 / lib_mapping takes add or remove; repo_purpose and project_category take set or remove; claim takes any.
+      options:
+        - add
+        - set
+        - remove
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: 新值 / Value
+      description: add 和 set 必填：lib_mapping 填算法 ID，repo_purpose 填用途，project_category 填类型；claim 写要改成什么（最多 500 个字符）。 / Required for add and set; an algorithm ID for lib_mapping, a purpose for repo_purpose, a category for project_category; for claim, what it should say (at most 500 characters).
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据链接 / Evidence links
+      description: 至少 1 条、最多 10 条，每行一个 https 链接。添加库映射时第一条作为映射的证据。 / 1–10 https URLs, one per line. For a library mapping the first one becomes the mapping's evidence.
+    validations:
+      required: true
+  - type: checkboxes
+    id: license_ack
+    attributes:
+      label: 授权 / License
+      options:
+        - label: 我同意以 CC BY-SA 4.0 授权本次提交的内容 / I license this submission under CC BY-SA 4.0
+          required: true

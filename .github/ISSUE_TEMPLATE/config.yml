@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security issue in crypto-cbom / 报告 crypto-cbom 自身的安全问题
+    url: https://github.com/TheLabLens/crypto-cbom/blob/main/SECURITY.md
+    about: Do not post vulnerability details in a public Issue; read SECURITY.md first. / 不要在公开 Issue 里写漏洞细节，请先阅读 SECURITY.md。

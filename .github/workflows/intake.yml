@@ -1,0 +1,213 @@
+name: Intake
+
+# Leads submitted through .github/ISSUE_TEMPLATE/intake-*.yml. `check` answers every new or edited
+# intake Issue with one updated comment. `draft` runs when a maintainer adds `intake:accepted`: it
+# pushes the branch intake/issue-<n>, starts "Validate CBOM" on it and comments a compare link. It
+# never creates pull requests itself (the repository setting that allows it stays off).
+#
+# Issue text and labels reach the shell only through `env:`; branch names, commit messages and the
+# compare title use only the Issue number and the kind and id validated by `cbom intake`.
+# Concurrency is per job: a workflow-level group would let the `labeled` runs that follow `opened`
+# cancel the check before their own `if:` skips them.
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions: {}
+
+jobs:
+  check:
+    if: contains(github.event.issue.labels.*.name, 'intake') && github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: intake-check-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      issues: write
+    env:
+      BODY: ${{ github.event.issue.body }}
+      LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
+      NUMBER: ${{ github.event.issue.number }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: python -m pip install .
+      - id: check
+        name: Check the lead
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+          status=0
+          cbom intake check --body-file "$RUNNER_TEMP/body.md" --labels "$LABELS" \
+            --report "$RUNNER_TEMP/report.md" || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+      - name: Post or update the check comment
+        env:
+          STATUS: ${{ steps.check.outputs.status }}
+        run: |
+          report="$RUNNER_TEMP/report.md"
+          if [ "$STATUS" = 2 ] || [ ! -s "$report" ]; then
+            printf '%s\n\n%s\n' '<!-- cbom-intake-report -->' \
+              '暂时无法在线验证，编辑 Issue 可重新检查。 / The lead could not be verified online right now; edit the Issue to check again.' \
+              > "$report"
+          fi
+          id=$(gh api --paginate "repos/$GH_REPO/issues/$NUMBER/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- cbom-intake-report -->"))) | .id' \
+            | head -n 1)
+          if [ -n "$id" ]; then
+            jq -n --rawfile body "$report" '{body: $body}' \
+              | gh api -X PATCH "repos/$GH_REPO/issues/comments/$id" --input - > /dev/null
+          else
+            jq -n --rawfile body "$report" '{body: $body}' \
+              | gh api -X POST "repos/$GH_REPO/issues/$NUMBER/comments" --input - > /dev/null
+          fi
+      - name: Label the result
+        env:
+          STATUS: ${{ steps.check.outputs.status }}
+        run: |
+          case "$STATUS" in
+            0) gh issue edit "$NUMBER" --remove-label 'intake:invalid' || true ;;
+            1|3) gh issue edit "$NUMBER" --add-label 'intake:invalid' ;;
+            *) echo "::warning::intake check exited $STATUS; labels unchanged" ;;
+          esac
+
+  draft:
+    if: github.event.action == 'labeled' && github.event.label.name == 'intake:accepted'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: intake-draft-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: write        # push intake/issue-<n> (never main)
+      issues: write          # comments and labels
+      actions: write         # gh workflow run validate.yml on the branch
+      pull-requests: read    # find an open pull request for the branch; none is ever created
+    env:
+      BODY: ${{ github.event.issue.body }}
+      LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
+      NUMBER: ${{ github.event.issue.number }}
+      SENDER: ${{ github.event.sender.login }}
+      BRANCH: intake/issue-${{ github.event.issue.number }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BOT_NAME: github-actions[bot]
+      BOT_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+    steps:
+      - id: permission
+        name: Require write access
+        run: |
+          level=$(gh api "repos/$GH_REPO/collaborators/$SENDER/permission" --jq .permission || echo none)
+          if [ "$level" = admin ] || [ "$level" = write ]; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+            gh issue comment "$NUMBER" --body "需要维护者操作：只有有写权限的维护者加上 \`intake:accepted\` 才会生成草稿分支。 / A maintainer with write access has to add \`intake:accepted\` to generate the draft branch."
+            echo "::notice::$SENDER has permission $level; nothing generated"
+          fi
+      - if: steps.permission.outputs.allowed == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - if: steps.permission.outputs.allowed == 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - if: steps.permission.outputs.allowed == 'true'
+        run: python -m pip install .
+      - id: branch
+        if: steps.permission.outputs.allowed == 'true'
+        name: Prepare the branch
+        run: |
+          regen_failed() {
+            gh issue comment "$NUMBER" --body "无法重新生成，请删除分支 \`$BRANCH\` 后重新加标签。 / Could not regenerate the draft; delete the branch \`$BRANCH\` and add the label again."
+            exit 1
+          }
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            git fetch origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" || regen_failed
+            authors=$(git log --no-merges --format=%ae "origin/main..origin/$BRANCH") || regen_failed
+            manual=$(printf '%s\n' "$authors" | grep -v -x -F -e "$BOT_EMAIL" | grep -c . || true)
+            if [ "$manual" != 0 ]; then
+              gh issue comment "$NUMBER" --body "分支 \`$BRANCH\` 上有维护者的手动修改，没有重新生成；如需重新生成，请先删除分支 \`$BRANCH\` 再重新加标签。 / The branch \`$BRANCH\` has manual commits, so the draft was not regenerated; to regenerate, delete the branch \`$BRANCH\` and add the label again."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git checkout -B "$BRANCH" "origin/$BRANCH" || regen_failed
+            git -c user.name="$BOT_NAME" -c user.email="$BOT_EMAIL" merge --no-edit -s ours origin/main || regen_failed
+            git restore --source=origin/main --staged --worktree -- . || regen_failed
+          else
+            git switch -c "$BRANCH" || regen_failed
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+      - id: apply
+        if: steps.permission.outputs.allowed == 'true' && steps.branch.outputs.skip == 'false'
+        name: Apply the lead and commit
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+          status=0
+          cbom intake apply --body-file "$RUNNER_TEMP/body.md" --issue "$NUMBER" --labels "$LABELS" \
+            --json > "$RUNNER_TEMP/apply.json" || status=$?
+          cat "$RUNNER_TEMP/apply.json"
+          if [ "$status" != 0 ]; then
+            gh issue comment "$NUMBER" --body "没能生成草稿（退出码 $status），请查看检查评论和 Actions 日志。 / The draft could not be generated (exit code $status); see the check comment and the Actions log."
+            exit 1
+          fi
+          if ! make validate; then
+            gh issue comment "$NUMBER" --body "草稿没有通过 \`make validate\`，请查看 Actions 日志。 / The draft does not pass \`make validate\`; see the Actions log."
+            exit 1
+          fi
+          kind=$(jq -r .kind "$RUNNER_TEMP/apply.json")
+          subject=$(jq -r .subject "$RUNNER_TEMP/apply.json")
+          {
+            echo "kind=$kind"
+            echo "subject=$subject"
+            echo "manual=$(jq -r .manual_edit "$RUNNER_TEMP/apply.json")"
+          } >> "$GITHUB_OUTPUT"
+          git add -A -- data
+          if ! git diff --cached --quiet; then
+            git -c user.name="$BOT_NAME" -c user.email="$BOT_EMAIL" commit -q -m "Apply intake #$NUMBER: $kind for $subject"
+          fi
+          if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+            gh issue comment "$NUMBER" --body '草稿与 main 相同，没有可提交的改动。 / The draft is identical to main; there is nothing to push.'
+            echo "push=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "push=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.apply.outputs.push == 'true'
+        name: Push the branch
+        run: |
+          if ! git push origin "HEAD:refs/heads/$BRANCH"; then
+            gh issue comment "$NUMBER" --body "分支 \`$BRANCH\` 已被修改，请重新加标签。 / The branch \`$BRANCH\` changed in the meantime; add the label again."
+            exit 1
+          fi
+      - if: steps.apply.outputs.push == 'true' && steps.apply.outputs.manual == 'true'
+        run: gh issue edit "$NUMBER" --add-label needs-manual-edit
+      - if: steps.apply.outputs.push == 'true'
+        name: Start CI on the branch and link the pull request
+        env:
+          KIND: ${{ steps.apply.outputs.kind }}
+          SUBJECT: ${{ steps.apply.outputs.subject }}
+        run: |
+          # Pushes made with GITHUB_TOKEN do not trigger push or pull_request workflows; workflow_dispatch does.
+          if ! gh workflow run validate.yml --ref "$BRANCH"; then
+            echo "::warning::could not dispatch validate.yml on $BRANCH"
+            gh issue comment "$NUMBER" --body "没能自动触发检查，请在 Actions → Validate CBOM → Run workflow 中选择分支 \`$BRANCH\`。 / Could not start the checks; run Actions → Validate CBOM → Run workflow on the branch \`$BRANCH\`."
+          fi
+          pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            gh issue comment "$NUMBER" --body "分支已更新，PR #$pr 的检查已重新触发。 / The branch was updated and the checks of PR #$pr were started again."
+          else
+            title="Intake #$NUMBER: $KIND for $SUBJECT"
+            body=$(printf 'Closes #%s\n\nReview checklist: %s/%s/blob/main/.github/PULL_REQUEST_TEMPLATE.md\n' \
+              "$NUMBER" "$GITHUB_SERVER_URL" "$GH_REPO")
+            url="$GITHUB_SERVER_URL/$GH_REPO/compare/main...$BRANCH?expand=1&title=$(jq -rn --arg v "$title" '$v|@uri')&body=$(jq -rn --arg v "$body" '$v|@uri')"
+            gh issue comment "$NUMBER" --body "草稿分支 \`$BRANCH\` 已推送，检查已在分支上运行。请点开链接创建 PR： / The draft branch \`$BRANCH\` was pushed and its checks started. Open the pull request here: $url"
+          fi

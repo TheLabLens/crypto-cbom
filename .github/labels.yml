@@ -1,0 +1,21 @@
+# Labels used by the intake Issue forms and .github/workflows/intake.yml (record only; nothing reads this file).
+# GitHub drops template labels that do not exist in the repository, so a maintainer creates them once:
+#   gh label create <name> --color <color> [--description <description>] --force
+- name: intake
+  color: 1d76db
+  description: Submitted through an intake form
+- name: "intake:project"
+  color: c5def5
+- name: "intake:dependency"
+  color: c5def5
+- name: "intake:security"
+  color: c5def5
+- name: "intake:mapping"
+  color: c5def5
+- name: "intake:accepted"
+  color: 0e8a16
+  description: "Maintainer accepted; bot pushes a branch for review"
+- name: "intake:invalid"
+  color: d93f0b
+- name: needs-manual-edit
+  color: fbca04

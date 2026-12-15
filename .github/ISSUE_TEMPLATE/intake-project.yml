@@ -1,0 +1,95 @@
+name: 新项目或新仓库 / New project or repository
+description: 提议收录一个新项目，或给已有项目追加 GitHub 仓库 / Propose a new project, or add GitHub repositories to an existing one
+title: "[Intake] project: "
+labels: [intake, "intake:project"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        机器人会自动检查这份表单，并在下面回复结果；根据结果编辑 Issue 即可重新检查。维护者核对后会生成一个草稿分支。规则见 [CONTRIBUTING.zh-CN.md](https://github.com/TheLabLens/crypto-cbom/blob/main/CONTRIBUTING.zh-CN.md)。
+        A bot checks this form and replies below; edit the Issue to check again. After review a maintainer turns it into a draft branch. Rules: [CONTRIBUTING.md](https://github.com/TheLabLens/crypto-cbom/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: project_id
+    attributes:
+      label: 项目 ID / Project ID
+      description: 小写字母、数字和连字符，2–64 个字符。填已有项目的 ID 表示给它追加仓库。 / Lower-case letters, digits and hyphens, 2–64 characters. An existing ID adds repositories to that project.
+      placeholder: example-wallet
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 项目名称 / Project name
+      description: 新项目必填，最多 80 个字符。 / Required for a new project, at most 80 characters.
+  - type: dropdown
+    id: category
+    attributes:
+      label: 机构类型 / Category
+      description: 新项目必填。 / Required for a new project.
+      options:
+        - L1
+        - L2
+        - ZK
+        - Wallet
+        - Bridge
+        - Privacy
+        - Infra
+        - DeFi
+        - CEX
+        - Custody
+        - Other
+  - type: input
+    id: website_url
+    attributes:
+      label: 官网 / Website
+      description: https 链接，可选。 / An https URL, optional.
+      placeholder: https://example.org
+  - type: textarea
+    id: repos
+    attributes:
+      label: 仓库 / Repositories
+      description: |
+        每行一个，写成"URL | 用途"，最多 20 行。用途：node_client、contracts、sdk、wallet、key_management、proof_system、crypto_library、service、other（判定规则见 CONTRIBUTING）。
+        One per line as "URL | purpose", at most 20 lines. Purposes: node_client, contracts, sdk, wallet, key_management, proof_system, crypto_library, service, other (rules in CONTRIBUTING).
+      placeholder: https://github.com/example-org/example-wallet | wallet
+    validations:
+      required: true
+  - type: textarea
+    id: fork_reason
+    attributes:
+      label: Fork 收录理由 / Fork reason
+      description: 列出的仓库中有 fork 时必填：一句话说明为什么收录这个 fork（最多 300 个字符）。 / Required when a listed repository is a fork; one sentence on why the fork belongs here (at most 300 characters).
+  - type: dropdown
+    id: tags
+    attributes:
+      label: 标签 / Tags
+      description: 只用于新项目，可多选。 / New projects only; pick any.
+      multiple: true
+      options:
+        - hardware_wallet
+        - proof_of_reserves
+        - mpc
+        - onchain_orderbook
+        - exchange_api
+        - account_abstraction
+        - archived_upstream
+  - type: textarea
+    id: affiliation
+    attributes:
+      label: 机构关联 / Affiliation
+      description: |
+        只用于新项目。每行一个，写成"项目 ID | 关系 | https 来源"，关系为 operated_by、built_by、spun_out_of、owned_by。
+        New projects only. One per line as "project ID | relation | https source"; relation is operated_by, built_by, spun_out_of or owned_by.
+      placeholder: coinbase | built_by | https://example.org/about
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据链接 / Evidence links
+      description: 可选，每行一个 https 链接，最多 10 条。 / Optional, one https URL per line, at most 10.
+  - type: checkboxes
+    id: license_ack
+    attributes:
+      label: 授权 / License
+      options:
+        - label: 我同意以 CC BY-SA 4.0 授权本次提交的内容 / I license this submission under CC BY-SA 4.0
+          required: true

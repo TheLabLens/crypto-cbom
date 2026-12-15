@@ -1,0 +1,63 @@
+name: 公开安全线索 / Public security lead
+description: 已经公开的安全信息（公告、CVE、审计报告）与某个已收录项目有关 / Already public security information (advisory, CVE, audit) about a registered project
+title: "[Intake] security: "
+labels: [intake, "intake:security"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **只提交已经公开的信息。** 未公开的漏洞不要写在这里，请走受影响项目自己的披露渠道；crypto-cbom 自身的问题见 [SECURITY.md](https://github.com/TheLabLens/crypto-cbom/blob/main/SECURITY.md)。
+        **Only submit information that is already public.** Do not report undisclosed vulnerabilities here; use the affected project's own disclosure channel. For issues in crypto-cbom itself see [SECURITY.md](https://github.com/TheLabLens/crypto-cbom/blob/main/SECURITY.md).
+  - type: input
+    id: project_id
+    attributes:
+      label: 项目 ID / Project ID
+      description: 已收录的项目。 / An existing project.
+      placeholder: fuel-ignition
+    validations:
+      required: true
+  - type: textarea
+    id: affected
+    attributes:
+      label: 受影响对象 / Affected
+      description: |
+        每行一个，最多 10 行：库 PURL（pkg:npm/elliptic）、算法 ID（ecdsa-secp256k1）或该项目已登记的仓库地址。
+        One per line, at most 10: a library PURL (pkg:npm/elliptic), an algorithm ID (ecdsa-secp256k1) or a repository URL registered under the project.
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 摘要 / Summary
+      description: 发生了什么、影响哪些版本，最多 2,000 个字符。 / What happened and which versions are affected, at most 2,000 characters.
+    validations:
+      required: true
+  - type: input
+    id: published
+    attributes:
+      label: 公开日期 / Published
+      description: 信息公开的日期，YYYY-MM-DD，不能晚于今天。 / Date the information became public, YYYY-MM-DD, not later than today.
+      placeholder: "2026-01-08"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 公开参考链接 / Public references
+      description: 至少 1 条、最多 10 条，每行一个 https 链接（公告、CVE、修复提交）。 / 1–10 https URLs, one per line (advisory, CVE, fix commit).
+    validations:
+      required: true
+  - type: checkboxes
+    id: public_ack
+    attributes:
+      label: 已公开 / Public
+      options:
+        - label: 这些信息已经公开 / This information is already public
+          required: true
+  - type: checkboxes
+    id: license_ack
+    attributes:
+      label: 授权 / License
+      options:
+        - label: 我同意以 CC BY-SA 4.0 授权本次提交的内容 / I license this submission under CC BY-SA 4.0
+          required: true
