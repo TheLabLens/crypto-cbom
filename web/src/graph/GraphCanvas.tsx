@@ -24,7 +24,9 @@ export const GraphCanvas = forwardRef<GraphHandle, {
   className?: string
   ticks?: number
   ambient?: boolean
-}>(function GraphCanvas({ graph, onHover, onClick, onProgress, className, ticks, ambient }, ref) {
+  /** hero: pixel ratio 1 and no bloom (decorative home atlas, design §12.3). */
+  quality?: 'full' | 'hero'
+}>(function GraphCanvas({ graph, onHover, onClick, onProgress, className, ticks, ambient, quality = 'full' }, ref) {
   const host = useRef<HTMLDivElement>(null)
   const [r, setR] = useState<GraphRenderer | null>(null)
   const theme = useStore((s) => s.theme)
@@ -32,11 +34,15 @@ export const GraphCanvas = forwardRef<GraphHandle, {
   handlers.current = { onHover, onClick, onProgress }
 
   useEffect(() => {
-    const renderer = new GraphRenderer(host.current!)
+    const renderer = new GraphRenderer(host.current!, quality === 'hero'
+      ? { maxDpr: 1, bloom: false }
+      : { maxDpr: graph.links.length > 5000 ? 1.5 : 2 })
     renderer.onHover = (h) => handlers.current.onHover?.(h)
     renderer.onClick = (i) => handlers.current.onClick?.(i)
     setR(renderer)
     return () => renderer.dispose()
+    // The renderer is created once per mount; quality and the first graph's size pick its options.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   useEffect(() => { r?.setTheme(theme === 'dark') }, [r, theme])
   useEffect(() => { r?.setAmbient(Boolean(ambient)) }, [r, ambient])

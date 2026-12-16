@@ -9,6 +9,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js'
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js'
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
+import { labelWidth } from './labels'
 
 export const SHAPE = { ring: 0, halo: 1, dot: 2, outline: 3 } as const
 
@@ -16,6 +17,11 @@ export interface RNode { label: string; size: number; fill: string; rim: string;
 export interface RLink { s: number; t: number; color: string; alpha: number }
 export interface RRing { radius: number; label: string }
 export interface Hit { index: number; sx: number; sy: number }
+/** maxDpr caps the pixel ratio; bloom: false never runs the post-processing passes (home hero). */
+export interface RendererOptions { maxDpr?: number; bloom?: boolean }
+/** While the camera moves, only this many of the strongest links are drawn (design §12.2). */
+export const MOTION_LINK_LIMIT = 4000
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const NODE_VS = /* glsl */ `
   attribute vec3 aFill; attribute vec3 aRing; attribute float aSize; attribute float aShape; attribute float aState; attribute float aPrevious; uniform float uMix;
@@ -93,7 +99,20 @@ export class GraphRenderer {
   private cx = 0; private cy = 0; private zoom = 0.3
   private tz = 0.3; private tx = 0; private ty = 0
   private vx = 0; private vy = 0
-  private raf = 0; private last = performance.now(); private time = 0
+  private time = 0
+  // On-demand scheduler (design §12.1): frames are drawn only when something changes.
+  private opts: RendererOptions
+  private dirty = true
+  private pending = 0
+  private lastDraw = performance.now()
+  private wheelUntil = 0
+  private lastInteractive = false
+  /** Total drawn frames, mirrored to data-frames on the host element. */
+  frames = 0
+  /** Geometry slot -> link index (links sorted by alpha, strongest first) and its inverse. */
+  private order = new Uint32Array(0)
+  private slotOf = new Uint32Array(0)
+  private onVisibility = () => { if (!document.hidden) this.invalidate() }
   private dark = true
   private drag: { x: number; y: number; moved: boolean } | null = null
   private hover = -1
@@ -108,8 +127,9 @@ export class GraphRenderer {
   onHover?: (hit: Hit | null) => void
   onClick?: (index: number | null) => void
 
-  constructor(el: HTMLElement) {
+  constructor(el: HTMLElement, opts: RendererOptions = {}) {
     this.el = el
+    this.opts = opts
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
     this.renderer.setClearColor(0x000000, 0)
     el.appendChild(this.renderer.domElement)
@@ -125,23 +145,41 @@ export class GraphRenderer {
     this.composer.addPass(new OutputPass())
     this.ro = new ResizeObserver(() => this.resize())
     this.ro.observe(el)
-    this.io = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (this.visible) this.loop() })
+    this.io = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (this.visible) this.invalidate() })
     this.io.observe(el)
+    document.addEventListener('visibilitychange', this.onVisibility)
     this.bindInput()
     this.resize()
-    this.loop()
+    this.invalidate()
+  }
+
+  /** Request a frame. */
+  invalidate() { this.dirty = true; this.schedule() }
+  private schedule() { if (!this.pending && this.visible && !document.hidden) this.pending = requestAnimationFrame(this.tick) }
+  private inertia() { return !this.drag && (this.vx !== 0 || this.vy !== 0) }
+  private tick = (now: number) => {
+    this.pending = 0
+    const interactive = !!this.drag || this.flying || this.inertia() || this.wheelUntil > now
+    const animating = interactive || this.fade.value < 1
+    if (this.lastInteractive && !interactive) this.dirty = true // settled frame: every link, bloom
+    const ambient = this.ambient && !reducedMotion()
+    const pulsing = (this.focus.size > 0 || this.hover >= 0) && !reducedMotion()
+    const throttled = (ambient || pulsing) && !animating
+    if (this.dirty || animating || (throttled && now - this.lastDraw >= 33)) this.draw(now, interactive)
+    if (animating || ambient || pulsing || this.wheelUntil > now) this.schedule()
   }
 
   /** Slow decorative rotation; disables picking. */
-  setAmbient(on: boolean) { this.ambient = on }
+  setAmbient(on: boolean) { this.ambient = on; this.invalidate() }
 
   setTheme(dark: boolean) {
     this.dark = dark
-    this.bloom.enabled = dark
+    this.bloom.enabled = dark && this.opts.bloom !== false
     const blend = dark ? THREE.AdditiveBlending : THREE.NormalBlending
     if (this.lines) (this.lines.material as THREE.ShaderMaterial).blending = blend
     if (this.points) (this.points.material as THREE.ShaderMaterial).uniforms.uGlow.value = dark ? 1 : 0.4
     this.buildRings()
+    this.invalidate()
   }
 
   setGraph(nodes: RNode[], links: RLink[], rings: RRing[]) {
@@ -174,12 +212,17 @@ export class GraphRenderer {
     this.points.frustumCulled = false
     this.points.renderOrder = 2
 
+    // Geometry holds links strongest first, so a draw range can keep only the strongest while moving.
+    this.order = Uint32Array.from(links.map((_, i) => i).sort((a, b) => links[b].alpha - links[a].alpha || a - b))
+    this.slotOf = new Uint32Array(links.length)
+    this.order.forEach((li, slot) => { this.slotOf[li] = slot })
     const lg = new THREE.BufferGeometry()
     lg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(links.length * 6), 3))
     const col = new Float32Array(links.length * 8)
-    links.forEach((l, i) => {
+    this.order.forEach((li, slot) => {
+      const l = links[li]
       c.set(l.color)
-      for (const k of [0, 4]) { col[i * 8 + k] = c.r; col[i * 8 + k + 1] = c.g; col[i * 8 + k + 2] = c.b; col[i * 8 + k + 3] = l.alpha }
+      for (const k of [0, 4]) { col[slot * 8 + k] = c.r; col[slot * 8 + k + 1] = c.g; col[slot * 8 + k + 2] = c.b; col[slot * 8 + k + 3] = l.alpha }
     })
     lg.setAttribute('aPrevious', new THREE.BufferAttribute(new Float32Array(links.length * 2), 1))
     lg.setAttribute('aColor', new THREE.BufferAttribute(col, 4))
@@ -194,6 +237,7 @@ export class GraphRenderer {
     this.layerActive = false; this.fade.value = 1
     this.focus = new Set(); this.hover = -1; this.highlightLinks = []
     this.applyHighlight()
+    this.invalidate()
   }
 
   /** Update node positions (flat x,y pairs) as the layout converges. */
@@ -203,6 +247,7 @@ export class GraphRenderer {
     this.updateLinkPositions()
     this.rebuildGrid()
     if (this.highlightLinks.length) this.buildHighlightLines()
+    this.invalidate()
   }
 
   setLinkVisibility(visible: (l: RLink, i: number) => boolean) {
@@ -219,10 +264,12 @@ export class GraphRenderer {
         alpha = incident ? Math.min(0.52, alpha * 2 + 0.08) : alpha * 0.16
       }
       if (!this.linkVisible[i]) alpha = 0
-      col.setW(i * 2, alpha)
-      col.setW(i * 2 + 1, alpha)
+      const slot = this.slotOf[i]
+      col.setW(slot * 2, alpha)
+      col.setW(slot * 2 + 1, alpha)
     })
     col.needsUpdate = true
+    this.invalidate()
   }
 
   // Start from the currently displayed values, including during a rapid second click.
@@ -248,6 +295,7 @@ export class GraphRenderer {
     this.highlightLinks = []
     this.updateLinkAlpha()
     this.applyHighlight()
+    this.invalidate()
   }
 
   /** Highlight a set of nodes and the links between them; others dim. Null clears. */
@@ -260,6 +308,7 @@ export class GraphRenderer {
     this.focus = nodes ?? new Set()
     this.highlightLinks = links
     this.applyHighlight()
+    this.invalidate()
   }
 
   flyTo(index: number, zoom?: number) {
@@ -267,19 +316,22 @@ export class GraphRenderer {
     if (zoom) this.tz = zoom
     this.vx = this.vy = 0
     this.flying = true
+    this.invalidate()
   }
   fit(padding = 0.9) {
     let r = 1
     for (let i = 0; i < this.nodes.length; i++) r = Math.max(r, Math.hypot(this.pos[i * 3], this.pos[i * 3 + 1]) + this.nodes[i].size)
     this.tx = 0; this.ty = 0; this.tz = (Math.min(this.w, this.h) / 2 / r) * padding
     this.flying = true
+    this.invalidate()
   }
-  zoomBy(f: number) { this.tz = clamp(this.tz * f, 0.02, 8); this.tx = this.cx; this.ty = this.cy; this.flying = true }
+  zoomBy(f: number) { this.tz = clamp(this.tz * f, 0.02, 8); this.tx = this.cx; this.ty = this.cy; this.flying = true; this.invalidate() }
   position(i: number) { return { x: this.pos[i * 3], y: this.pos[i * 3 + 1] } }
   screenOf(i: number) { return this.toScreen(this.pos[i * 3], this.pos[i * 3 + 1]) }
 
   dispose() {
-    cancelAnimationFrame(this.raf); this.ro.disconnect(); this.io.disconnect()
+    cancelAnimationFrame(this.pending); this.pending = 0; this.ro.disconnect(); this.io.disconnect()
+    document.removeEventListener('visibilitychange', this.onVisibility)
     this.points?.geometry.dispose(); this.lines?.geometry.dispose(); this.hiLines?.geometry.dispose()
     this.composer.dispose(); this.renderer.dispose()
     this.el.innerHTML = ''
@@ -320,9 +372,10 @@ export class GraphRenderer {
   private updateLinkPositions() {
     const p = this.lines!.geometry.attributes.position as THREE.BufferAttribute
     const a = p.array as Float32Array
-    this.links.forEach((l, i) => {
-      a[i * 6] = this.pos[l.s * 3]; a[i * 6 + 1] = this.pos[l.s * 3 + 1]
-      a[i * 6 + 3] = this.pos[l.t * 3]; a[i * 6 + 4] = this.pos[l.t * 3 + 1]
+    this.order.forEach((li, slot) => {
+      const l = this.links[li]
+      a[slot * 6] = this.pos[l.s * 3]; a[slot * 6 + 1] = this.pos[l.s * 3 + 1]
+      a[slot * 6 + 3] = this.pos[l.t * 3]; a[slot * 6 + 4] = this.pos[l.t * 3 + 1]
     })
     p.needsUpdate = true
   }
@@ -371,7 +424,7 @@ export class GraphRenderer {
 
   private bindInput() {
     const c = this.renderer.domElement
-    c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); this.drag = { x: e.clientX, y: e.clientY, moved: false }; this.vx = this.vy = 0; this.flying = false })
+    c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); this.drag = { x: e.clientX, y: e.clientY, moved: false }; this.vx = this.vy = 0; this.flying = false; this.invalidate() })
     c.addEventListener('pointermove', (e) => {
       const r = c.getBoundingClientRect()
       if (this.drag) {
@@ -380,6 +433,7 @@ export class GraphRenderer {
         this.cx -= dx / this.zoom; this.cy += dy / this.zoom
         this.vx = -dx / this.zoom; this.vy = dy / this.zoom
         this.drag.x = e.clientX; this.drag.y = e.clientY
+        this.invalidate()
         return
       }
       if (this.ambient) return
@@ -388,18 +442,20 @@ export class GraphRenderer {
         this.hover = i
         c.style.cursor = i >= 0 ? 'pointer' : 'grab'
         if (!this.focus.size) this.applyHighlight()
+        this.invalidate()
       }
       this.onHover?.(i >= 0 ? { index: i, sx: e.clientX - r.left, sy: e.clientY - r.top } : null)
     })
     c.addEventListener('pointerup', (e) => {
       const d = this.drag; this.drag = null
+      this.invalidate()
       if (d && !d.moved) {
         const r = c.getBoundingClientRect()
         const i = this.pick(e.clientX - r.left, e.clientY - r.top)
         this.onClick?.(i >= 0 ? i : null)
       }
     })
-    c.addEventListener('pointerleave', () => { this.hover = -1; this.onHover?.(null); if (!this.focus.size) this.applyHighlight() })
+    c.addEventListener('pointerleave', () => { this.hover = -1; this.onHover?.(null); if (!this.focus.size) this.applyHighlight(); this.invalidate() })
     c.addEventListener('wheel', (e) => {
       e.preventDefault()
       const r = c.getBoundingClientRect()
@@ -410,27 +466,29 @@ export class GraphRenderer {
       const after = this.toWorld(sx, sy)
       this.cx += before.x - after.x; this.cy += before.y - after.y
       this.flying = false
+      // performance.now shares its time origin with the rAF timestamp that tick() compares against.
+      this.wheelUntil = performance.now() + 150
+      this.invalidate()
     }, { passive: false })
   }
 
   private resize() {
     const r = this.el.getBoundingClientRect()
     this.w = Math.max(1, r.width); this.h = Math.max(1, r.height)
-    this.dpr = Math.min(2, window.devicePixelRatio || 1)
+    this.dpr = Math.min(this.opts.maxDpr ?? 2, window.devicePixelRatio || 1)
     this.renderer.setPixelRatio(this.dpr)
     this.renderer.setSize(this.w, this.h, false)
     this.composer.setPixelRatio(this.dpr)
     this.composer.setSize(this.w, this.h)
     this.bloom.resolution.set(this.w / 2, this.h / 2)
     if (this.hiLines) (this.hiLines.material as LineMaterial).resolution.set(this.w, this.h)
+    this.invalidate()
   }
 
-  private loop = () => {
-    cancelAnimationFrame(this.raf)
-    if (!this.visible) return
-    const now = performance.now(), dt = Math.min(0.05, (now - this.last) / 1000)
+  private draw(now: number, interactive: boolean) {
+    const dt = Math.min(0.05, Math.max(0, now - this.lastDraw) / 1000)
     this.fade.value = Math.min(1, this.fade.value + dt / 0.18)
-    this.last = now; this.time += dt
+    this.lastDraw = now; this.time += dt
     if (this.flying) {
       const k = 1 - Math.pow(0.0015, dt)
       this.cx += (this.tx - this.cx) * k; this.cy += (this.ty - this.cy) * k
@@ -449,11 +507,23 @@ export class GraphRenderer {
       u.uZoom.value = this.zoom; u.uPixelRatio.value = this.dpr; u.uTime.value = this.time
     }
     if (this.hiLines) (this.hiLines.material as LineMaterial).dashOffset -= dt * 40
-    if (this.ambient && !matchMedia('(prefers-reduced-motion: reduce)').matches) this.scene.rotation.z += dt * 0.025
-    if (this.dark) this.composer.render(dt)
+    if (this.ambient && !reducedMotion()) this.scene.rotation.z += dt * 0.025
+    // While moving: no bloom and only the strongest links; the settled frame after motion draws everything.
+    const limited = interactive && this.links.length > MOTION_LINK_LIMIT
+    this.lines?.geometry.setDrawRange(0, limited ? 2 * MOTION_LINK_LIMIT : Infinity)
+    const useComposer = this.opts.bloom !== false && this.dark && !interactive
+    if (useComposer) this.composer.render(dt)
     else this.renderer.render(this.scene, this.camera)
     if (!this.ambient) this.drawLabels()
-    this.raf = requestAnimationFrame(this.loop)
+    this.dirty = false
+    this.lastInteractive = interactive
+    this.frames++
+    const ds = this.el.dataset
+    ds.frames = String(this.frames)
+    ds.interactive = String(interactive)
+    ds.bloom = useComposer ? 'on' : 'off'
+    ds.dpr = String(this.dpr)
+    ds.linkLimit = limited ? String(MOTION_LINK_LIMIT) : 'all'
   }
 
   private drawLabels() {
@@ -484,7 +554,7 @@ export class GraphRenderer {
     for (const i of picks) {
       const { sx, sy } = this.toScreen(this.pos[i * 3], this.pos[i * 3 + 1])
       const r = Math.max(4, this.nodes[i].size * this.zoom)
-      const w = Math.min(220, this.nodes[i].label.length * 6.6 + 6), x0 = sx - w / 2, y0 = sy + r + 2
+      const w = labelWidth(this.nodes[i].label), x0 = sx - w / 2, y0 = sy + r + 2
       if (placed.some(([a, b, c, d]) => x0 < c && x0 + w > a && y0 < d && y0 + 15 > b)) continue
       placed.push([x0, y0, x0 + w, y0 + 15]); keep.push(i)
       if (keep.length >= 70) break

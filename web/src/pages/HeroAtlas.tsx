@@ -12,5 +12,5 @@ export default function HeroAtlas() {
   const theme = useStore((s) => s.theme)
   const graph = useMemo(() => (data ? atlasGraph(data, palette(theme), ['', '', '', '']) : null), [data, theme])
   if (!graph) return null
-  return <GraphCanvas graph={graph} ambient ticks={180} />
+  return <GraphCanvas graph={graph} ambient ticks={120} quality="hero" />
 }

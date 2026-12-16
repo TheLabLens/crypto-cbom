@@ -31,6 +31,8 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
   const [cat, setCat] = useState('all')
   const requestedLens = route.query.get('lens')
   const [legend, setLegend] = useState<AtlasType | 'vulnerable_shor' | null>(null)
+  // Below 860 px the filter panel starts collapsed behind a "Filters" button (design §12.5).
+  const [panel, setPanel] = useState(() => !matchMedia('(max-width: 860px)').matches)
   const [lens, setLens] = useState('none')
   useEffect(() => {
     setLens(idx.summary.lenses.find((l) => l.id === requestedLens)?.id ?? 'none')
@@ -163,7 +165,12 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
         </div>
       </div>
 
-      <div className="atlas-controls glass">
+      <button type="button" className="glass atlas-filters-btn" aria-expanded={panel} aria-controls="atlas-controls" data-testid="atlas-filters"
+        onClick={() => setPanel(!panel)}>
+        <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="1.6" /></svg>
+        {t('atlas.filters')}
+      </button>
+      <div className="atlas-controls glass" id="atlas-controls" hidden={!panel}>
         <div className="ctl-label">{t('atlas.filters')}</div>
         <Chips label={t('atlas.filters')} value={kinds} onChange={setKinds}
           options={KINDS.filter((k) => graph.linkKind.some((kind) => LINK_EV[kind] === k && kind !== 0 && kind !== 7)).map((k) => ({ value: k, label: t(`ev.${k}`), color: `var(--ev-${k})`, title: t(`ev.${k}.d`) }))} />

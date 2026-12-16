@@ -830,11 +830,13 @@ button.use-tile { text-align: left; font: inherit; color: inherit; cursor: point
 .pcard-check { position: absolute; top: 14px; right: 12px; }
 .sp-placeholder { height: 160px; border-radius: 10px; background: color-mix(in srgb, var(--text-3) 10%, transparent); }
 /* v4: atlas filter toggle and narrow-screen legend row */
-.atlas-filters-btn { position: absolute; top: 92px; left: 22px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 8px; color: var(--text-2); font: 13px var(--font-sans); cursor: pointer; border: 1px solid var(--line-strong); }
+.atlas-filters-btn { position: absolute; top: 140px; left: 22px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 8px; color: var(--text-2); font: 13px var(--font-sans); cursor: pointer; border: 1px solid var(--line-strong); }
 .atlas-filters-btn[aria-expanded='true'] { color: var(--accent); border-color: var(--accent); }
 .atlas-controls[hidden] { display: none; }
+.atlas-filters-btn + .atlas-controls { top: 184px; }
 @media (max-width: 860px) {
-  .atlas-controls { top: 134px; }
+  .atlas-filters-btn { top: auto; bottom: 84px; }
+  .atlas-filters-btn + .atlas-controls { top: auto; bottom: 128px; max-height: calc(100% - 260px); overflow: auto; }
   .atlas-legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: calc(100% - 80px); white-space: nowrap; }
   .atlas-legend::-webkit-scrollbar { display: none; }
 }
