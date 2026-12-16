@@ -24,19 +24,20 @@ function categoryStats(idx: Indexed, cat: string) {
 }
 
 /** One plain sentence per project from its summary score: the dimension that drives its risk, or why it has no grade. */
-export function keySentence(s: ScoreView | undefined, t: ReturnType<typeof useT>['t']) {
+export function keySentence(s: ScoreView | undefined, t: ReturnType<typeof useT>['t'], plain = false) {
   if (!s) return t('status.unscored')
   if (s.status !== 'scored') return t(`status.${s.status}.short`)
   const [k, v] = ([['s', s.s], ['f', s.f], ['q', s.q]] as const).reduce((a, b) => (b[1] > a[1] ? b : a))
   if (v === 0) return t('key.none')
   if (k === 'q' && s.s === 0 && s.f === 0) return t('key.qOnly')
-  return t(`key.${k}`, { v })
+  return plain ? t(`key.${k}.plain`) : t(`key.${k}`, { v })
 }
 
 export default function TypePage({ id }: { id: string }) {
   const { data, error } = useAsync(loadIndexed, [])
   const { t, lang, category, num } = useT()
   const theme = useStore((s) => s.theme)
+  const mode = useStore((s) => s.mode)
   const stats = useMemo(() => (data ? categoryStats(data, id) : null), [data, id])
   if (!data || !stats) return <Loading error={error} />
   const pal = palette(theme)
@@ -68,7 +69,7 @@ export default function TypePage({ id }: { id: string }) {
               <Reveal key={p.id} delay={Math.min(i, 12) * 0.025}>
                 <a className="pcard" href={href(lang, 'project', p.id)}>
                   <span className="pcard-top"><span className="cell-strong">{p.name}</span><GradeBadge grade={s?.grade ?? null} scope={s?.scope} size="sm" /></span>
-                  <span className="pcard-key small muted">{keySentence(s, t)}</span>
+                  <span className="pcard-key small muted">{keySentence(s, t, mode === 'plain')}</span>
                   <span className="pcard-purposes">{p.purposes.map(([pi, n]) => (
                     <span key={pi} className="chip" style={{ ['--c' as string]: 'var(--text-3)' }}>{t(`purpose.${data.summary.taxonomy.purposes[pi]}`)} {n}</span>
                   ))}</span>

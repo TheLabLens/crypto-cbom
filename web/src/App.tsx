@@ -10,6 +10,7 @@ import { href, navigate, useRoute } from './router'
 import { useStore } from './store'
 import { REPO } from './nav'
 import { Home } from './pages/Home'
+import type { PageId } from './routes'
 
 const pages = {
   atlas: lazy(() => import('./pages/Atlas')),
@@ -35,7 +36,9 @@ const pages = {
   onchain: lazy(() => import('./pages/Onchain')),
   method: lazy(() => import('./pages/Method')),
   data: lazy(() => import('./pages/Data')),
-} as Partial<Record<string, React.LazyExoticComponent<(p: { id: string }) => React.ReactNode>>>
+  for: lazy(() => import('./pages/Paths')),
+  compare: lazy(() => import('./pages/Compare')),
+} satisfies Record<PageId, React.LazyExoticComponent<(p: { id: string }) => React.ReactNode>> as Partial<Record<string, React.LazyExoticComponent<(p: { id: string }) => React.ReactNode>>>
 
 const FULL_BLEED = new Set(['atlas', 'matrix'])
 /** Old routes replaced by the two-dimensional directory; the id (a category) carries over. */

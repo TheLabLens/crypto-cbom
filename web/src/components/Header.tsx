@@ -1,5 +1,6 @@
 import * as NM from '@radix-ui/react-navigation-menu'
 import * as RSwitch from '@radix-ui/react-switch'
+import { useEffect, useRef, useState } from 'react'
 import { GccLogo } from './GccLogo'
 import { useT } from '../i18n'
 import { GROUPS, REPO, TYPES } from '../nav'
@@ -11,6 +12,19 @@ export function Header() {
   const { t, lang, category } = useT()
   const { setLang, toggleTheme, setSearchOpen, theme, mode, setMode } = useStore()
   const isMac = navigator.platform.toLowerCase().includes('mac')
+  // Below 860 px the menu row scrolls sideways; the fade on its right edge goes away at the end.
+  const list = useRef<HTMLUListElement>(null)
+  const [atEnd, setAtEnd] = useState(false)
+  useEffect(() => {
+    const el = list.current
+    if (!el) return
+    const check = () => setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 2)
+    check()
+    el.addEventListener('scroll', check, { passive: true })
+    const ro = new ResizeObserver(check)
+    ro.observe(el)
+    return () => { el.removeEventListener('scroll', check); ro.disconnect() }
+  }, [lang])
   const switchLang = () => {
     const next = lang === 'zh' ? 'en' : 'zh'
     setLang(next)
@@ -30,7 +44,7 @@ export function Header() {
         </a>
       </div>
       <NM.Root className="nm" delayDuration={80}>
-        <NM.List className="nm-list">
+        <NM.List ref={list} className={`nm-list${atEnd ? ' at-end' : ''}`}>
           {GROUPS.map((g) => (
             <NM.Item key={g.key} value={g.key}>
               <NM.Trigger className={`nm-trigger${groupActive(g) ? ' on' : ''}`}>
@@ -72,12 +86,13 @@ export function Header() {
           <span className="search-text">{t('nav.search')}</span><kbd>{isMac ? '⌘' : 'Ctrl'} K</kbd>
         </button>
         <label className="mode-switch" title={t(mode === 'plain' ? 'mode.plain.d' : 'mode.expert.d')}>
-          <span className={mode === 'plain' ? 'on' : undefined}>{t('mode.plain')}</span>
+          <span className="mode-current">{t(mode === 'plain' ? 'mode.plain' : 'mode.expert')}</span>
+          <span className={`mode-side${mode === 'plain' ? ' on' : ''}`}>{t('mode.plain')}</span>
           <RSwitch.Root className="k-switch" checked={mode === 'expert'} aria-label={t('mode.label')}
             onCheckedChange={(v) => setMode(v ? 'expert' : 'plain')}>
             <RSwitch.Thumb className="k-switch-thumb" />
           </RSwitch.Root>
-          <span className={mode === 'expert' ? 'on' : undefined}>{t('mode.expert')}</span>
+          <span className={`mode-side${mode === 'expert' ? ' on' : ''}`}>{t('mode.expert')}</span>
         </label>
         <button className="tool-btn" onClick={switchLang}>{t('nav.lang')}</button>
         <a className="tool-btn icon" href={REPO} target="_blank" rel="noopener noreferrer"

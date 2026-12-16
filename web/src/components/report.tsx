@@ -142,7 +142,7 @@ export function Dimensions({ score, grading, idx }: { score: ProjectScore; gradi
       <div className="dim-list">
         {rows.map(({ k, v, color }) => (
           <div key={k} className={`dim-row dim-${k}`}>
-            <span className="dim-name">{t(`dim.${k}`)}<span className="dim-key mono">{k.toUpperCase()}</span></span>
+            <span className="dim-name">{t(`dim.${k}`)}{mode === 'expert' && <span className="dim-key mono">{k.toUpperCase()}</span>}</span>
             <Bar value={v} color={color}>
               {k === 'r' && GRADES.map((g) => (
                 <span key={g} className="dim-anchor" style={{ left: `${grading.anchors[g]}%` }} title={t(`ref.${g}`)}>
@@ -158,7 +158,7 @@ export function Dimensions({ score, grading, idx }: { score: ProjectScore; gradi
           </div>
         ))}
         <div className="dim-row dim-c">
-          <span className="dim-name">{t('dim.c')}<span className="dim-key mono">C</span></span>
+          <span className="dim-name">{t('dim.c')}{mode === 'expert' && <span className="dim-key mono">C</span>}</span>
           <Bar value={score.c} color="var(--accent)" />
           <span className="dim-val num">{fmt(score.c)}</span>
           <span className="dim-desc">{t('dim.c.d')}</span>
@@ -176,7 +176,7 @@ export function Dimensions({ score, grading, idx }: { score: ProjectScore; gradi
             <tbody>{factors.map((f) => (
               <tr key={`${f.dim}${f.event}`}>
                 <td>
-                  <span className="dim-key mono">{f.dim}</span> {f.dim === 'S' && f.lib
+                  {mode === 'expert' ? <span className="dim-key mono">{f.dim}</span> : <span className="dim-tag">{t(`dim.${f.dim.toLowerCase()}`)}</span>} {f.dim === 'S' && f.lib
                     ? <a className="ent" href={href(lang, 'library', f.lib)}>{eventName(f, idx, t)}</a>
                     : eventName(f, idx, t)}
                   {mode === 'expert' && <div className="mono faint small">{f.code}</div>}
