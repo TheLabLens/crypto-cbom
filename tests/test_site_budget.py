@@ -22,3 +22,14 @@ def test_exported_data_fits_the_budget(tmp_path):
     methodology = json.loads((tmp_path / "methodology.json").read_text())
     assert methodology["scoring"]["constants"]["scoring_version"] == summary["grading"]["scoring_version"]
     assert len(json.loads((tmp_path / "glossary.json").read_text())) >= 40
+
+
+def test_single_points_constant_matches_web():
+    """The explorer's SINGLE_POINTS (web/src/data.ts) is the length limit of summary.single_points."""
+    import re
+    from pathlib import Path
+
+    source = (Path(__file__).resolve().parents[1] / "web" / "src" / "data.ts").read_text(encoding="utf8")
+    match = re.search(r"export const SINGLE_POINTS = (\d+)", source)
+    assert match, "SINGLE_POINTS not found in web/src/data.ts"
+    assert int(match.group(1)) == site.SINGLE_POINTS

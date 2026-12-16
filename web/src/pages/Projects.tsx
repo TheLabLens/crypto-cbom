@@ -1,11 +1,15 @@
 import { useMemo, useState } from 'react'
-import { DataTable, type Column } from '../components/DataTable'
+import { CompareBar, CompareCheck, useCompareSelection } from '../components/CompareBar'
+import { DataTable, sortRows, type Column, type SortState } from '../components/DataTable'
+import { ExportButton } from '../components/ExportButton'
+import { droppedText, useValidatedQuery } from '../components/useFilters'
 import { Select, Switch } from '../components/kit'
 import { GradeBadge } from '../components/report'
-import { Loading, PageHead, Pips, useAsync } from '../components/ui'
+import { Loading, Notice, PageHead, Pips, useAsync } from '../components/ui'
 import { EV, GRADES, loadIndexed, type Indexed, type ProjectSummary, type ScoreView } from '../data'
 import { useT } from '../i18n'
-import { href, navigate, useRoute } from '../router'
+import type { Allowed } from '../lib/filters'
+import { href, navigate } from '../router'
 import { palette } from '../theme'
 import { useStore } from '../store'
 
@@ -45,8 +49,14 @@ const gradeKey = (s: ScoreView | undefined) => s?.grade ?? '?'
 export default function ProjectsPage() {
   const { data, error } = useAsync(loadIndexed, [])
   const { t, lang, category, num } = useT()
-  const { query } = useRoute()
   const [q, setQ] = useState('')
+  const [sort, setSort] = useState<SortState>({ key: 'r', desc: true })
+  const sel = useCompareSelection()
+  const allowed = useMemo<Allowed | null>(() => data ? ({
+    type: new Set(data.categories), purpose: new Set(data.summary.taxonomy.purposes), tag: new Set(data.summary.taxonomy.tags),
+    grade: new Set<string>([...GRADES, '?']), scope: new Set(['full', 'sdk_only']), code: new Set(['1']),
+  }) : null, [data])
+  const { query, dropped, clearDropped } = useValidatedQuery('projects', '', allowed)
   // Filters are read from and written back to the query, so filtered views can be shared.
   const cat = query.get('type') ?? 'all', purpose = query.get('purpose') ?? 'all', tag = query.get('tag') ?? 'all'
   const grade = query.get('grade') ?? 'all', scope = query.get('scope') ?? 'all', scanned = query.get('code') === '1'
@@ -54,6 +64,7 @@ export default function ProjectsPage() {
     const next = new URLSearchParams(query)
     if (v === null || v === 'all') next.delete(k)
     else next.set(k, v)
+    clearDropped()
     navigate(href(lang, 'projects', '', next.toString() ? Object.fromEntries(next) : undefined), true)
   }
   const setCat = (v: string) => setParam('type', v), setPurpose = (v: string) => setParam('purpose', v)
@@ -79,6 +90,11 @@ export default function ProjectsPage() {
   const union = (p: ProjectSummary) => p.e.reduce((m, [, x]) => m | x, 0)
   const score = (p: ProjectSummary) => data.scores.get(p.id)
   const cols: Column<ProjectSummary>[] = [
+    { key: 'pick', header: '', width: '36px', render: (p) => (
+      <span className="dt-check" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+        <CompareCheck id={p.id} name={p.name} sel={sel} />
+      </span>
+    ) },
     { key: 'name', header: t('tbl.name'), width: 'minmax(170px, 2fr)', render: (p) => <span className="cell-strong">{p.name}</span>, sort: (p) => p.name.toLowerCase() },
     { key: 'cat', header: t('tbl.type'), width: '130px', render: (p) => <span className="muted">{category(p.category)}</span>, sort: (p) => p.category },
     { key: 'grade', header: t('tbl.grade'), width: '84px', render: (p) => <GradeBadge grade={score(p)?.grade ?? null} scope={score(p)?.scope} size="sm" />,
@@ -92,9 +108,15 @@ export default function ProjectsPage() {
     { key: 'code', header: t('tbl.scanned'), width: '88px', render: (p) => p.code ? <span className="chip dot" style={{ ['--c' as string]: 'var(--ev-source)' }}>L3</span> : <span className="faint">—</span>, sort: (p) => Number(p.code) },
   ]
   const all = { value: 'all', label: t('filter.all') }
+  const exportRows = () => sortRows(rows, cols, sort).map((p) => {
+    const s = score(p)
+    return [p.id, p.name, category(p.category), s?.grade ?? '', s?.r, s?.q, s?.s, s?.f, s?.c, s ? t(`scope.${s.scope}`) : '', s ? s.status : '',
+      p.repos, p.e.length, p.code ? t('csv.yes') : t('csv.no')]
+  })
   return (
     <div className="page wide">
       <PageHead kicker={t('nav.catalog')} title={t('page.projects')} lede={t('page.projects.d', { n: num(data.summary.projects.length) })} />
+      {dropped.length > 0 && <Notice>{t('filter.ignored', { list: droppedText(dropped, lang === 'zh' ? '、' : ', ') })}</Notice>}
       <div className="toolbar-row">
         <input className="k-input" type="search" placeholder={t('filter.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('filter.search')} />
         <Select label={t('tbl.type')} value={cat} onChange={setCat} options={[all, ...data.categories.map((c) => ({ value: c, label: category(c) }))]} />
@@ -103,9 +125,13 @@ export default function ProjectsPage() {
         <Select label={t('tbl.grade')} value={grade} onChange={setGrade} options={[all, ...[...GRADES, '?'].map((g) => ({ value: g, label: g === '?' ? t('grade.none') : t('grade.aria', { g }) }))]} />
         <Select label={t('filter.scope')} value={scope} onChange={setScope} options={[all, { value: 'full', label: t('scope.full') }, { value: 'sdk_only', label: t('scope.sdk_only') }]} />
         <Switch checked={scanned} onChange={setScanned} label={t('filter.scannedOnly')} />
+        <ExportButton view="projects" releaseDate={data.summary.generated_at.slice(0, 10)} count={rows.length}
+          head={['id', 'name', 'type', 'grade', 'r', 'q', 's', 'f', 'c', 'scope', 'status', 'repos', 'primitives', 'scanned'].map((k) => t(`csv.${k}`))}
+          rows={exportRows} />
       </div>
       <DataTable rows={rows} columns={cols} rowKey={(p) => p.id} onRow={(p) => navigate(href(lang, 'project', p.id))}
-        initialSort={{ key: 'r', desc: true }} height="calc(100vh - 360px)" />
+        sort={sort} onSort={setSort} minWidth={1016} sticky={2} height="max(420px, calc(100vh - 360px))" />
+      <CompareBar sel={sel} />
     </div>
   )
 }

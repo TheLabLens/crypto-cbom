@@ -132,6 +132,22 @@ export const loadLibs = () => load<Library[]>('libs.json')
 export const loadProject = (id: string) => load<ProjectDetail>(`project/${encodeURIComponent(id)}.json`)
 export const loadMethodology = () => load<Methodology>('methodology.json')
 export const loadGlossary = () => load<GlossaryTerm[]>('glossary.json')
+/** Number of entries in summary.single_points; must equal cbom/site.py SINGLE_POINTS (checked by pytest). */
+export const SINGLE_POINTS = 50
+/** lib id -> project id -> versions seen in that project's manifests (as in its shard, up to 6) and the single-point flag. */
+export type LibVersions = Record<string, Record<string, { v: string[]; alone?: true }>>
+export const loadLibVersions = () => load<LibVersions>('lib-versions.json')
+/** Drop a cached file and fetch it again (retry after a failed load). */
+export function reload<T>(path: string): Promise<T> {
+  cache.delete(path)
+  return load<T>(path)
+}
+/** Grade band of a risk value under the published cuts (same rule as the scorer: below cut A is A, and so on). */
+export function gradeOfR(r: number, cuts: Grading['cuts']): Grade {
+  // Compared in integer tenths like cbom/score.py grade_of: R on a cut takes the worse grade.
+  const tenths = Math.round(r * 10)
+  return (['A', 'B', 'C', 'D'] as const).find((g) => tenths < Math.round(cuts[g] * 10)) ?? 'E'
+}
 
 /** Strongest evidence kind present in a mask, in display priority order. */
 export function topEvidence(mask: number): EvidenceKey | null {

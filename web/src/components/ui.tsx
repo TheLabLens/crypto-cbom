@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { motion, useInView as useMotionInView } from 'motion/react'
 import { EV, EV_ORDER, evidenceKinds, type EvidenceKey } from '../data'
 import { useT } from '../i18n'
@@ -108,9 +108,9 @@ export function PageHead({ kicker, title, lede, children }: { kicker?: string; t
   )
 }
 
-export function Section({ kicker, title, lede, children, aside }: { kicker?: string; title: ReactNode; lede?: ReactNode; children: ReactNode; aside?: ReactNode }) {
+export function Section({ kicker, title, lede, children, aside, id, testid }: { kicker?: string; title: ReactNode; lede?: ReactNode; children: ReactNode; aside?: ReactNode; id?: string; testid?: string }) {
   return (
-    <section className="section">
+    <section className="section" id={id} data-testid={testid}>
       <div className="section-head">
         <div>
           {kicker && <span className="kicker">{kicker}</span>}
@@ -124,11 +124,37 @@ export function Section({ kicker, title, lede, children, aside }: { kicker?: str
   )
 }
 
-export function StatStrip({ items }: { items: [number, string][] }) {
+/** Number tiles; a null value renders a muted placeholder bar of the same size until data arrives. */
+export function StatStrip({ items }: { items: [number | null, string][] }) {
   return (
     <div className="stats">
-      {items.map(([n, label]) => <div className="stat" key={label}><CountUp value={n} /><span>{label}</span></div>)}
+      {items.map(([n, label]) => (
+        <div className="stat" key={label}>{n == null ? <span className="num stat-ph" aria-hidden="true" /> : <CountUp value={n} />}<span>{label}</span></div>
+      ))}
     </div>
+  )
+}
+
+/** True while the media query matches; follows its change event. */
+export function useMedia(query: string): boolean {
+  return useSyncExternalStore(
+    (cb) => { const m = matchMedia(query); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb) },
+    () => matchMedia(query).matches,
+  )
+}
+
+/** One-line evidence summary: coloured pips, the strongest kind and "+n"; the full list is in the title. */
+export function EvidenceStrip({ mask }: { mask: number }) {
+  const { t } = useT()
+  const kinds = evidenceKinds(mask)
+  if (!kinds.length) return <span className="faint">—</span>
+  const all = kinds.map((k) => t(`ev.${k}`)).join(' · ')
+  return (
+    <span className="ev-strip" title={all} aria-label={all}>
+      <Pips mask={mask} />
+      <span className="ev-strip-top" style={{ color: evColor(kinds[0]) }}>{t(`ev.${kinds[0]}`)}</span>
+      {kinds.length > 1 && <span className="faint">+{kinds.length - 1}</span>}
+    </span>
   )
 }
 
