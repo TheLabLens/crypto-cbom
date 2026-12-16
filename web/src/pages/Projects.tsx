@@ -4,12 +4,13 @@ import { DataTable, sortRows, type Column, type SortState } from '../components/
 import { ExportButton } from '../components/ExportButton'
 import { droppedText, useValidatedQuery } from '../components/useFilters'
 import { Select, Switch } from '../components/kit'
-import { GradeBadge } from '../components/report'
+import { GradeBadge, GradeStrip, keySentence } from '../components/report'
 import { Loading, Notice, PageHead, Pips, useAsync } from '../components/ui'
-import { GRADES, loadIndexed, type Indexed, type ProjectSummary, type ScoreView } from '../data'
+import { GRADES, loadIndexed, type Grade, type Indexed, type ProjectSummary, type ScoreView } from '../data'
 import { useT } from '../i18n'
 import type { Allowed } from '../lib/filters'
 import { PROD } from '../lib/qstate'
+import { median } from '../lib/rollups'
 import { href, navigate } from '../router'
 import { palette } from '../theme'
 import { useStore } from '../store'
@@ -50,6 +51,7 @@ export default function ProjectsPage() {
   const { t, lang, category, num } = useT()
   const [q, setQ] = useState('')
   const [sort, setSort] = useState<SortState>({ key: 'r', desc: true })
+  const mode = useStore((s) => s.mode)
   const sel = useCompareSelection()
   const allowed = useMemo<Allowed | null>(() => data ? ({
     type: new Set(data.categories), purpose: new Set(data.summary.taxonomy.purposes), tag: new Set(data.summary.taxonomy.tags),
@@ -100,6 +102,10 @@ export default function ProjectsPage() {
       sort: (p) => { const s = score(p); return s?.grade ? GRADES.indexOf(s.grade) : 9 } },
     { key: 'r', header: t('tbl.risk'), width: '76px', align: 'right', render: (p) => <span className="num">{score(p)?.r.toFixed(1) ?? '—'}</span>, sort: (p) => score(p)?.r ?? -1 },
     { key: 'dims', header: t('tbl.dims'), width: '110px', render: (p) => <DimMini s={score(p)} /> },
+    { key: 'driver', header: t('type.col.driver'), width: 'minmax(200px, 2fr)', render: (p) => {
+      const k = keySentence(score(p), t, mode === 'plain')
+      return <span className="driver ellipsis" title={k}>{k}</span>
+    } },
     { key: 'repos', header: t('tbl.repos'), width: '72px', align: 'right', render: (p) => <span className="num">{num(p.repos)}</span>, sort: (p) => p.repos },
     { key: 'prims', header: t('tbl.primitives'), width: '90px', align: 'right', render: (p) => <span className="num">{num(p.e.length)}</span>, sort: (p) => p.e.length },
     { key: 'ev', header: t('tbl.evidence'), width: '110px', render: (p) => <Pips mask={union(p)} /> },
@@ -107,6 +113,14 @@ export default function ProjectsPage() {
     { key: 'code', header: t('tbl.scanned'), width: '88px', render: (p) => p.code ? <span className="chip dot" style={{ ['--c' as string]: 'var(--ev-source)' }}>L3</span> : <span className="faint">—</span>, sort: (p) => Number(p.code) },
   ]
   const all = { value: 'all', label: t('filter.all') }
+  const grades: Partial<Record<Grade, number>> = {}
+  const rs: number[] = []
+  for (const p of rows) {
+    const s = score(p)
+    if (s && s.status !== 'unscored') rs.push(s.r)
+    if (s?.status === 'scored' && s.grade) grades[s.grade] = (grades[s.grade] ?? 0) + 1
+  }
+  const med = median(rs)
   const exportRows = () => sortRows(rows, cols, sort).map((p) => {
     const s = score(p)
     return [p.id, p.name, category(p.category), s?.grade ?? '', s?.r, s?.q, s?.s, s?.f, s?.c, s ? t(`scope.${s.scope}`) : '', s ? s.status : '',
@@ -128,8 +142,14 @@ export default function ProjectsPage() {
           head={['id', 'name', 'type', 'grade', 'r', 'q', 's', 'f', 'c', 'scope', 'status', 'repos', 'primitives', 'scanned'].map((k) => t(`csv.${k}`))}
           rows={exportRows} />
       </div>
+      <p className="table-summary small">
+        <span><span className="num">{num(rows.length)}</span> {t('common.projects')}</span>
+        <span className="faint" aria-hidden="true">·</span><GradeStrip counts={grades} size="sm" />
+        <span className="faint" aria-hidden="true">·</span><span>{t('proj.median')} <span className="num">{med == null ? '—' : med.toFixed(1)}</span></span>
+      </p>
       <DataTable rows={rows} columns={cols} rowKey={(p) => p.id} onRow={(p) => navigate(href(lang, 'project', p.id))}
-        sort={sort} onSort={setSort} minWidth={1016} sticky={2} height="max(420px, calc(100vh - 360px))" />
+        sort={sort} onSort={setSort} minWidth={1280} sticky={2} height="max(420px, calc(100vh - 360px))"
+        legend={mode === 'plain' ? t('tbl.legend.risk') : undefined} />
       <CompareBar sel={sel} />
     </div>
   )

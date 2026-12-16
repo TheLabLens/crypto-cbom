@@ -1,16 +1,21 @@
 import { useEffect, useMemo, useState } from 'react'
 import { CompareBar, CompareCheck, useCompareSelection } from '../components/CompareBar'
-import { Segmented } from '../components/kit'
+import { DataTable, type Column } from '../components/DataTable'
+import { Panel } from '../components/Panel'
 import { GradeBadge, GradeStrip, keySentence } from '../components/report'
-import { Bars, Loading, Notice, PageHead, Reveal, Section, StatStrip, useAsync } from '../components/ui'
-import { libName, loadIndexed, loadLibVersions, type Indexed, type ProjectSummary } from '../data'
+import { Bars, Loading, Notice, PageHead, Section, StatStrip, useAsync, useMedia } from '../components/ui'
+import { ShareBar } from '../components/viz'
+import { GRADES, libName, loadIndexed, loadLibVersions, type Indexed, type ProjectSummary } from '../data'
 import { groupSinglePoints, summaryIsComplete, type SpRow } from '../lib/groupSinglePoints'
-import { PROD } from '../lib/qstate'
+import { PROD, projectQuantum } from '../lib/qstate'
+import { groupQuantumSplit } from '../lib/rollups'
+import { QSTATES } from '../lib/quantumOption'
 import { useT } from '../i18n'
-import { href } from '../router'
+import { href, navigate } from '../router'
 import { useStore } from '../store'
 import { palette } from '../theme'
 import { gradeCounts } from './Directory'
+import { DimMini } from './Projects'
 
 
 function categoryStats(idx: Indexed, cat: string) {
@@ -24,7 +29,6 @@ function categoryStats(idx: Indexed, cat: string) {
   return { projects, top: [...use].sort((a, b) => b[1] - a[1]) }
 }
 
-const CARD_LIMIT = 12
 type SpState = { rows: SpRow[]; partial: boolean } | null
 
 /** Single-point libraries of the group: from the summary when it is complete, else from lib-versions.json (design §8.4). */
@@ -44,76 +48,100 @@ function useGroupSinglePoints(idx: Indexed | undefined, ids: Set<string> | null)
   return state
 }
 
+const Q_COLOR = { exposed_nopq: 'var(--q-shor)', exposed_pq: 'var(--q-grover)', clear: 'var(--q-safe)' } as const
+
 export default function TypePage({ id }: { id: string }) {
   const { data, error } = useAsync(loadIndexed, [])
-  const { t, lang, category } = useT()
+  const { t, lang, category, num } = useT()
   const theme = useStore((s) => s.theme)
   const mode = useStore((s) => s.mode)
-  const [order, setOrder] = useState<'risk' | 'name'>('risk')
-  // Large groups show the first 12 cards until the visitor asks for all, so the page stays short on phones.
-  const [all, setAll] = useState(false)
+  // The group summary sits in exactly one place: the head aside from 1100 px, under the head from 860 px, after the table on phones (design §5.8).
+  const wideHead = useMedia('(min-width: 1100px)')
+  const phone = useMedia('(max-width: 859px)')
   const sel = useCompareSelection()
   const stats = useMemo(() => (data ? categoryStats(data, id) : null), [data, id])
   const ids = useMemo(() => (stats ? new Set(stats.projects.map((p) => p.id)) : null), [stats])
   const sp = useGroupSinglePoints(data, ids)
-  if (!data || !stats) return <Loading error={error} />
+  if (!data || !stats || !ids) return <Loading error={error} />
   const pal = palette(theme)
+  const tax = data.summary.taxonomy
   const score = (p: ProjectSummary) => data.scores.get(p.id)
-  const cards = [...stats.projects].sort(order === 'name' ? (a, b) => a.name.localeCompare(b.name) : (a, b) => (score(b)?.r ?? -1) - (score(a)?.r ?? -1) || a.name.localeCompare(b.name))
+  const risk = (p: ProjectSummary) => { const s = score(p); return s && s.status !== 'unscored' ? s.r : -1 }
   const eco = (lib: string) => lib.match(/^pkg:([^/]+)\//)?.[1] ?? ''
+  const parts = (p: ProjectSummary) => p.purposes.map(([pi, n]) => `${t(`purpose.${tax.purposes[pi]}`)} ${n}`).join(' · ')
+  const split = groupQuantumSplit(data, ids)
+  const summary = (
+    <div className={`group-summary${wideHead ? '' : ' block'}`} data-testid="group-summary">
+      <div className="gs-item"><span className="tag">{t('type.grades')}</span><GradeStrip counts={gradeCounts(data, id)} /></div>
+      <div className="gs-item"><span className="tag">{t('tbl.quantum')}</span>
+        <ShareBar compact={wideHead} segments={QSTATES.map((k) => ({ key: k, label: t(`qs.${k}`), short: t(`qs.${k}.short`), title: t(`qs.${k}`), value: split[k], color: Q_COLOR[k] }))} />
+      </div>
+      <StatStrip items={[[stats.projects.length, t('stat.projects')], [stats.projects.reduce((s, p) => s + p.repos, 0), t('stat.repos')],
+        [stats.top.length, t('stat.primitives')], [stats.projects.filter((p) => p.code).length, t('stat.scanned')]]} />
+    </div>
+  )
+  const cols: Column<ProjectSummary>[] = [
+    { key: 'pick', header: '', width: '36px', render: (p) => (
+      <span className="dt-check" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+        <CompareCheck id={p.id} name={p.name} sel={sel} />
+      </span>
+    ) },
+    { key: 'name', header: t('tbl.name'), width: 'minmax(160px, 1.4fr)', sort: (p) => p.name.toLowerCase(),
+      render: (p) => <a className="cell-strong ellipsis" href={href(lang, 'project', p.id)} data-project={p.id} onClick={(e) => e.stopPropagation()}>{p.name}</a> },
+    { key: 'grade', header: t('tbl.grade'), width: '70px', render: (p) => <GradeBadge grade={score(p)?.grade ?? null} scope={score(p)?.scope} size="sm" />,
+      sort: (p) => { const s = score(p); return s?.grade ? GRADES.indexOf(s.grade) : 9 } },
+    { key: 'r', header: t('tbl.risk'), width: '64px', align: 'right', sort: risk,
+      render: (p) => risk(p) < 0 ? <span className="faint">—</span> : <span className="num">{risk(p).toFixed(1)}</span> },
+    { key: 'dims', header: t('type.col.dims'), width: '110px', render: (p) => <DimMini s={score(p)} /> },
+    { key: 'driver', header: t('type.col.driver'), width: 'minmax(200px, 2fr)', render: (p) => {
+      const s = keySentence(score(p), t, mode === 'plain')
+      return <span className="driver ellipsis" title={s}>{s}</span>
+    } },
+    { key: 'parts', header: t('type.col.parts'), width: 'minmax(160px, 1.4fr)', sort: (p) => p.purposes.length,
+      render: (p) => <span className="muted ellipsis" title={parts(p)}>{parts(p)}</span> },
+    { key: 'repos', header: t('tbl.repos'), width: '64px', align: 'right', render: (p) => <span className="num">{num(p.repos)}</span>, sort: (p) => p.repos },
+    { key: 'prims', header: t('tbl.primitives'), width: '84px', align: 'right', render: (p) => <span className="num">{num(p.e.length)}</span>, sort: (p) => p.e.length },
+    { key: 'shor', header: t('type.col.shor'), width: '64px', align: 'right', sort: (p) => projectQuantum(data, p).shor.length,
+      render: (p) => <span className="num">{num(projectQuantum(data, p).shor.length)}</span> },
+    { key: 'code', header: t('tbl.scanned'), width: '80px', sort: (p) => Number(p.code),
+      render: (p) => p.code ? <span className="chip dot" style={{ ['--c' as string]: 'var(--ev-source)' }}>L3</span> : <span className="faint">—</span> },
+  ]
   return (
     <div className="page">
-      <PageHead kicker={t('nav.types')} title={category(id)} lede={t(`type.${id}.d`)}>
+      <PageHead kicker={t('nav.types')} title={category(id)} lede={t(`type.${id}.d`)} aside={wideHead ? summary : undefined}>
         <div className="head-actions">
           <a className="btn" href={href(lang, 'projects', '', { type: id })}>{t('type.filter')} <span className="arrow">→</span></a>
           <a className="btn" href={href(lang, 'directory')}>{t('page.directory')}</a>
         </div>
       </PageHead>
-      <StatStrip items={[[stats.projects.length, t('stat.projects')], [stats.projects.reduce((s, p) => s + p.repos, 0), t('stat.repos')],
-        [stats.top.length, t('stat.primitives')], [stats.projects.filter((p) => p.code).length, t('stat.scanned')]]} />
-      <div className="mix-row"><span className="tag">{t('type.grades')}</span><GradeStrip counts={gradeCounts(data, id)} /></div>
-      <Section title={t('type.cards')} lede={t('type.cards.d')}
-        aside={<Segmented label={t('type.sort')} value={order} onChange={setOrder} options={[{ value: 'risk', label: t('type.sort.risk') }, { value: 'name', label: t('type.sort.name') }]} />}>
-        <div className="pcard-grid">
-          {(all ? cards : cards.slice(0, CARD_LIMIT)).map((p, i) => {
-            const s = score(p)
-            return (
-              <Reveal key={p.id} delay={Math.min(i, 12) * 0.025}>
-                <div className="pcard-wrap">
-                  <a className="pcard" href={href(lang, 'project', p.id)} data-project={p.id}>
-                    <span className="pcard-top"><span className="cell-strong">{p.name}</span><GradeBadge grade={s?.grade ?? null} scope={s?.scope} size="sm" /></span>
-                    <span className="pcard-key small muted">{keySentence(s, t, mode === 'plain')}</span>
-                    <span className="pcard-purposes">{p.purposes.map(([pi, n]) => (
-                      <span key={pi} className="chip" style={{ ['--c' as string]: 'var(--text-3)' }}>{t(`purpose.${data.summary.taxonomy.purposes[pi]}`)} {n}</span>
-                    ))}</span>
-                  </a>
-                  <CompareCheck id={p.id} name={p.name} sel={sel} className="pcard-check" />
-                </div>
-              </Reveal>
-            )
-          })}
-        </div>
-        {cards.length > CARD_LIMIT && (
-          <button type="button" className="btn show-all" aria-expanded={all} onClick={() => setAll(!all)}>
-            {all ? t('type.showLess') : t('type.showAll', { n: cards.length })}
-          </button>
-        )}
+      {!wideHead && !phone && summary}
+      <Section first title={t('type.cards')}
+        lede={wideHead ? <span className="clamp-1" title={t('type.cards.d')}>{t('type.cards.d')}</span> : t('type.cards.d')}
+        aside={<span className="faint small"><span className="num">{num(stats.projects.length)}</span> {t('type.count')}</span>}>
+        <Panel flush>
+          <DataTable testid="type-projects" rows={stats.projects} columns={cols} rowKey={(p) => p.id} onRow={(p) => navigate(href(lang, 'project', p.id))}
+            initialSort={{ key: 'r', desc: true }} maxHeight={640} minWidth={1100} sticky={2}
+            legend={mode === 'plain' ? t('tbl.legend.risk') : undefined} />
+        </Panel>
       </Section>
-      <Section id="group-single-points" testid="group-single-points" title={t('grp.sp')} lede={t('grp.sp.d')}
-        aside={<a className="btn" href={href(lang, 'projects', '', { type: id })} data-testid="group-filter">{t('grp.sp.filter')} <span className="arrow">→</span></a>}>
-        {sp?.partial && <Notice>{t('grp.sp.partial')}</Notice>}
-        {!sp ? <div className="sp-placeholder" aria-hidden="true" /> : sp.rows.length ? (
-          <Bars rows={sp.rows.map((r) => ({ key: r.lib, label: libName(r.lib), sub: eco(r.lib), value: r.n, color: 'var(--ev-dep)', href: href(lang, 'library', r.lib) }))} />
-        ) : <p className="faint">{t('grp.sp.none')}</p>}
-      </Section>
-      <Section title={t('eco.top')} lede={t('type.top.d')} aside={<span className="legend compact">{(['vulnerable_shor', 'vulnerable_grover', 'quantum_safe', 'unknown'] as const).map((q) => (
-        <span key={q} className="legend-item" style={{ color: pal.q[q] }}><span className="swatch" /><span className="muted">{t(`q.${q}`)}</span></span>
-      ))}</span>}>
-        <Bars rows={stats.top.slice(0, 16).map(([a, n]) => {
-          const al = data.algoById.get(a)!
-          return { key: a, label: al.name, value: n, color: pal.q[al.quantum], href: href(lang, 'primitive', a) }
-        })} />
-      </Section>
+      {phone && summary}
+      <div className="panel-pair section">
+        <Panel id="group-single-points" testid="group-single-points" title={t('grp.sp')} lede={t('grp.sp.d')}
+          actions={<a className="btn" href={href(lang, 'projects', '', { type: id })} data-testid="group-filter">{t('grp.sp.filter')} <span className="arrow">→</span></a>}>
+          {sp?.partial && <Notice>{t('grp.sp.partial')}</Notice>}
+          {!sp ? <div className="sp-placeholder" aria-hidden="true" /> : sp.rows.length ? (
+            <Bars rows={sp.rows.map((r) => ({ key: r.lib, label: libName(r.lib), sub: eco(r.lib), value: r.n, color: 'var(--ev-dep)', href: href(lang, 'library', r.lib) }))} />
+          ) : <p className="faint">{t('grp.sp.none')}</p>}
+        </Panel>
+        <Panel title={t('eco.top')} lede={t('type.top.d')} actions={<span className="legend compact">{(['vulnerable_shor', 'vulnerable_grover', 'quantum_safe', 'unknown'] as const).map((q) => (
+          <span key={q} className="legend-item" style={{ color: pal.q[q] }}><span className="swatch" /><span className="muted">{t(`q.${q}`)}</span></span>
+        ))}</span>}>
+          <Bars rows={stats.top.slice(0, 16).map(([a, n]) => {
+            const al = data.algoById.get(a)!
+            return { key: a, label: al.name, value: n, color: pal.q[al.quantum], href: href(lang, 'primitive', a) }
+          })} />
+        </Panel>
+      </div>
       <CompareBar sel={sel} />
     </div>
   )

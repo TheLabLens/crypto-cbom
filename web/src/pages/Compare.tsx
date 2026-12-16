@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ProjectPicker } from '../components/ProjectPicker'
 import { eventName, GradeBadge } from '../components/report'
-import { Loading, Notice, PageHead, useAsync, useMedia } from '../components/ui'
+import { ComparisonGrid } from '../components/ComparisonGrid'
+import { Loading, Notice, PageHead, useAsync } from '../components/ui'
 import { Markup } from '../components/Term'
 import { libName, loadIndexed, loadProject, reload, type Indexed, type ProjectDetail } from '../data'
 import { useT } from '../i18n'
@@ -71,7 +72,6 @@ function CompareTable({ idx, ids, slots, onRemove, onRetry }: {
 }) {
   const { t, lang, category, num } = useT()
   const mode = useStore((s) => s.mode)
-  const narrow = useMedia('(max-width: 859px)')
   const cols: Col[] = ids.map((id) => {
     const d = slots[id]?.data
     const f = d?.score?.factors ?? []
@@ -103,7 +103,7 @@ function CompareTable({ idx, ids, slots, onRemove, onRetry }: {
     const s = c.slot.data?.score ?? null
     const unscored = !s || s.status === 'unscored'
     return (
-      <div className="cmp-head" data-testid="compare-column">
+      <div className="cmp-head">
         <div className="cmp-head-top">
           <a className="cell-strong" href={href(lang, 'project', c.id)}>{p.name}</a>
           <button type="button" className="cmp-remove" aria-label={t('cmp.remove', { name: p.name })} onClick={() => onRemove(c.id)}>×</button>
@@ -155,35 +155,16 @@ function CompareTable({ idx, ids, slots, onRemove, onRetry }: {
     ? <span className="cmp-items">{sharedShor.map((a) => <a key={a} className="chip cmp-shared" style={{ ['--c' as string]: 'var(--accent)' }} href={href(lang, 'primitive', a)}>{algoName(a)}</a>)}
         {sharedLib.map((l) => <a key={l} className="chip cmp-shared" style={{ ['--c' as string]: 'var(--accent)' }} href={href(lang, 'library', l)}>{libName(l)}</a>)}</span>
     : <span className="faint small">{t('cmp.commonNone')}</span>
-  if (narrow) {
-    return (
-      <section className="section first">
-        <div className="cmp-common-row"><span className="tag">{t('cmp.common')}</span>{common}</div>
-        <div className="cmp-cards">
-          {cols.map((c) => (
-            <article key={c.id} className="cmp-card">
-              {head(c)}
-              {rows.map((r) => <div key={r.key} className="cmp-card-row"><span className="tag">{r.label}</span>{cell(c, (d) => r.render(d, c))}</div>)}
-            </article>
-          ))}
-        </div>
-      </section>
-    )
-  }
+  // One grid at every width: below 860 px it scrolls sideways inside its frame (design §5.7).
   return (
     <section className="section first">
-      <div className="cmp-grid" style={{ gridTemplateColumns: `160px repeat(${cols.length}, minmax(0, 1fr))` }}>
-        <div className="cmp-label" />
-        {cols.map((c) => <div key={c.id} className="cmp-cell cmp-cell-head">{head(c)}</div>)}
-        <div className="cmp-label">{t('cmp.common')}</div>
-        <div className="cmp-cell cmp-common" style={{ gridColumn: `span ${cols.length}` }}>{common}</div>
-        {rows.map((r) => (
-          <div key={r.key} className="cmp-row" style={{ display: 'contents' }}>
-            <div className="cmp-label">{r.label}</div>
-            {cols.map((c) => <div key={c.id} className="cmp-cell">{cell(c, (d) => r.render(d, c))}</div>)}
-          </div>
-        ))}
-      </div>
+      <ComparisonGrid narrow="scroll"
+        columns={cols.map((c) => ({ key: c.id, head: head(c), testid: 'compare-column' }))}
+        common={{ label: t('cmp.common'), content: common }}
+        rows={rows.map((r) => ({ key: r.key, label: r.label, cell: (k) => {
+          const c = cols.find((x) => x.id === k)!
+          return cell(c, (d) => r.render(d, c))
+        } }))} />
     </section>
   )
 }

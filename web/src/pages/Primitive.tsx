@@ -1,6 +1,8 @@
 import { useMemo } from 'react'
 import { DataTable, type Column } from '../components/DataTable'
 import { ExportButton } from '../components/ExportButton'
+import { KV } from '../components/KV'
+import { Panel } from '../components/Panel'
 import { GradeBadge } from '../components/report'
 import { EvidenceStrip, Loading, PageHead, QuantumChip, StatStrip, useAsync } from '../components/ui'
 import { EV, evidenceKinds, GRADES, loadIndexed, loadLibs, type Library } from '../data'
@@ -63,38 +65,32 @@ export default function PrimitivePage({ id }: { id: string }) {
       </PageHead>
       <StatStrip items={[[users.length, t('stat.projects')], [impl.length, t('stat.libraries')],
         [users.filter((u) => u.m & EV.source).length, t('ev.source')], [users.filter((u) => u.m & EV.onchain).length, t('ev.onchain')]]} />
-      <div className="prim-status">
-        <div className="prim-box" data-testid="quantum-status">
-          <span className="tag">{t('prim.status')}</span>
-          <p><QuantumChip q={a.quantum} /> {t(`qx.${a.quantum}`)}</p>
-        </div>
-        {repl.length > 0 && (
-          <div className="prim-box" data-testid="replacement">
-            <span className="tag">{t('pq.title')}</span>
+      <Panel className="fact-sheet" title={t('fact.sheet')}>
+        <KV cols={2} items={[
+          { k: t('prim.status'), testid: 'quantum-status', wide: true, v: <><QuantumChip q={a.quantum} /> {t(`qx.${a.quantum}`)}</> },
+          ...(repl.length ? [{ k: t('pq.title'), testid: 'replacement', wide: true, v: <>
             {repl.map((k) => <p key={k}>{t(k)}</p>)}
             <p className="faint small">{t('pq.source')} <a href={href(lang, 'glossary', 'pqc')}>{t('page.glossary')} →</a></p>
-          </div>
-        )}
-      </div>
-      <dl className="kv">
-        <dt>{t('a.assumption')}</dt><dd lang={lang === 'zh' && !CJK.test(a.assumption) ? 'en' : undefined}>{a.assumption}</dd>
-        {a.ref && <><dt>{t('a.ref')}</dt><dd><a href={a.ref}>{a.ref}</a></dd></>}
-        {risks.length > 0 && <><dt>{t('prim.risk')}</dt><dd className="chips">{risks.map(([tag, label]) => <span key={tag} className="chip" style={{ ['--c' as string]: 'var(--text-2)' }} title={mode === 'expert' ? tag : undefined}>{label}</span>)}</dd></>}
-      </dl>
+          </> }] : []),
+          { k: t('a.family'), v: family(a.family) },
+          { k: t('a.primitive'), v: primitive(a.primitive) },
+          { k: t('a.params'), v: a.params ? <span className="mono">{a.params}</span> : <span className="faint">—</span> },
+          { k: t('a.assumption'), v: <span lang={lang === 'zh' && !CJK.test(a.assumption) ? 'en' : undefined}>{a.assumption}</span> },
+          { k: t('a.ref'), v: a.ref ? <a href={a.ref}>{a.ref}</a> : <span className="faint">—</span> },
+          ...(risks.length ? [{ k: t('prim.risk'), v: <span className="chips">{risks.map(([tag, label]) => <span key={tag} className="chip" style={{ ['--c' as string]: 'var(--text-2)' }} title={mode === 'expert' ? tag : undefined}>{label}</span>)}</span> }] : []),
+        ]} />
+      </Panel>
       <div className="two-col section">
-        <div>
-          <div className="section-head">
-            <h2 className="sub-h">{t('a.projects')}</h2>
-            <ExportButton view={`primitive-${a.id}`} releaseDate={data.summary.generated_at.slice(0, 10)} count={users.length}
-              head={['projectId', 'project', 'type', 'grade', 'evidence'].map((k) => t(`csv.${k}`))}
-              rows={() => users.map((r) => [r.p.id, r.p.name, category(r.p.category), score(r.p.id)?.grade ?? '', evidenceKinds(r.m).map((k) => t(`ev.${k}`)).join('; ')])} />
-          </div>
-          {users.length ? <DataTable testid="users-table" rows={users} columns={userCols} rowKey={(r) => r.p.id} onRow={(r) => navigate(href(lang, 'project', r.p.id))} initialSort={{ key: 'ev', desc: true }} height={520} /> : <p className="faint">{t('a.none')}</p>}
-        </div>
-        <div>
-          <h2 className="sub-h">{t('a.libs')}</h2>
-          <DataTable testid="library-table" rows={impl} columns={libCols} rowKey={(l) => l.id} onRow={(l) => navigate(href(lang, 'library', l.id))} initialSort={{ key: 'n', desc: true }} height={520} />
-        </div>
+        <Panel flush title={t('a.projects')} actions={
+          <ExportButton view={`primitive-${a.id}`} releaseDate={data.summary.generated_at.slice(0, 10)} count={users.length}
+            head={['projectId', 'project', 'type', 'grade', 'evidence'].map((k) => t(`csv.${k}`))}
+            rows={() => users.map((r) => [r.p.id, r.p.name, category(r.p.category), score(r.p.id)?.grade ?? '', evidenceKinds(r.m).map((k) => t(`ev.${k}`)).join('; ')])} />
+        }>
+          {users.length ? <DataTable testid="users-table" rows={users} columns={userCols} rowKey={(r) => r.p.id} onRow={(r) => navigate(href(lang, 'project', r.p.id))} initialSort={{ key: 'ev', desc: true }} maxHeight={520} minWidth={520} sticky={1} /> : <p className="faint">{t('a.none')}</p>}
+        </Panel>
+        <Panel flush title={t('a.libs')}>
+          <DataTable testid="library-table" rows={impl} columns={libCols} rowKey={(l) => l.id} onRow={(l) => navigate(href(lang, 'library', l.id))} initialSort={{ key: 'n', desc: true }} maxHeight={520} minWidth={360} sticky={1} />
+        </Panel>
       </div>
     </div>
   )
