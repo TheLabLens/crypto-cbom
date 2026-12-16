@@ -5,16 +5,19 @@ import { ExportButton } from '../components/ExportButton'
 import { Select } from '../components/kit'
 import { GradeBadge } from '../components/report'
 import { droppedText, useValidatedQuery } from '../components/useFilters'
-import { CountUp, Loading, Notice, PageHead, Section, useAsync } from '../components/ui'
+import { Loading, Notice, PageHead, Section, useAsync } from '../components/ui'
 import { Panel } from '../components/Panel'
+import { MiniBar, ShareBar } from '../components/viz'
 import { GRADES, loadIndexed, type ProjectSummary } from '../data'
 import { useT } from '../i18n'
 import type { Allowed } from '../lib/filters'
-import { replacementKeys } from '../lib/pq'
+import { replacementKeys, replacementLabelKey } from '../lib/pq'
 import { projectQuantum } from '../lib/qstate'
 import { QSTATES, quantumShareOption, type QState, type QuantumRow } from '../lib/quantumOption'
 import { href, navigate } from '../router'
 import type { Palette } from '../theme'
+
+const Q_COLOR = { exposed_nopq: 'var(--q-shor)', exposed_pq: 'var(--q-grover)', clear: 'var(--q-safe)' } as const
 
 interface Row { p: ProjectSummary; shor: string[]; pq: string[]; state: QState; q: number | null }
 
@@ -67,40 +70,44 @@ export default function QuantumPage() {
     <div className="page">
       <PageHead kicker={t('nav.risk')} title={t('q.title')} lede={t('q.lede')} />
       {dropped.length > 0 && <Notice>{t('filter.ignored', { list: droppedText(dropped, lang === 'zh' ? '、' : ', ') })}</Notice>}
-      <div className="toolbar-row">
+      <div className="q-top">
         <Select label={t('tbl.type')} value={type} onChange={setType} options={[{ value: 'all', label: t('filter.all') }, ...data.categories.map((c) => ({ value: c, label: category(c) }))]} />
+        <ShareBar testid="q-headline" segments={QSTATES.map((k, i) => ({ key: k, label: t(`qs.${k}.long`), title: t(`qs.${k}`), value: heads[i], color: Q_COLOR[k] }))} />
       </div>
-      <div className="q-heads" data-testid="q-headline">
-        {QSTATES.map((k, i) => (
-          <div key={k} className={`q-head q-${k}`}>
-            <CountUp value={heads[i]} />
-            <span>{t(`qs.${k}.long`)}</span>
-            <span className="faint small">{rows.length ? `${Math.round((100 * heads[i]) / rows.length)}%` : '—'}</span>
+      <div className="panel-pair q-panels">
+        <Panel title={t('q.byCategory')} lede={t('q.byCategory.d')} flush>
+          <Chart option={option} height={80 + data.categories.length * 30} label={t('q.byCategory')}
+            table={{ head: [t('tbl.type'), ...QSTATES.map((k) => t(`qs.${k}`))], rows: view.share.map((r) => [r.label, ...QSTATES.map((k) => num(r.counts[k]))]) }} />
+        </Panel>
+        <Panel title={t('q.migration')} lede={t('q.migration.d')} flush testid="migration-targets">
+          <div className="table-scroll">
+            <table className="table mig-table">
+              <thead><tr><th>{t('q.col.primitive')}</th><th>{t('q.col.kind')}</th><th className="r">{t('q.col.users')}</th><th>{t('q.col.replacement')}</th></tr></thead>
+              <tbody>
+                {targets.map(([a, n]) => {
+                  const al = data.algoById.get(a)!
+                  const text = replacementKeys(al).map((k) => t(k)).join(' ')
+                  return (
+                    <tr key={a}>
+                      <td><a className="cell-strong" href={href(lang, 'primitive', a)}>{al.name}</a></td>
+                      <td className="muted">{t(replacementLabelKey(al))}</td>
+                      <td className="r"><MiniBar value={n} max={targets[0]?.[1] ?? 0} color="var(--q-shor)" width={40} /></td>
+                      <td className="muted small" title={text}>{text}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
           </div>
-        ))}
+        </Panel>
       </div>
-      <Section title={t('q.byCategory')} lede={t('q.byCategory.d')}>
-        <Panel flush><Chart option={option} height={80 + data.categories.length * 30} label={t('q.byCategory')}
-          table={{ head: [t('tbl.type'), ...QSTATES.map((k) => t(`qs.${k}`))], rows: view.share.map((r) => [r.label, ...QSTATES.map((k) => num(r.counts[k]))]) }} /></Panel>
-      </Section>
-      <Section title={t('q.migration')} lede={t('q.migration.d')}>
-        <ol className="migration" data-testid="migration-targets">
-          {targets.map(([a, n]) => {
-            const al = data.algoById.get(a)!
-            return (
-              <li key={a}>
-                <a className="cell-strong" href={href(lang, 'primitive', a)}>{al.name}</a> <span className="faint small">· {t('q.users', { n: num(n) })}</span>
-                <p className="muted small">{replacementKeys(al).map((k) => t(k)).join(' ')}</p>
-              </li>
-            )
-          })}
-        </ol>
-      </Section>
       <Section title={t('q.ranking')} aside={<ExportButton view="quantum" releaseDate={data.summary.generated_at.slice(0, 10)} count={ordered.length}
         head={['id', 'name', 'type', 'grade', 'q', 'shorCount', 'shor', 'pq'].map((k) => t(`csv.${k}`))}
         rows={() => ordered.map((r) => [r.p.id, r.p.name, category(r.p.category), score(r)?.grade ?? '', r.q, r.shor.length, r.shor.map(name).join('; '), r.pq.map(name).join('; ')])} />}>
-        <DataTable testid="quantum-table" rows={ordered} columns={cols} rowKey={(r) => r.p.id} onRow={(r) => navigate(href(lang, 'project', r.p.id))}
-          sort={sort} onSort={setSort} minWidth={900} sticky={1} height={Math.min(560, 60 + ordered.length * 46)} />
+        <Panel flush>
+          <DataTable testid="quantum-table" rows={ordered} columns={cols} rowKey={(r) => r.p.id} onRow={(r) => navigate(href(lang, 'project', r.p.id))}
+            sort={sort} onSort={setSort} minWidth={900} sticky={1} maxHeight={560} />
+        </Panel>
       </Section>
     </div>
   )

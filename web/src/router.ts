@@ -29,6 +29,11 @@ export function href(lang: Lang, page = '', id = '', query?: Record<string, stri
   return `#/${lang}${page ? '/' + page : ''}${tail}${q}`
 }
 
+/** Link to one glossary term. The selection lives in the query, so moving between terms keeps the glossary page mounted (design §5.4). */
+export function termHref(lang: Lang, id: string) {
+  return href(lang, 'glossary', '', { term: id })
+}
+
 export function navigate(to: string, replace = false) {
   if (replace) history.replaceState(null, '', to)
   else history.pushState(null, '', to)

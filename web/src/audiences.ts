@@ -74,7 +74,7 @@ export const AUDIENCES: Audience[] = [
       { key: 'overview', to: { page: 'quantum' } },
       { key: 'cex', to: { page: 'quantum', query: { type: 'CEX' } } },
       { key: 'ecdsa', to: { page: 'primitive', id: 'ecdsa-secp256k1' } },
-      { key: 'pqc', to: { page: 'glossary', id: 'pqc' } },
+      { key: 'pqc', to: { page: 'glossary', query: { term: 'pqc' } } },
       { key: 'ai', to: { page: 'ai-math' } },
     ],
     examples: primitives('ecdsa-secp256k1', 'ed25519', 'rsa'),

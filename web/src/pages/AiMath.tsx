@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Chart } from '../components/Chart'
 import { DataTable, type Column } from '../components/DataTable'
-import { Bars, CountUp, Loading, PageHead, Section, useAsync } from '../components/ui'
+import { Bars, Loading, PageHead, Section, StatStrip, useAsync } from '../components/ui'
 import { Panel } from '../components/Panel'
 import { EV, loadIndexed, type AiMathStatus, type Algorithm } from '../data'
 import { useT } from '../i18n'
@@ -59,29 +59,31 @@ export default function AiMathPage() {
   const columns: Column<(typeof view.rows)[number]>[] = [
     { key: 'name', header: t('tbl.name'), width: 'minmax(160px, 1.5fr)', render: (r) => <strong>{r.p.name}</strong>, sort: (r) => r.p.name },
     { key: 'category', header: t('tbl.category'), width: '120px', render: (r) => category(r.p.category), sort: (r) => category(r.p.category) },
-    { key: 'sensitive', header: t('ai.parameter_sensitive'), width: '120px', align: 'right', render: (r) => num(r.sensitive), sort: (r) => r.sensitive },
-    { key: 'watch', header: t('ai.exploratory_watch'), width: '120px', align: 'right', render: (r) => num(r.watch), sort: (r) => r.watch },
+    { key: 'sensitive', header: t('ai.parameter_sensitive'), width: '120px', align: 'right', render: (r) => <span className="num">{num(r.sensitive)}</span>, sort: (r) => r.sensitive },
+    { key: 'watch', header: t('ai.exploratory_watch'), width: '120px', align: 'right', render: (r) => <span className="num">{num(r.watch)}</span>, sort: (r) => r.watch },
     { key: 'list', header: t('tbl.primitives'), width: 'minmax(200px, 3fr)', render: (r) => <span className="muted small ellipsis">{r.primitives.map((a) => a.name).join(', ')}</span> },
   ]
   return <div className="page">
     <PageHead kicker={t('nav.risk')} title={t('page.ai-math')} lede={t('ai.lede')}>
       <a className="btn primary" href={href(lang, 'atlas', '', { lens: 'ai_math_watch' })}>{t('ai.atlas')} →</a>
     </PageHead>
-    <div className="q-hero"><div className="big-figure"><CountUp value={view.rows.length} /><small> / {num(data.summary.projects.length)}</small></div><p className="muted">{t('ai.exposed')}</p></div>
+    <StatStrip items={[[view.rows.length, t('ai.stat.watched', { total: num(data.summary.projects.length) })],
+      [view.ranked.filter((a) => a.ai_math_status === 'parameter_sensitive').length, t('ai.stat.sensitive')],
+      [view.ranked.filter((a) => a.ai_math_status === 'exploratory_watch').length, t('ai.stat.watch')]]} />
     <Section title={t('ai.byCategory')} lede={t('ai.unit')}><Panel flush><Chart option={option} height={360} /></Panel></Section>
-    <div className="two-col section">
-      <div><h2 className="sub-h">{t('ai.top')}</h2>
+    <div className="panel-pair section">
+      <Panel title={t('ai.top')}>
         <Bars rows={view.ranked.slice(0, 10).map((a) => ({ key: a.id, label: a.name, sub: t('ai.' + a.ai_math_status),
           value: view.counts.get(a.id)!, color: pal.q[colors[a.ai_math_status!]], href: href(lang, 'primitive', a.id) }))} />
-      </div>
-      <div><h2 className="sub-h">{t('ai.tags')}</h2>
+      </Panel>
+      <Panel title={t('ai.tags')}>
         <ul className="plain-list">{topics.map((tag) => <li key={tag}><strong>{t('ai.' + tag)}</strong>
           <div className="small">{view.ranked.filter((a) => a.risk.includes(tag)).map((a, i) => <span key={a.id}>{i > 0 && ' · '}<a href={href(lang, 'primitive', a.id)}>{a.name}</a></span>)}</div>
         </li>)}</ul>
         <details className="math-topic"><summary>{t('ai.sources')}</summary><MathResearch indexed={data} /></details>
-      </div>
+      </Panel>
     </div>
-    <Section title={t('ai.ranking')}><DataTable rows={view.rows} columns={columns} rowKey={(r) => r.p.id}
-      initialSort={{ key: 'sensitive', desc: true }} onRow={(r) => navigate(href(lang, 'project', r.p.id))} height={560} /></Section>
+    <Section title={t('ai.ranking')}><Panel flush><DataTable rows={view.rows} columns={columns} rowKey={(r) => r.p.id}
+      initialSort={{ key: 'sensitive', desc: true }} onRow={(r) => navigate(href(lang, 'project', r.p.id))} maxHeight={560} /></Panel></Section>
   </div>
 }

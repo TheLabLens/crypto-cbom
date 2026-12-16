@@ -2,7 +2,7 @@ import { Fragment, useId, type ReactNode } from 'react'
 import { loadGlossary, type GlossaryTerm } from '../data'
 import { useT } from '../i18n'
 import { parseMarkup } from '../lib/markup'
-import { href } from '../router'
+import { href, termHref } from '../router'
 import { Tip } from './kit'
 import { useAsync } from './ui'
 
@@ -12,14 +12,14 @@ export function useGlossary() {
   return useAsync(glossaryMap, []).data
 }
 
-/** A glossary term: the tooltip shows the short definition on hover or focus; Enter or click opens glossary/:id. */
+/** A glossary term: the tooltip shows the short definition on hover or focus; Enter or click opens glossary?term=:id. */
 export function Term({ id, children }: { id: string; children?: ReactNode }) {
   const { lang } = useT()
   const term = useGlossary()?.get(id)
   const desc = useId()
   const short = term?.short[lang]
   const link = (
-    <a className="term" href={href(lang, 'glossary', id)} aria-describedby={short ? desc : undefined}>
+    <a className="term" href={termHref(lang, id)} aria-describedby={short ? desc : undefined}>
       {children ?? term?.term[lang] ?? id}
     </a>
   )

@@ -1,57 +1,54 @@
-import { useCallback } from 'react'
-import { Chart } from '../components/Chart'
-import { DataTable, type Column } from '../components/DataTable'
+import { useMemo, useState } from 'react'
+import { DataTable, sortRows, type Column, type SortState } from '../components/DataTable'
 import { ExportButton } from '../components/ExportButton'
+import { GradeStrip } from '../components/report'
 import { Term } from '../components/Term'
 import { Loading, PageHead, Section, useAsync } from '../components/ui'
 import { Panel } from '../components/Panel'
-import { libName, loadIndexed, type SinglePoint } from '../data'
+import { MiniBar } from '../components/viz'
+import { libName, loadIndexed } from '../data'
 import { useT } from '../i18n'
+import { singlePointRows, type SpView } from '../lib/rollups'
 import { href, navigate } from '../router'
 import { useStore } from '../store'
-import type { Palette } from '../theme'
 
 const ecosystem = (lib: string) => lib.match(/^pkg:([^/]+)\//)?.[1] ?? '—'
 
 export default function SinglePointsPage() {
   const { data, error } = useAsync(loadIndexed, [])
-  const { t, lang, num } = useT()
+  const { t, lang, num, category } = useT()
   const mode = useStore((s) => s.mode)
-  const list = data?.summary.single_points ?? []
-  const option = useCallback((p: Palette) => ({
-    grid: { left: 250, right: 40, top: 10, bottom: 30 },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
-      formatter: (xs: { dataIndex: number }[]) => {
-        const sp = list[xs[0].dataIndex]
-        return `<b>${libName(sp.lib)}</b>${mode === 'expert' ? `<br/><span style="opacity:.7">${sp.lib}</span>` : ''}<br/>${t('sp.tip', { n: sp.n })}`
-      } },
-    xAxis: { type: 'value', minInterval: 1, axisLabel: { color: p.text3 }, splitLine: { lineStyle: { color: p.line } } },
-    yAxis: { type: 'category', inverse: true, data: list.map((s) => libName(s.lib)), axisLabel: { color: p.text2, fontFamily: 'IBM Plex Mono', fontSize: 11 } },
-    series: [{ name: t('sp.n'), type: 'bar', barWidth: 11, data: list.map((s) => s.n), itemStyle: { color: p.ev.dep, borderRadius: 2 } }],
-  }), [list, t, mode])
+  const [sort, setSort] = useState<SortState>({ key: 'n', desc: true })
+  const list = useMemo(() => (data ? singlePointRows(data) : []), [data])
   if (!data) return <Loading error={error} />
-  const cols: Column<SinglePoint>[] = [
-    { key: 'lib', header: t('kind.library'), width: 'minmax(220px, 1.4fr)', sort: (s) => libName(s.lib),
-      render: (s) => <span><span className="cell-strong mono">{libName(s.lib)}</span>{mode === 'expert' && <span className="faint small mono"> {s.lib}</span>}</span> },
-    { key: 'eco', header: t('tbl.eco'), width: '90px', render: (s) => <span className="muted mono small">{ecosystem(s.lib)}</span>, sort: (s) => ecosystem(s.lib) },
-    { key: 'n', header: t('sp.n'), width: '110px', align: 'right', render: (s) => <span className="num">{num(s.n)}</span>, sort: (s) => s.n },
-    { key: 'projects', header: t('tbl.projects'), width: 'minmax(240px, 3fr)',
-      render: (s) => <span className="muted small ellipsis">{s.projects.map((id) => data.projectById.get(id)?.name ?? id).join(', ')}</span> },
+  const max = list.reduce((m, s) => Math.max(m, s.n), 0)
+  const names = (s: SpView) => s.projects.map((id) => data.projectById.get(id)?.name ?? id).join(', ')
+  const types = (s: SpView) => s.types.map(category).join(', ')
+  const cols: Column<SpView>[] = [
+    { key: 'lib', header: t('kind.library'), width: 'minmax(200px, 1.4fr)', sort: (s) => libName(s.lib),
+      render: (s) => <span className="ellipsis" title={s.lib}><span className="cell-strong mono">{libName(s.lib)}</span>{mode === 'expert' && <span className="faint small mono"> {s.lib}</span>}</span> },
+    { key: 'eco', header: t('tbl.eco'), width: '100px', render: (s) => <span className="muted mono small">{ecosystem(s.lib)}</span>, sort: (s) => ecosystem(s.lib) },
+    { key: 'n', header: t('sp.n'), width: '140px', align: 'right', render: (s) => <MiniBar value={s.n} max={max} color="var(--ev-dep)" width={56} />, sort: (s) => s.n },
+    { key: 'types', header: t('sp.col.types'), width: 'minmax(140px, 1fr)', sort: types,
+      render: (s) => <span className="muted ellipsis" title={types(s)}>{types(s)}</span> },
+    { key: 'grades', header: t('sp.col.grades'), width: '150px', render: (s) => <GradeStrip counts={s.grades} size="sm" /> },
+    { key: 'projects', header: t('tbl.projects'), width: 'minmax(200px, 2fr)',
+      render: (s) => <span className="muted small ellipsis" title={names(s)}>{names(s)}</span> },
   ]
+  const ordered = sortRows(list, cols, sort)
   return (
     <div className="page wide">
       <PageHead kicker={t('nav.risk')} title={t('page.single-points')}
         lede={<>{t('sp.lede')} <Term id="single-point">{t('sp.term')}</Term></>} />
-      <Section title={t('sp.chart')} lede={t('sp.chart.d', { n: num(list.length) })}>
+      {/* Export sits in the section aside (as before v5): a panel head would push the tenth row below the 900 px fold. */}
+      <Section first title={t('sp.chart')} lede={t('sp.chart.d', { n: num(list.length) })}
+        aside={<ExportButton view="single-points" releaseDate={data.summary.generated_at.slice(0, 10)} count={ordered.length}
+          head={['libId', 'library', 'eco', 'nAlone', 'projectIds'].map((k) => t(`csv.${k}`))}
+          rows={() => ordered.map((s) => [s.lib, libName(s.lib), ecosystem(s.lib), s.n, s.projects.join('; ')])} />}>
         <Panel flush>
-          <Chart option={option} height={40 + list.length * 22} label={t('sp.chart')}
-            onClick={(x) => { const i = (x as { dataIndex?: number }).dataIndex; if (i != null) navigate(href(lang, 'library', list[i].lib)) }} />
+          <DataTable testid="single-points-table" rows={list} columns={cols} rowKey={(s) => s.lib} onRow={(s) => navigate(href(lang, 'library', s.lib))}
+            sort={sort} onSort={setSort} maxHeight={640} minWidth={980} sticky={1} />
         </Panel>
-      </Section>
-      <Section title={t('sp.table')} aside={<ExportButton view="single-points" releaseDate={data.summary.generated_at.slice(0, 10)} count={list.length}
-        head={['libId', 'library', 'eco', 'nAlone', 'projectIds'].map((k) => t(`csv.${k}`))}
-        rows={() => list.map((s) => [s.lib, libName(s.lib), ecosystem(s.lib), s.n, s.projects.join('; ')])} />}>
-        <DataTable rows={list} columns={cols} rowKey={(s) => s.lib} onRow={(s) => navigate(href(lang, 'library', s.lib))} initialSort={{ key: 'n', desc: true }} height={620} />
       </Section>
     </div>
   )

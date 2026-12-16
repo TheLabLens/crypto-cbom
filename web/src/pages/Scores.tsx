@@ -118,14 +118,25 @@ export default function ScoresPage() {
             <button type="button" className="chip-x" aria-label={t('cmp.remove', { name: data.projectById.get(focus)?.name ?? focus })} onClick={() => navigate(href(lang, 'scores'), true)}>×</button></span>}
           <ProjectPicker idx={data} label={t('sc.focus')} onPick={(id) => { clearDropped(); navigate(href(lang, 'scores', '', { focus: id }), true) }} />
         </span>}>
-        <Panel flush>
-          <Chart option={option} height={90 + data.categories.length * 48} table={table} label={t('sc.scatter')} narrowView="table" onReady={showFocus}
-            onClick={(x) => { const pid = (x.data as { pid?: string })?.pid; if (pid) navigate(href(lang, 'project', pid)) }} />
-        </Panel>
-        <div className="ref-legend">
-          {GRADES.map((g) => (
-            <div key={g} className="ref-item"><span className="mono" style={{ color: `var(--grade-${g})` }}>{g} · {num(data.summary.grading.anchors[g])}</span><span className="small muted">{t(`ref.${g}`)}</span></div>
-          ))}
+        <div className="sc-grid">
+          <Panel flush>
+            <Chart option={option} height={90 + data.categories.length * 48} table={table} label={t('sc.scatter')} narrowView="table" onReady={showFocus}
+              onClick={(x) => { const pid = (x.data as { pid?: string })?.pid; if (pid) navigate(href(lang, 'project', pid)) }} />
+          </Panel>
+          <Panel title={t('sc.refs')} flush testid="reference-cases">
+            <table className="table ref-table">
+              <thead><tr><th>{t('tbl.grade')}</th><th className="r">{t('sc.col.refR')}</th><th>{t('sc.col.case')}</th></tr></thead>
+              <tbody>
+                {GRADES.map((g) => (
+                  <tr key={g}>
+                    <td><GradeBadge grade={g} size="sm" /></td>
+                    <td className="r"><span className="num">{num(data.summary.grading.anchors[g])}</span></td>
+                    <td className="muted small">{t(`ref.${g}`)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Panel>
         </div>
       </Section>
       <Section title={t('sc.byCategory')} lede={t('sc.byCategory.d')}>

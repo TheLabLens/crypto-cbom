@@ -9,7 +9,7 @@ import { EV, evidenceKinds, GRADES, loadIndexed, loadLibs, type Library } from '
 import { useT } from '../i18n'
 import { replacementKeys } from '../lib/pq'
 import { intakeUrlWith } from '../nav'
-import { href, navigate } from '../router'
+import { href, navigate, termHref } from '../router'
 import { useStore } from '../store'
 
 const CJK = /[\u2e80-\u9fff\uff00-\uffef]/
@@ -70,7 +70,7 @@ export default function PrimitivePage({ id }: { id: string }) {
           { k: t('prim.status'), testid: 'quantum-status', wide: true, v: <><QuantumChip q={a.quantum} /> {t(`qx.${a.quantum}`)}</> },
           ...(repl.length ? [{ k: t('pq.title'), testid: 'replacement', wide: true, v: <>
             {repl.map((k) => <p key={k}>{t(k)}</p>)}
-            <p className="faint small">{t('pq.source')} <a href={href(lang, 'glossary', 'pqc')}>{t('page.glossary')} →</a></p>
+            <p className="faint small">{t('pq.source')} <a href={termHref(lang, 'pqc')}>{t('page.glossary')} →</a></p>
           </> }] : []),
           { k: t('a.family'), v: family(a.family) },
           { k: t('a.primitive'), v: primitive(a.primitive) },
