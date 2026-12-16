@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import * as echarts from 'echarts/core'
-import { BarChart, HeatmapChart, SankeyChart, ScatterChart, SunburstChart } from 'echarts/charts'
+import { BarChart, HeatmapChart, SankeyChart, ScatterChart } from 'echarts/charts'
 import { GridComponent, LegendComponent, MarkLineComponent, TooltipComponent, VisualMapComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import { useT } from '../i18n'
@@ -8,7 +8,7 @@ import { useStore } from '../store'
 import { palette, type Palette } from '../theme'
 import { Segmented } from './kit'
 
-echarts.use([BarChart, HeatmapChart, SankeyChart, ScatterChart, SunburstChart, GridComponent, LegendComponent, MarkLineComponent,
+echarts.use([BarChart, HeatmapChart, SankeyChart, ScatterChart, GridComponent, LegendComponent, MarkLineComponent,
   TooltipComponent, VisualMapComponent, CanvasRenderer])
 
 /** Rows shown by the table view of a chart (NFR-5: every chart has a table alternative). */
@@ -43,16 +43,22 @@ function deriveTable(o: Opt, item: string, val: string): ChartTable | null {
 }
 
 /** ECharts on canvas, re-themed on theme change, resized with its container, with a chart/table switch. */
-export function Chart({ option, height = 420, onClick, table, label }: {
+export function Chart({ option, height = 420, onClick, table, label, defaultView = 'chart', narrowView, onReady }: {
   option: (p: Palette) => echarts.EChartsCoreOption; height?: number; onClick?: (params: { name?: string; data?: unknown }) => void
   /** Explicit table view; when omitted it is derived from bar, sankey and sunburst options. */
   table?: ChartTable; label?: string
+  /** Initial view; with narrowView="table" the table opens first below 600 px (charts unreadable on phones). */
+  defaultView?: 'chart' | 'table'; narrowView?: 'table'
+  /** Called after each option update, for example to show a tooltip. */
+  onReady?: (c: echarts.ECharts) => void
 }) {
   const host = useRef<HTMLDivElement>(null)
   const chart = useRef<echarts.ECharts | null>(null)
   const theme = useStore((s) => s.theme)
   const { t } = useT()
-  const [view, setView] = useState<'chart' | 'table'>('chart')
+  const [view, setView] = useState<'chart' | 'table'>(() => (narrowView && matchMedia('(max-width: 600px)').matches ? narrowView : defaultView))
+  const ready = useRef(onReady)
+  ready.current = onReady
   const click = useRef(onClick)
   click.current = onClick
   const built = useMemo(() => option(palette(theme)) as Opt, [option, theme])
@@ -74,7 +80,9 @@ export function Chart({ option, height = 420, onClick, table, label }: {
       animationDuration: 900, animationEasing: 'cubicOut',
       ...built,
     }, true)
+    if (chart.current) ready.current?.(chart.current)
   }, [built, theme])
+  useEffect(() => { if (view === 'chart') chart.current?.resize() }, [view])
   const right = (i: number) => (rows?.align?.[i] ?? (i ? 'right' : 'left')) === 'right'
   return (
     <div className="chart-box">

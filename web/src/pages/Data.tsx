@@ -1,5 +1,7 @@
 import { REPO } from '../nav'
+import { CodeBlock } from '../components/CodeBlock'
 import { Loading, PageHead, Section, useAsync } from '../components/ui'
+import { useSectionParam } from './Project'
 import { loadSummary } from '../data'
 import { useT } from '../i18n'
 
@@ -21,7 +23,7 @@ const TABLES = [
   ['onchain_targets · onchain_findings', 'target_id, chain, address, method'], ['project_algo_claims', 'project_id, algo_id, evidence_url'],
   ['bench_labels', 'project_id, algo_id, present, status'],
 ]
-const FILES = ['summary.json', 'atlas.json', 'libs.json', 'onchain.json', 'methodology.json', 'glossary.json', 'project/<id>.json', 'cyclonedx/<id>.cdx.json']
+const FILES = ['summary.json', 'atlas.json', 'libs.json', 'lib-versions.json', 'onchain.json', 'methodology.json', 'glossary.json', 'project/<id>.json', 'cyclonedx/<id>.cdx.json']
 
 // MCP setup, as documented in README.md "MCP server".
 const MCP_INSTALL = `pip install "git+https://github.com/TheLabLens/crypto-cbom"
@@ -30,21 +32,29 @@ cbom mcp              # or: cbom mcp --db dist/crypto_cbom.sqlite after \`make b
 const MCP_CLIENTS: [string, string][] = [
   ['Claude Desktop · claude_desktop_config.json', `{
   "mcpServers": {
-    "crypto-cbom": { "command": "cbom", "args": ["mcp"] }
+    "crypto-cbom": {
+      "command": "cbom",
+      "args": ["mcp"]
+    }
   }
 }`],
   ['Claude Code', 'claude mcp add crypto-cbom -- cbom mcp'],
   ['Cursor · .cursor/mcp.json', `{
   "mcpServers": {
-    "crypto-cbom": { "command": "cbom", "args": ["mcp"] }
+    "crypto-cbom": {
+      "command": "cbom",
+      "args": ["mcp"]
+    }
   }
 }`],
 ]
+const ASK: [number, string][] = [[1, 'get_project_report'], [2, 'get_library'], [3, 'get_primitive_risk'], [4, 'list_projects']]
 const MCP_TOOLS = ['search', 'get_project_report', 'get_project_scores', 'get_primitive_risk', 'get_library', 'list_projects']
 
 export default function DataPage() {
   const { data, error } = useAsync(loadSummary, [])
   const { t } = useT()
+  useSectionParam()
   if (!data) return <Loading error={error} />
   return (
     <div className="page">
@@ -54,8 +64,8 @@ export default function DataPage() {
           <a className="btn" href={REPO}>{t('common.github')}</a>
         </div>
       </PageHead>
-      <Section kicker={t('d.k.mcp')} title={t('d.mcp')} lede={t('d.mcp.d')}>
-        <pre className="code-block"><code>{MCP_INSTALL}</code></pre>
+      <Section id="mcp" kicker={t('d.k.mcp')} title={t('d.mcp')} lede={t('d.mcp.d')}>
+        <CodeBlock code={MCP_INSTALL} label="MCP" />
         <p className="muted small">{t('d.mcp.db')}</p>
         <table className="table">
           <thead><tr><th>{t('d.mcp.tool')}</th><th>{t('d.mcp.returns')}</th></tr></thead>
@@ -63,16 +73,19 @@ export default function DataPage() {
         </table>
         <div className="mcp-clients">
           {MCP_CLIENTS.map(([name, code]) => (
-            <div key={name}><h3 className="sub-h small">{name}</h3><pre className="code-block"><code>{code}</code></pre></div>
+            <div key={name}><h3 className="sub-h small">{name}</h3><CodeBlock code={code} label={name} /></div>
           ))}
         </div>
         <p className="faint small">{t('d.mcp.venv')}</p>
+        <h3 className="sub-h">{t('d.ask')}</h3>
+        <p className="muted small">{t('d.ask.d')}</p>
+        <ul className="ask-list">{ASK.map(([n, tool]) => <li key={n}><span>“{t(`d.ask.${n}`)}”</span><span className="mono faint small">{tool}</span></li>)}</ul>
       </Section>
-      <Section title={t('d.cli')}><pre className="code-block"><code>{CLI}</code></pre></Section>
-      <Section title={t('d.tables')}>
+      <Section id="cli" title={t('d.cli')}><CodeBlock code={CLI} label={t('d.cli')} /></Section>
+      <Section id="tables" title={t('d.tables')}>
         <table className="table"><tbody>{TABLES.map(([a, b]) => <tr key={a}><td className="mono">{a}</td><td className="muted mono small">{b}</td></tr>)}</tbody></table>
       </Section>
-      <Section title={t('d.files')}>
+      <Section id="files" title={t('d.files')}>
         <ul className="tag-cloud">{FILES.map((f) => <li key={f}><a className="mono" href={f.includes('<') ? undefined : `./data/${f}`}>{f}</a></li>)}</ul>
         <p className="faint small mono">{data.generated_at}</p>
       </Section>

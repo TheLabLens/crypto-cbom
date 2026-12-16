@@ -6,6 +6,8 @@ Layout under the output directory (default web/public/data):
   project/<id>.json     one project: sources, components, evidence per primitive, score and explanations
   methodology.json      benchmark scores, scan coverage, scoring method (meta, incl. the scoring constants)
   glossary.json         bilingual glossary (data/kb/glossary.yaml)
+  lib-versions.json     per library and production dependent: versions seen in manifests (as in the shard)
+                        and `alone: true` for every pair that relies on the library alone (all S rows)
 
 Evidence masks are bit sets per (project, primitive):
   1 official claim, 2 production dependency, 4 non-production dependency only,
@@ -137,12 +139,15 @@ def _summary_score(row):
             STATUSES.index(row["status"]), row["q_surface"]]
 
 
-def _single_points(db):
-    """Libraries that most projects depend on alone for a critical function (score_factors S events)."""
+def _alone_pairs(db):
+    """lib id -> projects that rely on the library alone for a critical function (score_factors S events)."""
     users = defaultdict(set)
     for lib, pid in db.execute("""SELECT lib_id, project_id FROM score_factors
                                   WHERE dimension = 'S' AND code IN ('s.single_lib', 's.single_lib_sole')"""):
         users[lib].add(pid)
+    return users
+def _single_points(users):
+    """Libraries that most projects depend on alone, top SINGLE_POINTS."""
     top = sorted(users.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:SINGLE_POINTS]
     return [dict(lib=lib, n=len(ps), projects=sorted(ps)) for lib, ps in top]
 
@@ -169,7 +174,8 @@ def gzip_sizes(out: Path):
     """Gzip-compressed bytes of summary.json and of every project shard (AC-18 budget)."""
     size = lambda path: len(gzip.compress(path.read_bytes(), mtime=0))
     shards = sorted(size(p) for p in (out / "project").glob("*.json"))
-    return dict(summary=size(out / "summary.json"), shard_median=statistics.median(shards), shard_max=shards[-1])
+    return dict(summary=size(out / "summary.json"), shard_median=statistics.median(shards), shard_max=shards[-1],
+                lib_versions=size(out / "lib-versions.json") if (out / "lib-versions.json").exists() else 0)
 
 
 def export(out: Path, db_path: Path = SQLITE_DB):
@@ -274,6 +280,8 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                     algo_projects[a] += 1
 
         # ---------- per-project shards ----------
+        alone = _alone_pairs(db)
+        lib_versions = defaultdict(dict)
         for proj in projects:
             pid = proj["project_id"]
             prepos = [r for r in repos if r["project_id"] == pid]
@@ -281,10 +289,13 @@ def export(out: Path, db_path: Path = SQLITE_DB):
             for lib, u in sorted(lib_use[pid].items()):
                 if not lib_algos.get(lib):
                     continue
+                vers = sorted(u["versions"])[:6]
+                production = bool(u["scopes"].get("production"))
                 components.append(dict(
                     kind="library", id=lib, algos=sorted(set(lib_algos[lib])), repos=sorted(u["repos"]),
-                    production=bool(u["scopes"].get("production")), scopes=dict(u["scopes"]),
-                    versions=sorted(u["versions"])[:6]))
+                    production=production, scopes=dict(u["scopes"]), versions=vers))
+                if production and vers:
+                    lib_versions[lib][pid] = dict(v=vers)
             code = defaultdict(lambda: dict(files=set(), examples=[], repos=set(), tiers=set()))
             for f in _rows(db, """SELECT f.* FROM code_findings f JOIN repositories r USING (repo_id)
                                    WHERE r.project_id = ? AND f.tier IN ('T0','T1','T3')
@@ -365,12 +376,17 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                            e=[[algo_index[a], m] for a, m in sorted(masks[p["project_id"]].items())])
                       for p in projects],
             lenses=_lenses(db_path.with_suffix(".duckdb")),
-            single_points=_single_points(db),
+            single_points=_single_points(alone),
             grading=dict(scoring_version=int(meta["scoring_version"]), anchors=json.loads(meta["grade_anchors"]),
                          cuts=json.loads(meta["grade_cuts"]), grades=list(GRADES), scopes=list(SCOPES),
                          statuses=list(STATUSES)),
         )
+        for lib, pids in alone.items():
+            for pid in pids:
+                lib_versions[lib].setdefault(pid, dict(v=[]))["alone"] = True
         _write(out / "summary.json", summary)
+        _write(out / "lib-versions.json", {lib: {pid: lib_versions[lib][pid] for pid in sorted(lib_versions[lib])}
+                                           for lib in sorted(lib_versions)})
         _write(out / "libs.json", [dict(id=l["lib_id"], name=l["name"], eco=l["pkg_ecosystem"], repo=l["repo_url"],
                                         algos=sorted(set(lib_algos.get(l["lib_id"], []))),
                                         projects=sorted(lib_projects[l["lib_id"]][0]),
@@ -395,7 +411,8 @@ def export(out: Path, db_path: Path = SQLITE_DB):
     print(f"export site: {len(projects)} project shards, {size / 1e6:.1f} MB under {out}")
     sizes = gzip_sizes(out)
     print(f"export site: gzip summary.json {sizes['summary'] / 1024:.1f} KB, project shards median "
-          f"{sizes['shard_median'] / 1024:.1f} KB, max {sizes['shard_max'] / 1024:.1f} KB")
+          f"{sizes['shard_median'] / 1024:.1f} KB, max {sizes['shard_max'] / 1024:.1f} KB, "
+          f"lib-versions.json {sizes['lib_versions'] / 1024:.1f} KB")
     return 0
 
 

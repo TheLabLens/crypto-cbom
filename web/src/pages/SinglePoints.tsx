@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import { Chart } from '../components/Chart'
 import { DataTable, type Column } from '../components/DataTable'
+import { ExportButton } from '../components/ExportButton'
 import { Term } from '../components/Term'
 import { Loading, PageHead, Section, useAsync } from '../components/ui'
 import { libName, loadIndexed, type SinglePoint } from '../data'
@@ -46,7 +47,9 @@ export default function SinglePointsPage() {
             onClick={(x) => { const i = (x as { dataIndex?: number }).dataIndex; if (i != null) navigate(href(lang, 'library', list[i].lib)) }} />
         </div>
       </Section>
-      <Section title={t('sp.table')}>
+      <Section title={t('sp.table')} aside={<ExportButton view="single-points" releaseDate={data.summary.generated_at.slice(0, 10)} count={list.length}
+        head={['libId', 'library', 'eco', 'nAlone', 'projectIds'].map((k) => t(`csv.${k}`))}
+        rows={() => list.map((s) => [s.lib, libName(s.lib), ecosystem(s.lib), s.n, s.projects.join('; ')])} />}>
         <DataTable rows={list} columns={cols} rowKey={(s) => s.lib} onRow={(s) => navigate(href(lang, 'library', s.lib))} initialSort={{ key: 'n', desc: true }} height={620} />
       </Section>
     </div>

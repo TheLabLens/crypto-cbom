@@ -1,6 +1,6 @@
 import { PageHead, Reveal, Section } from '../components/ui'
 import { useT } from '../i18n'
-import { intakeUrl, REPO } from '../nav'
+import { intakeUrl, LEADS_URL, REPO } from '../nav'
 
 const KINDS = ['project', 'dependency', 'security', 'mapping'] as const
 const STEPS = [1, 2, 3, 4, 5]
@@ -12,6 +12,7 @@ export default function ContributePage() {
     <div className="page">
       <PageHead kicker={t('nav.participate')} title={t('page.contribute')} lede={t('ct.lede')}>
         <div className="head-actions">
+          <a className="btn primary" href={LEADS_URL} target="_blank" rel="noopener noreferrer" data-testid="lead-tracker">{t('ct.follow')} <span className="arrow">↗</span></a>
           <a className="btn" href={`${REPO}/blob/main/CONTRIBUTING.md`}>{t('ct.guide')} <span className="arrow">↗</span></a>
           <a className="btn" href={`${REPO}/blob/main/SECURITY.md`}>{t('ct.securityPolicy')} <span className="arrow">↗</span></a>
         </div>
@@ -25,6 +26,7 @@ export default function ContributePage() {
               <p className="muted">{t(`ct.${k}.d`)}</p>
               <h3 className="tag">{t('ct.what')}</h3>
               <ul className="lead-list">{[1, 2, 3].map((n) => <li key={n}>{t(`ct.${k}.${n}`)}</li>)}</ul>
+              <p className="faint small">{t(`ct.${k}.where`)}</p>
               <a className="btn primary" href={intakeUrl(k)} target="_blank" rel="noopener noreferrer">{t('ct.open')} <span className="arrow">↗</span></a>
             </article>
           </Reveal>

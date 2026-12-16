@@ -1,9 +1,11 @@
-import { useCallback } from 'react'
+import { useCallback, type ReactNode } from 'react'
 import { Chart } from '../components/Chart'
-import { GradeStrip } from '../components/report'
+import { Accordion } from '../components/kit'
+import { GradeByCategory, GradeStrip } from '../components/report'
 import { Term } from '../components/Term'
 import { EvidenceLegend, Loading, PageHead, Section, useAsync } from '../components/ui'
-import { EV_ORDER, GRADES, loadMethodology, type Methodology } from '../data'
+import { EV_ORDER, GRADES, loadIndexed, loadMethodology, type Methodology } from '../data'
+import { useStore } from '../store'
 import { useT } from '../i18n'
 import type { Palette } from '../theme'
 
@@ -32,23 +34,23 @@ const SENSITIVITY: [string, string, string, string][] = [
 ]
 
 function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
-  const { t, lang, num, category } = useT()
+  const { t, lang, num } = useT()
   const cuts = s.grade_cuts, anchors = s.grade_anchors
   const bands = GRADES.map((g, i) => {
     const lo = i === 0 ? 0 : cuts[GRADES[i - 1] as keyof typeof cuts]
     const hi = i === GRADES.length - 1 ? 100 : cuts[g as keyof typeof cuts]
     return { g, lo, hi }
   })
-  const cats = Object.keys(s.distribution.by_category)
-  const option = useCallback((p: Palette) => ({
-    grid: { left: 120, right: 24, top: 34, bottom: 24 },
-    legend: { top: 0, textStyle: { color: p.text2 }, icon: 'roundRect' },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-    xAxis: { type: 'value', minInterval: 1, axisLabel: { color: p.text3 }, splitLine: { lineStyle: { color: p.line } } },
-    yAxis: { type: 'category', inverse: true, data: cats.map(category), axisLabel: { color: p.text2 } },
-    series: GRADES.map((g) => ({ name: t('grade.aria', { g }), type: 'bar', stack: 'g', barWidth: 14, itemStyle: { color: p.grade[g], borderRadius: 2 },
-      data: cats.map((c) => s.distribution.by_category[c][g]) })),
-  }), [s, cats, category, t])
+  const idx = useAsync(loadIndexed, [])
+  const mode = useStore((st) => st.mode)
+  // Sensitivity and constants are reference tables: collapsed in plain mode, open in expert mode (design §13.3).
+  const fold = (value: string, kicker: string, title: string, lede: string, body: () => ReactNode) => (
+    <section className="section" id={value}>
+      <Accordion key={mode} defaultValue={mode === 'expert' ? [value] : []} items={[{
+        value, head: <span className="acc-head"><span className="kicker">{kicker}</span><span className="acc-title">{title}</span><span className="faint small">{lede}</span></span>, body,
+      }]} />
+    </section>
+  )
   return (
     <>
       <Section kicker={t('ms.k')} title={t('ms.title')} lede={t('ms.lede')}>
@@ -109,10 +111,10 @@ function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
         unconfirmed: num(s.distribution.statuses.unconfirmed), unscored: num(s.distribution.statuses.unscored),
       })}>
         <div className="mix-row"><span className="tag">{t('ms.all')}</span><GradeStrip counts={s.distribution.grades} /></div>
-        <div className="chart-card" style={{ marginTop: 18 }}><Chart option={option} height={80 + cats.length * 30} label={t('ms.dist')} /></div>
+        <div className="chart-card" style={{ marginTop: 18, minHeight: idx.data ? undefined : 380 }}>{idx.data && <GradeByCategory idx={idx.data} height={80 + idx.data.categories.length * 30} />}</div>
       </Section>
 
-      <Section kicker={t('ms.k.sens')} title={t('ms.sens')} lede={t('ms.sens.d')}>
+      {fold('sensitivity', t('ms.k.sens'), t('ms.sens'), t('ms.sens.d'), () => (<>
         <table className="table">
           <thead><tr><th>{t('ms.change')}</th><th className="r">A/B/C/D/E</th><th className="r">{t('ms.changed')}</th><th className="r">{t('ms.samples')}</th></tr></thead>
           <tbody>{SENSITIVITY.map(([k, d, n, sample]) => (
@@ -120,16 +122,16 @@ function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
           ))}</tbody>
         </table>
         <p className="faint small">{t('ms.sens.note', SENSITIVITY_FROM)}</p>
-      </Section>
+      </>))}
 
-      <Section kicker={t('ms.k.const')} title={t('ms.const')} lede={t('ms.const.d', { v: s.scoring_version, at: s.generated_at })}>
+      {fold('constants', t('ms.k.const'), t('ms.const'), t('ms.const.d', { v: s.scoring_version, at: s.generated_at }), () => (
         <table className="table const-table">
           <thead><tr><th>{t('ms.key')}</th><th>{t('ms.value')}</th><th>{t('ms.meaning')}</th></tr></thead>
           <tbody>{Object.entries(s.constants).map(([k, v]) => (
             <tr key={k}><td className="mono small">{k}</td><td className="mono small const-val">{constText(v, lang)}</td><td className="small muted">{t(`mc.${k}`)}</td></tr>
           ))}</tbody>
         </table>
-      </Section>
+      ))}
     </>
   )
 }

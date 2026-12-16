@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react'
 import { Chart } from '../components/Chart'
 import { GradeStrip } from '../components/report'
 import { Loading, PageHead, Reveal, Section, useAsync } from '../components/ui'
-import { GRADES, loadIndexed, type Grade, type Indexed } from '../data'
+import { GRADES, gradeOfR, loadIndexed, type Grade, type Indexed } from '../data'
 import { useT } from '../i18n'
 import { href, navigate } from '../router'
 import { useStore } from '../store'
@@ -40,9 +40,11 @@ export default function DirectoryPage() {
   const theme = useStore((s) => s.theme)
   const mode = useStore((s) => s.mode)
   const cells = useMemo(() => (data ? directoryCells(data) : []), [data])
+  const letter = (r: number) => (r < 0 || !data ? '–' : gradeOfR(r, data.summary.grading.cuts))
   const option = useCallback((p: Palette) => {
     if (!data) return {}
     const tax = data.summary.taxonomy
+    const cuts = data.summary.grading.cuts
     const items = cells.flatMap((row, y) => row.map((c, x) => c.repos ? {
       value: [x, y, c.rN ? +(c.rSum / c.rN).toFixed(1) : -1], repos: c.repos, projects: c.projects,
     } : null).filter((v) => v !== null))
@@ -52,21 +54,28 @@ export default function DirectoryPage() {
         formatter: (x: { data: { value: [number, number, number]; repos: number; projects: number } }) => {
           const [px, py, r] = x.data.value
           const head = `<b>${category(data.categories[py])}</b> × <b>${t(`purpose.${tax.purposes[px]}`)}</b>`
-          const risk = r < 0 ? t('dir.noRisk') : mode === 'plain' ? t('dir.riskPlain', { r: Math.round(r) }) : t('dir.riskExpert', { r })
+          const risk = r < 0 ? t('dir.noRisk') : `${t('grade.aria', { g: letter(r) })} · ${mode === 'plain' ? t('dir.riskPlain', { r: Math.round(r) }) : t('dir.riskExpert', { r })}`
           return `${head}<br/>${t('dir.cell', { repos: x.data.repos, projects: x.data.projects })}<br/>${risk}`
         },
       },
       xAxis: { type: 'category', position: 'top', data: tax.purposes.map((k) => t(`purpose.${k}`)), splitArea: { show: false },
         axisLabel: { color: p.text2, interval: 0, rotate: 0, fontSize: 12 }, axisLine: { lineStyle: { color: p.lineStrong } }, axisTick: { show: false } },
       yAxis: { type: 'category', inverse: true, data: data.categories.map(category), axisLabel: { color: p.text2 }, axisLine: { lineStyle: { color: p.lineStrong } }, axisTick: { show: false } },
+      // Discrete grade bands from the published cuts, so every cell takes one grade colour (§11.2).
       visualMap: {
-        type: 'continuous', min: 0, max: 70, dimension: 2, orient: 'horizontal', left: 'center', bottom: 6, itemWidth: 12, itemHeight: 220,
-        text: [t('dir.high'), t('dir.low')], textStyle: { color: p.text3 }, calculable: false,
-        inRange: { color: [p.grade.A, p.grade.B, p.grade.C, p.grade.D, p.grade.E] }, outOfRange: { color: p.grade['?'] },
+        type: 'piecewise', dimension: 2, orient: 'horizontal', left: 'center', bottom: 6, itemWidth: 14, itemHeight: 12,
+        textStyle: { color: p.text3 }, selectedMode: false,
+        pieces: [
+          { min: -1.5, max: -0.5, label: t('dir.noScore'), color: p.grade['?'] },
+          { min: 0, lt: cuts.A, label: 'A', color: p.grade.A }, { gte: cuts.A, lt: cuts.B, label: 'B', color: p.grade.B },
+          { gte: cuts.B, lt: cuts.C, label: 'C', color: p.grade.C }, { gte: cuts.C, lt: cuts.D, label: 'D', color: p.grade.D },
+          { gte: cuts.D, max: 100, label: 'E', color: p.grade.E },
+        ],
       },
       series: [{
         type: 'heatmap', data: items, itemStyle: { borderColor: p.bg, borderWidth: 3, borderRadius: 6 },
-        label: { show: true, color: p.gradeInk, fontFamily: 'IBM Plex Mono', fontSize: 13, fontWeight: 600, formatter: (x: { data: { repos: number } }) => String(x.data.repos) },
+        label: { show: true, color: p.gradeInk, fontFamily: 'IBM Plex Mono', fontSize: 12, fontWeight: 600,
+          formatter: (x: { data: { repos: number; value: [number, number, number] } }) => `${letter(x.data.value[2])} · ${x.data.repos}` },
         emphasis: { itemStyle: { borderColor: p.text, borderWidth: 2 } },
       }],
     }
@@ -76,18 +85,18 @@ export default function DirectoryPage() {
   const pal = palette(theme)
   const table = {
     head: [t('tbl.type'), ...tax.purposes.map((k) => t(`purpose.${k}`))],
-    rows: cells.map((row, y) => [category(data.categories[y]), ...row.map((c) => (c.repos ? num(c.repos) : '—'))]),
+    rows: cells.map((row, y) => [category(data.categories[y]), ...row.map((c) => (c.repos ? `${letter(c.rN ? +(c.rSum / c.rN).toFixed(1) : -1)} · ${num(c.repos)}` : '—'))]),
   }
   return (
     <div className="page wide">
       <PageHead kicker={t('nav.catalog')} title={t('page.directory')} lede={t('dir.lede')} />
       <div className="chart-card heat-card">
-        <Chart option={option} height={110 + data.categories.length * 52} table={table} label={t('page.directory')}
+        <Chart option={option} height={110 + data.categories.length * 52} table={table} label={t('page.directory')} narrowView="table"
           onClick={(x) => {
             const v = (x.data as { value?: [number, number] })?.value
             if (v) navigate(href(lang, 'projects', '', { type: data.categories[v[1]], purpose: tax.purposes[v[0]] }))
           }} />
-        <p className="faint small">{t('dir.how')}</p>
+        <p className="faint small">{t('dir.legend')} {t('dir.how')}</p>
       </div>
       <Section kicker={t('nav.types')} title={t('dir.types')} lede={t('dir.types.d')}>
         <div className="type-grid">

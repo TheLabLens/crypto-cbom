@@ -41,7 +41,7 @@ export function GradeStrip({ counts }: { counts: Partial<Record<Grade, number>> 
   )
 }
 
-/** Horizontal stacked bars of scored projects per grade for each category (scored projects only, as in §6.6). */
+/** 100 % stacked bars: share of each grade among the scored projects of each type, so small types stay visible (§11.1). */
 export function GradeByCategory({ idx, height = 340 }: { idx: Indexed; height?: number }) {
   const { t, category } = useT()
   const rows = useMemo(() => idx.categories.map((c) => {
@@ -50,30 +50,38 @@ export function GradeByCategory({ idx, height = 340 }: { idx: Indexed; height?: 
       const s = idx.scores.get(p.id)
       if (p.category === c && s?.status === 'scored' && s.grade) n[s.grade]++
     }
-    return { c, n }
-  }), [idx])
+    return { c, n, total: GRADES.reduce((x, g) => x + n[g], 0) }
+  }).filter((r) => r.total > 0), [idx])
+  const share = (r: (typeof rows)[number], g: Grade) => Math.round((1000 * r.n[g]) / r.total) / 10
   const option = useCallback((p: Palette) => ({
-    grid: { left: 120, right: 24, top: 34, bottom: 24 },
+    grid: { left: 130, right: 24, top: 34, bottom: 24 },
     legend: { top: 0, textStyle: { color: p.text2 }, icon: 'roundRect' },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-    xAxis: { type: 'value', minInterval: 1, axisLabel: { color: p.text3 }, splitLine: { lineStyle: { color: p.line } } },
-    yAxis: { type: 'category', inverse: true, data: rows.map((r) => category(r.c)), axisLabel: { color: p.text2 }, axisLine: { lineStyle: { color: p.lineStrong } } },
+    tooltip: {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: (items: { dataIndex: number }[]) => {
+        const r = rows[items[0]?.dataIndex ?? 0]
+        return r ? `<b>${category(r.c)}</b> · ${r.total}<br/>` + GRADES.map((g) => `${g}: ${r.n[g]} (${share(r, g)}%)`).join('<br/>') : ''
+      },
+    },
+    xAxis: { type: 'value', max: 100, splitNumber: 4, axisLabel: { color: p.text3, formatter: '{value}%' }, splitLine: { lineStyle: { color: p.line } } },
+    yAxis: { type: 'category', inverse: true, data: rows.map((r) => `${category(r.c)} · ${r.total}`), axisLabel: { color: p.text2 }, axisLine: { lineStyle: { color: p.lineStrong } } },
     series: GRADES.map((g) => ({
       name: t('grade.aria', { g }), type: 'bar', stack: 'g', barWidth: 16, itemStyle: { color: p.grade[g], borderRadius: 2 },
-      label: { show: true, formatter: (x: { value: number }) => (x.value ? g : ''), color: p.gradeInk, fontSize: 10, fontWeight: 600 },
-      data: rows.map((r) => r.n[g]),
+      label: { show: true, formatter: (x: { value: number }) => (x.value >= 6 ? g : ''), color: p.gradeInk, fontSize: 10, fontWeight: 600 },
+      data: rows.map((r) => share(r, g)),
     })),
   }), [rows, t, category])
-  return <Chart option={option} height={height} label={t('sc.byCategory')} />
+  const table = { head: [t('tbl.type'), ...GRADES.map((g) => g)], rows: rows.map((r) => [`${category(r.c)} · ${r.total}`, ...GRADES.map((g) => `${r.n[g]} (${share(r, g)}%)`)]) }
+  return <Chart option={option} height={height} label={t('sc.byCategory')} table={table} />
 }
 
 /** Big grade badge, confidence and the one-sentence meaning of the grade (or why there is no grade). */
 export function GradePanel({ score }: { score: ProjectScore | null }) {
   const { t, lang } = useT()
-  if (!score) return <div className="grade-panel"><GradeBadge grade={null} size="lg" /><p className="muted">{t('status.unscored')}</p></div>
+  if (!score) return <div className="grade-panel" data-testid="grade-panel"><GradeBadge grade={null} size="lg" /><p className="muted">{t('status.unscored')}</p></div>
   const sentence = score.status === 'scored' ? score.explanations[lang]?.grade?.[0] : null
   return (
-    <div className="grade-panel">
+    <div className="grade-panel" data-testid="grade-panel">
       <GradeBadge grade={score.grade} scope={score.scope} size="lg" />
       <div className="grade-text">
         <span className="tag">{t('rc.grade')}</span>

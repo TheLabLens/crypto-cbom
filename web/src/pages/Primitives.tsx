@@ -7,29 +7,26 @@ import { loadIndexed, type Algorithm } from '../data'
 import { useT } from '../i18n'
 import { href, navigate } from '../router'
 import { FAMILY_HUES, type Palette } from '../theme'
+const Q = ['vulnerable_shor', 'vulnerable_grover', 'quantum_safe', 'unknown'] as const
 
 export default function PrimitivesPage() {
   const { data, error } = useAsync(loadIndexed, [])
   const { t, lang, family, primitive, num } = useT()
   const [fam, setFam] = useState('all')
   const used = useMemo(() => data?.summary.algorithms.filter((a) => a.projects > 0) ?? [], [data])
-  const option = useCallback((p: Palette) => {
-    const fams = [...new Set(used.map((a) => a.family))]
-    return {
-      tooltip: { formatter: (x: { name: string; value: number }) => `${x.name}<br/><b>${x.value}</b> ${t('common.projects')}` },
-      series: [{
-        type: 'sunburst', radius: ['14%', '96%'], sort: 'desc', nodeClick: false,
-        itemStyle: { borderColor: p.bg, borderWidth: 1.5 },
-        label: { color: p.text, fontSize: 11, minAngle: 6 },
-        emphasis: { focus: 'ancestor' },
-        levels: [{}, { r0: '14%', r: '42%', label: { rotate: 'tangential', fontSize: 12, fontWeight: 600 } }, { r0: '42%', r: '96%', label: { align: 'right', minAngle: 4 } }],
-        data: fams.map((f) => ({
-          name: family(f), itemStyle: { color: p.family(f) },
-          children: used.filter((a) => a.family === f).map((a) => ({ name: a.name, value: a.projects, id: a.id, itemStyle: { color: p.family(f), opacity: 0.55 + 0.4 * (a.quantum === 'vulnerable_shor' ? 1 : 0.3), borderColor: p.q[a.quantum] } })),
-        })),
-      }],
-    }
-  }, [used, family, t])
+  // Stacked bar per family: primitives with at least one project, by quantum status; a click filters the table (§11.5).
+  const fams = useMemo(() => [...new Set(used.map((a) => a.family))].sort((x, y) => used.filter((a) => a.family === y).length - used.filter((a) => a.family === x).length), [used])
+  const option = useCallback((p: Palette) => ({
+    grid: { left: 120, right: 24, top: 34, bottom: 24 },
+    legend: { top: 0, textStyle: { color: p.text2 }, icon: 'roundRect' },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    xAxis: { type: 'value', minInterval: 1, axisLabel: { color: p.text3 }, splitLine: { lineStyle: { color: p.line } } },
+    yAxis: { type: 'category', inverse: true, data: fams.map(family), axisLabel: { color: p.text2 }, axisLine: { lineStyle: { color: p.lineStrong } } },
+    series: Q.map((q) => ({
+      name: t(`q.${q}`), type: 'bar', stack: 'q', barWidth: 16, itemStyle: { color: p.q[q], borderRadius: 2 }, cursor: 'pointer',
+      data: fams.map((f) => used.filter((a) => a.family === f && a.quantum === q).length),
+    })),
+  }), [used, fams, family, t])
   if (!data) return <Loading error={error} />
   const rows = used.filter((a) => fam === 'all' || a.family === fam)
   const cols: Column<Algorithm>[] = [
@@ -43,7 +40,8 @@ export default function PrimitivesPage() {
     <div className="page wide">
       <PageHead kicker={t('nav.catalog')} title={t('page.primitives')} lede={t('page.primitives.d')} />
       <div className="split-chart">
-        <div className="chart-card"><Chart option={option} height={560} onClick={(x) => { const id = (x.data as { id?: string })?.id; if (id) navigate(href(lang, 'primitive', id)) }} /></div>
+        <div className="chart-card"><Chart option={option} height={80 + fams.length * 34} label={t('a.byFamily')}
+          onClick={(x) => { const i = (x as { dataIndex?: number }).dataIndex; if (i != null && fams[i]) setFam(fams[i]) }} /></div>
         <div>
           <div className="toolbar-row">
             <Select label={t('tbl.family')} value={fam} onChange={setFam} options={[{ value: 'all', label: t('filter.all') }, ...data.families.map((f) => ({ value: f, label: family(f) }))]} />

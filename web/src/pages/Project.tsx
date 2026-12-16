@@ -1,6 +1,11 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Accordion, Switch, Tabs } from '../components/kit'
+import { LeadMenu } from '../components/LeadMenu'
+import { NextSteps } from '../components/nextSteps'
+import { PeerStrip } from '../components/peers'
+import { SectionNav } from '../components/SectionNav'
+import { UseData } from '../components/UseData'
 import { Dimensions, Explanations, GradePanel, PurposePrimitives, SinglePointSankey } from '../components/report'
 import { EvidenceChips, EvidenceLegend, Loading, QuantumChip, Section, StatStrip, useAsync } from '../components/ui'
 import { componentEvidence, componentLabel, loadIndexed, loadProject, type Component, type Indexed, type ProjectDetail } from '../data'
@@ -9,7 +14,7 @@ import { projectGraph } from '../graph/atlas'
 import type { Hit } from '../graph/renderer'
 import { useT } from '../i18n'
 import { intakeUrl } from '../nav'
-import { href } from '../router'
+import { href, navigate, useRoute } from '../router'
 import { useStore } from '../store'
 import { palette } from '../theme'
 import { MixBar, quantumMix } from './Projects'
@@ -38,6 +43,21 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
   const scannedTargets = new Set(d.components.flatMap((c) => c.kind === 'onchain' ? c.targets : []))
   const fullScan = d.repos.every((r) => r.status === 'complete' || r.status === 'no_manifest')
     && d.onchain.length > 0 && d.onchain.every((o) => scannedTargets.has(o.target_id))
+  const dimsVisible = !!score && score.status !== 'unscored'
+  // Section numbers are computed from the sections shown, so they never skip (design §6).
+  const sections = [
+    { id: 'explain', key: 'explain', visible: true }, { id: 'next', key: 'next', visible: true },
+    { id: 'dims', key: 'dims', visible: dimsVisible }, { id: 'purposes', key: 'purposes', visible: true },
+    { id: 'single', key: 'single', visible: true }, { id: 'evidence', key: 'evidence', visible: true },
+    { id: 'repos', key: 'repos', visible: true }, { id: 'leads', key: 'leads', visible: d.security_leads.length > 0 },
+    { id: 'use-data', key: 'use', visible: true }, { id: 'lead', key: 'lead', visible: true },
+  ].map((x) => ({ ...x, kicker: t(`rc.k.${x.key}`) }))
+  const shown = sections.filter((x) => x.visible)
+  const k = (key: string) => {
+    const i = shown.findIndex((x) => x.key === key)
+    return `${String(i + 1).padStart(2, '0')} · ${t(`rc.k.${key}`)}`
+  }
+  useSectionParam()
   return (
     <div className="page report">
       <header className="page-head rc-top">
@@ -63,35 +83,43 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
             <span className={d.code_scanned ? 'accent' : 'faint'}>{d.code_scanned ? t(fullScan ? 'p.scanned' : 'p.sourceOnly') : t('p.notScanned')}</span>
           </div>
           <div className="head-actions">
+            <LeadMenu projectId={p.project_id} />
             <a className="btn primary" href={href(lang, 'atlas', '', { focus: `project:${p.project_id}` })}>{t('p.inAtlas')} <span className="arrow">→</span></a>
             <a className="btn" href={`./data/cyclonedx/${encodeURIComponent(p.project_id)}.cdx.json`} download>{t('p.cdx')}</a>
           </div>
         </div>
-        <GradePanel score={score} />
+        <div className="rc-side">
+          <GradePanel score={score} />
+          <PeerStrip idx={idx} projectId={p.project_id} />
+        </div>
       </header>
 
-      <Section kicker={t('rc.k.explain')} title={t('rc.explain')}><Explanations score={score} /></Section>
+      <SectionNav items={sections.filter((x) => x.visible).map((x) => ({ id: x.id, label: x.kicker }))} />
 
-      {score && score.status !== 'unscored' && (
-        <Section kicker={t('rc.k.dims')} title={t('rc.dims')} lede={t('rc.dims.d')}>
-          <Dimensions score={score} grading={idx.summary.grading} idx={idx} />
+      <Section id="explain" kicker={k('explain')} title={t('rc.explain')}><Explanations score={score} /></Section>
+
+      <Section id="next" testid="next-section" kicker={k('next')} title={t('rc.next')} lede={t('rc.next.d')}><NextSteps score={score} idx={idx} projectId={p.project_id} /></Section>
+
+      {dimsVisible && (
+        <Section id="dims" kicker={k('dims')} title={t('rc.dims')} lede={t('rc.dims.d')}>
+          <Dimensions score={score!} grading={idx.summary.grading} idx={idx} />
         </Section>
       )}
 
-      <Section kicker={t('rc.k.purposes')} title={t('rc.purposes')} lede={t('rc.purposes.d')}><PurposePrimitives d={d} idx={idx} /></Section>
+      <Section id="purposes" kicker={k('purposes')} title={t('rc.purposes')} lede={t('rc.purposes.d')}><PurposePrimitives d={d} idx={idx} /></Section>
 
-      <Section kicker={t('rc.k.single')} title={t('rc.single')} lede={t('rc.single.d')}>
+      <Section id="single" kicker={k('single')} title={t('rc.single')} lede={t('rc.single.d')}>
         <div className="chart-card"><SinglePointSankey score={score} idx={idx} /></div>
       </Section>
 
       <ProjectTopology idx={idx} d={d} />
 
-      <EvidenceSection idx={idx} d={d} />
+      <div id="evidence" className="section-anchor"><EvidenceSection idx={idx} d={d} kicker={k('evidence')} /></div>
 
-      <Section kicker={t('rc.k.repos')} title={t('p.repos')}><RepoList d={d} /></Section>
+      <Section id="repos" kicker={k('repos')} title={t('p.repos')}><RepoList d={d} /></Section>
 
       {d.security_leads.length > 0 && (
-        <Section kicker={t('rc.k.leads')} title={t('rc.leads')} lede={t('rc.leads.d')}>
+        <Section id="leads" kicker={k('leads')} title={t('rc.leads')} lede={t('rc.leads.d')}>
           <ul className="plain-list">
             {d.security_leads.map((l) => (
               <li key={l.id}>
@@ -104,7 +132,9 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
         </Section>
       )}
 
-      <Section kicker={t('rc.k.lead')} title={t('rc.lead')} lede={t('rc.lead.d')}>
+      <Section id="use-data" testid="use-data" kicker={k('use')} title={t('rc.use')} lede={t('rc.use.d')}><UseData d={d} idx={idx} /></Section>
+
+      <Section id="lead" kicker={k('lead')} title={t('rc.lead')} lede={t('rc.lead.d')}>
         <div className="head-actions">
           <a className="btn" href={intakeUrl('dependency', p.project_id)} target="_blank" rel="noopener noreferrer">{t('ct.dependency')} <span className="arrow">↗</span></a>
           <a className="btn" href={intakeUrl('security', p.project_id)} target="_blank" rel="noopener noreferrer">{t('ct.security')} <span className="arrow">↗</span></a>
@@ -114,6 +144,30 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
       </Section>
     </div>
   )
+}
+
+/** Scrolls to ?section=<id> once the element exists (up to 20 frames), then removes the parameter. */
+export function useSectionParam() {
+  const { query, lang, page, id } = useRoute()
+  const section = query.get('section')
+  useEffect(() => {
+    if (!section) return
+    let n = 0, raf = 0
+    const tryScroll = () => {
+      const el = document.getElementById(section)
+      if (el) {
+        el.scrollIntoView({ block: 'start' })
+        const rest = new URLSearchParams(query)
+        rest.delete('section')
+        navigate(href(lang, page, id, rest.toString() ? Object.fromEntries(rest) : undefined), true)
+        return
+      }
+      if (++n < 20) raf = requestAnimationFrame(tryScroll)
+    }
+    raf = requestAnimationFrame(tryScroll)
+    return () => cancelAnimationFrame(raf)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [section])
 }
 
 /** Repositories with purpose and status; archived and unreachable ones are labelled (§5.3 item 7). */
@@ -149,14 +203,14 @@ function RepoList({ d }: { d: ProjectDetail }) {
 }
 
 /** Evidence details: collapsed by default in plain mode, open in expert mode (§5.4). */
-function EvidenceSection({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
+function EvidenceSection({ idx, d, kicker }: { idx: Indexed; d: ProjectDetail; kicker: string }) {
   const { t } = useT()
   const mode = useStore((s) => s.mode)
   return (
     <section className="section">
       <Accordion key={mode} defaultValue={mode === 'expert' ? ['evidence'] : []} items={[{
         value: 'evidence',
-        head: <span className="acc-head"><span className="kicker">{t('rc.k.evidence')}</span><span className="acc-title">{t('rc.evidence')}</span><span className="faint small">{t('rc.evidence.d')}</span></span>,
+        head: <span className="acc-head"><span className="kicker">{kicker}</span><span className="acc-title">{t('rc.evidence')}</span><span className="faint small">{t('rc.evidence.d')}</span></span>,
         body: () => <EvidenceTabs idx={idx} d={d} />,
       }]} />
     </section>
