@@ -440,19 +440,26 @@ a.bar-row:hover .label { color: var(--accent); }
   .directory { grid-template-columns: repeat(2, 1fr); }
   .dir-col:nth-child(3) { border-left: 0; padding-left: 0; }
   .split-chart, .rings-explainer { grid-template-columns: 1fr; }
+}
+@media (max-width: 1280px) {
+  .header { gap: 14px; }
+  .nm-trigger { padding-inline: 7px; }
   .search-btn { min-width: 0; } .search-btn .search-text { display: none; }
 }
-@media (max-width: 860px) {
-  .gcc-watermark svg { width: clamp(220px, 60vw, 260px); }
+@media (max-width: 1100px) {
   :root { --header-h: 94px; }
   .header { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 48px 1fr; gap: 0; flex-shrink: 0; }
   .header-tools { grid-column: 2; grid-row: 1; }
-  .nm { grid-column: 1 / -1; grid-row: 2; width: min(100%, 370px); }
+  .nm { grid-column: 1 / -1; grid-row: 2; width: min(100%, 410px); }
   .nm-list { justify-content: space-between; }
-  .nm-trigger { height: 40px; padding-inline: 8px; }
-  .nm-grid { grid-template-columns: minmax(0, 1fr); width: min(370px, calc(100vw - 48px)); }
-  .nm-viewport { max-height: calc(100dvh - var(--header-h) - 18px); overflow-y: auto; }
-
+  .nm-trigger { height: 40px; padding-inline: 5px; gap: 4px; }
+  .nm-content { width: 100%; }
+  .nm-grid { grid-template-columns: minmax(0, 1fr); }
+  .nm-viewport { width: min(410px, calc(100vw - 44px)); max-height: calc(100dvh - var(--header-h) - 18px); overflow-y: auto; }
+  .mode-switch > span { display: none; }
+}
+@media (max-width: 860px) {
+  .gcc-watermark svg { width: clamp(220px, 60vw, 260px); }
   .two-col, .directory { grid-template-columns: 1fr; }
   .dir-col + .dir-col { border-left: 0; padding-left: 0; }
   .levels { grid-template-columns: 1fr; }
@@ -462,12 +469,23 @@ a.bar-row:hover .label { color: var(--accent); }
   .atlas-drawer { grid-row: 1 / 2; bottom: 8px; left: 18px; width: auto; top: auto; max-height: 55%; }
   .hero-gl { inset: 30% -30% 0 -30%; }
 }
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .header { padding-inline: 10px; }
-  .nm-grid { width: calc(100vw - 22px); }
+  .nm-viewport { width: min(410px, calc(100vw - 20px)); }
   .header-tools { gap: 4px; }
   .search-btn { width: 34px; padding: 0; justify-content: center; }
   .search-btn kbd { display: none; }
+}
+@media (max-width: 400px) {
+  .nm-trigger { padding-inline: 4px; font-size: 13px; }
+  .brand { gap: 5px; font-size: 12px; }
+  .header-tools .tool-btn { padding-inline: 0; width: 34px; justify-content: center; }
+  .header-tools .mode-switch { padding-inline: 3px; }
+}
+@media (max-width: 350px) {
+  .header { padding-inline: 6px; }
+  .header-tools { gap: 2px; }
+  .nm-trigger svg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
@@ -612,7 +630,7 @@ a.bar-row:hover .label { color: var(--accent); }
 .guide-num { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); font-size: 13px; }
 .guide-step[data-state='active'] .guide-num { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .guide-step-title { font-weight: 500; }
-.guide-panel { display: grid; gap: 22px; outline: none; }
+.guide-panel:not([hidden]) { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 22px; outline: none; }
 .guide-text .lede { margin: 10px 0 0; }
 .guide-text h2 { margin-top: 6px; }
 .guide-tips { margin: 14px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--text-2); }
@@ -656,5 +674,11 @@ a.bar-row:hover .label { color: var(--accent); }
 @media (max-width: 860px) {
   .explain-grid, .lead-grid, .entry-grid { grid-template-columns: 1fr; }
   .gl-head { grid-template-columns: 1fr; gap: 2px; }
-  .mode-switch span { display: none; }
+}
+@media (max-width: 480px) {
+  .events { overflow-x: auto; }
+  .dim-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .dim-val { grid-area: 1 / 2; }
+  .dim-track, .dim-desc { grid-column: 1 / -1; }
+  .dim-track { margin-top: 16px; }
 }
