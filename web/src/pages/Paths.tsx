@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { AUDIENCES, type Audience, type Target } from '../audiences'
-import { Notice, PageHead, Reveal, useAsync } from '../components/ui'
+import { AUDIENCES, type Audience, type Example, type Target } from '../audiences'
+import { GradeBadge } from '../components/report'
+import { Notice, PageHead, QuantumChip, useAsync } from '../components/ui'
 import { libName, loadIndexed, loadLibs } from '../data'
 import { useT, type Lang } from '../i18n'
 import { href, navigate } from '../router'
@@ -67,7 +68,7 @@ export default function PathsPage({ id }: { id: string }) {
 }
 
 function PathView({ a }: { a: Audience }) {
-  const { t, lang } = useT()
+  const { t, lang, num, category, family } = useT()
   const idx = useAsync(loadIndexed, [])
   const needLibs = a.examples.some((e) => e.kind === 'library')
   const libs = useAsync(() => (needLibs ? loadLibs() : Promise.resolve([])), [needLibs])
@@ -77,6 +78,28 @@ function PathView({ a }: { a: Audience }) {
   for (const l of libs.data ?? []) names.set(`library:${l.id}`, l.name || libName(l.id))
   // Examples missing from the current data are skipped, so a catalogue change cannot produce a broken link.
   const examples = a.examples.filter((e) => names.has(`${e.kind}:${e.id}`))
+  // Facts per example kind (design §5.2): project → type, grade, R; library → ecosystem, production dependents; primitive → family, quantum, projects.
+  const facts = (e: Example) => {
+    if (e.kind === 'project') {
+      const p = idx.data!.projectById.get(e.id)!
+      const s = idx.data!.scores.get(e.id)
+      return <span className="ex-fact-row"><span>{category(p.category)}</span><GradeBadge grade={s?.grade ?? null} scope={s?.scope} size="sm" />
+        <span>{t('tbl.risk')} <span className="num">{s?.status === 'unscored' || !s ? '—' : s.r.toFixed(1)}</span></span></span>
+    }
+    if (e.kind === 'library') {
+      const l = (libs.data ?? []).find((x) => x.id === e.id)!
+      return <span className="ex-fact-row"><span className="mono">{l.eco}</span><span>{fill(t('paths.fact.deps'), l.projects.length)}</span></span>
+    }
+    const al = idx.data!.algoById.get(e.id)!
+    return <span className="ex-fact-row"><span>{family(al.family)}</span><QuantumChip q={al.quantum} /><span>{fill(t('paths.fact.projects'), al.projects)}</span></span>
+  }
+  // "{n} …" template with the count rendered as a .num span.
+  const fill = (template: string, n: number) => template.split('{n}').flatMap((part, i) => (i ? [<span key={i} className="num">{num(n)}</span>, part] : [part]))
+  const targetLabel = (to: Target) => {
+    if (to.page === 'external') { try { return new URL(to.url ?? '').host } catch { return '' } }
+    const kind = ({ project: 'kind.project', primitive: 'kind.primitive', library: 'kind.library', lens: 'page.lenses' } as Record<string, string>)[to.page]
+    return t(kind ?? `page.${to.page}`)
+  }
   return (
     <div className="page path-page">
       <PageHead kicker={t('paths.kicker')} title={t(`aud.${a.id}.title`)} lede={t(`aud.${a.id}.lede`)}>
@@ -89,17 +112,16 @@ function PathView({ a }: { a: Audience }) {
             const ext = s.to.page === 'external'
             return (
               <li key={s.key}>
-                <Reveal delay={i * 0.05}>
-                  <a className="path-step" href={targetHref(lang, s.to)} data-testid={s.testid}
-                    {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                    <span className="path-num mono">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="path-text">
-                      <span className="path-title">{t(`aud.${a.id}.step.${s.key}`)}</span>
-                      <span className="muted small">{t(`aud.${a.id}.step.${s.key}.d`)}</span>
-                    </span>
-                    <span className="arrow" aria-hidden="true">{ext ? '↗' : '→'}</span>
-                  </a>
-                </Reveal>
+                <a className="path-row" href={targetHref(lang, s.to)} data-testid={s.testid}
+                  {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                  <span className="path-num mono">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="path-text">
+                    <span className="path-title">{t(`aud.${a.id}.step.${s.key}`)}</span>
+                    <span className="muted small">{t(`aud.${a.id}.step.${s.key}.d`)}</span>
+                  </span>
+                  <span className="path-target mono small faint">{targetLabel(s.to)}</span>
+                  <span className="arrow" aria-hidden="true">{ext ? '↗' : '→'}</span>
+                </a>
               </li>
             )
           })}
@@ -108,13 +130,18 @@ function PathView({ a }: { a: Audience }) {
       {examples.length > 0 && (
         <section className="section">
           <h2 className="sub-h">{t('paths.examples')}</h2>
-          <div className="chip-row">
-            {examples.map((e) => (
-              <a key={e.id} className="chip example-chip" style={{ ['--c' as string]: 'var(--accent)' }} href={href(lang, e.kind, e.id)} data-testid={`example-${e.id}`}>
-                <span className="faint small">{t(`kind.${e.kind}`)}</span>{names.get(`${e.kind}:${e.id}`)}
-              </a>
-            ))}
-          </div>
+          <table className="table example-table">
+            <thead><tr><th>{t('paths.col.kind')}</th><th>{t('paths.col.name')}</th><th>{t('paths.col.facts')}</th></tr></thead>
+            <tbody>
+              {examples.map((e) => (
+                <tr key={e.id}>
+                  <td className="ex-kind faint small">{t(`kind.${e.kind}`)}</td>
+                  <td className="ex-name"><a href={href(lang, e.kind, e.id)} data-testid={`example-${e.id}`}>{names.get(`${e.kind}:${e.id}`)}</a></td>
+                  <td className="ex-facts small">{facts(e)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </section>
       )}
       <section className="section">

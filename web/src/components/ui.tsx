@@ -177,11 +177,12 @@ export function Bars({ rows, max }: { rows: { key: string; label: ReactNode; val
         const inner = (
           <>
             <span className="label">{r.label}{r.sub && <span className="faint"> · {r.sub}</span>}</span>
-            <span className="bar-track">
+            {/* The track is the in-view target: a zero-width fill at a fractional x is sometimes never reported as intersecting. */}
+            <motion.span className="bar-track" initial="hidden" whileInView="shown" viewport={{ once: true }}>
               <motion.span className="bar-fill" style={{ background: r.color, transformOrigin: 'left' }}
-                initial={{ scaleX: 0 }} whileInView={{ scaleX: r.value / top }} viewport={{ once: true }}
+                variants={{ hidden: { scaleX: 0 }, shown: { scaleX: r.value / top } }}
                 transition={{ duration: 0.9, delay: i * 0.035, ease: [0.2, 0.8, 0.2, 1] }} />
-            </span>
+            </motion.span>
             <span className="num">{num(r.value)}</span>
           </>
         )

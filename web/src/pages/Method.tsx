@@ -3,8 +3,9 @@ import { Chart } from '../components/Chart'
 import { Accordion } from '../components/kit'
 import { GradeByCategory, GradeStrip } from '../components/report'
 import { Term } from '../components/Term'
-import { EvidenceLegend, Loading, PageHead, Section, useAsync } from '../components/ui'
+import { Loading, PageHead, Section, useAsync } from '../components/ui'
 import { Panel } from '../components/Panel'
+import { MiniBar } from '../components/viz'
 import { EV_ORDER, GRADES, loadIndexed, loadMethodology, type Methodology } from '../data'
 import { useStore } from '../store'
 import { useT } from '../i18n'
@@ -34,6 +35,14 @@ const SENSITIVITY: [string, string, string, string][] = [
   ['nocause', '8/57/53/54/59', '21', 'D / D / C / C / C'],
 ]
 
+// Dimension and its formula; the formulas are notation and stay visible in plain mode (design §5.21).
+const FORMULAS: [string, string][] = [
+  ['q', 'Q = λ_Q × (1 − Π_f (1 − max_e QS(e) × d(e)))'],
+  ['s', 'S = 1 − Π_L (1 − λ_lib × D_L)'],
+  ['f', 'F = 1 − Π_h (1 − E_h)'],
+  ['r', 'R = 100 × (1 − (1 − Q)(1 − S)(1 − F))'],
+  ['c', 'C = 100 × Σ_r w(r) × cov(r) / Σ_r w(r)'],
+]
 function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
   const { t, lang, num } = useT()
   const cuts = s.grade_cuts, anchors = s.grade_anchors
@@ -60,28 +69,17 @@ function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
           <ol className="limits">{[1, 2, 3, 4].map((n) => <li key={n}>{t(`ms.why${n}`)}</li>)}</ol>
           <p className="notice">{t('ms.assumption')} <Term id="planning-likelihood" /></p>
         </div>
-        <div className="ms-events">
-          {(['q', 's', 'f'] as const).map((k) => (
-            <article key={k} className="ms-card">
-              <h3><span className="dim-key mono">{k.toUpperCase()}</span> {t(`dim.${k}`)}</h3>
-              <p className="muted small">{t(`ms.${k}`)}</p>
-              <pre className="code-block small">{{
-                q: 'Q = λ_Q × (1 − Π_f (1 − max_e QS(e) × d(e)))',
-                s: 'S = 1 − Π_L (1 − λ_lib × D_L)',
-                f: 'F = 1 − Π_h (1 − E_h)',
-              }[k]}</pre>
-            </article>
-          ))}
-          <article className="ms-card">
-            <h3><span className="dim-key mono">R</span> {t('dim.r')}</h3>
-            <p className="muted small">{t('ms.r')}</p>
-            <pre className="code-block small">R = 100 × (1 − (1 − Q)(1 − S)(1 − F))</pre>
-          </article>
-          <article className="ms-card">
-            <h3><span className="dim-key mono">C</span> {t('dim.c')}</h3>
-            <p className="muted small">{t('ms.c')}</p>
-            <pre className="code-block small">C = 100 × Σ_r w(r) × cov(r) / Σ_r w(r)</pre>
-          </article>
+        <div className="table-scroll">
+          <table className="table formula-table">
+            <thead><tr><th>{t('m.col.dim')}</th><th>{t('m.col.measures')}</th><th>{t('m.col.formula')}</th></tr></thead>
+            <tbody>{FORMULAS.map(([k, f]) => (
+              <tr key={k}>
+                <td className="cell-strong">{mode === 'expert' && <span className="dim-key mono">{k.toUpperCase()}</span>} {t(`dim.${k}`)}</td>
+                <td className="muted small">{t(`ms.${k}`)}</td>
+                <td><code className="formula">{f}</code></td>
+              </tr>
+            ))}</tbody>
+          </table>
         </div>
       </Section>
 
@@ -153,34 +151,40 @@ export default function MethodPage() {
     ],
   }), [tracks, t])
   if (!data) return <Loading error={error} />
+  // The bench chart's table view is the full table (design §5.21); there is no separate table under it.
+  const benchTable = {
+    head: [t('m.track'), t('m.recall'), t('m.precision'), t('m.fp')],
+    rows: tracks.map(([k, v]) => [<span className="mono small">{k}</span>, pct(v.total.recall), pct(v.total.precision_reviewed), num(v.total.false_positives)]),
+  }
+  const coverMax = Math.max(1, ...data.coverage.map((c) => c.repos))
   return (
     <div className="page">
       <PageHead kicker={t('nav.participate')} title={t('m.title')} lede={t('m.lede')} />
       <Section title={t('m.levels')}>
-        <div className="levels">
-          {EV_ORDER.map((k) => (
-            <div key={k} className="level" style={{ ['--c' as string]: `var(--ev-${k})` }}>
-              <span className="level-bar" />
-              <div><h3>{t(`ev.${k}`)}</h3><p className="muted small">{t(`ev.${k}.d`)}</p></div>
-            </div>
-          ))}
-        </div>
-        <EvidenceLegend />
+        <table className="table levels-table">
+          <thead><tr><th className="lv-swatch"><span className="sr-only">{t('m.col.colour')}</span></th><th>{t('m.col.level')}</th><th>{t('m.col.meaning')}</th></tr></thead>
+          <tbody>{EV_ORDER.map((k) => (
+            <tr key={k}>
+              <td className="lv-swatch"><span className="ev-swatch" style={{ background: `var(--ev-${k})` }} aria-hidden="true" /></td>
+              <td className="cell-strong">{t(`ev.${k}`)}</td>
+              <td className="muted small">{t(`ev.${k}.d`)}</td>
+            </tr>
+          ))}</tbody>
+        </table>
       </Section>
       {data.scoring && <ScoringMethod s={data.scoring} />}
       {data.bench && (
         <Section title={t('m.bench')} lede={t('m.benchLede')}>
-          <Panel flush><Chart option={option} height={380} /></Panel>
-          <table className="table" style={{ marginTop: 24 }}>
-            <thead><tr><th>{t('m.track')}</th><th className="r">{t('m.recall')}</th><th className="r">{t('m.precision')}</th><th className="r">{t('m.fp')}</th></tr></thead>
-            <tbody>{tracks.map(([k, v]) => (
-              <tr key={k}><td className="mono small">{k}</td><td className="r num">{pct(v.total.recall)}</td><td className="r num">{pct(v.total.precision_reviewed)}</td><td className="r num">{num(v.total.false_positives)}</td></tr>
-            ))}</tbody>
-          </table>
+          <Panel flush><Chart option={option} height={380} table={benchTable} label={t('m.bench')} narrowView="table" /></Panel>
         </Section>
       )}
       <Section title={t('m.coverage')}>
-        <div className="coverage">{data.coverage.map((c) => <div key={c.status}><span className="num big">{num(c.repos)}</span><span className="faint mono small">{c.status}</span></div>)}</div>
+        <table className="table coverage-table">
+          <thead><tr><th>{t('m.col.status')}</th><th className="r">{t('m.col.repos')}</th></tr></thead>
+          <tbody>{data.coverage.map((c) => (
+            <tr key={c.status}><td className="mono small">{c.status}</td><td className="r"><MiniBar value={c.repos} max={coverMax} color="var(--accent)" width={160} /></td></tr>
+          ))}</tbody>
+        </table>
       </Section>
       <Section title={t('m.limits')}>
         <ol className="limits">{(['m.limit1', 'm.limit2', 'm.limit3', 'm.limit4'] as const).map((k) => <li key={k}>{t(k)}</li>)}</ol>

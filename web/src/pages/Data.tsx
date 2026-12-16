@@ -23,14 +23,17 @@ const TABLES = [
   ['onchain_targets · onchain_findings', 'target_id, chain, address, method'], ['project_algo_claims', 'project_id, algo_id, evidence_url'],
   ['bench_labels', 'project_id, algo_id, present, status'],
 ]
-const FILES = ['summary.json', 'atlas.json', 'libs.json', 'lib-versions.json', 'onchain.json', 'methodology.json', 'glossary.json', 'project/<id>.json', 'cyclonedx/<id>.cdx.json']
+// Site data file and the d.file.<key> text that describes it.
+const FILES: [string, string][] = [['summary.json', 'summary'], ['atlas.json', 'atlas'], ['libs.json', 'libs'], ['lib-versions.json', 'libVersions'],
+  ['onchain.json', 'onchain'], ['methodology.json', 'methodology'], ['glossary.json', 'glossary'], ['project/<id>.json', 'project'], ['cyclonedx/<id>.cdx.json', 'cyclonedx']]
 
 // MCP setup, as documented in README.md "MCP server".
 const MCP_INSTALL = `pip install "git+https://github.com/TheLabLens/crypto-cbom"
 cbom db download      # latest release database to ~/.cache/crypto-cbom/crypto_cbom.sqlite, SHA-256 checked
 cbom mcp              # or: cbom mcp --db dist/crypto_cbom.sqlite after \`make build-db\``
-const MCP_CLIENTS: [string, string][] = [
-  ['Claude Desktop · claude_desktop_config.json', `{
+// [client, config file, configuration]
+const MCP_CLIENTS: [string, string | null, string][] = [
+  ['Claude Desktop', 'claude_desktop_config.json', `{
   "mcpServers": {
     "crypto-cbom": {
       "command": "cbom",
@@ -38,8 +41,8 @@ const MCP_CLIENTS: [string, string][] = [
     }
   }
 }`],
-  ['Claude Code', 'claude mcp add crypto-cbom -- cbom mcp'],
-  ['Cursor · .cursor/mcp.json', `{
+  ['Claude Code', null, 'claude mcp add crypto-cbom -- cbom mcp'],
+  ['Cursor', '.cursor/mcp.json', `{
   "mcpServers": {
     "crypto-cbom": {
       "command": "cbom",
@@ -67,26 +70,36 @@ export default function DataPage() {
       <Section id="mcp" kicker={t('d.k.mcp')} title={t('d.mcp')} lede={t('d.mcp.d')}>
         <CodeBlock code={MCP_INSTALL} label="MCP" />
         <p className="muted small">{t('d.mcp.db')}</p>
-        <table className="table">
-          <thead><tr><th>{t('d.mcp.tool')}</th><th>{t('d.mcp.returns')}</th></tr></thead>
-          <tbody>{MCP_TOOLS.map((k) => <tr key={k}><td className="mono">{k}</td><td className="muted small">{t(`d.mcp.${k}`)}</td></tr>)}</tbody>
-        </table>
+        <div className="table-scroll">
+          <table className="table mcp-tools">
+            <thead><tr><th>{t('d.mcp.tool')}</th><th>{t('d.mcp.returns')}</th><th>{t('d.ask.col')}</th></tr></thead>
+            <tbody>{MCP_TOOLS.map((k) => {
+              const ask = ASK.find(([, tool]) => tool === k)
+              return <tr key={k}><td className="mono">{k}</td><td className="muted small">{t(`d.mcp.${k}`)}</td><td className="small">{ask ? `“${t(`d.ask.${ask[0]}`)}”` : <span className="faint">—</span>}</td></tr>
+            })}</tbody>
+          </table>
+        </div>
         <div className="mcp-clients">
-          {MCP_CLIENTS.map(([name, code]) => (
-            <div key={name}><h3 className="sub-h small">{name}</h3><CodeBlock code={code} label={name} /></div>
+          {MCP_CLIENTS.map(([name, file, code]) => (
+            <div key={name} className="mcp-client">
+              <div className="mcp-client-name"><h3 className="sub-h small">{name}</h3>{file && <span className="mono faint small">{file}</span>}</div>
+              <CodeBlock code={code} label={name} />
+            </div>
           ))}
         </div>
         <p className="faint small">{t('d.mcp.venv')}</p>
-        <h3 className="sub-h">{t('d.ask')}</h3>
-        <p className="muted small">{t('d.ask.d')}</p>
-        <ul className="ask-list">{ASK.map(([n, tool]) => <li key={n}><span>“{t(`d.ask.${n}`)}”</span><span className="mono faint small">{tool}</span></li>)}</ul>
       </Section>
       <Section id="cli" title={t('d.cli')}><CodeBlock code={CLI} label={t('d.cli')} /></Section>
       <Section id="tables" title={t('d.tables')}>
         <table className="table"><tbody>{TABLES.map(([a, b]) => <tr key={a}><td className="mono">{a}</td><td className="muted mono small">{b}</td></tr>)}</tbody></table>
       </Section>
       <Section id="files" title={t('d.files')}>
-        <ul className="tag-cloud">{FILES.map((f) => <li key={f}><a className="mono" href={f.includes('<') ? undefined : `./data/${f}`}>{f}</a></li>)}</ul>
+        <table className="table files-table">
+          <thead><tr><th>{t('d.file.col')}</th><th>{t('d.file.contents')}</th></tr></thead>
+          <tbody>{FILES.map(([f, k]) => (
+            <tr key={f}><td><a className="mono small" href={f.includes('<') ? undefined : `./data/${f}`}>{f}</a></td><td className="muted small">{t(`d.file.${k}`)}</td></tr>
+          ))}</tbody>
+        </table>
         <p className="faint small mono">{data.generated_at}</p>
       </Section>
     </div>

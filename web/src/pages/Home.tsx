@@ -2,9 +2,10 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { GccEmblem } from '../components/GccLogo'
 import { GradeByCategory } from '../components/report'
-import { EvidenceLegend, Notice, Reveal, StatStrip, useAsync } from '../components/ui'
+import { Bars, EvidenceLegend, Notice, Reveal, StatStrip, useAsync, useMedia } from '../components/ui'
 import { Panel } from '../components/Panel'
-import { loadIndexed } from '../data'
+import { libName, loadIndexed } from '../data'
+import { topShor, topSinglePoints } from '../lib/rollups'
 import { useT } from '../i18n'
 import { REPO } from '../nav'
 import { href } from '../router'
@@ -36,8 +37,12 @@ export function Home() {
   const { t, lang } = useT()
   const setSearchOpen = useStore((s) => s.setSearchOpen)
   const hero = useDeferredHero()
+  const phone = useMedia('(max-width: 859px)')
   const c = idx.data?.summary.counts
   const quick = idx.data ? QUICK.filter((id) => idx.data!.projectById.has(id)) : []
+  // Fixed-height body until the summary loads, so the glance panels do not shift (design §5.1).
+  const placeholder = <div className="sp-placeholder" aria-hidden="true" />
+  const go = (page: 'scores' | 'single-points' | 'quantum', label: string) => <a className="btn sm" href={href(lang, page)}>{label} <span className="arrow">→</span></a>
   const ringsSvg = (
     <svg className="rings-svg" viewBox="-210 -210 420 420" role="img" aria-label={t('home.layers')}>
                 {[{ r: 38, k: 'family' }, { r: 92, k: 'primitive' }, { r: 146, k: 'library' }, { r: 196, k: 'project' }].map((ring, i) => (
@@ -95,21 +100,50 @@ export function Home() {
           </div>
         </section>
         <section className="section">
-          <div className="section-head">
-            <div><span className="kicker">{t('page.scores')}</span><h2>{t('home.grades')}</h2><p>{t('home.grades.d')}</p></div>
-            <a className="btn" href={href(lang, 'scores')}>{t('page.scores')} <span className="arrow">→</span></a>
+          <div className="section-head"><div><span className="kicker">{t('page.scores')}</span><h2>{t('home.glance')}</h2></div></div>
+          <div className="glance-grid">
+            <Panel title={t('home.grades')} lede={t('home.grades.d')} actions={go('scores', t('page.scores'))}>
+              {idx.data ? <GradeByCategory idx={idx.data} height={80 + idx.data.categories.length * (phone ? 24 : 30)} /> : placeholder}
+            </Panel>
+            <Panel title={t('home.glance.sp')} lede={t('home.glance.sp.d')} actions={go('single-points', t('page.single-points'))}>
+              {idx.data ? <Bars rows={topSinglePoints(idx.data, 8).map((r) => ({
+                key: r.lib, label: libName(r.lib), sub: r.lib.match(/^pkg:([^/]+)\//)?.[1], value: r.n, color: 'var(--ev-dep)', href: href(lang, 'library', r.lib),
+              }))} /> : placeholder}
+            </Panel>
+            <Panel title={t('home.glance.shor')} lede={t('home.glance.shor.d')} actions={go('quantum', t('page.quantum'))}>
+              {idx.data ? <Bars rows={topShor(idx.data, 8).map((a) => ({
+                key: a.id, label: a.name, value: a.projects, color: 'var(--q-shor)', href: href(lang, 'primitive', a.id),
+              }))} /> : placeholder}
+            </Panel>
           </div>
-          <Panel flush>
-            {idx.data ? <GradeByCategory idx={idx.data} height={80 + idx.data.categories.length * 30} /> : <div className="chart-ph" aria-hidden="true" />}
-          </Panel>
         </section>
         <section className="section">
           <div className="section-head"><div><span className="kicker">{t('page.data')}</span><h2>{t('home.use')}</h2><p>{t('home.use.d')}</p></div></div>
-          <div className="use-strip">
-            <a className="use-tile" href={href(lang, 'data', '', { section: 'mcp' })}><span className="use-title">{t('home.use.mcp')} <span className="arrow">→</span></span><span className="muted small">{t('home.use.mcp.d')}</span></a>
-            <a className="use-tile" href={`${REPO}/releases`} target="_blank" rel="noopener noreferrer"><span className="use-title">{t('home.use.db')} <span className="arrow">↗</span></span><span className="muted small">{t('home.use.db.d')}</span></a>
-            <a className="use-tile" href={href(lang, 'projects')}><span className="use-title">{t('home.use.csv')} <span className="arrow">→</span></span><span className="muted small">{t('home.use.csv.d')}</span></a>
-          </div>
+          <Panel flush testid="data-access">
+            <table className="table access-table">
+              <thead><tr><th>{t('home.access.col.name')}</th><th>{t('home.access.col.what')}</th><th>{t('home.access.col.how')}</th><th className="r">{t('home.access.col.action')}</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td className="cell-strong">{t('home.access.mcp')}</td>
+                  <td className="muted">{t('home.access.mcp.d')}</td>
+                  <td className="mono small">cbom mcp</td>
+                  <td className="r"><a className="btn sm" href={href(lang, 'data', '', { section: 'mcp' })}>{t('home.access.mcp.go')} <span className="arrow">→</span></a></td>
+                </tr>
+                <tr>
+                  <td className="cell-strong">{t('home.access.db')}</td>
+                  <td className="muted">{t('home.access.db.d')}</td>
+                  <td className="mono small">cbom db download</td>
+                  <td className="r"><a className="btn sm" href={`${REPO}/releases`} target="_blank" rel="noopener noreferrer">{t('home.access.db.go')} <span className="arrow">↗</span></a></td>
+                </tr>
+                <tr>
+                  <td className="cell-strong">{t('home.access.csv')}</td>
+                  <td className="muted">{t('home.access.csv.d')}</td>
+                  <td className="small">{t('home.access.csv.how')}</td>
+                  <td className="r"><a className="btn sm" href={href(lang, 'projects')}>{t('page.projects')} <span className="arrow">→</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+          </Panel>
         </section>
         <section className="section">
           <div className="rings-explainer">
