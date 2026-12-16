@@ -349,7 +349,22 @@ function EvidenceList({ comps, claims, idx, d }: { comps: Component[]; claims: P
   )
 }
 
+/** Topology: collapsed by default in plain mode, open in expert mode, like the evidence section (design §13). */
 function ProjectTopology({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
+  const { t } = useT()
+  const mode = useStore((s) => s.mode)
+  return (
+    <section className="section topo">
+      <Accordion key={mode} defaultValue={mode === 'expert' ? ['topology'] : []} items={[{
+        value: 'topology',
+        head: <span className="acc-head"><span className="kicker">{t('p.topology')}</span><span className="acc-title">{d.project.name}</span><span className="faint small">{t('rc.topology.d')}</span></span>,
+        body: () => <TopologyView idx={idx} d={d} />,
+      }]} />
+    </section>
+  )
+}
+
+function TopologyView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
   const { t, lang } = useT()
   const theme = useStore((s) => s.theme)
   const [nonprod, setNonprod] = useState(false)
@@ -372,11 +387,8 @@ function ProjectTopology({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
   }
   const hit = hover ? g.refs[hover.index] : null
   return (
-    <section className="section topo">
-      <div className="section-head">
-        <div><span className="kicker">{t('p.topology')}</span><h2>{d.project.name}</h2><p>{t('rc.topology.d')}</p></div>
-        <Switch checked={nonprod} onChange={setNonprod} label={t('filter.nonprod')} />
-      </div>
+    <>
+      <div className="topo-tools"><Switch checked={nonprod} onChange={setNonprod} label={t('filter.nonprod')} /></div>
       <div className="topo-canvas">
         <GraphCanvas ref={ref} graph={g} onHover={setHover} onClick={onClick} ticks={220} />
         <AnimatePresence>
@@ -391,6 +403,6 @@ function ProjectTopology({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
         </AnimatePresence>
         <div className="topo-legend"><EvidenceLegend compact kinds={['source', 'onchain', 'dep', 'path', 'claim']} /></div>
       </div>
-    </section>
+    </>
   )
 }

@@ -9,6 +9,7 @@ import { useStore } from '../store'
 import type { Palette } from '../theme'
 import { Chart } from './Chart'
 import { Markup } from './Term'
+import { Panel } from './Panel'
 
 type T = ReturnType<typeof useT>['t']
 
@@ -98,28 +99,49 @@ export function GradePanel({ score }: { score: ProjectScore | null }) {
         <span className={`conf conf-${score.confidence}`}>{t('rc.confidence')}: {t(`conf.${score.confidence}`)}</span>
         {score.scope === 'sdk_only' && <span className="faint small">{t('scope.sdk_only.d')}</span>}
       </div>
+      <GradeMetrics score={score} />
     </div>
+  )
+}
+
+/** The five dimension values under the verdict: name then value; letters only in expert mode (design §5.13). */
+function GradeMetrics({ score }: { score: ProjectScore }) {
+  const { t } = useT()
+  const mode = useStore((s) => s.mode)
+  const scored = score.status !== 'unscored'
+  return (
+    <dl className="grade-metrics">
+      {(['r', 'q', 's', 'f', 'c'] as const).map((k) => (
+        <div key={k} className={`grade-metric dim-${k}`}>
+          <dt>{t(`dim.${k}`)}{mode === 'expert' && <span className="dim-key mono">{k.toUpperCase()}</span>}</dt>
+          <dd>{scored && Number.isFinite(score[k]) ? <span className="num">{score[k].toFixed(1)}</span> : '—'}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 
 const SECTIONS: Exclude<Section, 'grade'>[] = ['stuck', 'affected', 'fragile', 'certainty']
 
-/** The four plain-language sections: where it is stuck, what is affected, what may become fragile, how sure we are. */
+/** The four plain-language sections (stuck, affected, fragile, certainty) as report rows: heading left, sentences right. */
 export function Explanations({ score }: { score: ProjectScore | null }) {
   const { t, lang } = useT()
   const text = score?.explanations[lang] ?? {}
   return (
-    <div className="explain-grid">
-      {SECTIONS.map((sec, i) => (
-        <motion.article key={sec} className={`explain-card ex-${sec}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: i * 0.06, ease: [0.2, 0.8, 0.2, 1] }}>
-          <h3><span className="explain-num mono">{String(i + 1).padStart(2, '0')}</span>{t(`rc.${sec}`)}</h3>
-          {text[sec]?.length
-            ? <ul>{text[sec]!.map((s, j) => <li key={j}><Markup text={s} /></li>)}</ul>
-            : <p className="faint">{t('rc.noSection')}</p>}
-        </motion.article>
-      ))}
-    </div>
+    <Panel flush>
+      <dl className="report-rows">
+        {SECTIONS.map((sec, i) => (
+          <div key={sec} className={`report-row ex-${sec}`}>
+            <dt><span className="explain-num mono">{String(i + 1).padStart(2, '0')}</span>{t(`rc.${sec}`)}</dt>
+            <dd>
+              {text[sec]?.length
+                ? <ul>{text[sec]!.map((s, j) => <li key={j}><Markup text={s} /></li>)}</ul>
+                : <p className="faint">{t('rc.noSection')}</p>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Panel>
   )
 }
 

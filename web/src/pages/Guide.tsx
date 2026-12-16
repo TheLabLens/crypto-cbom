@@ -3,6 +3,7 @@ import * as RTabs from '@radix-ui/react-tabs'
 import { AnimatePresence, motion } from 'motion/react'
 import { Dimensions, Explanations, GradePanel, PurposePrimitives, SinglePointSankey } from '../components/report'
 import { Loading, PageHead, useAsync } from '../components/ui'
+import { Panel } from '../components/Panel'
 import { loadIndexed, loadProject } from '../data'
 import { useT } from '../i18n'
 import { href } from '../router'
@@ -53,10 +54,9 @@ export default function GuidePage() {
               <ul className="guide-tips">{[1, 2].map((k) => <li key={k}>{t(`gd.${s}.${k}`)}</li>)}</ul>
             </div>
             <AnimatePresence mode="wait">
-              <motion.div key={s} className="guide-stage" initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }}
+              <motion.div key={s} className="guide-stage-anim" initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}>
-                <span className="guide-stage-label tag">{t('gd.live', { name })}</span>
-                {stage}
+                <Panel className="guide-stage" kicker={t('gd.live', { name })}>{stage}</Panel>
               </motion.div>
             </AnimatePresence>
             <div className="guide-nav">
