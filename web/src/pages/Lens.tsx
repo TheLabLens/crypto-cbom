@@ -8,7 +8,8 @@ import { href, navigate } from '../router'
 
 interface Hit { kind: 'project' | 'library' | 'primitive'; id: string; name: string; reason: string }
 
-/** Lens selector table and the selected lens's hits (design §5.18); used by `lenses` (first lens) and `lens/<id>`. */
+/** Lens selector table and the selected lens's hits (design §5.18); used by `lenses` (first lens) and `lens/<id>`.
+ *  On `lenses` the hits table is capped lower so the overview stays near its pre-v5 length (AC-3). */
 export function LensWorkspace({ id }: { id?: string }) {
   const idx = useAsync(loadIndexed, [])
   // Library names only; the hits render with names derived from the purl until (or unless) libs.json arrives.
@@ -65,7 +66,7 @@ export function LensWorkspace({ id }: { id?: string }) {
       {lens && (
         <Panel flush className="lens-hits" title={lens.title[lang]} count={num(hits.length)}
           actions={<a className="btn sm" href={href(lang, 'atlas', '', { lens: lens.id })}>{t('lens.open')} <span className="arrow">→</span></a>}>
-          <DataTable rows={hits} columns={cols} rowKey={(h) => `${h.kind}:${h.id}`} onRow={(h) => navigate(href(lang, h.kind, h.id))} maxHeight={620} />
+          <DataTable rows={hits} columns={cols} rowKey={(h) => `${h.kind}:${h.id}`} onRow={(h) => navigate(href(lang, h.kind, h.id))} maxHeight={id ? 620 : 360} />
         </Panel>
       )}
     </div>
