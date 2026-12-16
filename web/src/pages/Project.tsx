@@ -8,6 +8,7 @@ import { SectionNav } from '../components/SectionNav'
 import { UseData } from '../components/UseData'
 import { Dimensions, Explanations, GradePanel, PurposePrimitives, SinglePointSankey } from '../components/report'
 import { EvidenceChips, EvidenceLegend, Loading, QuantumChip, Section, StatStrip, useAsync } from '../components/ui'
+import { Panel } from '../components/Panel'
 import { componentEvidence, componentLabel, loadIndexed, loadProject, type Component, type Indexed, type ProjectDetail } from '../data'
 import { GraphCanvas, type GraphHandle } from '../graph/GraphCanvas'
 import { projectGraph } from '../graph/atlas'
@@ -109,7 +110,7 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
       <Section id="purposes" kicker={k('purposes')} title={t('rc.purposes')} lede={t('rc.purposes.d')}><PurposePrimitives d={d} idx={idx} /></Section>
 
       <Section id="single" kicker={k('single')} title={t('rc.single')} lede={t('rc.single.d')}>
-        <div className="chart-card"><SinglePointSankey score={score} idx={idx} /></div>
+        <Panel flush><SinglePointSankey score={score} idx={idx} /></Panel>
       </Section>
 
       <ProjectTopology idx={idx} d={d} />

@@ -12,24 +12,35 @@ export function targetHref(lang: Lang, to: Target): string {
   return href(lang, to.page, to.id ?? '', Object.keys(query).length ? query : undefined)
 }
 
-/** Card linking to one audience path (paths hub and home page). */
-export function AudienceCard({ a, index }: { a: Audience; index?: number }) {
+/** One row per audience path: title, question, the first two steps and the step count (design §3.7; paths hub and home page). */
+export function AudienceIndex() {
   const { t, lang } = useT()
   return (
-    <a className="aud-card" href={href(lang, 'for', a.id)} data-testid={`aud-${a.id}`}>
-      <span className="aud-icon" aria-hidden="true">{a.icon}</span>
-      <span className="aud-title">{t(`aud.${a.id}.title`)}<span className="arrow">→</span></span>
-      <span className="aud-q muted small">{t(`aud.${a.id}.q`)}</span>
-      {index != null && <span className="aud-num mono faint" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
-    </a>
-  )
-}
-
-export function AudienceGrid() {
-  return (
-    <div className="aud-grid">
-      {AUDIENCES.map((a, i) => <Reveal key={a.id} delay={Math.min(i, 8) * 0.03}><AudienceCard a={a} index={i} /></Reveal>)}
-    </div>
+    <table className="table index-table">
+      <thead>
+        <tr><th className="ix-num">#</th><th>{t('paths.col.who')}</th><th>{t('paths.col.q')}</th><th>{t('paths.start')}</th><th className="r ix-count">{t('paths.steps')}</th></tr>
+      </thead>
+      <tbody>
+        {AUDIENCES.map((a, i) => (
+          <tr key={a.id}>
+            <td className="ix-num mono faint">{String(i + 1).padStart(2, '0')}</td>
+            <td className="ix-title"><a href={href(lang, 'for', a.id)} data-testid={`aud-${a.id}`}><span className="ix-icon" aria-hidden="true">{a.icon}</span>{t(`aud.${a.id}.title`)}</a></td>
+            <td className="ix-q muted">{t(`aud.${a.id}.q`)}</td>
+            <td className="ix-steps small">
+              {a.steps.slice(0, 2).map((s) => {
+                const ext = s.to.page === 'external'
+                return (
+                  <a key={s.key} href={targetHref(lang, s.to)} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    {t(`aud.${a.id}.step.${s.key}`)}{ext && <span aria-hidden="true"> ↗</span>}
+                  </a>
+                )
+              })}
+            </td>
+            <td className="r ix-count" title={t('paths.steps.n', { n: a.steps.length })}><span className="num">{a.steps.length}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   )
 }
 
@@ -48,7 +59,7 @@ export default function PathsPage({ id }: { id: string }) {
       <div className="page">
         <PageHead kicker={t('paths.kicker')} title={t('page.for')} lede={t('paths.lede')} />
         {unknown && <Notice>{t('paths.unknown', { id: unknown })}</Notice>}
-        <section className="section first"><AudienceGrid /></section>
+        <section className="section first"><AudienceIndex /></section>
       </div>
     )
   }

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { useT } from '../i18n'
+import { colMinSum } from '../lib/gridWidth'
+import { useMedia } from './ui'
 
 export interface Column<T> {
   key: string
@@ -25,13 +27,24 @@ export function sortRows<T>(rows: T[], columns: Column<T>[], sort: SortState): T
 }
 
 /** Virtualised, sortable table: renders only visible rows, so thousands of rows stay smooth.
- *  With `minWidth`, one container scrolls both ways and the first `sticky` columns stay in view (design §8.3). */
-export function DataTable<T>({ rows, columns, rowKey, onRow, height = 620, initialSort, rowHeight = 46, minWidth, sticky, sort: sortProp, onSort, testid }: {
+ *  With `minWidth`, one container scrolls both ways and the first `sticky` columns stay in view (design §8.3).
+ *  Without `height`, `maxHeight` sizes the table to its rows up to that cap (480 px at most on phones; v5 design §3.4). */
+export function DataTable<T>({ rows, columns, rowKey, onRow, height, maxHeight, initialSort, rowHeight, minWidth, sticky, sort: sortProp, onSort, selected, onSelect, legend, testid }: {
   rows: T[]; columns: Column<T>[]; rowKey: (r: T) => string; onRow?: (r: T) => void
-  height?: number | string; initialSort?: { key: string; desc: boolean }; rowHeight?: number
-  minWidth?: number; sticky?: number; sort?: SortState; onSort?: (s: SortState) => void; testid?: string
+  height?: number | string; maxHeight?: number; initialSort?: { key: string; desc: boolean }; rowHeight?: number
+  minWidth?: number; sticky?: number; sort?: SortState; onSort?: (s: SortState) => void
+  /** Key of the highlighted row (master–detail views). */
+  selected?: string
+  /** Called instead of `onRow` when both are given. */
+  onSelect?: (r: T) => void
+  /** Shown in the foot before the row count. */
+  legend?: ReactNode
+  testid?: string
 }) {
   const { t, num } = useT()
+  const phone = useMedia('(max-width: 859px)')
+  const rh = rowHeight ?? (phone ? 44 : 40)
+  const activate = onSelect ?? onRow
   const [own, setOwn] = useState<SortState>(initialSort ?? null)
   const sort = sortProp !== undefined ? sortProp : own
   const setSort = (s: SortState) => (onSort ? onSort(s) : setOwn(s))
@@ -41,17 +54,28 @@ export function DataTable<T>({ rows, columns, rowKey, onRow, height = 620, initi
   const wide = minWidth != null
   const [headH, setHeadH] = useState(44)
   const [scrolled, setScrolled] = useState(false)
+  // More columns to the right: drives the right-edge fade on wide tables.
+  const [more, setMore] = useState(false)
   useEffect(() => {
-    if (!wide || !head.current) return
+    if (!head.current) return
     const el = head.current
-    const ro = new ResizeObserver(() => setHeadH(el.offsetHeight || 44))
-    ro.observe(el)
     const sc = scroller.current!
-    const onScroll = () => setScrolled(sc.scrollLeft > 0)
-    sc.addEventListener('scroll', onScroll, { passive: true })
-    return () => { ro.disconnect(); sc.removeEventListener('scroll', onScroll) }
+    const check = () => { setScrolled(sc.scrollLeft > 0); setMore(sc.scrollLeft + sc.clientWidth < sc.scrollWidth - 1) }
+    const ro = new ResizeObserver(() => { setHeadH(el.offsetHeight || 44); if (wide) check() })
+    ro.observe(el)
+    if (!wide) return () => ro.disconnect()
+    ro.observe(sc)
+    sc.addEventListener('scroll', check, { passive: true })
+    check()
+    return () => { ro.disconnect(); sc.removeEventListener('scroll', check) }
   }, [wide])
-  const v = useVirtualizer({ count: sorted.length, getScrollElement: () => scroller.current, estimateSize: () => rowHeight, overscan: 12, scrollMargin: wide ? headH : 0 })
+  const v = useVirtualizer({ count: sorted.length, getScrollElement: () => scroller.current, estimateSize: () => rh, overscan: 12, scrollMargin: wide ? headH : 0 })
+  // A breakpoint change alters the row height; re-measure without remounting.
+  useEffect(() => { v.measure() }, [rh, v])
+  const cap = maxHeight == null ? null : phone ? Math.min(maxHeight, 480) : maxHeight
+  const auto = cap == null ? null : Math.min(cap, headH + sorted.length * rh + 2)
+  const outer = height ?? auto ?? 620
+  const bodyH = height ?? (auto != null ? auto - headH : 620)
   const template = columns.map((c) => c.width ?? 'minmax(0, 1fr)').join(' ')
   const nSticky = wide ? sticky ?? 1 : 0
   // left offset of each sticky column: the sum of the fixed px widths before it
@@ -75,11 +99,12 @@ export function DataTable<T>({ rows, columns, rowKey, onRow, height = 620, initi
       {v.getVirtualItems().map((it) => {
         const row = sorted[it.index]
         const key = rowKey(row)
+        const sel = selected != null && key === selected
         return (
-          <div key={key} data-key={key} role="row" className={`dt-row${onRow ? ' clickable' : ''}`}
-            style={{ gridTemplateColumns: template, transform: `translateY(${it.start - (wide ? headH : 0)}px)`, height: rowHeight }}
-            onClick={() => onRow?.(row)} tabIndex={onRow ? 0 : undefined}
-            onKeyDown={(e) => { if (e.key === 'Enter') onRow?.(row) }}>
+          <div key={key} data-key={key} role="row" className={`dt-row${activate ? ' clickable' : ''}${sel ? ' selected' : ''}`} aria-selected={sel || undefined}
+            style={{ gridTemplateColumns: template, transform: `translateY(${it.start - (wide ? headH : 0)}px)`, height: rh }}
+            onClick={() => activate?.(row)} tabIndex={activate ? 0 : undefined}
+            onKeyDown={(e) => { if (e.key === 'Enter') activate?.(row) }}>
             {columns.map((c, i) => <div key={c.key} role="cell" className={`dt-td${c.align === 'right' ? ' r' : ''}${stickyClass(i)}`} style={stickyStyle(i)}>{c.render(row)}</div>)}
           </div>
         )
@@ -87,18 +112,18 @@ export function DataTable<T>({ rows, columns, rowKey, onRow, height = 620, initi
     </div>
   )
   return (
-    <div className={`dt${wide ? ' dt-wide' : ''}${scrolled ? ' dt-scrolled' : ''}`} role="table" aria-rowcount={sorted.length} data-testid={testid}>
+    <div className={`dt${wide ? ' dt-wide' : ''}${scrolled ? ' dt-scrolled' : ''}${wide && more ? ' dt-more' : ''}`} role="table" aria-rowcount={sorted.length} data-testid={testid}>
       {wide ? (
-        <div ref={scroller} className="dt-scroll" style={{ height }}>
-          <div className="dt-inner" style={{ minWidth }}>{headRow}{body}</div>
+        <div ref={scroller} className="dt-scroll" style={{ height: outer }}>
+          <div className="dt-inner" style={{ minWidth: Math.max(minWidth ?? 0, colMinSum(columns.map((c) => c.width))) }}>{headRow}{body}</div>
         </div>
       ) : (
         <>
           {headRow}
-          <div ref={scroller} className="dt-body" style={{ height }}>{body}</div>
+          <div ref={scroller} className="dt-body" style={{ height: bodyH }}>{body}</div>
         </>
       )}
-      <div className="dt-foot">{t('tbl.rows', { n: num(sorted.length) })}</div>
+      <div className="dt-foot">{legend != null && <span className="dt-legend">{legend}</span>}<span>{t('tbl.rows', { n: num(sorted.length) })}</span></div>
     </div>
   )
 }

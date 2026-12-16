@@ -3,12 +3,13 @@ import { motion } from 'motion/react'
 import { GccEmblem } from '../components/GccLogo'
 import { GradeByCategory } from '../components/report'
 import { EvidenceLegend, Notice, Reveal, StatStrip, useAsync } from '../components/ui'
+import { Panel } from '../components/Panel'
 import { loadIndexed } from '../data'
 import { useT } from '../i18n'
 import { REPO } from '../nav'
 import { href } from '../router'
 import { useStore } from '../store'
-import { AudienceGrid } from './Paths'
+import { AudienceIndex } from './Paths'
 
 const HeroAtlas = lazy(() => import('./HeroAtlas'))
 const QUICK = ['binance', 'coinbase', 'ethereum', 'solana', 'metamask', 'uniswap-v3']
@@ -73,7 +74,7 @@ export function Home() {
             <a className="btn lg" href={href(lang, 'for')}>{t('hero.paths')} <span className="arrow">→</span></a>
           </motion.div>
           <a className="hero-atlas-link small" href={href(lang, 'atlas')}>{t('hero.atlasLink')} <span className="arrow">→</span></a>
-          <StatStrip items={[
+          <StatStrip size="lg" items={[
             [c?.projects ?? null, t('stat.projects')], [c?.repos ?? null, t('stat.repos')], [c?.libraries ?? null, t('stat.libraries')],
             [c?.primitives ?? null, t('stat.primitives')], [c?.code_findings ?? null, t('stat.code')], [c?.dependencies ?? null, t('stat.deps')],
           ]} />
@@ -82,7 +83,7 @@ export function Home() {
       <div className="page">
         <section className="section first" id="audiences">
           <div className="section-head"><div><span className="kicker">{t('nav.paths')}</span><h2>{t('home.aud')}</h2><p>{t('home.aud.d')}</p></div></div>
-          <AudienceGrid />
+          <AudienceIndex />
         </section>
         {idx.error && <Notice>{t('common.error')}: {idx.error.message}</Notice>}
         <section className="section quick-pick">
@@ -98,9 +99,9 @@ export function Home() {
             <div><span className="kicker">{t('page.scores')}</span><h2>{t('home.grades')}</h2><p>{t('home.grades.d')}</p></div>
             <a className="btn" href={href(lang, 'scores')}>{t('page.scores')} <span className="arrow">→</span></a>
           </div>
-          <div className="chart-card" style={{ minHeight: idx.data ? undefined : 380 }}>
-            {idx.data && <GradeByCategory idx={idx.data} height={80 + idx.data.categories.length * 30} />}
-          </div>
+          <Panel flush>
+            {idx.data ? <GradeByCategory idx={idx.data} height={80 + idx.data.categories.length * 30} /> : <div className="chart-ph" aria-hidden="true" />}
+          </Panel>
         </section>
         <section className="section">
           <div className="section-head"><div><span className="kicker">{t('page.data')}</span><h2>{t('home.use')}</h2><p>{t('home.use.d')}</p></div></div>

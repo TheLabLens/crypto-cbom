@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react'
 import { Chart } from '../components/Chart'
 import { GradeStrip } from '../components/report'
 import { Loading, PageHead, Reveal, Section, useAsync } from '../components/ui'
+import { Panel } from '../components/Panel'
 import { GRADES, gradeOfR, loadIndexed, type Grade, type Indexed } from '../data'
 import { useT } from '../i18n'
 import { href, navigate } from '../router'
@@ -90,14 +91,14 @@ export default function DirectoryPage() {
   return (
     <div className="page wide">
       <PageHead kicker={t('nav.catalog')} title={t('page.directory')} lede={t('dir.lede')} />
-      <div className="chart-card heat-card">
+      <Panel flush className="heat-card">
         <Chart option={option} height={110 + data.categories.length * 52} table={table} label={t('page.directory')} narrowView="table"
           onClick={(x) => {
             const v = (x.data as { value?: [number, number] })?.value
             if (v) navigate(href(lang, 'projects', '', { type: data.categories[v[1]], purpose: tax.purposes[v[0]] }))
           }} />
         <p className="faint small">{t('dir.legend')} {t('dir.how')}</p>
-      </div>
+      </Panel>
       <Section kicker={t('nav.types')} title={t('dir.types')} lede={t('dir.types.d')}>
         <div className="type-grid">
           {data.categories.map((c, i) => {

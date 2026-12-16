@@ -1,15 +1,22 @@
 // Report-card building blocks shared by the project page and the guide (design §5.3).
 import { useCallback, useMemo, type ReactNode } from 'react'
 import { motion } from 'motion/react'
-import { GRADES, libName, type Factor, type Grade, type Grading, type Indexed, type ProjectDetail, type ProjectScore, type Scope, type Section } from '../data'
+import { GRADES, libName, type Factor, type Grade, type Grading, type Indexed, type ProjectDetail, type ProjectScore, type Scope, type ScoreView, type Section } from '../data'
 import { useT } from '../i18n'
 import { href, navigate } from '../router'
+import { keySentence as keySentenceKey } from '../lib/keySentence'
 import { useStore } from '../store'
 import type { Palette } from '../theme'
 import { Chart } from './Chart'
 import { Markup } from './Term'
 
 type T = ReturnType<typeof useT>['t']
+
+/** One plain sentence per project from its summary score: the dimension that drives its risk, or why it has no grade. */
+export function keySentence(s: ScoreView | undefined, t: T, plain = false) {
+  const k = keySentenceKey(s, plain)
+  return t(k.key, k.vars)
+}
 
 /** Grade letter on its colour, or "?" when there is no grade; the scope note is written out, not only coloured. */
 export function GradeBadge({ grade, scope, size = 'md' }: { grade: Grade | null; scope?: Scope; size?: 'sm' | 'md' | 'lg' }) {
@@ -25,16 +32,18 @@ export function GradeBadge({ grade, scope, size = 'md' }: { grade: Grade | null;
   )
 }
 
-/** Stacked strip of grade counts with the letters and numbers written on it. */
-export function GradeStrip({ counts }: { counts: Partial<Record<Grade, number>> }) {
+/** Stacked strip of grade counts with the letters and numbers written on it.
+ *  `sm` (table cells): thin, letters only on segments of 15 % or more, counts in the title and label (design §3.3). */
+export function GradeStrip({ counts, size = 'md' }: { counts: Partial<Record<Grade, number>>; size?: 'md' | 'sm' }) {
   const { t, num } = useT()
   const total = GRADES.reduce((s, g) => s + (counts[g] ?? 0), 0)
   if (!total) return <span className="faint small">—</span>
+  const sm = size === 'sm'
   return (
-    <span className="grade-strip" role="img" aria-label={GRADES.map((g) => `${g} ${counts[g] ?? 0}`).join(', ')}>
+    <span className={`grade-strip${sm ? ' sm' : ''}`} role="img" aria-label={GRADES.map((g) => `${g} ${counts[g] ?? 0}`).join(', ')}>
       {GRADES.map((g) => counts[g] ? (
         <span key={g} style={{ flexGrow: counts[g], ['--g' as string]: `var(--grade-${g})` }} title={`${t('grade.aria', { g })}: ${num(counts[g]!)}`}>
-          <b>{g}</b>{counts[g]! / total > 0.07 && <i>{num(counts[g]!)}</i>}
+          {(!sm || counts[g]! / total >= 0.15) && <b>{g}</b>}{!sm && counts[g]! / total > 0.07 && <i>{num(counts[g]!)}</i>}
         </span>
       ) : null)}
     </span>

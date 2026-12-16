@@ -660,4 +660,17 @@ export const en: typeof zh = {
   'dir.noScore': "no score",
   'type.showAll': "Show all {n} projects",
   'type.showLess': "Show the first 12",
+  // v5 shared layer
+  'pq.kind.sig': "Post-quantum signature",
+  'pq.kind.kem': "Post-quantum KEM",
+  'pq.kind.proof': "No standard replacement yet",
+  'pq.kind.symmetric': "Longer keys and hashes",
+  'pq.kind.none': "—",
+  'qs.exposed_nopq.short': "No PQ code",
+  'qs.exposed_pq.short': "Has PQ code",
+  'qs.clear.short': "Not Shor-exposed",
+  'paths.col.who': "Who you are",
+  'paths.col.q': "Your question",
+  'paths.start': "Start with",
+  'paths.steps.n': "{n} steps",
 }

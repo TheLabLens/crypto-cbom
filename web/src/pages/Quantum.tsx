@@ -6,15 +6,16 @@ import { Select } from '../components/kit'
 import { GradeBadge } from '../components/report'
 import { droppedText, useValidatedQuery } from '../components/useFilters'
 import { CountUp, Loading, Notice, PageHead, Section, useAsync } from '../components/ui'
-import { EV, GRADES, loadIndexed, type ProjectSummary } from '../data'
+import { Panel } from '../components/Panel'
+import { GRADES, loadIndexed, type ProjectSummary } from '../data'
 import { useT } from '../i18n'
 import type { Allowed } from '../lib/filters'
-import { PQ_IDS, replacementKeys } from '../lib/pq'
+import { replacementKeys } from '../lib/pq'
+import { projectQuantum } from '../lib/qstate'
 import { QSTATES, quantumShareOption, type QState, type QuantumRow } from '../lib/quantumOption'
 import { href, navigate } from '../router'
 import type { Palette } from '../theme'
 
-const PROD = EV.claim | EV.dep | EV.path | EV.source | EV.onchain | EV.search
 interface Row { p: ProjectSummary; shor: string[]; pq: string[]; state: QState; q: number | null }
 
 export default function QuantumPage() {
@@ -27,16 +28,8 @@ export default function QuantumPage() {
   const view = useMemo(() => {
     if (!data) return null
     const rows: Row[] = data.summary.projects.map((p) => {
-      const shor: string[] = [], pq: string[] = []
-      for (const [i, m] of p.e) {
-        if (!(m & PROD)) continue
-        const a = data.summary.algorithms[i]
-        if (a.quantum === 'vulnerable_shor') shor.push(a.id)
-        if (PQ_IDS.has(a.id)) pq.push(a.id)
-      }
       const s = data.scores.get(p.id)
-      const state: QState = shor.length ? (pq.length ? 'exposed_pq' : 'exposed_nopq') : 'clear'
-      return { p, shor, pq, state, q: s && s.status !== 'unscored' ? s.q : null }
+      return { p, ...projectQuantum(data, p), q: s && s.status !== 'unscored' ? s.q : null }
     })
     const share: QuantumRow[] = data.categories.map((c) => {
       const counts = Object.fromEntries(QSTATES.map((k) => [k, 0])) as Record<QState, number>
@@ -87,8 +80,8 @@ export default function QuantumPage() {
         ))}
       </div>
       <Section title={t('q.byCategory')} lede={t('q.byCategory.d')}>
-        <div className="chart-card"><Chart option={option} height={80 + data.categories.length * 30} label={t('q.byCategory')}
-          table={{ head: [t('tbl.type'), ...QSTATES.map((k) => t(`qs.${k}`))], rows: view.share.map((r) => [r.label, ...QSTATES.map((k) => num(r.counts[k]))]) }} /></div>
+        <Panel flush><Chart option={option} height={80 + data.categories.length * 30} label={t('q.byCategory')}
+          table={{ head: [t('tbl.type'), ...QSTATES.map((k) => t(`qs.${k}`))], rows: view.share.map((r) => [r.label, ...QSTATES.map((k) => num(r.counts[k]))]) }} /></Panel>
       </Section>
       <Section title={t('q.migration')} lede={t('q.migration.d')}>
         <ol className="migration" data-testid="migration-targets">

@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
 import { CompareBar, CompareCheck, useCompareSelection } from '../components/CompareBar'
 import { Segmented } from '../components/kit'
-import { GradeBadge, GradeStrip } from '../components/report'
+import { GradeBadge, GradeStrip, keySentence } from '../components/report'
 import { Bars, Loading, Notice, PageHead, Reveal, Section, StatStrip, useAsync } from '../components/ui'
-import { EV, libName, loadIndexed, loadLibVersions, type Indexed, type ProjectSummary, type ScoreView } from '../data'
+import { libName, loadIndexed, loadLibVersions, type Indexed, type ProjectSummary } from '../data'
 import { groupSinglePoints, summaryIsComplete, type SpRow } from '../lib/groupSinglePoints'
+import { PROD } from '../lib/qstate'
 import { useT } from '../i18n'
 import { href } from '../router'
 import { useStore } from '../store'
 import { palette } from '../theme'
 import { gradeCounts } from './Directory'
 
-const PROD = EV.claim | EV.dep | EV.path | EV.source | EV.onchain | EV.search
 
 function categoryStats(idx: Indexed, cat: string) {
   const projects = idx.summary.projects.filter((p) => p.category === cat)
@@ -22,16 +22,6 @@ function categoryStats(idx: Indexed, cat: string) {
     use.set(a.id, (use.get(a.id) ?? 0) + 1)
   }
   return { projects, top: [...use].sort((a, b) => b[1] - a[1]) }
-}
-
-/** One plain sentence per project from its summary score: the dimension that drives its risk, or why it has no grade. */
-export function keySentence(s: ScoreView | undefined, t: ReturnType<typeof useT>['t'], plain = false) {
-  if (!s) return t('status.unscored')
-  if (s.status !== 'scored') return t(`status.${s.status}.short`)
-  const [k, v] = ([['s', s.s], ['f', s.f], ['q', s.q]] as const).reduce((a, b) => (b[1] > a[1] ? b : a))
-  if (v === 0) return t('key.none')
-  if (k === 'q' && s.s === 0 && s.f === 0) return t('key.qOnly')
-  return plain ? t(`key.${k}.plain`) : t(`key.${k}`, { v })
 }
 
 const CARD_LIMIT = 12

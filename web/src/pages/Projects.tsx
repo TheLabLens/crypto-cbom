@@ -6,14 +6,13 @@ import { droppedText, useValidatedQuery } from '../components/useFilters'
 import { Select, Switch } from '../components/kit'
 import { GradeBadge } from '../components/report'
 import { Loading, Notice, PageHead, Pips, useAsync } from '../components/ui'
-import { EV, GRADES, loadIndexed, type Indexed, type ProjectSummary, type ScoreView } from '../data'
+import { GRADES, loadIndexed, type Indexed, type ProjectSummary, type ScoreView } from '../data'
 import { useT } from '../i18n'
 import type { Allowed } from '../lib/filters'
+import { PROD } from '../lib/qstate'
 import { href, navigate } from '../router'
 import { palette } from '../theme'
 import { useStore } from '../store'
-
-const PROD = EV.claim | EV.dep | EV.path | EV.source | EV.onchain | EV.search
 
 export function quantumMix(idx: Indexed, p: ProjectSummary) {
   const mix = { vulnerable_shor: 0, vulnerable_grover: 0, quantum_safe: 0, unknown: 0 } as Record<string, number>

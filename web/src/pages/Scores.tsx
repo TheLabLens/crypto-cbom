@@ -6,6 +6,7 @@ import { droppedText, useValidatedQuery } from '../components/useFilters'
 import { GradeBadge, GradeByCategory } from '../components/report'
 import { Term } from '../components/Term'
 import { Loading, Notice, PageHead, Section, StatStrip, useAsync } from '../components/ui'
+import { Panel } from '../components/Panel'
 import type { Allowed } from '../lib/filters'
 import { GRADES, loadIndexed } from '../data'
 import { useT } from '../i18n'
@@ -117,10 +118,10 @@ export default function ScoresPage() {
             <button type="button" className="chip-x" aria-label={t('cmp.remove', { name: data.projectById.get(focus)?.name ?? focus })} onClick={() => navigate(href(lang, 'scores'), true)}>×</button></span>}
           <ProjectPicker idx={data} label={t('sc.focus')} onPick={(id) => { clearDropped(); navigate(href(lang, 'scores', '', { focus: id }), true) }} />
         </span>}>
-        <div className="chart-card">
+        <Panel flush>
           <Chart option={option} height={90 + data.categories.length * 48} table={table} label={t('sc.scatter')} narrowView="table" onReady={showFocus}
             onClick={(x) => { const pid = (x.data as { pid?: string })?.pid; if (pid) navigate(href(lang, 'project', pid)) }} />
-        </div>
+        </Panel>
         <div className="ref-legend">
           {GRADES.map((g) => (
             <div key={g} className="ref-item"><span className="mono" style={{ color: `var(--grade-${g})` }}>{g} · {num(data.summary.grading.anchors[g])}</span><span className="small muted">{t(`ref.${g}`)}</span></div>
@@ -128,7 +129,7 @@ export default function ScoresPage() {
         </div>
       </Section>
       <Section title={t('sc.byCategory')} lede={t('sc.byCategory.d')}>
-        <div className="chart-card"><GradeByCategory idx={data} height={80 + data.categories.length * 34} /></div>
+        <Panel flush><GradeByCategory idx={data} height={80 + data.categories.length * 34} /></Panel>
       </Section>
     </div>
   )

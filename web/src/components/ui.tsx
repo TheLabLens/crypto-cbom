@@ -97,20 +97,28 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   )
 }
 
-export function PageHead({ kicker, title, lede, children }: { kicker?: string; title: ReactNode; lede?: ReactNode; children?: ReactNode }) {
-  return (
-    <header className="page-head">
+/** Page title block; with `aside` it becomes two columns (design §3.9). Pass `aside` only when the two-column layout applies. */
+export function PageHead({ kicker, title, lede, children, aside }: { kicker?: string; title: ReactNode; lede?: ReactNode; children?: ReactNode; aside?: ReactNode }) {
+  const main = (
+    <>
       {kicker && <span className="kicker">{kicker}</span>}
       <h1>{title}</h1>
       {lede && <p className="lede">{lede}</p>}
       {children}
+    </>
+  )
+  if (aside == null) return <header className="page-head">{main}</header>
+  return (
+    <header className="page-head head-split">
+      <div className="head-main">{main}</div>
+      <aside className="head-aside">{aside}</aside>
     </header>
   )
 }
 
-export function Section({ kicker, title, lede, children, aside, id, testid }: { kicker?: string; title: ReactNode; lede?: ReactNode; children: ReactNode; aside?: ReactNode; id?: string; testid?: string }) {
+export function Section({ kicker, title, lede, children, aside, id, testid, first }: { kicker?: string; title: ReactNode; lede?: ReactNode; children: ReactNode; aside?: ReactNode; id?: string; testid?: string; first?: boolean }) {
   return (
-    <section className="section" id={id} data-testid={testid}>
+    <section className={`section${first ? ' first' : ''}`} id={id} data-testid={testid}>
       <div className="section-head">
         <div>
           {kicker && <span className="kicker">{kicker}</span>}
@@ -124,10 +132,11 @@ export function Section({ kicker, title, lede, children, aside, id, testid }: { 
   )
 }
 
-/** Number tiles; a null value renders a muted placeholder bar of the same size until data arrives. */
-export function StatStrip({ items }: { items: [number | null, string][] }) {
+/** Number tiles; a null value renders a muted placeholder bar of the same size until data arrives.
+ *  `sm` (default) puts each label beside its figure on one line; `lg` is the home hero (design §3.8). */
+export function StatStrip({ items, size = 'sm' }: { items: [number | null, string][]; size?: 'lg' | 'sm' }) {
   return (
-    <div className="stats">
+    <div className={`stats ${size}`}>
       {items.map(([n, label]) => (
         <div className="stat" key={label}>{n == null ? <span className="num stat-ph" aria-hidden="true" /> : <CountUp value={n} />}<span>{label}</span></div>
       ))}

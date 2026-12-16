@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { test } from 'node:test'
 import type { Algorithm, Summary } from '../data.ts'
-import { replacementKeys, replacementKind } from './pq.ts'
+import { en } from '../i18n/en.ts'
+import { zh } from '../i18n/zh.ts'
+import { replacementKeys, replacementKind, replacementLabelKey } from './pq.ts'
 
 const summary = JSON.parse(fs.readFileSync(new URL('./__fixtures__/summary-small.json', import.meta.url), 'utf8')) as Summary
 const a = (quantum: Algorithm['quantum'], primitive: string) => ({ quantum, primitive })
@@ -23,4 +25,17 @@ test('every Shor-breakable or Grover-weakened primitive in the fixture has a rep
   const exposed = summary.algorithms.filter((x) => x.quantum === 'vulnerable_shor' || x.quantum === 'vulnerable_grover')
   assert.ok(exposed.length > 0)
   assert.deepEqual(exposed.filter((x) => replacementKind(x) === 'none').map((x) => x.id), [])
+})
+test('replacementLabelKey names the kind of every replacement', () => {
+  assert.equal(replacementLabelKey(a('vulnerable_shor', 'Signature')), 'pq.kind.sig')
+  assert.equal(replacementLabelKey(a('vulnerable_shor', 'KEM')), 'pq.kind.kem')
+  assert.equal(replacementLabelKey(a('vulnerable_shor', 'ZK-Proof')), 'pq.kind.proof')
+  assert.equal(replacementLabelKey(a('vulnerable_grover', 'Hash')), 'pq.kind.symmetric')
+  assert.equal(replacementLabelKey(a('quantum_safe', 'Hash')), 'pq.kind.none')
+})
+test('every pq.kind key exists in both dictionaries', () => {
+  for (const k of ['sig', 'kem', 'proof', 'symmetric', 'none']) {
+    assert.ok((zh as Record<string, string>)[`pq.kind.${k}`], `zh pq.kind.${k}`)
+    assert.ok((en as Record<string, string>)[`pq.kind.${k}`], `en pq.kind.${k}`)
+  }
 })

@@ -3,6 +3,7 @@ import { Chart } from '../components/Chart'
 import { DataTable, type Column } from '../components/DataTable'
 import { Select } from '../components/kit'
 import { Loading, PageHead, QuantumChip, Section, useAsync } from '../components/ui'
+import { Panel } from '../components/Panel'
 import { loadIndexed, type Algorithm } from '../data'
 import { useT } from '../i18n'
 import { href, navigate } from '../router'
@@ -40,8 +41,8 @@ export default function PrimitivesPage() {
     <div className="page wide">
       <PageHead kicker={t('nav.catalog')} title={t('page.primitives')} lede={t('page.primitives.d')} />
       <div className="split-chart">
-        <div className="chart-card"><Chart option={option} height={80 + fams.length * 34} label={t('a.byFamily')}
-          onClick={(x) => { const i = (x as { dataIndex?: number }).dataIndex; if (i != null && fams[i]) setFam(fams[i]) }} /></div>
+        <Panel flush><Chart option={option} height={80 + fams.length * 34} label={t('a.byFamily')}
+          onClick={(x) => { const i = (x as { dataIndex?: number }).dataIndex; if (i != null && fams[i]) setFam(fams[i]) }} /></Panel>
         <div>
           <div className="toolbar-row">
             <Select label={t('tbl.family')} value={fam} onChange={setFam} options={[{ value: 'all', label: t('filter.all') }, ...data.families.map((f) => ({ value: f, label: family(f) }))]} />

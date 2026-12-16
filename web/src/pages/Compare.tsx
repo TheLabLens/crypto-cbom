@@ -3,14 +3,14 @@ import { ProjectPicker } from '../components/ProjectPicker'
 import { eventName, GradeBadge } from '../components/report'
 import { Loading, Notice, PageHead, useAsync, useMedia } from '../components/ui'
 import { Markup } from '../components/Term'
-import { EV, libName, loadIndexed, loadProject, reload, type Indexed, type ProjectDetail } from '../data'
+import { libName, loadIndexed, loadProject, reload, type Indexed, type ProjectDetail } from '../data'
 import { useT } from '../i18n'
 import { MAX_COMPARE, parseCompareIds } from '../lib/compare'
 import { PQ_IDS } from '../lib/pq'
+import { PROD } from '../lib/qstate'
 import { href, navigate, useRoute } from '../router'
 import { useStore } from '../store'
 
-const PROD = EV.claim | EV.dep | EV.path | EV.source | EV.onchain | EV.search
 type Slot = { data?: ProjectDetail; error?: Error }
 
 export default function ComparePage() {

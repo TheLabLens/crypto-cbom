@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react'
 import { Chart } from '../components/Chart'
 import { DataTable, type Column } from '../components/DataTable'
 import { Loading, PageHead, Section, StatStrip, useAsync } from '../components/ui'
+import { Panel } from '../components/Panel'
 import { loadIndexed, loadOnchain, type OnchainRow } from '../data'
 import { useT } from '../i18n'
 import { href, navigate } from '../router'
@@ -48,7 +49,7 @@ export default function OnchainPage() {
       <PageHead kicker={t('nav.explore')} title={t('oc.title')} lede={t('oc.lede')} />
       <StatStrip items={[[view.targets.length, t('stat.onchain')], [chains.size, t('tbl.chain')], [new Set(view.targets.map((x) => x.project)).size, t('stat.projects')], [rows.data!.filter((r) => r.method).length, t('tbl.findings')]]} />
       <DataTable rows={view.targets} columns={cols} rowKey={(r) => r.id} onRow={(r) => navigate(href(lang, 'project', r.project))} initialSort={{ key: 'n', desc: true }} height={560} />
-      <Section title={t('oc.methods')}><div className="chart-card"><Chart option={option} height={460} /></div></Section>
+      <Section title={t('oc.methods')}><Panel flush><Chart option={option} height={460} /></Panel></Section>
     </div>
   )
 }

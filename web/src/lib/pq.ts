@@ -26,3 +26,7 @@ export function replacementKeys(a: Pick<Algorithm, 'quantum' | 'primitive'>): st
   const main = `pq.${kind === 'symmetric' ? 'sym' : kind}`
   return a.primitive === 'KDF' && kind === 'sig' ? [main, 'pq.kdf.note'] : [main]
 }
+/** i18n key of the short replacement label shown in tables (design §5.9): pq.kind.<kind>. */
+export function replacementLabelKey(a: Pick<Algorithm, 'quantum' | 'primitive'>): string {
+  return `pq.kind.${replacementKind(a)}`
+}

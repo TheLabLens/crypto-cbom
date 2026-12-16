@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react'
 import { Chart } from '../components/Chart'
 import { Loading, PageHead, useAsync } from '../components/ui'
+import { Panel } from '../components/Panel'
 import { EV, EV_ORDER, loadIndexed, type EvidenceKey } from '../data'
 import { useT } from '../i18n'
 import type { Palette } from '../theme'
@@ -48,7 +49,7 @@ export default function FlowPage() {
   return (
     <div className="page wide">
       <PageHead kicker={t('nav.explore')} title={t('flow.title')} lede={t('flow.lede')} />
-      <div className="chart-card"><Chart option={option} height={760} table={table} label={t('flow.title')} /></div>
+      <Panel flush><Chart option={option} height={760} table={table} label={t('flow.title')} /></Panel>
     </div>
   )
 }

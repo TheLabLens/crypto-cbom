@@ -4,6 +4,7 @@ import { Accordion } from '../components/kit'
 import { GradeByCategory, GradeStrip } from '../components/report'
 import { Term } from '../components/Term'
 import { EvidenceLegend, Loading, PageHead, Section, useAsync } from '../components/ui'
+import { Panel } from '../components/Panel'
 import { EV_ORDER, GRADES, loadIndexed, loadMethodology, type Methodology } from '../data'
 import { useStore } from '../store'
 import { useT } from '../i18n'
@@ -111,7 +112,7 @@ function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
         unconfirmed: num(s.distribution.statuses.unconfirmed), unscored: num(s.distribution.statuses.unscored),
       })}>
         <div className="mix-row"><span className="tag">{t('ms.all')}</span><GradeStrip counts={s.distribution.grades} /></div>
-        <div className="chart-card" style={{ marginTop: 18, minHeight: idx.data ? undefined : 380 }}>{idx.data && <GradeByCategory idx={idx.data} height={80 + idx.data.categories.length * 30} />}</div>
+        <Panel flush>{idx.data ? <GradeByCategory idx={idx.data} height={80 + idx.data.categories.length * 30} /> : <div className="chart-ph" aria-hidden="true" />}</Panel>
       </Section>
 
       {fold('sensitivity', t('ms.k.sens'), t('ms.sens'), t('ms.sens.d'), () => (<>
@@ -169,7 +170,7 @@ export default function MethodPage() {
       {data.scoring && <ScoringMethod s={data.scoring} />}
       {data.bench && (
         <Section title={t('m.bench')} lede={t('m.benchLede')}>
-          <div className="chart-card"><Chart option={option} height={380} /></div>
+          <Panel flush><Chart option={option} height={380} /></Panel>
           <table className="table" style={{ marginTop: 24 }}>
             <thead><tr><th>{t('m.track')}</th><th className="r">{t('m.recall')}</th><th className="r">{t('m.precision')}</th><th className="r">{t('m.fp')}</th></tr></thead>
             <tbody>{tracks.map(([k, v]) => (

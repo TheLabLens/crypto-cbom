@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Chart } from '../components/Chart'
 import { DataTable, type Column } from '../components/DataTable'
 import { Bars, CountUp, Loading, PageHead, Section, useAsync } from '../components/ui'
+import { Panel } from '../components/Panel'
 import { EV, loadIndexed, type AiMathStatus, type Algorithm } from '../data'
 import { useT } from '../i18n'
 import { href, navigate } from '../router'
@@ -67,7 +68,7 @@ export default function AiMathPage() {
       <a className="btn primary" href={href(lang, 'atlas', '', { lens: 'ai_math_watch' })}>{t('ai.atlas')} →</a>
     </PageHead>
     <div className="q-hero"><div className="big-figure"><CountUp value={view.rows.length} /><small> / {num(data.summary.projects.length)}</small></div><p className="muted">{t('ai.exposed')}</p></div>
-    <Section title={t('ai.byCategory')} lede={t('ai.unit')}><div className="chart-card"><Chart option={option} height={360} /></div></Section>
+    <Section title={t('ai.byCategory')} lede={t('ai.unit')}><Panel flush><Chart option={option} height={360} /></Panel></Section>
     <div className="two-col section">
       <div><h2 className="sub-h">{t('ai.top')}</h2>
         <Bars rows={view.ranked.slice(0, 10).map((a) => ({ key: a.id, label: a.name, sub: t('ai.' + a.ai_math_status),

@@ -689,4 +689,17 @@ export const zh = {
   'dir.noScore': "无评分",
   'type.showAll': "显示全部 {n} 个项目",
   'type.showLess': "只显示前 12 个",
+  // v5 shared layer
+  'pq.kind.sig': "抗量子签名",
+  'pq.kind.kem': "抗量子密钥封装",
+  'pq.kind.proof': "暂无标准替代",
+  'pq.kind.symmetric': "加长密钥和哈希",
+  'pq.kind.none': "—",
+  'qs.exposed_nopq.short': "无抗量子代码",
+  'qs.exposed_pq.short': "已有抗量子代码",
+  'qs.clear.short': "不受 Shor 影响",
+  'paths.col.who': "身份",
+  'paths.col.q': "你的问题",
+  'paths.start': "从这里开始",
+  'paths.steps.n': "{n} 步",
 }

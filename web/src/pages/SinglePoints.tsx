@@ -4,6 +4,7 @@ import { DataTable, type Column } from '../components/DataTable'
 import { ExportButton } from '../components/ExportButton'
 import { Term } from '../components/Term'
 import { Loading, PageHead, Section, useAsync } from '../components/ui'
+import { Panel } from '../components/Panel'
 import { libName, loadIndexed, type SinglePoint } from '../data'
 import { useT } from '../i18n'
 import { href, navigate } from '../router'
@@ -42,10 +43,10 @@ export default function SinglePointsPage() {
       <PageHead kicker={t('nav.risk')} title={t('page.single-points')}
         lede={<>{t('sp.lede')} <Term id="single-point">{t('sp.term')}</Term></>} />
       <Section title={t('sp.chart')} lede={t('sp.chart.d', { n: num(list.length) })}>
-        <div className="chart-card">
+        <Panel flush>
           <Chart option={option} height={40 + list.length * 22} label={t('sp.chart')}
             onClick={(x) => { const i = (x as { dataIndex?: number }).dataIndex; if (i != null) navigate(href(lang, 'library', list[i].lib)) }} />
-        </div>
+        </Panel>
       </Section>
       <Section title={t('sp.table')} aside={<ExportButton view="single-points" releaseDate={data.summary.generated_at.slice(0, 10)} count={list.length}
         head={['libId', 'library', 'eco', 'nAlone', 'projectIds'].map((k) => t(`csv.${k}`))}
