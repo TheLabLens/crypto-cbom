@@ -116,7 +116,7 @@ export default function TypePage({ id }: { id: string }) {
       </PageHead>
       {!wideHead && !phone && summary}
       <Section first title={t('type.cards')}
-        lede={wideHead ? <span className="clamp-1" title={t('type.cards.d')}>{t('type.cards.d')}</span> : t('type.cards.d')}
+        lede={t('type.cards.d')}
         aside={<span className="faint small"><span className="num">{num(stats.projects.length)}</span> {t('type.count')}</span>}>
         <Panel flush>
           <DataTable testid="type-projects" rows={stats.projects} columns={cols} rowKey={(p) => p.id} onRow={(p) => navigate(href(lang, 'project', p.id))}
