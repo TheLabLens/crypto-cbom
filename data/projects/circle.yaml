@@ -1,0 +1,30 @@
+project_id: circle
+name: Circle
+category: Infra
+website_url: https://www.circle.com
+github_org: circlefin
+repositories:
+- repo_id: circle/circlefin/stablecoin-evm
+  repo_url: https://github.com/circlefin/stablecoin-evm
+  role: contracts
+  purpose: contracts
+  primary_lang: TypeScript
+  default_branch: master
+- repo_id: circle/circlefin/evm-cctp-contracts
+  repo_url: https://github.com/circlefin/evm-cctp-contracts
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: master
+claims: []
+onchain:
+- target_id: circle/usdc
+  chain: evm:1
+  address: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48'
+  role: token
+  source_url: https://developers.circle.com/stablecoins/usdc-contract-addresses.md
+- target_id: circle/eurc
+  chain: evm:1
+  address: '0x1abaea1f7c830bd89acc67ec4af516284b1bc33c'
+  role: token
+  source_url: https://developers.circle.com/stablecoins/eurc-contract-addresses.md

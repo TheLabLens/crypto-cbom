@@ -1,0 +1,19 @@
+project_id: pendle
+name: Pendle
+category: DeFi
+website_url: https://www.pendle.finance
+github_org: pendle-finance
+repositories:
+- repo_id: pendle/pendle-finance/pendle-core-v2-public
+  repo_url: https://github.com/pendle-finance/pendle-core-v2-public
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+claims: []
+onchain:
+- target_id: pendle/router
+  chain: evm:1
+  address: '0x888888888889758F76e7103c6CbF23ABbF58F946'
+  role: router
+  source_url: https://github.com/pendle-finance/pendle-core-v2-public/blob/main/deployments/1-core.json

@@ -1,0 +1,24 @@
+project_id: paxos
+name: Paxos
+category: Infra
+website_url: https://www.paxos.com
+github_org: paxosglobal
+repositories:
+- repo_id: paxos/paxosglobal/paxos-token-contracts
+  repo_url: https://github.com/paxosglobal/paxos-token-contracts
+  role: contracts
+  purpose: contracts
+  primary_lang: JavaScript
+  default_branch: master
+claims: []
+onchain:
+- target_id: paxos/pyusd
+  chain: evm:1
+  address: '0x6c3ea9036406852006290770bedfcaba0e23a0e8'
+  role: token
+  source_url: https://www.paxos.com/pyusd
+- target_id: paxos/usdg
+  chain: evm:1
+  address: '0xe343167631d89b6ffc58b88d6b7fb0228795491d'
+  role: token
+  source_url: https://docs.paxos.com/guides/stablecoin/usdg/mainnet.md

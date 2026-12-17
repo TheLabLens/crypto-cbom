@@ -1,0 +1,24 @@
+project_id: frax
+name: Frax Finance
+category: DeFi
+website_url: https://frax.finance
+github_org: FraxFinance
+repositories:
+- repo_id: frax/fraxfinance/frax-solidity
+  repo_url: https://github.com/FraxFinance/frax-solidity
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: master
+claims: []
+onchain:
+- target_id: frax/frax
+  chain: evm:1
+  address: '0x853d955acef822db058eb8505911ed77f175b99e'
+  role: token
+  source_url: https://raw.githubusercontent.com/FraxFinance/frax-solidity/master/src/types/constants.ts
+- target_id: frax/fxs
+  chain: evm:1
+  address: '0x3432b6a60d23ca0dfca7761b7ab56459d9c964d0'
+  role: token
+  source_url: https://raw.githubusercontent.com/FraxFinance/frax-solidity/master/src/types/constants.ts

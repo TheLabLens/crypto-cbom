@@ -1,0 +1,46 @@
+project_id: sky
+name: Sky (MakerDAO)
+category: DeFi
+website_url: https://sky.money
+github_org: sky-ecosystem
+repositories:
+- repo_id: sky/sky-ecosystem/sdai
+  repo_url: https://github.com/sky-ecosystem/sdai
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: master
+- repo_id: sky/sky-ecosystem/dss
+  repo_url: https://github.com/sky-ecosystem/dss
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: master
+- repo_id: sky/sky-ecosystem/usds
+  repo_url: https://github.com/sky-ecosystem/usds
+  role: contracts
+  purpose: contracts
+  primary_lang: Python
+  default_branch: master
+claims: []
+onchain:
+- target_id: sky/dai
+  chain: evm:1
+  address: '0x6b175474e89094c44da98b954eedeac495271d0f'
+  role: token
+  source_url: https://raw.githubusercontent.com/sky-ecosystem/chainlog-ui/main/api/mainnet/1.19.0.json
+- target_id: sky/sdai
+  chain: evm:1
+  address: '0x83f20f44975d03b1b09e64809b757c47f942beea'
+  role: token
+  source_url: https://raw.githubusercontent.com/makerdao/sdai/master/README.md
+- target_id: sky/usds
+  chain: evm:1
+  address: '0xdc035d45d973e3ec169d2276ddab16f1e407384f'
+  role: token
+  source_url: https://raw.githubusercontent.com/sky-ecosystem/chainlog-ui/main/api/mainnet/1.19.0.json
+- target_id: sky/mkr
+  chain: evm:1
+  address: '0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2'
+  role: token
+  source_url: https://raw.githubusercontent.com/sky-ecosystem/chainlog-ui/main/api/mainnet/1.19.0.json

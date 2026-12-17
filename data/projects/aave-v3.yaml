@@ -14,6 +14,18 @@ repositories:
   primary_lang: TypeScript
   default_branch: main
   stars: 32
+- repo_id: aave-v3/aave-dao/aave-v3-origin
+  repo_url: https://github.com/aave-dao/aave-v3-origin
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+- repo_id: aave-v3/aave-dao/aave-price-feeds
+  repo_url: https://github.com/aave-dao/aave-price-feeds
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
 claims: []
 website_url: https://aave.com
 github_org: aave

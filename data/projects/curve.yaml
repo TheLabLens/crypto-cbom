@@ -1,0 +1,42 @@
+project_id: curve
+name: Curve Finance
+category: DeFi
+website_url: https://curve.fi
+github_org: curvefi
+repositories:
+- repo_id: curve/curvefi/curve-dao-contracts
+  repo_url: https://github.com/curvefi/curve-dao-contracts
+  role: contracts
+  purpose: contracts
+  primary_lang: Python
+  default_branch: master
+- repo_id: curve/curvefi/curve-stablecoin
+  repo_url: https://github.com/curvefi/curve-stablecoin
+  role: contracts
+  purpose: contracts
+  primary_lang: Python
+  default_branch: master
+- repo_id: curve/curvefi/stableswap-ng
+  repo_url: https://github.com/curvefi/stableswap-ng
+  role: contracts
+  purpose: contracts
+  primary_lang: Vyper
+  default_branch: main
+- repo_id: curve/curvefi/tricrypto-ng
+  repo_url: https://github.com/curvefi/tricrypto-ng
+  role: contracts
+  purpose: contracts
+  primary_lang: Vyper
+  default_branch: main
+claims: []
+onchain:
+- target_id: curve/crv
+  chain: evm:1
+  address: '0xd533a949740bb3306d119cc777fa900ba034cd52'
+  role: token
+  source_url: https://raw.githubusercontent.com/curvefi/curve-dao-contracts/master/deployments.json
+- target_id: curve/crvusd
+  chain: evm:1
+  address: '0xf939e0a03fb07f59a73314e73794be0e57ac1b4e'
+  role: token
+  source_url: https://raw.githubusercontent.com/curvefi/docs/main/static/deployments.json

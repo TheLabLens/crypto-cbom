@@ -1,0 +1,29 @@
+project_id: chainlink-data-feeds
+name: Chainlink (Data Feeds)
+category: Infra
+website_url: https://chain.link
+docs_url: https://docs.chain.link/data-feeds
+description: >-
+  Chainlink oracle network, scoped here to Data Feeds and offchain reporting.
+  CCIP is a separate Chainlink product with its own repository inventory.
+github_org: smartcontractkit
+repositories:
+- repo_id: chainlink-data-feeds/smartcontractkit/chainlink-evm
+  repo_url: https://github.com/smartcontractkit/chainlink-evm
+  role: contracts
+  purpose: contracts
+  primary_lang: Go
+  default_branch: develop
+- repo_id: chainlink-data-feeds/smartcontractkit/libocr
+  repo_url: https://github.com/smartcontractkit/libocr
+  role: other
+  purpose: service
+  primary_lang: Go
+  default_branch: master
+claims: []
+onchain:
+- target_id: chainlink-data-feeds/dai-usd
+  chain: evm:1
+  address: '0x709783ab12b65fd6cd948214eee6448f3bdd72a3'
+  role: aggregator
+  source_url: https://reference-data-directory.vercel.app/feeds-mainnet.json

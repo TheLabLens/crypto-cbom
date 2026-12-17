@@ -1,0 +1,25 @@
+project_id: liquity
+name: Liquity
+category: DeFi
+website_url: https://www.liquity.org
+github_org: liquity
+repositories:
+- repo_id: liquity/liquity/dev
+  repo_url: https://github.com/liquity/dev
+  role: contracts
+  purpose: contracts
+  primary_lang: JavaScript
+  default_branch: main
+- repo_id: liquity/liquity/bold
+  repo_url: https://github.com/liquity/bold
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+claims: []
+onchain:
+- target_id: liquity/lusd
+  chain: evm:1
+  address: '0x5f98805a4e8be255a32880fdec7f6728c6568ba0'
+  role: token
+  source_url: https://docs.liquity.org/liquity-v1/documentation/resources

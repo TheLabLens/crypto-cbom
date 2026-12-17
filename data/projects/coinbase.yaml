@@ -46,6 +46,12 @@ repositories:
   purpose: sdk
   primary_lang: TypeScript
   default_branch: main
+- repo_id: coinbase/coinbase/wrapped-tokens-os
+  repo_url: https://github.com/coinbase/wrapped-tokens-os
+  role: contracts
+  purpose: contracts
+  primary_lang: TypeScript
+  default_branch: main
 claims:
 - claim_id: coinbase/mpc-ecdsa
   algo_id: ecdsa
@@ -63,3 +69,9 @@ claims:
   evidence_url: https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/protocol/eddsa.h#L6-L6
   verbatim_quote: namespace coinbase::mpc::eddsa2pc {
   confidence: medium
+onchain:
+- target_id: coinbase/cbbtc
+  chain: evm:1
+  address: '0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf'
+  role: token
+  source_url: https://www.coinbase.com/cbbtc

@@ -1,0 +1,25 @@
+project_id: ethena
+name: Ethena
+category: DeFi
+website_url: https://ethena.fi
+github_org: ethena-labs
+repositories:
+- repo_id: ethena/ethena-labs/bbp-public-assets
+  repo_url: https://github.com/ethena-labs/bbp-public-assets
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+  is_active: 0
+claims: []
+onchain:
+- target_id: ethena/usde
+  chain: evm:1
+  address: '0x4c9edd5852cd905f086c759e8383e09bff1e68b3'
+  role: token
+  source_url: https://docs.ethena.fi/solution-design/key-addresses
+- target_id: ethena/susde
+  chain: evm:1
+  address: '0x9d39a5de30e57443bff2a8307a4256c8797a3497'
+  role: token
+  source_url: https://docs.ethena.fi/solution-design/key-addresses

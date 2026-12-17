@@ -17,3 +17,13 @@ repositories:
 claims: []
 website_url: https://chain.link/cross-chain
 github_org: smartcontractkit
+affiliations:
+- project_id: chainlink-data-feeds
+  relation: built_by
+  source_url: https://docs.chain.link/ccip/overview
+onchain:
+- target_id: ccip/router
+  chain: evm:1
+  address: '0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D'
+  role: router
+  source_url: https://docs.chain.link/ccip/directory/mainnet/chain/mainnet
