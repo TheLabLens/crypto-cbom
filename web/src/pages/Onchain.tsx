@@ -41,7 +41,7 @@ export default function OnchainPage() {
     { key: 'chain', header: t('tbl.chain'), width: '120px', render: (r) => <span className="muted mono small">{r.chain}</span>, sort: (r) => r.chain },
     { key: 'algos', header: t('tbl.primitives'), width: 'minmax(200px, 2fr)', render: (r) => <span className="small ellipsis">{[...r.algos].map((a) => idx.data!.algoById.get(a)?.name ?? a).join(', ')}</span>, sort: (r) => r.algos.size },
     { key: 'methods', header: t('oc.methods'), width: 'minmax(160px, 1fr)', render: (r) => <span className="faint small ellipsis">{[...r.methods].map((m) => t(`oc.method.${m}`)).join(' · ')}</span> },
-    { key: 'n', header: t('tbl.findings'), width: '90px', align: 'right', render: (r) => <span className="num">{num(r.findings)}</span>, sort: (r) => r.findings },
+    { key: 'n', header: t('tbl.findings'), width: '100px', align: 'right', render: (r) => <span className="num">{num(r.findings)}</span>, sort: (r) => r.findings },
   ]
   const chains = new Set(view.targets.map((x) => x.chain))
   return (

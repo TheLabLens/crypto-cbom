@@ -45,7 +45,7 @@ export default function PrimitivesPage() {
     { key: 'type', header: t('tbl.type'), width: '130px', render: (a) => <span className="muted">{primitive(a.primitive)}</span>, sort: (a) => a.primitive },
     { key: 'q', header: t('tbl.quantum'), width: '150px', render: (a) => <QuantumChip q={a.quantum} />, sort: (a) => a.quantum },
     { key: 'n', header: t('tbl.projects'), width: '96px', align: 'right', render: (a) => <span className="num">{num(a.projects)}</span>, sort: (a) => a.projects },
-    { key: 'libs', header: t('pr.col.libs'), width: '84px', align: 'right', sort: (a) => (libs.data ? libCount.get(a.id) ?? 0 : -1),
+    { key: 'libs', header: t('pr.col.libs'), width: '100px', align: 'right', sort: (a) => (libs.data ? libCount.get(a.id) ?? 0 : -1),
       render: (a) => libs.error ? <span className="faint">—</span> : libs.data ? <span className="num">{num(libCount.get(a.id) ?? 0)}</span> : <span className="faint">…</span> },
     { key: 'repl', header: t('pr.col.replacement'), width: '150px', sort: (a) => replacementLabelKey(a),
       render: (a) => <span className="muted ellipsis" title={t(replacementLabelKey(a))}>{t(replacementLabelKey(a))}</span> },

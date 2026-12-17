@@ -37,7 +37,7 @@ export default function LibrariesPage() {
   }
   const cols: Column<Library>[] = [
     { key: 'name', header: t('tbl.name'), width: 'minmax(200px, 2fr)', render: (l) => <span className="cell-strong mono ellipsis" title={l.name}>{l.name}</span>, sort: (l) => l.name },
-    { key: 'eco', header: t('tbl.eco'), width: '100px', render: (l) => <span className="muted">{l.eco}</span>, sort: (l) => l.eco },
+    { key: 'eco', header: t('tbl.eco'), width: '118px', render: (l) => <span className="muted">{l.eco}</span>, sort: (l) => l.eco },
     { key: 'algos', header: t('tbl.algos'), width: 'minmax(200px, 3fr)', render: (l) => <span className="muted small ellipsis">{l.algos.map(name).join(', ')}</span>, sort: (l) => l.algos.length },
     { key: 'n', header: t('tbl.projects'), width: '96px', align: 'right', sort: (l) => l.projects.length,
       render: (l) => <MiniBar value={l.projects.length} max={maxN} color="var(--ev-dep)" width={28} /> },

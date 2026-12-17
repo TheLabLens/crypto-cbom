@@ -86,21 +86,21 @@ export default function TypePage({ id }: { id: string }) {
         <CompareCheck id={p.id} name={p.name} sel={sel} />
       </span>
     ) },
-    { key: 'name', header: t('tbl.name'), width: 'minmax(160px, 1.4fr)', sort: (p) => p.name.toLowerCase(),
+    { key: 'name', header: t('tbl.name'), width: 'minmax(150px, 1.3fr)', sort: (p) => p.name.toLowerCase(),
       render: (p) => <a className="cell-strong ellipsis" href={href(lang, 'project', p.id)} data-project={p.id} onClick={(e) => e.stopPropagation()}>{p.name}</a> },
-    { key: 'grade', header: t('tbl.grade'), width: '70px', render: (p) => <GradeBadge grade={score(p)?.grade ?? null} scope={score(p)?.scope} size="sm" />,
+    { key: 'grade', header: t('tbl.grade'), width: '88px', render: (p) => <GradeBadge grade={score(p)?.grade ?? null} scope={score(p)?.scope} size="sm" />,
       sort: (p) => { const s = score(p); return s?.grade ? GRADES.indexOf(s.grade) : 9 } },
-    { key: 'r', header: t('tbl.risk'), width: '64px', align: 'right', sort: risk,
+    { key: 'r', header: t('tbl.risk'), width: '68px', align: 'right', sort: risk,
       render: (p) => risk(p) < 0 ? <span className="faint">—</span> : <span className="num">{risk(p).toFixed(1)}</span> },
-    { key: 'dims', header: t('type.col.dims'), width: '110px', render: (p) => <DimMini s={score(p)} /> },
-    { key: 'driver', header: t('type.col.driver'), width: 'minmax(200px, 2fr)', render: (p) => {
+    { key: 'dims', header: t('type.col.dims'), width: '120px', render: (p) => <DimMini s={score(p)} /> },
+    { key: 'driver', header: t('type.col.driver'), width: 'minmax(190px, 2fr)', render: (p) => {
       const s = keySentence(score(p), t, mode === 'plain')
       return <span className="driver ellipsis" title={s}>{s}</span>
     } },
-    { key: 'parts', header: t('type.col.parts'), width: 'minmax(160px, 1.4fr)', sort: (p) => p.purposes.length,
+    { key: 'parts', header: t('type.col.parts'), width: 'minmax(140px, 1.2fr)', sort: (p) => p.purposes.length,
       render: (p) => <span className="muted ellipsis" title={parts(p)}>{parts(p)}</span> },
-    { key: 'repos', header: t('tbl.repos'), width: '64px', align: 'right', render: (p) => <span className="num">{num(p.repos)}</span>, sort: (p) => p.repos },
-    { key: 'prims', header: t('tbl.primitives'), width: '84px', align: 'right', render: (p) => <span className="num">{num(p.e.length)}</span>, sort: (p) => p.e.length },
+    { key: 'repos', header: t('tbl.repos'), width: '72px', align: 'right', render: (p) => <span className="num">{num(p.repos)}</span>, sort: (p) => p.repos },
+    { key: 'prims', header: t('tbl.primitives'), width: '108px', align: 'right', render: (p) => <span className="num">{num(p.e.length)}</span>, sort: (p) => p.e.length },
     { key: 'shor', header: t('type.col.shor'), width: '64px', align: 'right', sort: (p) => projectQuantum(data, p).shor.length,
       render: (p) => <span className="num">{num(projectQuantum(data, p).shor.length)}</span> },
     { key: 'code', header: t('tbl.scanned'), width: '80px', sort: (p) => Number(p.code),
@@ -120,7 +120,7 @@ export default function TypePage({ id }: { id: string }) {
         aside={<span className="faint small"><span className="num">{num(stats.projects.length)}</span> {t('type.count')}</span>}>
         <Panel flush>
           <DataTable testid="type-projects" rows={stats.projects} columns={cols} rowKey={(p) => p.id} onRow={(p) => navigate(href(lang, 'project', p.id))}
-            initialSort={{ key: 'r', desc: true }} maxHeight={640} minWidth={1100} sticky={2}
+            initialSort={{ key: 'r', desc: true }} maxHeight={640} minWidth={1120} sticky={2}
             legend={mode === 'plain' ? t('tbl.legend.risk') : undefined} />
         </Panel>
       </Section>

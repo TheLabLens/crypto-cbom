@@ -1,20 +1,25 @@
 // Visual atoms for tables and summaries (design §3.3): an inline bar with its number, and one part-to-whole bar.
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useT } from '../i18n'
 import { clamp01, sharePct } from '../lib/rollups'
+
+/** Whether a MiniBar mounting now grows from zero. DataTable turns it off after its first render,
+ *  so rows the virtualiser remounts while scrolling show their bars at once. */
+export const BarGrow = createContext(true)
 
 /** Track with a fill of value / max and the number to its right; null renders a dash without a track. */
 export function MiniBar({ value, max, color, format, width = 72 }: { value: number | null; max: number; color: string; format?: (v: number) => string; width?: number }) {
   const { num } = useT()
   const reduce = useReducedMotion()
+  const grow = useContext(BarGrow)
   if (value == null) return <span className="mini-bar"><span className="faint">—</span></span>
   const frac = clamp01(max > 0 ? value / max : 0)
   return (
     <span className="mini-bar">
       <span className="mini-track" style={{ width }} aria-hidden="true">
         <motion.span className="mini-fill" style={{ background: color, transformOrigin: 'left' }}
-          initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: frac }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} />
+          initial={reduce || !grow ? false : { scaleX: 0 }} animate={{ scaleX: frac }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} />
       </span>
       <span className="num">{format ? format(value) : num(value)}</span>
     </span>

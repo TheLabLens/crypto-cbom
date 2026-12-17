@@ -105,18 +105,18 @@ export default function DirectoryPage() {
         <span className="faint ellipsis" title={t(`type.${r.cat}.short`)}>{t(`type.${r.cat}.short`)}</span>
       </span>
     ) },
-    { key: 'n', header: t('dir.col.projects'), width: '84px', align: 'right', render: (r) => <span className="num">{num(r.n)}</span>, sort: (r) => r.n },
-    { key: 'repos', header: t('dir.col.repos'), width: '96px', align: 'right', render: (r) => <span className="num">{num(r.repos)}</span>, sort: (r) => r.repos },
-    { key: 'scanned', header: t('dir.col.scanned'), width: '110px', align: 'right', sort: (r) => r.scanned,
+    { key: 'n', header: t('dir.col.projects'), width: '96px', align: 'right', render: (r) => <span className="num">{num(r.n)}</span>, sort: (r) => r.n },
+    { key: 'repos', header: t('dir.col.repos'), width: '128px', align: 'right', render: (r) => <span className="num">{num(r.repos)}</span>, sort: (r) => r.repos },
+    { key: 'scanned', header: t('dir.col.scanned'), width: '128px', align: 'right', sort: (r) => r.scanned,
       render: (r) => <MiniBar value={100 * r.scanned} max={100} color="var(--ev-source)" format={pct} width={32} /> },
     { key: 'grades', header: t('dir.col.grades'), width: '150px', render: (r) => <GradeStrip counts={r.grades} size="sm" />, sort: (r) => badShare(r.grades) },
-    { key: 'median', header: t('dir.col.median'), width: '100px', align: 'right', sort: (r) => r.median ?? -1,
+    { key: 'median', header: t('dir.col.median'), width: '120px', align: 'right', sort: (r) => r.median ?? -1,
       render: (r) => <MiniBar value={r.median} max={100} color={r.median == null ? 'var(--grade-none)' : `var(--grade-${gradeOfR(r.median, cuts)})`} format={(v) => v.toFixed(1)} width={28} /> },
-    { key: 'exposed', header: t('dir.col.exposed'), width: '130px', align: 'right', sort: (r) => r.exposedNoPq,
+    { key: 'exposed', header: t('dir.col.exposed'), width: '176px', align: 'right', sort: (r) => r.exposedNoPq,
       render: (r) => <MiniBar value={100 * r.exposedNoPq} max={100} color="var(--q-shor)" format={pct} width={48} /> },
   ]
   // The range form keeps grade letters out of the plain-mode legend text (AC-6 reads loose letters as dimension codes).
-  const legend = <>{t('dir.gradeNote', { grades: `${GRADES[0]}–${GRADES[GRADES.length - 1]}` })}{mode === 'plain' && <> {t('tbl.legend.risk')}</>}</>
+  const legend = <>{t('dir.gradeNote', { grades: `${GRADES[0]}–${GRADES[GRADES.length - 1]}` })}{mode === 'plain' && <> {t('dir.legend.bars')}</>}</>
   return (
     <div className="page wide">
       <PageHead kicker={t('nav.catalog')} title={t('page.directory')} lede={t('dir.lede')} />

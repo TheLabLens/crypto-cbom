@@ -38,14 +38,14 @@ export default function PrimitivePage({ id }: { id: string }) {
   const userCols: Column<(typeof users)[number]>[] = [
     { key: 'name', header: t('tbl.name'), width: 'minmax(150px, 1.4fr)', render: (r) => <span className="cell-strong">{r.p.name}</span>, sort: (r) => r.p.name },
     { key: 'cat', header: t('tbl.category'), width: '120px', render: (r) => <span className="muted">{category(r.p.category)}</span>, sort: (r) => r.p.category },
-    { key: 'grade', header: t('tbl.grade'), width: '70px', render: (r) => <GradeBadge grade={score(r.p.id)?.grade ?? null} scope={score(r.p.id)?.scope} size="sm" />,
+    { key: 'grade', header: t('tbl.grade'), width: '84px', render: (r) => <GradeBadge grade={score(r.p.id)?.grade ?? null} scope={score(r.p.id)?.scope} size="sm" />,
       sort: (r) => { const s = score(r.p.id); return s?.grade ? GRADES.indexOf(s.grade) : 9 } },
     { key: 'ev', header: t('tbl.evidence'), width: 'minmax(170px, 1.6fr)', render: (r) => <EvidenceStrip mask={r.m} />, sort: (r) => strength(r.m) },
   ]
   const libCols: Column<Library>[] = [
     { key: 'name', header: t('tbl.name'), width: 'minmax(160px, 2fr)', render: (l) => <span className="cell-strong mono ellipsis">{l.name}</span>, sort: (l) => l.name },
-    { key: 'eco', header: t('tbl.eco'), width: '100px', render: (l) => <span className="muted">{l.eco}</span>, sort: (l) => l.eco },
-    { key: 'n', header: t('tbl.projects'), width: '90px', align: 'right', render: (l) => <span className="num">{num(l.projects.length)}</span>, sort: (l) => l.projects.length },
+    { key: 'eco', header: t('tbl.eco'), width: '118px', render: (l) => <span className="muted">{l.eco}</span>, sort: (l) => l.eco },
+    { key: 'n', header: t('tbl.projects'), width: '96px', align: 'right', render: (l) => <span className="num">{num(l.projects.length)}</span>, sort: (l) => l.projects.length },
   ]
   const repl = replacementKeys(a)
   const riskLabel = (tag: string) => {

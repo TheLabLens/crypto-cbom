@@ -27,8 +27,8 @@ export default function SinglePointsPage() {
   const cols: Column<SpView>[] = [
     { key: 'lib', header: t('kind.library'), width: 'minmax(200px, 1.4fr)', sort: (s) => libName(s.lib),
       render: (s) => <span className="ellipsis" title={s.lib}><span className="cell-strong mono">{libName(s.lib)}</span>{mode === 'expert' && <span className="faint small mono"> {s.lib}</span>}</span> },
-    { key: 'eco', header: t('tbl.eco'), width: '100px', render: (s) => <span className="muted mono small">{ecosystem(s.lib)}</span>, sort: (s) => ecosystem(s.lib) },
-    { key: 'n', header: t('sp.n'), width: '140px', align: 'right', render: (s) => <MiniBar value={s.n} max={max} color="var(--ev-dep)" width={56} />, sort: (s) => s.n },
+    { key: 'eco', header: t('tbl.eco'), width: '118px', render: (s) => <span className="muted mono small">{ecosystem(s.lib)}</span>, sort: (s) => ecosystem(s.lib) },
+    { key: 'n', header: t('sp.n'), width: '152px', align: 'right', render: (s) => <MiniBar value={s.n} max={max} color="var(--ev-dep)" width={56} />, sort: (s) => s.n },
     { key: 'types', header: t('sp.col.types'), width: 'minmax(140px, 1fr)', sort: types,
       render: (s) => <span className="muted ellipsis" title={types(s)}>{types(s)}</span> },
     { key: 'grades', header: t('sp.col.grades'), width: '150px', render: (s) => <GradeStrip counts={s.grades} size="sm" /> },
