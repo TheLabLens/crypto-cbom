@@ -42,6 +42,10 @@
 
 </div>
 
+Open [Applications](https://thelablens.github.io/crypto-cbom/#/en/applications) to trace Aave V3 Ethereum reserves to issuers, price feeds, repositories and cryptographic libraries. Project report cards link directly to mapped nodes.
+
+[Aave V3 application explorer and development guide](pipelines/atlas/README.md) · [Ethereum market study (Chinese)](reports/expansion/aave-ethereum-step3b.zh-CN.md)
+
 ## Dataset release · 2026-12-16 (v3)
 
 Version 3 turns the catalogue into a platform that people outside cryptography can use. Every project now has a report card with a grade from A to E and a plain-language explanation, projects are sorted by institution type and repositories by purpose, exchanges and custodians join the catalogue, anyone can submit a lead through an Issue form, and AI assistants can query the database through a local MCP server.

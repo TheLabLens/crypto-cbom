@@ -1,0 +1,31 @@
+﻿批次,标杆对象,正式项目ID,已登记仓库数,仓库URL,本版应用星图状态,下一项核验
+1,Aave,aave-v3,2,https://github.com/aave/aave-v3-core https://github.com/aave/aave-sdk,主案例,补 Core 未决归属和部署版本，复核 3 个新增仓库线索
+1,Uniswap,uniswap-v3 uniswap-v4,4,https://github.com/uniswap/v3-core https://github.com/Uniswap/v3-periphery https://github.com/uniswap/v4-core https://github.com/Uniswap/v4-periphery,候选,核对 UNI 归属，按版本建立池与成交样本
+1,Lido,lido,5,https://github.com/lidofinance/core https://github.com/lidofinance/diffyscan https://github.com/lidofinance/lido-ethereum-sdk https://github.com/lidofinance/reef-knot https://github.com/lidofinance/dual-governance,已接仓库,核对 wstETH 包装合约与源码版本，补 diffyscan 扫描状态
+1,Chainlink Data Feeds,,0,,已接应用,补喂价仓库及部署映射，单独保留 ccip
+1,Circle / USDC,,0,,已接应用,补原生 USDC 和 EURC 合约仓库，复核 cirBTC
+1,Tether / USDT,,0,,候选,核对 USDT、XAUt 主网发行证据
+1,Compound,compound-v2 compound-v3,3,https://github.com/compound-finance/compound-protocol https://github.com/compound-finance/compound-governance https://github.com/compound-finance/comet,待扩展,分开核实 V2 和 V3 市场
+1,Curve,,0,,候选,核对 CRV、crvUSD 和池工厂
+1,1inch,1inch,1,https://github.com/1inch/wallet-core,候选,区分治理代币和成交路由
+1,Rocket Pool,rocket-pool,1,https://github.com/rocket-pool/rocketpool,候选,核对 rETH、RPL 的角色
+2,Morpho,morpho-blue,3,https://github.com/morpho-org/morpho-blue https://github.com/morpho-org/metamorpho https://github.com/morpho-org/sdks,待扩展,核对市场、Vault 和价格源
+2,Ethena,,0,,已接应用,补 USDe 和 sUSDe 仓库，核对 USDtb
+2,Pendle,,0,,已接应用,补 16 项 PT 到期与底层资产，建立仓库映射
+2,Sky / MakerDAO,,0,,候选,复核品牌迁移及 DAI、sDAI、USDS、MKR
+2,Spark,,0,,待扩展,核对独立市场与上游实现
+2,EigenLayer / EigenCloud,eigencloud,4,https://github.com/layr-labs/eigenlayer-contracts https://github.com/Layr-Labs/eigensdk-rs https://github.com/Layr-Labs/curvesma.sh https://github.com/Layr-Labs/eigenda,待扩展,保留协议和品牌版本
+2,Ether.fi,,0,,候选,核对 weETH 归属，区分同名 Aave 市场
+2,Yearn Finance,yearn-finance,3,https://github.com/yearn/yearn-vaults-v3 https://github.com/yearn/tokenized-strategy https://github.com/yearn/vault-periphery,待扩展,选择 Vault 与策略样本
+2,Convex Finance,convex-finance,2,https://github.com/convex-eth/platform https://github.com/convex-eth/voting,待扩展,核对 Curve 池与资金配置
+2,Fluid,,0,,待扩展,单独核对 Fluid 身份，排除 Fluidkey
+3,LayerZero,layerzero-v2,1,https://github.com/layerzero-labs/layerzero-v2,待扩展,核对端点和消息路径
+3,Stargate,stargate,2,https://github.com/stargate-protocol/stargate https://github.com/stargate-protocol/stargate-v2,候选,核对 STG 和桥接部署，登记页网站与文档域名存在冲突
+3,Wormhole,,0,,待扩展,先查 portal 名下 3 仓，再决定协议映射
+3,Across,across,2,https://github.com/across-protocol/contracts https://github.com/across-protocol/toolkit,待扩展,定位桥与结算关系
+3,Pyth Network,pyth-network,2,https://github.com/pyth-network/pyth-crosschain https://github.com/pyth-network/pyth-lazer-public,待扩展,按 feed ID 对齐价格服务
+3,Jupiter,,0,,待扩展,抽取一条 Solana 聚合成交
+3,Raydium,,0,,待扩展,核实 Program 与池
+3,Orca,,0,,待扩展,核实 Program 与池
+3,Kamino,,0,,待扩展,采集借贷及价格配置
+3,Jito,,0,,待扩展,区分质押和基础设施服务

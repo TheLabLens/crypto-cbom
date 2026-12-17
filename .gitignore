@@ -15,6 +15,7 @@ node_modules/
 
 # Downloaded evidence, transient files, and reproducible databases
 /data/staging/
+/warehouse/
 raw_cache/
 /.cache/
 *.tmp

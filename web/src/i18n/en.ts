@@ -2,6 +2,7 @@
 import type { zh } from './zh'
 export const en: typeof zh = {
   'nav.explore': 'Explore', 'nav.catalog': 'Directory', 'nav.risk': 'Risk',
+  'page.applications': 'Applications', 'page.applications.d': 'Explore Aave V3 markets, reserves and price sources',
   'page.home': 'Overview', 'page.atlas': 'Evidence atlas', 'page.matrix': 'Primitive matrix', 'page.flow': 'Evidence flow',
   'page.projects': 'Projects', 'page.primitives': 'Primitives', 'page.libraries': 'Libraries',
   'page.ai-math': 'AI Math Risk',

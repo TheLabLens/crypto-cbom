@@ -20,7 +20,7 @@ export const GROUPS: Group[] = [
   { key: 'nav.start', pages: [p('home', ''), p('for'), p('guide'), p('glossary')] },
   { key: 'nav.catalog', pages: [p('directory'), p('projects'), p('compare'), p('libraries'), p('primitives')], types: true },
   { key: 'nav.risk', pages: [p('scores'), p('single-points'), p('quantum'), p('ai-math'), p('lenses')] },
-  { key: 'nav.explore', pages: [p('atlas'), p('matrix'), p('flow'), p('onchain')] },
+  { key: 'nav.explore', pages: [p('atlas'), p('matrix'), p('flow'), p('applications'), p('onchain')] },
   { key: 'nav.participate', pages: [p('data'), p('contribute'), p('method')] },
 ]
 export const ALL_PAGES = GROUPS.flatMap((g) => g.pages)

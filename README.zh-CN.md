@@ -42,6 +42,10 @@
 
 </div>
 
+在[应用依赖星图](https://thelablens.github.io/crypto-cbom/#/zh/applications)中，从 Aave V3 Ethereum 储备资产追踪发行方、价格来源、代码仓库和加密库。已映射项目的报告卡可直接跳转到对应节点。
+
+[Aave V3 应用依赖页面开发指南](pipelines/atlas/README.md) · [Ethereum 四市场研究报告](reports/expansion/aave-ethereum-step3b.zh-CN.md)
+
 ## 数据发布 · 2026-12-16（v3）
 
 v3 把目录变成了不懂密码学的人也能用的平台：每个项目都有报告卡，给出 A 到 E 的等级和通俗解释；项目按机构类型、仓库按用途分类；交易所和托管机构加入目录；任何人都可以通过 Issue 表单提交线索；AI 助手可以通过本地 MCP 服务器查询数据库。

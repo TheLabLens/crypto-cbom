@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import formal from './atlas-data/formal.json'
 import { AnimatePresence, motion } from 'motion/react'
 import { Accordion, Switch, Tabs } from '../components/kit'
 import { LeadMenu } from '../components/LeadMenu'
@@ -41,6 +42,7 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
   const { t, lang, category } = useT()
   const p = d.project
   const score = d.score
+  const atlasId = (formal as Record<string, string>)[p.project_id]
   const scannedTargets = new Set(d.components.flatMap((c) => c.kind === 'onchain' ? c.targets : []))
   const fullScan = d.repos.every((r) => r.status === 'complete' || r.status === 'no_manifest')
     && d.onchain.length > 0 && d.onchain.every((o) => scannedTargets.has(o.target_id))
@@ -86,6 +88,7 @@ function ProjectView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
           <div className="head-actions">
             <LeadMenu projectId={p.project_id} />
             <a className="btn primary" href={href(lang, 'atlas', '', { focus: `project:${p.project_id}` })}>{t('p.inAtlas')} <span className="arrow">→</span></a>
+            {atlasId && <a className="btn" href={href(lang, 'applications', '', { node: atlasId })}>{t('page.applications')} <span className="arrow">→</span></a>}
             <a className="btn" href={`./data/cyclonedx/${encodeURIComponent(p.project_id)}.cdx.json`} download>{t('p.cdx')}</a>
           </div>
         </div>

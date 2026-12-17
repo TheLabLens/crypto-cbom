@@ -16,6 +16,7 @@ covers the project's dataset, analyses and snapshots:
   * database snapshots in dist/*.duckdb and dist/*.sqlite;
   * dist/graph.json and exported JSON under web/public/data/, including
     web/public/data/*.json and individual project records;
+  * web/src/pages/aave.json (Ethereum market snapshot);
   * reports/ and generated data previews in assets/preview-flow-*.svg.
 
 The data license covers rights the contributors hold in their selection,
@@ -121,3 +122,10 @@ SOFTWARE.
 Dependency mappings and risk annotations are for research and transparency.
 They do not constitute a security audit or legal advice. Attribution does
 not imply that any upstream source endorses Crypto-cbom or its conclusions.
+
+Aave V3 Ethereum application explorer
+  Deployment registry: https://github.com/aave-dao/aave-address-book
+  Revision: 6aa961b07362da6dfe70fee4b6c9e6b0b066c499
+  Ethereum mainnet observations: blocks 26614526, 26614590 and 26614622.
+  Attribution sources and scope: pipelines/atlas/README.md and
+  reports/expansion/aave-ethereum-step3b.zh-CN.md.
