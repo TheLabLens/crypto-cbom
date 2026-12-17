@@ -13,6 +13,7 @@ import { Home } from './pages/Home'
 import type { PageId } from './routes'
 
 const pages = {
+  board: lazy(() => import('./pages/Board')),
   applications: lazy(() => import('./pages/Applications')),
   atlas: lazy(() => import('./pages/Atlas')),
   matrix: lazy(() => import('./pages/Matrix')),

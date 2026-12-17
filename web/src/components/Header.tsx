@@ -32,7 +32,7 @@ export function Header() {
   }
   const active = (page: string, id?: string) =>
     (page === 'lenses' && route.page === 'lens') || (route.page === page && (!id || route.id === id))
-  const groupActive = (g: (typeof GROUPS)[number]) => g.pages.some((pg) => active(pg.page, pg.id)) || (!!g.types && route.page === 'type')
+  const groupActive = (g: (typeof GROUPS)[number]) => g.pages.some((pg) => pg.page !== 'board' && active(pg.page, pg.id)) || (!!g.types && route.page === 'type')
   return (
     <header className="header">
       <div className="header-brand">
@@ -45,6 +45,13 @@ export function Header() {
       </div>
       <NM.Root className="nm" delayDuration={80}>
         <NM.List ref={list} className={`nm-list${atEnd ? ' at-end' : ''}`}>
+          <NM.Item>
+            <NM.Link asChild active={route.page === 'board'}>
+              <a className={`nm-trigger${route.page === 'board' ? ' on' : ''}`} href={href(lang, 'board')}>
+                {t('page.board')}
+              </a>
+            </NM.Link>
+          </NM.Item>
           {GROUPS.map((g) => (
             <NM.Item key={g.key} value={g.key}>
               <NM.Trigger className={`nm-trigger${groupActive(g) ? ' on' : ''}`}>
