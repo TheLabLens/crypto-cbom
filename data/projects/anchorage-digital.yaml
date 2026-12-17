@@ -1,0 +1,27 @@
+project_id: anchorage-digital
+name: Anchorage Digital
+category: Custody
+website_url: https://www.anchorage.com
+github_org: anchorageoss
+repositories:
+- repo_id: anchorage-digital/anchorageoss/awsnitroverifier
+  repo_url: https://github.com/anchorageoss/awsnitroverifier
+  role: crypto_core
+  purpose: crypto_library
+  primary_lang: Go
+  default_branch: main
+- repo_id: anchorage-digital/anchorageoss/sqisign-rs
+  repo_url: https://github.com/anchorageoss/sqisign-rs
+  role: crypto_core
+  purpose: crypto_library
+  primary_lang: Rust
+  default_branch: main
+claims: []
+onchain:
+- target_id: anchorage-digital/usdtb
+  chain: evm:1
+  address: '0xc139190f447e929f090edeb554d95abb8b18ac1c'
+  role: token
+  source_url: https://docs.usdtb.money/key-addresses.md
+description: USDtb issuer. The public repositories implement attestation verification
+  and digital signatures. No use of either library by the USDtb contract is asserted.

@@ -1,0 +1,19 @@
+project_id: ens
+name: Ethereum Name Service
+category: Infra
+website_url: https://ens.domains
+github_org: ensdomains
+repositories:
+- repo_id: ens/ensdomains/ens-contracts
+  repo_url: https://github.com/ensdomains/ens-contracts
+  role: contracts
+  purpose: contracts
+  primary_lang: TypeScript
+  default_branch: staging
+claims: []
+onchain:
+- target_id: ens/ens
+  chain: evm:1
+  address: '0xc18360217d8f7ab5e7c516566761ea12ce7f9d72'
+  role: token
+  source_url: https://docs.ens.domains/faq/

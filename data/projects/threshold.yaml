@@ -1,0 +1,26 @@
+project_id: threshold
+name: Threshold Network
+category: Bridge
+website_url: https://threshold.network
+github_org: threshold-network
+description: >-
+  Threshold was formed by the merger of Keep and NuCypher. The Keep link records
+  one predecessor. The tBTC v2 implementation is catalogued separately under tbtc.
+repositories:
+- repo_id: threshold/threshold-network/solidity-contracts
+  repo_url: https://github.com/threshold-network/solidity-contracts
+  role: contracts
+  purpose: contracts
+  primary_lang: JavaScript
+  default_branch: main
+claims: []
+onchain:
+- target_id: threshold/tbtc
+  chain: evm:1
+  address: '0x18084fba666a33d37592fa2633fd49a74dd93a88'
+  role: token
+  source_url: https://docs.threshold.network/contract-addresses/tbtc.md
+affiliations:
+- project_id: keep-network
+  relation: spun_out_of
+  source_url: https://www.threshold.network/blog/decentralized-merger

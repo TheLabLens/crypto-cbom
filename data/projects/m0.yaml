@@ -1,0 +1,28 @@
+project_id: m0
+name: M0
+category: Infra
+website_url: https://www.m0.org
+github_org: m0-platform
+description: >-
+  M0 supplies the underlying protocol and token implementation for MetaMask USD.
+  Bridge is the issuer.
+repositories:
+- repo_id: m0/m0-platform/musd
+  repo_url: https://github.com/m0-platform/mUSD
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+- repo_id: m0/m0-platform/protocol
+  repo_url: https://github.com/m0-platform/protocol
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+claims: []
+onchain:
+- target_id: m0/musd
+  chain: evm:1
+  address: '0xaca92e438df0b2401ff60da7e4337b687a2435da'
+  role: token
+  source_url: https://github.com/m0-platform/mUSD/blob/1124f5b26e61004715552c3d1158cd22f0dae70b/README.md

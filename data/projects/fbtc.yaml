@@ -1,0 +1,19 @@
+project_id: fbtc
+name: FBTC
+category: Bridge
+website_url: https://fbtc.com
+github_org: fbtc-com
+repositories:
+- repo_id: fbtc/fbtc-com/fbtc-contract
+  repo_url: https://github.com/fbtc-com/fbtc-contract
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+claims: []
+onchain:
+- target_id: fbtc/fbtc
+  chain: evm:1
+  address: '0xc96de26018a54d51c097160568752c4e3bd6c364'
+  role: token
+  source_url: https://docs.fbtc.com/developers/smart-contracts.md

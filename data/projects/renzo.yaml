@@ -1,0 +1,19 @@
+project_id: renzo
+name: Renzo
+category: DeFi
+website_url: https://www.renzoprotocol.com
+github_org: Renzo-Protocol
+repositories:
+- repo_id: renzo/renzo-protocol/contracts-public
+  repo_url: https://github.com/Renzo-Protocol/contracts-public
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: master
+claims: []
+onchain:
+- target_id: renzo/ezeth
+  chain: evm:1
+  address: '0xbf5495efe5db9ce00f80364c8b423567e58d2110'
+  role: token
+  source_url: https://docs.renzoprotocol.com/docs/contracts/ethereum-mainnet.md

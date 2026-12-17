@@ -24,6 +24,8 @@
 {"repo_id":"ambire-wallet/ambiretech/extension","commit_sha":"11b9656f1e4dc62b03e359341ca618756132a6e7","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:43+00:00"}
 {"repo_id":"ambire-wallet/ambiretech/react-native-crypto","commit_sha":"b41a69fca7dfe44b7988d73d398822389e81e7ff","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:40+00:00"}
 {"repo_id":"ambire-wallet/ambiretech/wallet","commit_sha":"60e558d82e2dcdb1b7c58016aca9bd5bd75e3b4d","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:40+00:00"}
+{"repo_id":"anchorage-digital/anchorageoss/awsnitroverifier","commit_sha":"e3abf764dbd9ad81caee74ddb4a7cc3d9a454dae","tiers":"T0,T2","scanned_at":"2026-12-17T16:38:41+00:00"}
+{"repo_id":"anchorage-digital/anchorageoss/sqisign-rs","commit_sha":"0e9415712a58f61bf5cf26969e68cc5439f2f8bb","tiers":"T0,T2","scanned_at":"2026-12-17T16:38:41+00:00"}
 {"repo_id":"aptos/aptos-labs/aptos-core","commit_sha":"6137e8f7ee8e8b944568a3faf86c2064440edf17","tiers":"T0,T2","scanned_at":"2026-12-07T13:25:00+00:00"}
 {"repo_id":"aptos/aptos-labs/aptos-names-contracts","commit_sha":"f2576a95ffad6d032f7a9d9ebb01489286660c0a","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:39+00:00"}
 {"repo_id":"aptos/aptos-labs/aptos-python-sdk","commit_sha":"3fc8aac217e410d8e0db42b9bc58e3fbfd387994","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:41+00:00"}
@@ -54,6 +56,8 @@
 {"repo_id":"babylon-protocol/babylonlabs-io/babylon","commit_sha":"99b85b0164b6a91bc830d8d2662e7f1a35ce000e","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:05+00:00"}
 {"repo_id":"babylon-protocol/babylonlabs-io/babylon-toolkit","commit_sha":"b6c322e175c8d30a47fcebfd09655417ff5cb780","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:21+00:00"}
 {"repo_id":"babylon-protocol/babylonlabs-io/storage-contract","commit_sha":"98af2c055bd907df94e5896ab63accd15eecdd26","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:03+00:00"}
+{"repo_id":"balancer/balancer/balancer-v2-monorepo","commit_sha":"e91a2b643a49856f51a648d175667c1b48cf3377","tiers":"T0,T2","scanned_at":"2026-12-17T16:39:08+00:00"}
+{"repo_id":"balancer/balancer/balancer-v3-monorepo","commit_sha":"2b9ce4b1b8ad49eafcad8d136f0872ea7c7d5d53","tiers":"T0,T2","scanned_at":"2026-12-17T16:39:08+00:00"}
 {"repo_id":"band-protocol/bandprotocol/bandchain.js","commit_sha":"9d52df28c566eac2df857cb21787ee10813af319","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:03+00:00"}
 {"repo_id":"band-protocol/bandprotocol/chain","commit_sha":"e1888155803c51b49fe0e1af8e57b206ea4f15bc","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:04+00:00"}
 {"repo_id":"band-protocol/bandprotocol/falcon","commit_sha":"e94eafcc56b9c5f68ebc69f231550f8f65835b45","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:03+00:00"}
@@ -183,7 +187,9 @@
 {"repo_id":"eigencloud/layr-labs/eigenlayer-contracts","commit_sha":"29b57bf1010366d840b55213634efe72f66b6358","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:44+00:00"}
 {"repo_id":"eigencloud/layr-labs/eigensdk-rs","commit_sha":"98e85bffc4151836649c0df5b1f17e2359740b64","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:45+00:00"}
 {"repo_id":"encoins/encryptedcoins/encoins-core-v2","commit_sha":"46f1f7bc036e866e2a39f4abfb239c0873e67135","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:03+00:00"}
+{"repo_id":"ens/ensdomains/ens-contracts","commit_sha":"e2287fceb943ba06f4cace5c53bb01fa5c7521f1","tiers":"T0,T2","scanned_at":"2026-12-17T16:35:20+00:00"}
 {"repo_id":"ethena/ethena-labs/bbp-public-assets","commit_sha":"f3e56d5f06bfef82367d5d5b561398e91d5bebc1","tiers":"T0,T2","scanned_at":"2026-12-17T16:13:32+00:00"}
+{"repo_id":"ether-fi/etherfi-protocol/smart-contracts","commit_sha":"15ff96d4d5e8e6a19a472cd40a7bcb858c9e7a88","tiers":"T0,T2","scanned_at":"2026-12-17T16:35:05+00:00"}
 {"repo_id":"ethereum-go-ethereum","commit_sha":"91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:55+00:00"}
 {"repo_id":"ethereum-lighthouse","commit_sha":"57c2abc13078bf949e4d19df6178a644b064c32c","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:46+00:00"}
 {"repo_id":"ethereum/ethereum/js-ethereum-cryptography","commit_sha":"98e55988e4e9d2c26dbe02bf76363be33c9d8460","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:40+00:00"}
@@ -195,6 +201,7 @@
 {"repo_id":"exodus-movement/exodusmovement/xpub-converter","commit_sha":"9b04f1d4963bb53e3dc134890ba9233f7275a94b","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:04+00:00"}
 {"repo_id":"fantom/fantom-foundation/go-opera","commit_sha":"e529a4e7317e2f02e284c194677b301bb640cd73","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:05+00:00"}
 {"repo_id":"fantom/fantom-foundation/opera-sfc","commit_sha":"2520ec9e055b6586b3b65832859810aa9a1845c8","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:04+00:00"}
+{"repo_id":"fbtc/fbtc-com/fbtc-contract","commit_sha":"b1c559f51c319b21641fefb134f1410892f61a69","tiers":"T0,T2","scanned_at":"2026-12-17T16:38:17+00:00"}
 {"repo_id":"fetch-ai/fetchai/cosmpy","commit_sha":"db14234c11fbff0789f828be29e3f37c48f9e8db","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:04+00:00"}
 {"repo_id":"fetch-ai/fetchai/cw-fetch-std","commit_sha":"99e6ca281c1c18481b084b54585cb1dd6e6a7f3a","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:04+00:00"}
 {"repo_id":"fetch-ai/fetchai/fetch-ethereum-bridge-v1","commit_sha":"7ab886f55c7fc0476be5f64cf491b06066a95ae1","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:04+00:00"}
@@ -316,6 +323,7 @@
 {"repo_id":"kraken/krakenfx/kraken-cli","commit_sha":"981418e32c40f523628d0f359af729194fe936c7","tiers":"T0,T2","scanned_at":"2026-12-15T14:01:06+00:00"}
 {"repo_id":"kraken/krakenfx/kraken-wsclient-py","commit_sha":"6573ed14a37721aa3817f4784213cf0759a3066f","tiers":"T0,T2","scanned_at":"2026-12-15T14:01:06+00:00"}
 {"repo_id":"kujira/team-kujira/core","commit_sha":"690a0dece9372993178deb467e2f0ae49d0733ce","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:07+00:00"}
+{"repo_id":"kyber/kybernetwork/ks-aggregation-router","commit_sha":"a7643210df9ff8cca4a5b93ec01137b7e42b363c","tiers":"T0,T2","scanned_at":"2026-12-17T16:37:29+00:00"}
 {"repo_id":"layerzero-v2/layerzero-labs/layerzero-v2","commit_sha":"9c741e7f9790639537b1710a203bcdfd73b0b9ac","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:41+00:00"}
 {"repo_id":"ledger/ledgerhq/app-bitcoin","commit_sha":"4a81b95bf4b21294173283eef705487824e5821d","tiers":"T0,T2","scanned_at":"2026-12-15T14:06:00+00:00"}
 {"repo_id":"ledger/ledgerhq/app-ethereum","commit_sha":"692cf0f760171281234b75ae353ad1aa9e03cded","tiers":"T0,T2","scanned_at":"2026-12-15T14:06:00+00:00"}
@@ -353,8 +361,11 @@
 {"repo_id":"livepeer/livepeer/go-api-client","commit_sha":"8553bc86db26bf9fe9bbbe3b33ce872068002524","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:07+00:00"}
 {"repo_id":"livepeer/livepeer/go-livepeer","commit_sha":"388d749126198c4d201e2cd1635a4b6f8febc1b1","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:09+00:00"}
 {"repo_id":"livepeer/livepeer/protocol","commit_sha":"46c24fef8c7ccccfb4a55038bd80af7799c904c7","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:08+00:00"}
+{"repo_id":"lombard/lombard-finance/evm-smart-contracts","commit_sha":"d7f2a0d4e0e2d086c9b6f390a531ce9bc0ea47b4","tiers":"T0,T2","scanned_at":"2026-12-17T16:36:27+00:00"}
 {"repo_id":"luxa/luxaecosystem/luxa-chain","commit_sha":"4b35115a6423244a4a3a65d95e0a701a0c2b2216","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:22+00:00"}
 {"repo_id":"luxa/luxaecosystem/luxa-lang","commit_sha":"c5086770f0d4867704b8f01438a30104909a1861","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:08+00:00"}
+{"repo_id":"m0/m0-platform/musd","commit_sha":"1124f5b26e61004715552c3d1158cd22f0dae70b","tiers":"T0,T2","scanned_at":"2026-12-17T16:37:54+00:00"}
+{"repo_id":"m0/m0-platform/protocol","commit_sha":"b42fe5bc13b14202c684f78aaa15be284664834d","tiers":"T0,T2","scanned_at":"2026-12-17T16:37:54+00:00"}
 {"repo_id":"manta/manta-network/manta","commit_sha":"993030599ecd06b578946adab4f4172d098643ad","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:10+00:00"}
 {"repo_id":"mantle/mantlenetworkio/mantle","commit_sha":"5cda5f811f73d9f331e6168617f87d3e19e6db6b","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:12+00:00"}
 {"repo_id":"mantle/mantlenetworkio/mantle-token-contracts","commit_sha":"7f9426121bd4edd94a87ac53b55ec4681fc0bb1d","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:08+00:00"}
@@ -474,6 +485,8 @@
 {"repo_id":"reclaim-protocol/reclaimprotocol/attestor-core","commit_sha":"9ad33453b8cb94302085f119d50be4206f95b438","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:14+00:00"}
 {"repo_id":"reclaim-protocol/reclaimprotocol/reclaim-js-sdk","commit_sha":"602496c3c91d8a102d42d6e5ac46d3fe8b7f43f2","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:13+00:00"}
 {"repo_id":"relaychain/relaychain/chainbridge-solidity","commit_sha":"093f10261f30010f78c30e820a7ff17ac7bd5afb","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:11+00:00"}
+{"repo_id":"renzo/renzo-protocol/contracts-public","commit_sha":"fc8c8e083852339fbddc7339287e54db77ff3959","tiers":"T0,T2","scanned_at":"2026-12-17T16:35:53+00:00"}
+{"repo_id":"ripple/ripple/rlusd-implementation","commit_sha":"58bf362b8a7f5c85912ddaed2ba1202f9f26361f","tiers":"T0,T2","scanned_at":"2026-12-17T16:36:45+00:00"}
 {"repo_id":"risc-zero/risc0/risc0","commit_sha":"6b4b78dca096e7689b38faebec56f19c48afdf29","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:22+00:00"}
 {"repo_id":"risc-zero/risc0/risc0-ethereum","commit_sha":"11a9b6272ea3640005ae11dd826dbaaa2f56cd02","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:12+00:00"}
 {"repo_id":"risc-zero/risc0/zirgen","commit_sha":"66c77b6dc911d9f63cc31786ed6510349f94a404","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:12+00:00"}
@@ -547,6 +560,7 @@
 {"repo_id":"symbiotic/symbioticfi/core","commit_sha":"c2735041d43b6139516314ff1c55b1c61632d41d","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:43+00:00"}
 {"repo_id":"symbiotic/symbioticfi/cosmos-relay-sdk","commit_sha":"0ace356e7c52bfb5b99b619915c5078a0ddbd8e8","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:46+00:00"}
 {"repo_id":"symbiotic/symbioticfi/relay-contracts","commit_sha":"668d587c9709ad8e3c6e2197677dfed015edfbc3","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:43+00:00"}
+{"repo_id":"synthetix/synthetixio/synthetix-v3","commit_sha":"23585f73c76d625b2a43aaf94dc440a8a1e7a8fa","tiers":"T0,T2","scanned_at":"2026-12-17T16:39:31+00:00"}
 {"repo_id":"tac/tacbuild/tac-sdk","commit_sha":"25adbe28d357e0d310d42ab8d725b0f66e1e19e4","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:15+00:00"}
 {"repo_id":"tac/tacbuild/tacchain","commit_sha":"898664cfed916ba706fe54e583e630c1cd4e48a6","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:15+00:00"}
 {"repo_id":"tacit/erc8244/dapps","commit_sha":"601780c7a091b542d80ebdeb7bd748ab8663f382","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:18+00:00"}
@@ -560,6 +574,8 @@
 {"repo_id":"tempo/tempoxyz/tempo-std","commit_sha":"32e79ff457e9819d916ddb946cb7bfc51db3d412","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:15+00:00"}
 {"repo_id":"terra-classic/classic-terra/core","commit_sha":"060a37c970f2adda61f85b4b38805b0051995821","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:20+00:00"}
 {"repo_id":"terra2/phoenix-directive/core","commit_sha":"dcd854153469b9aa4b778fc3402ad143081c180d","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:20+00:00"}
+{"repo_id":"tether/tetherto/wdk-wallet","commit_sha":"430c8fd6f00c14953f5d08eb4d6d47e84ab7cf0e","tiers":"T0,T2","scanned_at":"2026-12-17T16:36:56+00:00"}
+{"repo_id":"tether/tetherto/wdk-wallet-evm","commit_sha":"35d09afaeb5463d03ebb338c7aa913af7fee3a91","tiers":"T0,T2","scanned_at":"2026-12-17T16:36:56+00:00"}
 {"repo_id":"tezos/tezos/tezos-mirror","commit_sha":"4b300b8a09aeff770bf73e4e36027262a3b2187d","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:29+00:00"}
 {"repo_id":"tezos/trilitech/tezos-rust-sdk","commit_sha":"3ab161cbe8e8578751212d33efae9702917f02ce","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:15+00:00"}
 {"repo_id":"the-graph/graphprotocol/contracts","commit_sha":"f0bd90ae3726dbb013846a1791bcb669f0e22992","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:45+00:00"}
@@ -570,6 +586,7 @@
 {"repo_id":"the-interfold/theinterfold/the-interfold-governance","commit_sha":"79c39e5c24d082b8556f15298236d98ed4cfcff4","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:18+00:00"}
 {"repo_id":"thorchain/thorchain/tcswap","commit_sha":"5bd55887c7afa2e7050858a323cd2587bd5a6caa","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:19+00:00"}
 {"repo_id":"thorchain/thorchain/thornode","commit_sha":"d27d99b5510978ba7c522419074efe18032ac7ae","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:15+00:00"}
+{"repo_id":"threshold/threshold-network/solidity-contracts","commit_sha":"25e3b7538a39607dd8dd558ee2c016c31dbc4ac6","tiers":"T0,T2","scanned_at":"2026-12-17T16:37:20+00:00"}
 {"repo_id":"tokenpocket-94ac05886e/tp-lab/tokenpocket","commit_sha":"ee68186db9bab8b62e570b84a61fb1d36d7bd7ba","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:15+00:00"}
 {"repo_id":"tokenpocket-94ac05886e/tp-lab/tp-js-sdk","commit_sha":"56b846cf1512971e760ee45cf47edd1ad26ba5b1","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:16+00:00"}
 {"repo_id":"ton/ton-blockchain/acton","commit_sha":"fb089858a8fa378ba01d567b025f4516c4d0cba4","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:24+00:00"}
@@ -577,6 +594,7 @@
 {"repo_id":"ton/ton-blockchain/tolk-bench","commit_sha":"57e1009743bfc19748caa95d76180d9e9793e4c5","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:15+00:00"}
 {"repo_id":"ton/ton-blockchain/ton","commit_sha":"99143587e6babb2e577eadea0fc741cb1b413fab","tiers":"T0,T2","scanned_at":"2026-12-07T17:11:22+00:00"}
 {"repo_id":"tornado-cash/tornadocash/tornado-core","commit_sha":"1ef6a263ac6a0e476d063fcb269a9df65a1bd56a","tiers":"T0,T2","scanned_at":"2026-12-07T13:24:42+00:00"}
+{"repo_id":"treehouse/treehouse-gaia/teth","commit_sha":"5389f69fc2dfec21d932ac8e24efd0bd971726f2","tiers":"T0,T2","scanned_at":"2026-12-17T16:38:03+00:00"}
 {"repo_id":"trezor/trezor/trezor-firmware","commit_sha":"7661efdaaccfb548edd40c2760092f370f1eac09","tiers":"T0,T2","scanned_at":"2026-12-15T14:07:47+00:00"}
 {"repo_id":"trezor/trezor/trezor-suite","commit_sha":"e3b91e7bc2f3865150afa4e3ffa7c928ba27e977","tiers":"T0,T2","scanned_at":"2026-12-15T14:07:47+00:00"}
 {"repo_id":"trezor/trezor/trezord-go","commit_sha":"a58468e4f70619d4ca7dd6404bdf9bdcff8011f0","tiers":"T0,T2","scanned_at":"2026-12-15T14:07:47+00:00"}

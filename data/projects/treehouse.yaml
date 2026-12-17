@@ -1,0 +1,19 @@
+project_id: treehouse
+name: Treehouse
+category: DeFi
+website_url: https://www.treehouse.finance
+github_org: treehouse-gaia
+repositories:
+- repo_id: treehouse/treehouse-gaia/teth
+  repo_url: https://github.com/treehouse-gaia/tETH
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+claims: []
+onchain:
+- target_id: treehouse/teth
+  chain: evm:1
+  address: '0xd11c452fc99cf405034ee446803b6f6c1f6d5ed8'
+  role: token
+  source_url: https://docs.treehouse.finance/protocol/llms-full.txt

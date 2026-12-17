@@ -1,0 +1,37 @@
+project_id: balancer
+name: Balancer
+category: DeFi
+website_url: https://balancer.fi
+github_org: balancer
+repositories:
+- repo_id: balancer/balancer/balancer-v2-monorepo
+  repo_url: https://github.com/balancer/balancer-v2-monorepo
+  role: contracts
+  purpose: contracts
+  primary_lang: TypeScript
+  default_branch: master
+  is_active: 0
+- repo_id: balancer/balancer/balancer-v3-monorepo
+  repo_url: https://github.com/balancer/balancer-v3-monorepo
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+  is_active: 0
+claims: []
+onchain:
+- target_id: balancer/bal
+  chain: evm:1
+  address: '0xba100000625a3754423978a60c9317c58a424e3d'
+  role: token
+  source_url: https://docs.balancer.fi/concepts/governance/bal-token.html
+- target_id: balancer/vault
+  chain: evm:1
+  address: '0xba12222222228d8ba445958a75a0704d566bf2c8'
+  role: vault
+  source_url: https://github.com/balancer/balancer-deployments/blob/master/v2/tasks/20210418-vault/output/mainnet.json
+- target_id: balancer/vault-v3
+  chain: evm:1
+  address: '0xbA1333333333a1BA1108E8412f11850A5C319bA9'
+  role: vault
+  source_url: https://github.com/balancer/balancer-deployments/blob/master/v3/tasks/20241204-v3-vault/output/mainnet.json

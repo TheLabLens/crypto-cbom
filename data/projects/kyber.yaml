@@ -1,0 +1,19 @@
+project_id: kyber
+name: Kyber Network
+category: DeFi
+website_url: https://kyberswap.com
+github_org: KyberNetwork
+repositories:
+- repo_id: kyber/kybernetwork/ks-aggregation-router
+  repo_url: https://github.com/KyberNetwork/ks-aggregation-router
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+claims: []
+onchain:
+- target_id: kyber/knc
+  chain: evm:1
+  address: '0xdefa4e8a7bcba345f687a2f1456f5edd9ce97202'
+  role: token
+  source_url: https://docs.kyberswap.com/governance/knc-token/knc-contract-addresses.md

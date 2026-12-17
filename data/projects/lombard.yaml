@@ -1,0 +1,24 @@
+project_id: lombard
+name: Lombard
+category: DeFi
+website_url: https://www.lombard.finance
+github_org: lombard-finance
+repositories:
+- repo_id: lombard/lombard-finance/evm-smart-contracts
+  repo_url: https://github.com/lombard-finance/evm-smart-contracts
+  role: contracts
+  purpose: contracts
+  primary_lang: TypeScript
+  default_branch: main
+claims: []
+onchain:
+- target_id: lombard/lbtc
+  chain: evm:1
+  address: '0x8236a87084f8b84306f72007f36f2618a5634494'
+  role: token
+  source_url: https://docs.lombard.finance/learn/transparency/smart-contracts
+- target_id: lombard/btc.b
+  chain: evm:1
+  address: '0xb0f70c0bd6fd87dbeb7c10dc692a2a6106817072'
+  role: token
+  source_url: https://docs.lombard.finance/learn/transparency/smart-contracts

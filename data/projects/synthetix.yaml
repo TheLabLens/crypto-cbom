@@ -1,0 +1,25 @@
+project_id: synthetix
+name: Synthetix
+category: DeFi
+website_url: https://synthetix.io
+github_org: Synthetixio
+repositories:
+- repo_id: synthetix/synthetixio/synthetix-v3
+  repo_url: https://github.com/Synthetixio/synthetix-v3
+  role: contracts
+  purpose: contracts
+  primary_lang: TypeScript
+  default_branch: main
+  is_active: 0
+claims: []
+onchain:
+- target_id: synthetix/snx
+  chain: evm:1
+  address: '0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f'
+  role: token
+  source_url: https://unpkg.com/synthetix@2.102.1/publish/deployed/mainnet/deployment.json
+- target_id: synthetix/core-v3
+  chain: evm:1
+  address: '0xffffffaEff0B96Ea8e4f94b2253f31abdD875847'
+  role: core
+  source_url: https://github.com/Synthetixio/synthetix-v3/blob/23585f73c76d625b2a43aaf94dc440a8a1e7a8fa/protocol/synthetix/subgraph/subgraph.mainnet.yaml#L5-L11

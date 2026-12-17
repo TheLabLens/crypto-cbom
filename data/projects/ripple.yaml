@@ -1,0 +1,19 @@
+project_id: ripple
+name: Ripple
+category: Infra
+website_url: https://ripple.com
+github_org: ripple
+repositories:
+- repo_id: ripple/ripple/rlusd-implementation
+  repo_url: https://github.com/ripple/RLUSD-Implementation
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+claims: []
+onchain:
+- target_id: ripple/rlusd
+  chain: evm:1
+  address: '0x8292bb45bf1ee4d140127049757c2e0ff06317ed'
+  role: token
+  source_url: https://docs.ripple.com/products/stablecoin/developer-resources/rlusd-on-ethereum
