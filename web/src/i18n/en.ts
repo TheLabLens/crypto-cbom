@@ -675,6 +675,7 @@ export const en: typeof zh = {
   'dir.col.median': "Median risk",
   'dir.col.exposed': "Exposed, no PQ code",
   'tbl.legend.risk': "Risk 0–100, higher is worse; bars show quantum, single points and fragility",
+  'dir.legend.bars': "Risk 0–100, higher is worse; bars show the share of projects with code scanned, the median risk and the share exposed without post-quantum code",
   'type.count': "projects",
   'type.col.dims': "Dimensions",
   'type.col.driver': "Main driver",

@@ -36,7 +36,8 @@ export function LensWorkspace({ id }: { id?: string }) {
   const n = (l: (typeof lenses)[number], k: 'project' | 'crypto_lib' | 'algorithm') => l.nodes[k]?.length ?? 0
   return (
     <div className="page">
-      <PageHead kicker={t('nav.risk')} title={t('page.lenses')} lede={t('page.lenses.d')} />
+      {/* lens/<id> names its lens in the h1; the overview and an unknown id keep the page title. */}
+      <PageHead kicker={found ? t('page.lenses') : t('nav.risk')} title={found ? found.title[lang] : t('page.lenses')} lede={t('page.lenses.d')} />
       {id && !found && <Notice>{t('lens.unknown', { id })}</Notice>}
       <Panel flush className="lens-select">
         <div className="table-scroll">

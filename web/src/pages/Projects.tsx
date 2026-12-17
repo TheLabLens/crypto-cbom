@@ -107,7 +107,7 @@ export default function ProjectsPage() {
       return <span className="driver ellipsis" title={k}>{k}</span>
     } },
     { key: 'repos', header: t('tbl.repos'), width: '72px', align: 'right', render: (p) => <span className="num">{num(p.repos)}</span>, sort: (p) => p.repos },
-    { key: 'prims', header: t('tbl.primitives'), width: '90px', align: 'right', render: (p) => <span className="num">{num(p.e.length)}</span>, sort: (p) => p.e.length },
+    { key: 'prims', header: t('tbl.primitives'), width: '108px', align: 'right', render: (p) => <span className="num">{num(p.e.length)}</span>, sort: (p) => p.e.length },
     { key: 'ev', header: t('tbl.evidence'), width: '110px', render: (p) => <Pips mask={union(p)} /> },
     { key: 'q', header: t('tbl.quantum'), width: 'minmax(110px, 1fr)', render: (p) => <MixBar mix={quantumMix(data, p)} />, sort: (p) => quantumMix(data, p).vulnerable_shor },
     { key: 'code', header: t('tbl.scanned'), width: '88px', render: (p) => p.code ? <span className="chip dot" style={{ ['--c' as string]: 'var(--ev-source)' }}>L3</span> : <span className="faint">—</span>, sort: (p) => Number(p.code) },

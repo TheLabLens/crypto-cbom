@@ -704,6 +704,7 @@ export const zh = {
   'dir.col.median': "风险中位数",
   'dir.col.exposed': "暴露且无抗量子",
   'tbl.legend.risk': "风险 0–100，越高越差；条形依次为量子、单点依赖、脆弱性",
+  'dir.legend.bars': "风险 0–100，越高越差；条形分别为代码已扫描的项目占比、风险中位数、暴露且无抗量子代码的项目占比",
   'type.count': "个项目",
   'type.col.dims': "分项风险",
   'type.col.driver': "主要来源",

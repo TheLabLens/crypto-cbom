@@ -648,8 +648,11 @@ a.bar-row:hover .label { color: var(--accent); }
 }
 
 /* v4: tables that scroll sideways, export and copy controls */
-.dt-th { white-space: nowrap; min-width: 0; }
-.dt-th-text { overflow: hidden; text-overflow: ellipsis; }
+/* Headers wrap to two lines inside the 40 px row before they clip; a right-aligned header's sort arrow sits in its padding. */
+.dt-th { position: relative; min-width: 0; line-height: 1.25; }
+.dt-th-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.dt-th.r .dt-th-text { text-align: right; }
+.dt-th.r .dt-sort { position: absolute; top: 50%; right: 3px; transform: translateY(-50%); }
 .dt-scroll { overflow: auto; position: relative; overscroll-behavior: contain; }
 .dt-wide .dt-head { position: sticky; top: 0; z-index: 2; background: var(--bg-sunken); }
 .dt-body-wide { overflow: visible; }

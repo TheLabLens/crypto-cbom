@@ -1,5 +1,5 @@
 // Master–detail layout (design §3.6): a sticky list pane and a detail pane; below 860 px the detail opens under its row.
-import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { useMedia } from './ui'
 
 export function SplitView({ toolbar, rows, groupLabel, selected, detail, empty }: {
@@ -17,7 +17,17 @@ export function SplitView({ toolbar, rows, groupLabel, selected, detail, empty }
   const pane = useRef<HTMLDivElement>(null)
   // Set by a tap inside the list, so the selection effect knows not to move the page.
   const fromTap = useRef(false)
+  // Phones: where the tapped row sat on screen, so it can be put back if a detail above it closes.
+  const anchor = useRef<{ key: string; top: number } | null>(null)
   const [collapsed, setCollapsed] = useState<string | null>(null)
+  useLayoutEffect(() => {
+    const a = anchor.current
+    anchor.current = null
+    if (!a || a.key !== selected || !pane.current) return
+    const row = [...pane.current.querySelectorAll<HTMLElement>('.split-row')].find((r) => r.dataset.key === a.key)
+    const shift = row ? row.getBoundingClientRect().top - a.top : 0
+    if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' })
+  }, [selected])
   useEffect(() => {
     const tapped = fromTap.current
     fromTap.current = false
@@ -48,6 +58,7 @@ export function SplitView({ toolbar, rows, groupLabel, selected, detail, empty }
       return
     }
     fromTap.current = true
+    if (phone) anchor.current = { key, top: (e.currentTarget as HTMLElement).getBoundingClientRect().top }
   }
   let group: string | undefined
   return (

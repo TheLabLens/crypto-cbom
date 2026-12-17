@@ -48,7 +48,7 @@ export default function LibraryPage({ id }: { id: string }) {
       sort: (r) => { const s = score(r.id); return s?.grade ? GRADES.indexOf(s.grade) : 9 } },
     { key: 'alone', header: t('lib.alone'), width: '120px', render: (r) => r.alone ? <span className="chip dot" style={{ ['--c' as string]: 'var(--q-shor)' }}>{t('lib.aloneChip')}</span> : <span className="faint">—</span>, sort: (r) => Number(r.alone) },
     { key: 'v', header: t('lib.versions'), width: 'minmax(160px, 1.4fr)', render: (r) => r.v == null ? <span className="faint">…</span> : r.v.length ? <span className="mono small ellipsis" title={r.v.join(', ')}>{r.v.join(', ')}</span> : <span className="faint">—</span> },
-    { key: 'prod', header: t('lib.col.production'), width: '90px', render: (r) => <span className={r.production ? 'muted' : 'faint'}>{r.production ? t('csv.yes') : t('csv.no')}</span>, sort: (r) => Number(r.production) },
+    { key: 'prod', header: t('lib.col.production'), width: '120px', render: (r) => <span className={r.production ? 'muted' : 'faint'}>{r.production ? t('csv.yes') : t('csv.no')}</span>, sort: (r) => Number(r.production) },
   ]
   const ecoSlug = slug(l.eco || l.id.match(/^pkg:([^/]+)/)?.[1] || 'lib')
   return (

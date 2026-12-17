@@ -3,6 +3,7 @@ import { useVirtualizer } from '@tanstack/react-virtual'
 import { useT } from '../i18n'
 import { colMinSum } from '../lib/gridWidth'
 import { useMedia } from './ui'
+import { BarGrow } from './viz'
 
 export interface Column<T> {
   key: string
@@ -56,6 +57,9 @@ export function DataTable<T>({ rows, columns, rowKey, onRow, height, maxHeight, 
   const [scrolled, setScrolled] = useState(false)
   // More columns to the right: drives the right-edge fade on wide tables.
   const [more, setMore] = useState(false)
+  // Inline bars grow only with the table's first rows; later mounts (scrolling, sorting, filtering) draw them in place.
+  const [settled, setSettled] = useState(false)
+  useEffect(() => { const id = setTimeout(() => setSettled(true), 700); return () => clearTimeout(id) }, [])
   useEffect(() => {
     if (!head.current) return
     const el = head.current
@@ -95,13 +99,14 @@ export function DataTable<T>({ rows, columns, rowKey, onRow, height, maxHeight, 
     </div>
   )
   const body = (
+    <BarGrow.Provider value={!settled}>
     <div className={wide ? 'dt-body dt-body-wide' : undefined} style={{ height: v.getTotalSize(), position: 'relative' }}>
       {v.getVirtualItems().map((it) => {
         const row = sorted[it.index]
         const key = rowKey(row)
         const sel = selected != null && key === selected
         return (
-          <div key={key} data-key={key} role="row" className={`dt-row${activate ? ' clickable' : ''}${sel ? ' selected' : ''}`} aria-selected={sel || undefined}
+          <div key={key} data-key={key} role="row" className={`dt-row${activate ? ' clickable' : ''}${sel ? ' selected' : ''}`} aria-current={sel || undefined}
             style={{ gridTemplateColumns: template, transform: `translateY(${it.start - (wide ? headH : 0)}px)`, height: rh }}
             onClick={() => activate?.(row)} tabIndex={activate ? 0 : undefined}
             onKeyDown={(e) => { if (e.key === 'Enter') activate?.(row) }}>
@@ -110,6 +115,7 @@ export function DataTable<T>({ rows, columns, rowKey, onRow, height, maxHeight, 
         )
       })}
     </div>
+    </BarGrow.Provider>
   )
   return (
     <div className={`dt${wide ? ' dt-wide' : ''}${scrolled ? ' dt-scrolled' : ''}${wide && more ? ' dt-more' : ''}`} role="table" aria-rowcount={sorted.length} data-testid={testid}>

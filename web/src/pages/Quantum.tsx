@@ -53,9 +53,9 @@ export default function QuantumPage() {
   const cols: Column<Row>[] = [
     { key: 'name', header: t('tbl.name'), width: 'minmax(150px, 1.4fr)', render: (r) => <span className="cell-strong">{r.p.name}</span>, sort: (r) => r.p.name.toLowerCase() },
     { key: 'cat', header: t('tbl.type'), width: '130px', render: (r) => <span className="muted">{category(r.p.category)}</span>, sort: (r) => r.p.category },
-    { key: 'grade', header: t('tbl.grade'), width: '70px', render: (r) => <GradeBadge grade={score(r)?.grade ?? null} scope={score(r)?.scope} size="sm" />,
+    { key: 'grade', header: t('tbl.grade'), width: '84px', render: (r) => <GradeBadge grade={score(r)?.grade ?? null} scope={score(r)?.scope} size="sm" />,
       sort: (r) => { const s = score(r); return s?.grade ? GRADES.indexOf(s.grade) : 9 } },
-    { key: 'q', header: t('dim.q'), width: '70px', align: 'right', render: (r) => <span className="num">{r.q ?? '—'}</span>, sort: (r) => r.q ?? -1 },
+    { key: 'q', header: t('dim.q'), width: '96px', align: 'right', render: (r) => <span className="num">{r.q ?? '—'}</span>, sort: (r) => r.q ?? -1 },
     { key: 'n', header: t('q.shorCount'), width: '96px', align: 'right', render: (r) => <span className="num">{r.shor.length}</span>, sort: (r) => r.shor.length },
     { key: 'list', header: t('q.shorNames'), width: 'minmax(180px, 2fr)', render: (r) => <span className="muted small ellipsis" title={r.shor.map(name).join(', ')}>{r.shor.map(name).join(', ') || '—'}</span> },
     { key: 'pq', header: t('q.pqPresent'), width: 'minmax(120px, 1fr)', render: (r) => <span className="small ellipsis">{r.pq.map(name).join(', ') || '—'}</span>, sort: (r) => r.pq.length },
