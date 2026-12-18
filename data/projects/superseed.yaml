@@ -11,3 +11,9 @@ repositories:
   stars: 6496
   primary_lang: Go
 claims: []
+onchain:
+- target_id: superseed/portal
+  chain: evm:1
+  address: '0x2c2150aa5c75a24fb93d4fd2f2a895d618054f07'
+  role: portal
+  source_url: https://etherscan.io/address/0x2c2150aa5c75A24fB93d4fD2F2a895D618054f07#code

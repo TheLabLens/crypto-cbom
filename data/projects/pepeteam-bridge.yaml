@@ -11,3 +11,9 @@ repositories:
   stars: 0
   primary_lang: TypeScript
 claims: []
+onchain:
+- target_id: pepeteam-bridge/erc20-bridge
+  chain: evm:1
+  address: '0x0de7b091a21bd439bdb2dfbb63146d9cea21ea83'
+  role: erc20-bridge
+  source_url: https://github.com/crypto-pepe/bridge-evm-contracts/blob/develop/deployments/mainnet/ERC20Bridge_Proxy.json

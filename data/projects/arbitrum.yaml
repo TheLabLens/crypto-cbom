@@ -36,3 +36,9 @@ claims: []
 website_url: https://arbitrum.io
 docs_url: https://docs.arbitrum.io
 github_org: OffchainLabs
+onchain:
+- target_id: arbitrum/delayed-inbox
+  chain: evm:1
+  address: '0x4dbd4fc535ac27206064b68ffcf827b0a60bab3f'
+  role: delayed-inbox
+  source_url: https://etherscan.io/address/0x4dbd4fc535ac27206064b68ffcf827b0a60bab3f#code

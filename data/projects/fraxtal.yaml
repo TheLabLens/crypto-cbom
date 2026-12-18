@@ -18,3 +18,9 @@ claims: []
 website_url: https://mainnet.frax.com
 docs_url: https://docs.frax.com/
 github_org: FraxFinance
+onchain:
+- target_id: fraxtal/portal
+  chain: evm:1
+  address: '0x36cb65c1967a0fb0eee11569c51c2f2aa1ca6f6d'
+  role: portal
+  source_url: https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/extra/addresses/addresses.json

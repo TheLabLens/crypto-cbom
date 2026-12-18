@@ -25,7 +25,7 @@ function constText(v: unknown, lang: 'zh' | 'en'): string {
 // One-constant sensitivity of the scoring_version 1 grades, from the R3 calibration on the same database
 // (grade counts A/B/C/D/E among scored projects, number of projects whose grade changes, sample grades).
 // Not recomputed by the export: the page states the version and date it comes from.
-const SENSITIVITY_FROM = { v: 1, date: '2026-12-16', n: 247 }
+const SENSITIVITY_FROM = { v: 1, date: '2026-12-16' }
 const SENSITIVITY: [string, string, string, string][] = [
   ['base', '8/57/58/65/43', '—', 'D / D / C / C / C'],
   ['lq02', '7/56/60/65/43', '3', 'D / D / C / C / C'],
@@ -156,6 +156,11 @@ export default function MethodPage() {
     head: [t('m.track'), t('m.recall'), t('m.precision'), t('m.fp')],
     rows: tracks.map(([k, v]) => [<span className="mono small">{k}</span>, pct(v.total.recall), pct(v.total.precision_reviewed), num(v.total.false_positives)]),
   }
+  const scope = {
+    snapshots: num(data.coverage.reduce((sum, row) => sum + row.repos, 0)),
+    repos: num(data.source_repos),
+    projects: num(data.onchain_projects),
+  }
   const coverMax = Math.max(1, ...data.coverage.map((c) => c.repos))
   return (
     <div className="page">
@@ -174,7 +179,7 @@ export default function MethodPage() {
       </Section>
       {data.scoring && <ScoringMethod s={data.scoring} />}
       {data.bench && (
-        <Section title={t('m.bench')} lede={t('m.benchLede')}>
+        <Section title={t('m.bench')} lede={t('m.benchLede', { n: num(data.bench.label_projects) })}>
           <Panel flush><Chart option={option} height={380} table={benchTable} label={t('m.bench')} narrowView="table" /></Panel>
         </Section>
       )}
@@ -187,7 +192,7 @@ export default function MethodPage() {
         </table>
       </Section>
       <Section title={t('m.limits')}>
-        <ol className="limits">{(['m.limit1', 'm.limit2', 'm.limit3', 'm.limit4'] as const).map((k) => <li key={k}>{t(k)}</li>)}</ol>
+        <ol className="limits">{(['m.limit1', 'm.limit2', 'm.limit3', 'm.limit4'] as const).map((k) => <li key={k}>{t(k, scope)}</li>)}</ol>
       </Section>
     </div>
   )

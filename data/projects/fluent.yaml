@@ -24,3 +24,9 @@ claims: []
 website_url: https://www.fluent.xyz/
 docs_url: https://docs.fluent.xyz/
 github_org: fluentlabs-xyz
+onchain:
+- target_id: fluent/rollup
+  chain: evm:1
+  address: '0x1cf53fd9cd0b713be29f2b41ca17a943f138727f'
+  role: rollup
+  source_url: https://etherscan.io/address/0x1cF53Fd9CD0b713be29F2b41cA17A943f138727f#code

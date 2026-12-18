@@ -18,3 +18,9 @@ claims: []
 website_url: https://app.debridge.com
 docs_url: https://docs.debridge.com
 github_org: debridge-finance
+onchain:
+- target_id: debridge/dln-source
+  chain: evm:1
+  address: '0xef4fb24ad0916217251f553c0596f8edc630eb66'
+  role: dln-source
+  source_url: https://etherscan.io/address/0xef4fb24ad0916217251f553c0596f8edc630eb66#code

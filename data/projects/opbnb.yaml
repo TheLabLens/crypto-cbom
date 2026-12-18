@@ -16,3 +16,9 @@ repositories:
   default_branch: main
   stars: 4
 claims: []
+onchain:
+- target_id: opbnb/portal
+  chain: evm:56
+  address: '0x1876ea7702c0ad0c6a2ae6036de7733edfbca519'
+  role: portal
+  source_url: https://docs.bnbchain.org/bnb-opbnb/core-concepts/opbnb-protocol-addresses/

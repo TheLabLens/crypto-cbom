@@ -17,3 +17,9 @@ repositories:
   default_branch: master
   stars: 111
 claims: []
+onchain:
+- target_id: iotube/token-safe
+  chain: evm:1
+  address: '0xc2e0f31d739cb3153ba5760a203b3bd7c27f0d7a'
+  role: token-safe
+  source_url: https://github.com/iotubeproject/ioTube/blob/master/scripts/addresses.js

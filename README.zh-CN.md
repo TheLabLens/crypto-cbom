@@ -46,18 +46,18 @@
 
 [Aave V3 应用依赖页面开发指南](pipelines/atlas/README.md) · [Ethereum 四市场研究报告](reports/expansion/aave-ethereum-step3b.zh-CN.md)
 
-## 工作数据集 · 2026-12-18（P2）
+## 工作数据集 · 2026-12-18（主网合约扩充）
 
-下表统计当前源码构建的数据库，覆盖 30 个跨生态标杆。下方 v3 下载包保留发布时的数据。[P0–P2 扩充报告](reports/expansion/atlas-p0-p2-summary.zh-CN.md)
+本轮在 [P2 快照](reports/expansion/atlas-p0-p2-summary.zh-CN.md)基础上，为 49 个项目首次登记主网目标，新增 148 条链上发现。可在[链上部署页](https://thelablens.github.io/crypto-cbom/#/zh/onchain)按网络筛选，或查阅[主网核查记录](reports/expansion/onchain-core-mainnet.zh-CN.md)中的地址、区块和跳过原因。下表统计当前源码构建结果。[线上汇总](https://thelablens.github.io/crypto-cbom/data/summary.json)随部署更新，v3 下载包保留发布时的数据。
 
 | 证据 | 结果 |
 | --- | --- |
 | 项目 · 仓库 | 280 个项目，分属 10 种机构类型（L1 79、L2 38、Bridge 33、ZK 28、DeFi 44、Wallet 21、Infra 26、CEX 7、托管/MPC 3、Other 1），707 条仓库记录，705 个固定快照 |
 | 依赖 | 57,780 条仓库 → 加密库观测（888 个已映射库），60,786 条锁文件依赖边 |
-| 源码 | 75,594 条代码发现，262 个项目的 626 个仓库有确认的源码证据 |
+| 源码 | 75,594 条代码发现，其中 46,014 条经 T3 确认，涉及 262 个项目的 626 个仓库 |
 | 可达性 | Rust、Go、Solidity 和 JS/TS 共 22,504 条分析记录，其中 16,705 条可达、1,276 条不可达、4,523 条未决 |
-| 链上 | 97 个登记目标（74 个以太坊合约、6 个 BNB Chain 合约、17 个 Solana 程序），366 条发现 |
-| 评分 | 263 个项目有等级（A 14、B 75、C 64、D 67、E 43），另有 17 个项目未评级 |
+| 链上 | 114 个项目登记了 146 个目标（Ethereum 120、BNB Chain 7、Arbitrum One 2、Solana 17），其中 142 个目标有发现，共 514 条 |
+| 评分 | 266 个项目有等级（A 14、B 78、C 64、D 67、E 43），另有 14 个项目未评级 |
 | 基准集 | 51 个项目，561 条人工复核的正标注和 211 条负标注 |
 
 在基准集上，确认的源码匹配召回率 99.5%、精确率 90.3%。生产依赖分别为 88.6% 和 76.8%。标注是从扫描结果出发复核的，源码召回率可能偏高。[v2 基准报告](reports/bench/v2-release.md) · [标注格式与复核说明](data/bench/README.md)

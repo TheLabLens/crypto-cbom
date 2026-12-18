@@ -11,3 +11,9 @@ repositories:
   stars: 970
   primary_lang: Go
 claims: []
+onchain:
+- target_id: xai/inbox
+  chain: evm:42161
+  address: '0xae21fda3de92de2fdaf606233b2863782ba046f9'
+  role: inbox
+  source_url: https://github.com/OffchainLabs/arbitrum-chain-sdk/blob/main/src/utils/__snapshots__/registerNewNetwork.unit.test.ts.snap

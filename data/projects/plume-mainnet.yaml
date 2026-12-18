@@ -17,3 +17,9 @@ repositories:
   default_branch: main
   stars: 5
 claims: []
+onchain:
+- target_id: plume-mainnet/inbox
+  chain: evm:1
+  address: '0x943fc691242291b74b105e8d19bd9e5dc2fcba1d'
+  role: inbox
+  source_url: https://docs.plume.org/plume/developers/contract-addresses

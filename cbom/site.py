@@ -27,7 +27,8 @@ from urllib.parse import quote
 
 import yaml
 
-from cbom.paths import DATA, DIST, REPORTS, ROOT, SCHEMA, SQLITE_DB
+from cbom.bench import build_report
+from cbom.paths import DATA, DIST, ROOT, SCHEMA, SQLITE_DB
 from cbom.score import GRADES, SCOPES, STATUSES
 
 CLAIM, DEP, DEP_NONPROD, PATH, SOURCE, ONCHAIN, SEARCH = 1, 2, 4, 8, 16, 32, 64
@@ -352,6 +353,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
             projects=len(projects), repos=len(repos), libraries=len(libs), primitives=len(algos),
             dependencies=db.execute("SELECT COUNT(*) FROM repo_lib_deps").fetchone()[0],
             code_findings=db.execute("SELECT COUNT(*) FROM code_findings").fetchone()[0],
+            confirmed_code_findings=db.execute("SELECT COUNT(*) FROM code_findings WHERE tier = 'T3'").fetchone()[0],
             onchain_targets=db.execute("SELECT COUNT(*) FROM onchain_targets").fetchone()[0],
             onchain_findings=db.execute("SELECT COUNT(*) FROM onchain_findings").fetchone()[0],
             claims=db.execute("SELECT COUNT(*) FROM project_algo_claims").fetchone()[0],
@@ -400,9 +402,11 @@ def export(out: Path, db_path: Path = SQLITE_DB):
             ORDER BY t.project_id, t.target_id, f.method, f.rule_id"""))
         from cbom import cyclonedx
         cyclonedx.export(out / "cyclonedx", db_path=db_path)
-        bench = REPORTS / "bench" / "reviewed.json"
         _write(out / "methodology.json", dict(
-            bench=json.loads(bench.read_text()) if bench.exists() else None,
+            bench=build_report(db, confirmed_only=True, tag="reviewed"),
+            onchain_projects=sum(bool(targets) for targets in onchain_targets.values()),
+            source_repos=db.execute("""SELECT COUNT(DISTINCT repo_id) FROM code_scan_coverage
+                                       WHERE ',' || tiers || ',' LIKE '%,T2,%'""").fetchone()[0],
             coverage=_rows(db, "SELECT scan_status AS status, COUNT(*) AS repos FROM scan_snapshots GROUP BY scan_status"),
             scoring=_methodology_scoring(meta, scores, projects),
         ))

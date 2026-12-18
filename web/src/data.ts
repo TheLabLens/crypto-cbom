@@ -99,6 +99,8 @@ export interface ProjectDetail {
     notes: string | null; verbatim_quote: string | null }[]
 }
 export interface Methodology {
+  onchain_projects: number
+  source_repos: number
   bench: null | {
     tag: string; label_projects: number; positive_labels: number; negative_labels: number
     tracks: Record<string, { total: { recall: number | null; precision_reviewed: number | null; hits: number; positives: number; false_positives: number; unreviewed: number } }>
@@ -120,7 +122,7 @@ export interface GlossaryTerm {
 const cache = new Map<string, Promise<unknown>>()
 function load<T>(path: string): Promise<T> {
   if (!cache.has(path)) {
-    cache.set(path, fetch(`./data/${path}`).then((r) => {
+    cache.set(path, fetch(`./data/${path}`, { cache: 'no-cache' }).then((r) => {
       if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`)
       return r.json()
     }))

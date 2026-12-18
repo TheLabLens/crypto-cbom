@@ -17,3 +17,9 @@ claims: []
 website_url: https://inkonchain.com
 docs_url: https://docs.inkonchain.com
 github_org: inkonchain
+onchain:
+- target_id: ink/portal
+  chain: evm:1
+  address: '0x5d66c1782664115999c47c9fa5cd031f495d3e4f'
+  role: portal
+  source_url: https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/extra/addresses/addresses.json

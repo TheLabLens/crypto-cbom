@@ -37,3 +37,9 @@ repositories:
 claims: []
 website_url: https://ssv.network/
 github_org: ssvlabs
+onchain:
+- target_id: ssv-network/network
+  chain: evm:1
+  address: '0xdd9bc35ae942ef0cfa76930954a156b3ff30a4e1'
+  role: network
+  source_url: https://docs.ssv.network/build/smart-contracts/

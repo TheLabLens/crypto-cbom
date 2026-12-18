@@ -24,3 +24,9 @@ claims: []
 website_url: https://docs.gnosischain.com
 docs_url: https://docs.gnosischain.com/
 github_org: gnosischain
+onchain:
+- target_id: gnosis/omnibridge
+  chain: evm:1
+  address: '0x88ad09518695c6c3712ac10a214be5109a655671'
+  role: omnibridge
+  source_url: https://docs.gnosischain.com/bridges/brige-limits

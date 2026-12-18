@@ -18,3 +18,9 @@ repositories:
   default_branch: main
   stars: 0
 claims: []
+onchain:
+- target_id: boba-network/portal
+  chain: evm:1
+  address: '0x7b02d13904d8e6e0f0efaf756ab14cb0ff21ee7e'
+  role: portal
+  source_url: https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/extra/addresses/addresses.json

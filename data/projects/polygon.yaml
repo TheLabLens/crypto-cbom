@@ -24,3 +24,9 @@ claims: []
 website_url: https://polygon.technology/
 docs_url: https://docs.polygon.technology/pos/
 github_org: 0xPolygon
+onchain:
+- target_id: polygon/root-chain-manager
+  chain: evm:1
+  address: '0xa0c68c638235ee32657e8f720a23cec1bfc77c77'
+  role: root-chain-manager
+  source_url: https://github.com/maticnetwork/static/blob/master/network/mainnet/v1/index.json

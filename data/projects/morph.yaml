@@ -18,3 +18,9 @@ claims: []
 website_url: https://morph.network
 docs_url: https://docs.morphl2.io
 github_org: morph-l2
+onchain:
+- target_id: morph/rollup
+  chain: evm:1
+  address: '0x759894ced0e6af42c26668076ffa84d02e3cef60'
+  role: rollup
+  source_url: https://etherscan.io/address/0x759894Ced0e6af42c26668076Ffa84d02E3CeF60#code

@@ -12,3 +12,9 @@ claims: []
 website_url: https://pacific-info.manta.network
 docs_url: https://docs.manta.network/
 github_org: Manta-Network
+onchain:
+- target_id: manta/standard-bridge
+  chain: evm:1
+  address: '0x3b95bc951ee0f553ba487327278cac44f29715e5'
+  role: standard-bridge
+  source_url: https://etherscan.io/address/0x3B95bC951EE0f553ba487327278cAc44f29715E5#code

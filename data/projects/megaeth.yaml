@@ -22,3 +22,9 @@ repositories:
   default_branch: main
   stars: 3
 claims: []
+onchain:
+- target_id: megaeth/portal
+  chain: evm:1
+  address: '0x7f82f57f0dd546519324392e408b01fcc7d709e8'
+  role: portal
+  source_url: https://etherscan.io/address/0x7f82f57F0Dd546519324392e408b01fcC7D709e8#code

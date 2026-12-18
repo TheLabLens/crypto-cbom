@@ -24,3 +24,9 @@ repositories:
   stars: 970
   primary_lang: Go
 claims: []
+onchain:
+- target_id: arbitrum-nova/sequencer-inbox
+  chain: evm:1
+  address: '0x211e1c4c7f1bf5351ac850ed10fd68cffcf6c21b'
+  role: sequencer-inbox
+  source_url: https://etherscan.io/address/0x211e1c4c7f1bf5351ac850ed10fd68cffcf6c21b#code

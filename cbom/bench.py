@@ -122,35 +122,41 @@ def markdown(report):
     return "\n".join(lines) + "\n"
 
 
-def run(args):
-    path = Path(args.db) if args.db else SQLITE_DB
-    if not path.exists():
-        raise ValueError(f"{path} not found; run `make build-db` first")
-    with closing(sqlite3.connect(path)) as db:
-        if not table_exists(db, "bench_labels"):
-            raise ValueError("bench_labels table missing; rebuild the database")
-        labels = load_labels(db, args.confirmed_only)
-        if not labels:
-            raise ValueError("no benchmark labels found under data/bench/")
-        tracks = {}
-        union = set()
-        for name, (needs, sql) in TRACKS.items():
-            if table_exists(db, needs):
-                pairs = set(db.execute(sql).fetchall())
-                if name in COMBINED:
-                    union |= pairs
-                tracks[name] = score(labels, pairs)
-        tracks["combined: claims + production deps + code"] = score(labels, union)
+def build_report(db, *, confirmed_only, tag):
+    if not table_exists(db, "bench_labels"):
+        return None
+    labels = load_labels(db, confirmed_only)
+    if not labels:
+        return None
+    tracks = {}
+    union = set()
+    for name, (needs, sql) in TRACKS.items():
+        if table_exists(db, needs):
+            pairs = set(db.execute(sql).fetchall())
+            if name in COMBINED:
+                union |= pairs
+            tracks[name] = score(labels, pairs)
+    tracks["combined: claims + production deps + code"] = score(labels, union)
     flags = [present for rows in labels.values() for present, _ in rows.values()]
-    report = dict(
-        tag=args.tag,
+    return dict(
+        tag=tag,
         generated_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        confirmed_only=args.confirmed_only,
+        confirmed_only=confirmed_only,
         label_projects=len(labels),
         positive_labels=sum(flags),
         negative_labels=len(flags) - sum(flags),
         tracks=tracks,
     )
+
+
+def run(args):
+    path = Path(args.db) if args.db else SQLITE_DB
+    if not path.exists():
+        raise ValueError(f"{path} not found; run `make build-db` first")
+    with closing(sqlite3.connect(path)) as db:
+        report = build_report(db, confirmed_only=args.confirmed_only, tag=args.tag)
+        if report is None:
+            raise ValueError("no benchmark labels found; check data/bench/ and rebuild the database")
     text = markdown(report)
     print(text, end="")
     if args.write:

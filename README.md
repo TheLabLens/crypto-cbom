@@ -46,18 +46,18 @@ Open [Applications](https://thelablens.github.io/crypto-cbom/#/en/applications) 
 
 [Aave V3 application explorer and development guide](pipelines/atlas/README.md) · [Ethereum market study (Chinese)](reports/expansion/aave-ethereum-step3b.zh-CN.md)
 
-## Working dataset · 2026-12-18 (P2)
+## Working dataset · 2026-12-18 (mainnet expansion)
 
-These figures cover the database built from this checkout, including all 30 cross-ecosystem benchmarks. The v3 downloads below contain the earlier release. [P0–P2 expansion report (Chinese)](reports/expansion/atlas-p0-p2-summary.zh-CN.md)
+Since the [P2 snapshot](reports/expansion/atlas-p0-p2-summary.zh-CN.md), 49 projects gained their first registered mainnet target, adding 148 findings. Filter [on-chain deployments](https://thelablens.github.io/crypto-cbom/#/en/onchain) by network or check the [mainnet review log (Chinese)](reports/expansion/onchain-core-mainnet.zh-CN.md) for addresses, blocks and exclusions. The table reflects the current source build. [Published counts](https://thelablens.github.io/crypto-cbom/data/summary.json) follow deployments. The v3 downloads retain the earlier release data.
 
 | Evidence | Result |
 | --- | --- |
 | Projects · repositories | 280 projects in 10 institution types (79 L1, 38 L2, 33 Bridge, 28 ZK, 44 DeFi, 21 Wallet, 26 Infra, 7 CEX, 3 Custody/MPC, 1 Other), 707 repository records and 705 pinned snapshots |
 | Dependencies | 57,780 repository → crypto library observations (888 mapped libraries) and 60,786 lockfile edges |
-| Source code | 75,594 code findings with confirmed source evidence for 262 projects in 626 repositories |
+| Source code | 75,594 code findings, including 46,014 T3 confirmations across 626 repositories in 262 projects |
 | Reachability | 22,504 Rust, Go, Solidity and JS/TS results (16,705 reachable, 1,276 unreachable and 4,523 unresolved) |
-| On chain | 97 registered targets (74 Ethereum and 6 BNB Chain contracts, 17 Solana programs) with 366 findings |
-| Scores | 263 graded projects (14 A, 75 B, 64 C, 67 D, 43 E) and 17 ungraded projects |
+| On chain | 114 projects with 146 registered targets (120 Ethereum, 7 BNB Chain, 2 Arbitrum One, 17 Solana). 142 targets yielded 514 findings |
+| Scores | 266 graded projects (14 A, 78 B, 64 C, 67 D, 43 E) and 14 ungraded projects |
 | Benchmark | 51 projects with 561 reviewed positive and 211 reviewed negative labels |
 
 On the benchmark, confirmed source matches reach 99.5% recall at 90.3% precision, compared with 88.6% and 76.8% for production dependencies. Labels were reviewed starting from scanner output, so source recall is probably overstated. [v2 benchmark report](reports/bench/v2-release.md) · [Label format and review](data/bench/README.md)

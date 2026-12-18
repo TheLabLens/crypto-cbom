@@ -29,6 +29,7 @@ FINDINGS = DATA / "scans" / "onchain_findings.jsonl"
 EVM_RPC = {
     1: os.environ.get("CBOM_RPC_EVM_1", "https://ethereum-rpc.publicnode.com"),
     56: os.environ.get("CBOM_RPC_EVM_56", "https://bsc-rpc.publicnode.com"),
+    42161: os.environ.get("CBOM_RPC_EVM_42161", "https://arbitrum-one-rpc.publicnode.com"),
 }
 SOLANA_RPC = os.environ.get("CBOM_RPC_SOLANA", "https://api.mainnet-beta.solana.com")
 EIP1967_IMPL = "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc"

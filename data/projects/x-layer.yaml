@@ -26,3 +26,9 @@ repositories:
   primary_lang: Rust
   default_branch: main
 claims: []
+onchain:
+- target_id: x-layer/portal
+  chain: evm:1
+  address: '0x64057ad1ddac804d0d26a7275b193d9daca19993'
+  role: portal
+  source_url: https://web3.okx.com/id/onchainos/dev-docs/xlayer/developer/build-on-xlayer/contracts

@@ -17,3 +17,9 @@ repositories:
   default_branch: main
   stars: 4
 claims: []
+onchain:
+- target_id: katana/rollup
+  chain: evm:1
+  address: '0x100d3ca4f97776a40a7d93db4abf0fea34230666'
+  role: rollup
+  source_url: https://etherscan.io/address/0x100d3ca4f97776A40A7D93dB4AbF0FEA34230666#code

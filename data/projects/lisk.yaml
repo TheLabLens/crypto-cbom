@@ -24,3 +24,9 @@ repositories:
   default_branch: development
   stars: 7
 claims: []
+onchain:
+- target_id: lisk/portal
+  chain: evm:1
+  address: '0x26db93f8b8b4f7016240af62f7730979d353f9a7'
+  role: portal
+  source_url: https://etherscan.io/address/0x26dB93F8b8b4f7016240af62F7730979d353f9A7#code

@@ -23,3 +23,9 @@ repositories:
   default_branch: main
   stars: 2
 claims: []
+onchain:
+- target_id: maple/vault
+  chain: evm:1
+  address: '0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b'
+  role: vault
+  source_url: https://etherscan.io/address/0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b#code

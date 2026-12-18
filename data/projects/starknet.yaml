@@ -48,3 +48,9 @@ claims:
 website_url: https://starknet.io/
 docs_url: https://docs.starknet.io
 github_org: software-mansion
+onchain:
+- target_id: starknet/core
+  chain: evm:1
+  address: '0xc662c410c0ecf747543f5ba90660f6abebd9c8c4'
+  role: core
+  source_url: https://etherscan.io/address/0xc662c410C0ECf747543f5bA90660f6ABeBD9C8c4#code

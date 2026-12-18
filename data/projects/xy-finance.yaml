@@ -11,3 +11,9 @@ repositories:
   stars: 9
   primary_lang: Solidity
 claims: []
+onchain:
+- target_id: xy-finance/vault
+  chain: evm:1
+  address: '0x57ea46759fed1b47c200a9859e576239a941df76'
+  role: vault
+  source_url: https://etherscan.io/address/0x57eA46759fed1B47C200a9859e576239A941df76#code

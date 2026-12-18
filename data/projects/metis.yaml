@@ -19,3 +19,9 @@ claims: []
 website_url: https://www.metis.io
 docs_url: https://docs.metis.io
 github_org: MetisProtocol
+onchain:
+- target_id: metis/standard-bridge
+  chain: evm:1
+  address: '0x3980c9ed79d2c191a89e02fa3529c60ed6e9c04b'
+  role: standard-bridge
+  source_url: https://etherscan.io/address/0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b#code

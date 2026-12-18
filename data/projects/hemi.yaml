@@ -17,3 +17,9 @@ repositories:
   default_branch: master
   stars: 0
 claims: []
+onchain:
+- target_id: hemi/portal
+  chain: evm:1
+  address: '0x39a0005415256b9863afe2d55edcf75ecc3a4d7e'
+  role: portal
+  source_url: https://etherscan.io/address/0x39a0005415256B9863aFE2d55Edcf75ECc3A4D7e#code

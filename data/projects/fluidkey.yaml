@@ -30,3 +30,9 @@ repositories:
   stars: 3
   primary_lang: TypeScript
 claims: []
+onchain:
+- target_id: fluidkey/hydrator
+  chain: evm:42161
+  address: '0x1a93629bfcc6e9c7241e587094fae26f62503fad'
+  role: hydrator
+  source_url: https://github.com/fluidkey/fluidkey-hydrator/blob/main/README.md

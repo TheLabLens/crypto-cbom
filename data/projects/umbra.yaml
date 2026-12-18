@@ -17,3 +17,9 @@ repositories:
   default_branch: main
   stars: 54
 claims: []
+onchain:
+- target_id: umbra/core
+  chain: evm:1
+  address: '0xfb2dc580eed955b528407b4d36ffafe3da685401'
+  role: core
+  source_url: https://github.com/ScopeLift/umbra-protocol

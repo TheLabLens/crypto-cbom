@@ -18,3 +18,9 @@ claims: []
 website_url: https://linea.build
 docs_url: https://docs.linea.build/
 github_org: LFDT-Lineth
+onchain:
+- target_id: linea/message-service
+  chain: evm:1
+  address: '0xd19d4b5d358258f05d7b411e21a1460d11b0876f'
+  role: message-service
+  source_url: https://etherscan.io/address/0xd19d4B5d358258f05D7B411E21A1460D11B0876F#code

@@ -12,3 +12,9 @@ repositories:
   stars: 9
   primary_lang: Rust
 claims: []
+onchain:
+- target_id: cronos-zkevm/rollup
+  chain: evm:1
+  address: '0x7b2da4e77bae0e0d23c53c3be6650497d0576cfc'
+  role: rollup
+  source_url: https://etherscan.io/address/0x7b2DA4e77BAE0e0d23c53C3BE6650497d0576CFc#code

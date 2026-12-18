@@ -23,3 +23,9 @@ repositories:
   default_branch: main
   stars: 131
 claims: []
+onchain:
+- target_id: risc-zero/verifier-router
+  chain: evm:1
+  address: '0x8eab2d97dfce405a1692a21b3ff3a172d593d319'
+  role: verifier-router
+  source_url: https://dev.risczero.com/api/blockchain-integration/contracts/verifier

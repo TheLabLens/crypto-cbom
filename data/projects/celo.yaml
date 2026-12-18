@@ -31,3 +31,9 @@ claims: []
 website_url: https://docs.celo.org/
 docs_url: https://docs.celo.org/
 github_org: celo-org
+onchain:
+- target_id: celo/portal
+  chain: evm:1
+  address: '0xc5c5d157928bdbd2acf6d0777626b6c75a9eaedc'
+  role: portal
+  source_url: https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/extra/addresses/addresses.json

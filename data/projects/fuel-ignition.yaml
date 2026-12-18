@@ -30,3 +30,9 @@ claims: []
 website_url: https://fuel.network/
 docs_url: https://docs.fuel.network/
 github_org: FuelLabs
+onchain:
+- target_id: fuel-ignition/message-portal
+  chain: evm:1
+  address: '0xaeb0c00d0125a8a788956ade4f4f12ead9f65ddf'
+  role: message-portal
+  source_url: https://etherscan.io/address/0xAEB0c00D0125A8a788956ade4f4F12Ead9f65DDf#code

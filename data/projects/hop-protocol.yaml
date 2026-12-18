@@ -18,3 +18,9 @@ claims: []
 website_url: https://hop.exchange/
 docs_url: https://docs.hop.exchange/
 github_org: hop-protocol
+onchain:
+- target_id: hop-protocol/usdc-bridge
+  chain: evm:1
+  address: '0x3666f603cc164936c1b87e207f36beba4ac5f18a'
+  role: usdc-bridge
+  source_url: https://etherscan.io/address/0x3666f603cc164936c1b87e207f36beba4ac5f18a#code

@@ -63,6 +63,8 @@ def main():
             config = compile_catalogue(source)
             load_project_catalog(source)
             write_scores(source, config)
+            # The site benchmark checks L4 exclusions for every confirmed production finding.
+            source.execute("CREATE INDEX reach_by_finding ON reach_findings(code_finding_id, reachable)")
             target.execute((SCHEMA / "schema.sql").read_text())
             target.execute("BEGIN")
             for table in TABLES:

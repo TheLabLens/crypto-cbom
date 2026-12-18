@@ -21,3 +21,9 @@ repositories:
   default_branch: main
   stars: 0
 claims: []
+onchain:
+- target_id: wanchain/cctp-bridge
+  chain: evm:1
+  address: '0xec0d8cfd081ccce2d6ed4e3dd8f248d3caa3d24b'
+  role: cctp-bridge
+  source_url: https://docs.wanchain.org/developers/wanbridge-api/3.-circle-cctp-cross-chain/3.1-evm-compatible-chains

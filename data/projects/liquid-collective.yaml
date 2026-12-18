@@ -17,3 +17,9 @@ repositories:
   default_branch: main
   stars: 0
 claims: []
+onchain:
+- target_id: liquid-collective/token
+  chain: evm:1
+  address: '0x8c1bed5b9a0928467c9b1341da1d7bd5e10b6549'
+  role: token
+  source_url: https://etherscan.io/address/0x8c1bed5b9a0928467c9b1341da1d7bd5e10b6549#code

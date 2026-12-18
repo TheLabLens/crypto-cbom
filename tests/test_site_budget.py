@@ -1,5 +1,7 @@
 """AC-18: gzip budget of the exported site data, plus the score fields the explorer reads."""
 import json
+import sqlite3
+from contextlib import closing
 
 import pytest
 
@@ -21,6 +23,23 @@ def test_exported_data_fits_the_budget(tmp_path):
     assert summary["grading"]["cuts"] and len(summary["single_points"]) <= site.SINGLE_POINTS
     assert all(len(p["score"]) == 9 for p in summary["projects"])
     methodology = json.loads((tmp_path / "methodology.json").read_text())
+    onchain = json.loads((tmp_path / "onchain.json").read_text())
+    assert len({row["target_id"] for row in onchain}) == summary["counts"]["onchain_targets"]
+    assert sum(row["method"] is not None for row in onchain) == summary["counts"]["onchain_findings"]
+    assert len({row["project_id"] for row in onchain}) == methodology["onchain_projects"]
+    with closing(sqlite3.connect(SQLITE_DB)) as db:
+        def count(sql):
+            return db.execute(sql).fetchone()[0]
+
+        assert summary["counts"]["confirmed_code_findings"] == count("SELECT COUNT(*) FROM code_findings WHERE tier='T3'")
+        assert methodology["onchain_projects"] == count("SELECT COUNT(DISTINCT project_id) FROM onchain_targets")
+        assert methodology["source_repos"] == count(
+            "SELECT COUNT(DISTINCT repo_id) FROM code_scan_coverage WHERE ',' || tiers || ',' LIKE '%,T2,%'"
+        )
+        assert methodology["bench"]["label_projects"] == count(
+            "SELECT COUNT(DISTINCT project_id) FROM bench_labels WHERE status != 'candidate'"
+        )
+        assert "T3 minus L4-unreachable" in methodology["bench"]["tracks"]
     assert methodology["scoring"]["constants"]["scoring_version"] == summary["grading"]["scoring_version"]
     assert len(json.loads((tmp_path / "glossary.json").read_text())) >= 40
 
@@ -39,9 +58,8 @@ def test_exported_data_fits_the_budget(tmp_path):
         for c in json.loads(shard.read_text())["components"]:
             if c["kind"] == "library" and c["production"] and c["versions"]:
                 assert lib_versions[c["id"]][pid]["v"] == c["versions"], (c["id"], pid)
-    import sqlite3
     from collections import defaultdict
-    with sqlite3.connect(SQLITE_DB) as db:
+    with closing(sqlite3.connect(SQLITE_DB)) as db:
         rows = db.execute("""SELECT lib_id, project_id FROM score_factors
                              WHERE dimension = 'S' AND code IN ('s.single_lib', 's.single_lib_sole')""").fetchall()
     pairs = set(rows)

@@ -16,3 +16,9 @@ repositories:
   default_branch: main
   stars: 214
 claims: []
+onchain:
+- target_id: zora/portal
+  chain: evm:1
+  address: '0x1a0ad011913a150f69f6a19df447a0cfd9551054'
+  role: portal
+  source_url: https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/extra/addresses/addresses.json

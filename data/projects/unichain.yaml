@@ -19,3 +19,9 @@ claims: []
 website_url: https://unichain.org
 docs_url: https://docs.unichain.org/docs
 github_org: Uniswap
+onchain:
+- target_id: unichain/portal
+  chain: evm:1
+  address: '0x0bd48f6b86a26d3a217d0fa6ffe2b491b956a7a2'
+  role: portal
+  source_url: https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/extra/addresses/addresses.json

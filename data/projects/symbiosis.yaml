@@ -24,3 +24,9 @@ claims: []
 website_url: https://symbiosis.finance
 docs_url: https://docs.symbiosis.finance
 github_org: symbiosis-finance
+onchain:
+- target_id: symbiosis/bridge
+  chain: evm:1
+  address: '0x5523985926aa12ba58dc5ad00ddca99678d7227e'
+  role: bridge
+  source_url: https://etherscan.io/address/0x5523985926Aa12BA58DC5Ad00DDca99678D7227E#code

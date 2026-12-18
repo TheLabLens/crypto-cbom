@@ -24,3 +24,9 @@ claims: []
 website_url: https://optimism.io
 docs_url: https://docs.optimism.io/
 github_org: ethereum-optimism
+onchain:
+- target_id: op-mainnet/portal
+  chain: evm:1
+  address: '0xbeb5fc579115071764c7423a4f12edde41f106ed'
+  role: portal
+  source_url: https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/extra/addresses/addresses.json

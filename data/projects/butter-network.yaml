@@ -17,3 +17,9 @@ repositories:
   default_branch: main
   stars: 9
 claims: []
+onchain:
+- target_id: butter-network/router
+  chain: evm:1
+  address: '0xee030ec6f4307411607e55acd08e628ae6655b86'
+  role: router
+  source_url: https://etherscan.io/address/0xEE030ec6F4307411607E55aCD08e628Ae6655B86#code

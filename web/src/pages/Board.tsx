@@ -178,7 +178,7 @@ export default function BoardPage() {
           <span className="bd-hb-sep">·</span>
           <span>{t('bd.repos', { n: num(counts.repos) })}</span>
           <span className="bd-hb-sep">·</span>
-          <span>{t('bd.source', { n: num(counts.code_findings), m: precisionPct })}</span>
+          <span>{t('bd.source', { n: num(counts.code_findings), confirmed: num(counts.confirmed_code_findings), m: precisionPct })}</span>
           <span className="bd-hb-sep">·</span>
           <span>{t('bd.targets', { n: num(counts.onchain_targets) })}</span>
         </div>
@@ -842,7 +842,7 @@ export default function BoardPage() {
           <div className="bd-fstep">
             <div className="bd-fstep-top">
               <span className="bd-fstep-lvl" style={{ color: 'var(--ev-source)' }}>L3 · {t('bd.confirmed')}</span>
-              <span className="bd-fstep-num">{num(counts.code_findings)}</span>
+              <span className="bd-fstep-num">{num(counts.confirmed_code_findings)}</span>
             </div>
             <h3>{t('bd.ast')}</h3>
             <p>{t('bd.astText', { n: num(counts.code_scanned_projects), m: precisionPct })}{mode === 'expert' && t('bd.recall', { value: pct(bench?.recall) })}</p>

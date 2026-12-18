@@ -11,3 +11,9 @@ repositories:
   stars: 150
   primary_lang: JavaScript
 claims: []
+onchain:
+- target_id: wbtc/token
+  chain: evm:1
+  address: '0x2260fac5e5542a773aa44fbcfedf7c193bc2c599'
+  role: token
+  source_url: https://etherscan.io/address/0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599#code
