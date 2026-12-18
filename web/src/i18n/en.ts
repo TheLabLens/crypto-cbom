@@ -165,7 +165,7 @@ export const en: typeof zh = {
   'dir.how': 'Colour runs from teal (lower risk) to orange-red (higher risk); grey means not scored. The number is always written in the cell.',
   'dir.heat': 'Purposes × types', 'dir.heat.d': "Columns are repository purposes, rows are institution types. The letter and colour of a cell are the grade of the mean risk of those projects, and the number is the repository count. Click a cell to list the projects.",
   'dir.gradeNote': 'Grades {grades}: A is best, E is worst.',
-  'type.filter': 'Filter the project list', 'type.grades': 'Grades', 'type.cards': 'Projects', 'type.cards.d': "One sentence says where the main risk comes from. Tick the box at the start of a row to add it to a comparison.",
+  'type.filter': 'Filter the project list', 'type.grades': 'Grades', 'type.cards': 'Projects', 'type.cards.d': "Main driver: where the risk comes from. Tick a row's box to add it to a comparison.",
   'key.q': 'Mostly quantum risk (Q {v})', 'key.s': 'Main risk: single points (S {v})', 'key.f': 'Main risk: fragile algorithms (F {v})',
   'key.qOnly': 'Only the industry-wide quantum risk', 'key.none': 'No confirmed exposure of a critical function',
   'type.L1.short': 'Independent blockchain networks', 'type.L1.d': 'Layer 1 chains are independent blockchain networks. Their node clients verify transactions and blocks, with signatures and hashes at the core.',
