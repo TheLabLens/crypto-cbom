@@ -1,0 +1,36 @@
+project_id: jupiter
+name: Jupiter
+category: DeFi
+website_url: https://jup.ag
+github_org: jup-ag
+repositories:
+- repo_id: jupiter/jup-ag/jupusd-program
+  repo_url: https://github.com/jup-ag/jupusd-program
+  role: contracts
+  purpose: contracts
+  primary_lang: TypeScript
+  default_branch: main
+- repo_id: jupiter/jup-ag/jupiter-swap-api-client
+  repo_url: https://github.com/jup-ag/jupiter-swap-api-client
+  role: sdk
+  purpose: sdk
+  primary_lang: Rust
+  default_branch: main
+- repo_id: jupiter/jup-ag/jupiter-amm-interface
+  repo_url: https://github.com/jup-ag/jupiter-amm-interface
+  role: sdk
+  purpose: sdk
+  primary_lang: Rust
+  default_branch: main
+claims: []
+onchain:
+- target_id: jupiter/aggregator-v6
+  chain: solana:mainnet
+  address: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4
+  role: program
+  source_url: https://developers.jup.ag/docs/swap/v1/common-errors
+- target_id: jupiter/jupusd
+  chain: solana:mainnet
+  address: JUPUSDecMzAVgztLe6eGhwUBj1Pn3j9WAXwmtHmfbRr
+  role: program
+  source_url: https://github.com/jup-ag/jupusd-program/blob/HEAD/Anchor.toml

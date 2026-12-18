@@ -11,3 +11,9 @@ repositories:
 claims: []
 website_url: https://www.compound.xyz/
 github_org: compound-finance
+onchain:
+- target_id: compound-v3/usdc-comet
+  chain: evm:1
+  address: '0xc3d688B66703497DAA19211EEdff47f25384cdc3'
+  role: core
+  source_url: https://github.com/compound-finance/comet/blob/HEAD/deployments/mainnet/usdc/roots.json

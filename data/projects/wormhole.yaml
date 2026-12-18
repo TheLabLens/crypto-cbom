@@ -1,0 +1,25 @@
+project_id: wormhole
+name: Wormhole
+category: Bridge
+website_url: https://wormhole.com
+github_org: wormhole-foundation
+repositories:
+- repo_id: wormhole/wormhole-foundation/native-token-transfers
+  repo_url: https://github.com/wormhole-foundation/native-token-transfers
+  role: contracts
+  purpose: contracts
+  primary_lang: TypeScript
+  default_branch: main
+- repo_id: wormhole/wormhole-foundation/wormhole-sdk-ts
+  repo_url: https://github.com/wormhole-foundation/wormhole-sdk-ts
+  role: sdk
+  purpose: sdk
+  primary_lang: TypeScript
+  default_branch: main
+claims: []
+onchain:
+- target_id: wormhole/core-bridge
+  chain: evm:1
+  address: '0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B'
+  role: core
+  source_url: https://wormhole.com/docs/build/reference/contract-addresses/

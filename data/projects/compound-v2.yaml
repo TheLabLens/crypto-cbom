@@ -17,3 +17,9 @@ repositories:
 claims: []
 website_url: https://www.compound.xyz/
 github_org: compound-finance
+onchain:
+- target_id: compound-v2/comptroller
+  chain: evm:1
+  address: '0x3d9819210A31b4961b30EF54bE2aeD79B9c9Cd3B'
+  role: core
+  source_url: https://github.com/compound-finance/compound-protocol/blob/HEAD/networks/mainnet.json

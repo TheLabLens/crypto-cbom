@@ -1,0 +1,19 @@
+project_id: fluid
+name: Fluid
+category: DeFi
+website_url: https://fluid.io
+github_org: Instadapp
+repositories:
+- repo_id: fluid/instadapp/fluid-contracts-public
+  repo_url: https://github.com/Instadapp/fluid-contracts-public
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: main
+claims: []
+onchain:
+- target_id: fluid/liquidity
+  chain: evm:1
+  address: '0x52Aa899454998Be5b000Ad077a46Bbe360F4e497'
+  role: core
+  source_url: https://github.com/Instadapp/fluid-contracts-public/blob/HEAD/deployments/mainnet/Liquidity.json

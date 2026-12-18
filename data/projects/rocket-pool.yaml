@@ -11,3 +11,9 @@ repositories:
 claims: []
 website_url: https://rocketpool.net
 github_org: rocket-pool
+onchain:
+- target_id: rocket-pool/storage
+  chain: evm:1
+  address: '0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46'
+  role: core
+  source_url: https://docs.rocketpool.net/en/protocol/contracts-integrations.html

@@ -1,0 +1,25 @@
+project_id: kamino
+name: Kamino
+category: DeFi
+website_url: https://kamino.com
+github_org: Kamino-Finance
+repositories:
+- repo_id: kamino/kamino-finance/klend
+  repo_url: https://github.com/Kamino-Finance/klend
+  role: contracts
+  purpose: contracts
+  primary_lang: Rust
+  default_branch: master
+- repo_id: kamino/kamino-finance/kfarms
+  repo_url: https://github.com/Kamino-Finance/kfarms
+  role: contracts
+  purpose: contracts
+  primary_lang: Rust
+  default_branch: master
+claims: []
+onchain:
+- target_id: kamino/lending
+  chain: solana:mainnet
+  address: KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD
+  role: program
+  source_url: https://github.com/Kamino-Finance/klend

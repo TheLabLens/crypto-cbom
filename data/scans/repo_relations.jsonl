@@ -24,3 +24,4 @@
 {"evidence_url": "https://api.github.com/repos/near-one/btc-bridge", "relation_type": "fork_of", "source_repo_id": "zcash-via-near-intents/near-one/btc-bridge", "target_repo_id": "https://github.com/near-bridge-lab/btc-bridge"}
 {"evidence_url": "https://api.github.com/repos/ourzora/optimism", "relation_type": "fork_of", "source_repo_id": "zora/ourzora/optimism", "target_repo_id": "op-mainnet/ethereum-optimism/optimism"}
 {"evidence_url": "https://api.github.com/repos/LedgerHQ/app-solana", "relation_type": "fork_of", "source_repo_id": "ledger/ledgerhq/app-solana", "target_repo_id": "https://github.com/solana-labs/ledger-app-solana"}
+{"evidence_url": "https://api.github.com/repos/sparkdotfi/sparklend-v1-core", "relation_type": "fork_of", "source_repo_id": "spark/sparkdotfi/sparklend-v1-core", "target_repo_id": "aave-v3/aave/aave-v3-core"}

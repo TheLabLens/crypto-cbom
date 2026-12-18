@@ -1,0 +1,31 @@
+project_id: jito
+name: Jito
+category: DeFi
+website_url: https://www.jito.network
+github_org: jito-foundation
+repositories:
+- repo_id: jito/jito-foundation/stakenet
+  repo_url: https://github.com/jito-foundation/stakenet
+  role: contracts
+  purpose: contracts
+  primary_lang: Rust
+  default_branch: master
+- repo_id: jito/jito-foundation/jito-programs
+  repo_url: https://github.com/jito-foundation/jito-programs
+  role: contracts
+  purpose: contracts
+  primary_lang: Rust
+  default_branch: master
+- repo_id: jito/jito-foundation/restaking
+  repo_url: https://github.com/jito-foundation/restaking
+  role: contracts
+  purpose: contracts
+  primary_lang: Rust
+  default_branch: master
+claims: []
+onchain:
+- target_id: jito/validator-history
+  chain: solana:mainnet
+  address: HistoryJTGbKQD2mRgLZ3XhqHnN811Qpez8X9kCcGHoa
+  role: program
+  source_url: https://github.com/jito-foundation/stakenet/blob/HEAD/Anchor.toml

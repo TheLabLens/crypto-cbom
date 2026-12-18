@@ -30,3 +30,9 @@ repositories:
 claims: []
 website_url: https://www.eigencloud.xyz
 github_org: Layr-Labs
+onchain:
+- target_id: eigencloud/delegation-manager
+  chain: evm:1
+  address: '0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A'
+  role: core
+  source_url: https://github.com/Layr-Labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/README.md

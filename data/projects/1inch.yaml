@@ -1,4 +1,3 @@
-# universe core cohort: Wallet_MPC
 project_id: 1inch
 name: 1inch
 category: Wallet
@@ -9,4 +8,25 @@ repositories:
   default_branch: oneinch-2
   stars: 3
   primary_lang: C++
+- repo_id: 1inch/1inch/limit-order-protocol
+  repo_url: https://github.com/1inch/limit-order-protocol
+  role: contracts
+  purpose: contracts
+  primary_lang: JavaScript
+  default_branch: main
+- repo_id: 1inch/1inch/fusion-protocol
+  repo_url: https://github.com/1inch/fusion-protocol
+  role: contracts
+  purpose: contracts
+  primary_lang: JavaScript
+  default_branch: main
 claims: []
+website_url: https://1inch.io/
+docs_url: https://business.1inch.com/portal/documentation/
+github_org: 1inch
+onchain:
+- target_id: 1inch/router-v6
+  chain: evm:1
+  address: '0x111111125421cA6dc452d289314280a0f8842A65'
+  role: router
+  source_url: https://github.com/1inch/limit-order-protocol

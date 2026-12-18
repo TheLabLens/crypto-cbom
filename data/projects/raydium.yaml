@@ -1,0 +1,41 @@
+project_id: raydium
+name: Raydium
+category: DeFi
+website_url: https://raydium.io
+github_org: raydium-io
+repositories:
+- repo_id: raydium/raydium-io/raydium-amm
+  repo_url: https://github.com/raydium-io/raydium-amm
+  role: contracts
+  purpose: contracts
+  primary_lang: Rust
+  default_branch: master
+- repo_id: raydium/raydium-io/raydium-clmm
+  repo_url: https://github.com/raydium-io/raydium-clmm
+  role: contracts
+  purpose: contracts
+  primary_lang: Rust
+  default_branch: master
+- repo_id: raydium/raydium-io/raydium-cp-swap
+  repo_url: https://github.com/raydium-io/raydium-cp-swap
+  role: contracts
+  purpose: contracts
+  primary_lang: Rust
+  default_branch: master
+claims: []
+onchain:
+- target_id: raydium/cp-swap
+  chain: solana:mainnet
+  address: CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C
+  role: program
+  source_url: https://github.com/raydium-io/raydium-cp-swap/blob/HEAD/Anchor.toml
+- target_id: raydium/amm
+  chain: solana:mainnet
+  address: 675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8
+  role: program
+  source_url: https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/README.md
+- target_id: raydium/clmm
+  chain: solana:mainnet
+  address: CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK
+  role: program
+  source_url: https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/lib.rs#L24-L27

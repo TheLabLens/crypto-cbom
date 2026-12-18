@@ -1,5 +1,5 @@
 project_id: stargate
-name: StarGate
+name: Stargate Finance
 category: Bridge
 repositories:
 - repo_id: stargate/stargate-protocol/stargate
@@ -15,7 +15,7 @@ repositories:
   default_branch: main
   stars: 64
 claims: []
-website_url: https://stargate.vechain.org/
+website_url: https://stargate.finance/
 docs_url: https://docs.stargate.finance/
 github_org: stargate-protocol
 onchain:

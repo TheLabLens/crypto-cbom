@@ -22,8 +22,8 @@
 </p>
 <p>
 <!-- AUTO_PREVIEW_START -->
-<img alt="Projects: 247" src="https://img.shields.io/badge/Projects-247-087e78">
-<img alt="Repos: 647" src="https://img.shields.io/badge/Repos-647-087e78">
+<img alt="Projects: 280" src="https://img.shields.io/badge/Projects-280-087e78">
+<img alt="Repos: 707" src="https://img.shields.io/badge/Repos-707-087e78">
 <img alt="Crypto Libs: 888" src="https://img.shields.io/badge/Crypto%20Libs-888-087e78">
 <img alt="Primitives: 135" src="https://img.shields.io/badge/Primitives-135-087e78">
 <!-- AUTO_PREVIEW_END -->
@@ -46,21 +46,21 @@
 
 [Aave V3 应用依赖页面开发指南](pipelines/atlas/README.md) · [Ethereum 四市场研究报告](reports/expansion/aave-ethereum-step3b.zh-CN.md)
 
-## 数据发布 · 2026-12-16（v3）
+## 工作数据集 · 2026-12-18（P2）
 
-v3 把目录变成了不懂密码学的人也能用的平台：每个项目都有报告卡，给出 A 到 E 的等级和通俗解释；项目按机构类型、仓库按用途分类；交易所和托管机构加入目录；任何人都可以通过 Issue 表单提交线索；AI 助手可以通过本地 MCP 服务器查询数据库。
+下表统计当前源码构建的数据库，覆盖 30 个跨生态标杆。下方 v3 下载包保留发布时的数据。[P0–P2 扩充报告](reports/expansion/atlas-p0-p2-summary.zh-CN.md)
 
 | 证据 | 结果 |
 | --- | --- |
-| 项目 · 仓库 | 247 个项目，分属 10 种机构类型（L1 79、L2 38、Bridge 30、ZK 28、DeFi 22、Wallet 21、Infra 19、CEX 7、托管/MPC 2、Other 1）；647 条仓库记录，每条都标注了用途；645 个固定提交的快照 |
-| 依赖 | 54,837 条仓库 → 加密库观测（888 个已映射库），57,419 条锁文件依赖边，新增 Python、Maven、Gradle、CocoaPods 和 CMake 清单的解析 |
-| 源码 | 67,404 条代码发现；231 个项目、574 个仓库有确认的源码证据 |
-| 可达性 | 14,149 条 Rust 与 Go 发现按 crate 图和导入图检查，其中 1,254 条位于没有入口能到达的代码 |
-| 链上 | 36 个登记目标（21 个以太坊合约、6 个 BNB Chain 合约、9 个 Solana 程序），122 条发现 |
-| 评分 | 231 个项目有等级：A 8、B 57、C 58、D 65、E 43；另有 16 个项目证据太少，没有给出等级 |
+| 项目 · 仓库 | 280 个项目，分属 10 种机构类型（L1 79、L2 38、Bridge 33、ZK 28、DeFi 44、Wallet 21、Infra 26、CEX 7、托管/MPC 3、Other 1），707 条仓库记录，705 个固定快照 |
+| 依赖 | 57,780 条仓库 → 加密库观测（888 个已映射库），60,786 条锁文件依赖边 |
+| 源码 | 75,594 条代码发现，262 个项目的 626 个仓库有确认的源码证据 |
+| 可达性 | Rust、Go、Solidity 和 JS/TS 共 22,504 条分析记录，其中 16,705 条可达、1,276 条不可达、4,523 条未决 |
+| 链上 | 97 个登记目标（74 个以太坊合约、6 个 BNB Chain 合约、17 个 Solana 程序），366 条发现 |
+| 评分 | 263 个项目有等级（A 14、B 75、C 64、D 67、E 43），另有 17 个项目未评级 |
 | 基准集 | 51 个项目，561 条人工复核的正标注和 211 条负标注 |
 
-在基准集上，确认的源码匹配召回率 99.5%、精确率 90.1%；生产依赖分别为 87.0% 和 76.5%。标注是从扫描结果出发复核的，源码召回率可能偏高。[基准报告](reports/bench/v2-release.md) · [标注格式与复核说明](data/bench/README.md)
+在基准集上，确认的源码匹配召回率 99.5%、精确率 90.3%。生产依赖分别为 88.6% 和 76.8%。标注是从扫描结果出发复核的，源码召回率可能偏高。[v2 基准报告](reports/bench/v2-release.md) · [标注格式与复核说明](data/bench/README.md)
 
 可从 [Release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v3-2026-12-16) 下载 `crypto_cbom.duckdb`、`crypto_cbom.sqlite`、每个项目的 CycloneDX 1.6 CBOM（`crypto-cbom-cyclonedx-1.6.zip`）和 `SHA256SUMS`，也可以运行 `cbom db download`。[v2 Release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v2-2026-12-08) 仍可下载。映射说明库或代码具备的能力；某条执行路径是否实际调用，仍取决于版本、功能开关和调用路径。
 
@@ -100,14 +100,14 @@ flowchart LR
 | L0 | 官方文档和规范中的声明 | 记录在 `data/projects/*.yaml` |
 | L1/L2 | 固定提交下的依赖清单与锁文件，标注生产、开发、测试、文档或构建作用范围 | `python pipelines/scan_deps.py --all --cached` |
 | L3 | T0 路径规则、T2 源码匹配与排除注释的 T3 确认；链上字节码、已验证源码与 Solana 系统调用 | `cbom scan code`、`cbom scan onchain` |
-| L4 | 从入口出发的 crate 与包可达性（Rust、Go） | `cbom scan reach` |
+| L4 | crate 与包可达性（Rust、Go）及入口调用分析（Solidity、JS/TS） | `cbom scan reach` |
 
 规则与映射集中在同一个知识库：[API 规则](data/kb/api_rules.yaml)、[算法常量](data/kb/constants.yaml)、[路径规则](data/kb/paths.yaml)、[链上特征](data/kb/onchain.yaml)和[库映射](data/libs/)。新的长尾库先经过 `cbom kb candidates` 生成候选，在 [kb_decisions.tsv](data/reviewed/kb_decisions.tsv) 中人工复核，再用 `cbom kb promote` 入库。
 
 **构建流程** · YAML / JSONL → Schema 校验 → DuckDB / SQLite → `cbom export site`（分片 JSON）与 `cbom export cyclonedx` → Web 浏览器
 
 <!-- SNAPSHOT_START -->
-三列图有 **1,270 个节点、56,379 条边**，其中有 54,837 条依赖观测、1,486 条实现映射、56 条官方声明。展开仓库层后，完整图有 **1,917 个节点、57,026 条边**。
+三列图有 **1,303 个节点、59,322 条边**，其中有 57,780 条依赖观测、1,486 条实现映射、56 条官方声明。展开仓库层后，完整图有 **2,010 个节点、60,029 条边**。
 <!-- SNAPSHOT_END -->
 
 ## 核心能力

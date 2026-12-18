@@ -1,0 +1,36 @@
+project_id: spark
+name: Spark
+category: DeFi
+website_url: https://spark.fi
+github_org: sparkdotfi
+repositories:
+- repo_id: spark/sparkdotfi/sparklend-v1-core
+  repo_url: https://github.com/sparkdotfi/sparklend-v1-core
+  role: contracts
+  purpose: contracts
+  primary_lang: TypeScript
+  default_branch: dev
+  notes: SparkLend maintains its own deployed lending pool and protocol changes on the Aave V3 codebase.
+- repo_id: spark/sparkdotfi/spark-alm-controller
+  repo_url: https://github.com/sparkdotfi/spark-alm-controller
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: dev
+- repo_id: spark/sparkdotfi/spark-vaults
+  repo_url: https://github.com/sparkdotfi/spark-vaults
+  role: contracts
+  purpose: contracts
+  primary_lang: Solidity
+  default_branch: master
+claims: []
+affiliations:
+- project_id: sky
+  relation: spun_out_of
+  source_url: https://docs.spark.fi/llms-full.txt
+onchain:
+- target_id: spark/pool
+  chain: evm:1
+  address: '0xC13e21B648A5Ee794902342038FF3aDAB66BE987'
+  role: core
+  source_url: https://github.com/sparkdotfi/spark-address-registry/blob/HEAD/src/SparkLend.sol

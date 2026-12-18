@@ -23,3 +23,9 @@ repositories:
 claims: []
 website_url: https://app.morpho.org
 github_org: morpho-org
+onchain:
+- target_id: morpho-blue/morpho
+  chain: evm:1
+  address: '0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb'
+  role: core
+  source_url: https://docs.morpho.org/developers/contracts/addresses/

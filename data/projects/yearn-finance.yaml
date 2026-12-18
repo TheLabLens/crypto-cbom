@@ -23,3 +23,9 @@ repositories:
   default_branch: master
   stars: 26
 claims: []
+onchain:
+- target_id: yearn-finance/vault-factory-v3
+  chain: evm:1
+  address: '0x311de24e48C360B9A7765E7aB7eCDBABCd27B134'
+  role: core
+  source_url: https://docs.yearn.fi/developers/addresses/v3-contracts/

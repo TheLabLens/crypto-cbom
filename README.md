@@ -22,8 +22,8 @@
 </p>
 <p>
 <!-- AUTO_PREVIEW_START -->
-<img alt="Projects: 247" src="https://img.shields.io/badge/Projects-247-087e78">
-<img alt="Repos: 647" src="https://img.shields.io/badge/Repos-647-087e78">
+<img alt="Projects: 280" src="https://img.shields.io/badge/Projects-280-087e78">
+<img alt="Repos: 707" src="https://img.shields.io/badge/Repos-707-087e78">
 <img alt="Crypto Libs: 888" src="https://img.shields.io/badge/Crypto%20Libs-888-087e78">
 <img alt="Primitives: 135" src="https://img.shields.io/badge/Primitives-135-087e78">
 <!-- AUTO_PREVIEW_END -->
@@ -46,21 +46,21 @@ Open [Applications](https://thelablens.github.io/crypto-cbom/#/en/applications) 
 
 [Aave V3 application explorer and development guide](pipelines/atlas/README.md) · [Ethereum market study (Chinese)](reports/expansion/aave-ethereum-step3b.zh-CN.md)
 
-## Dataset release · 2026-12-16 (v3)
+## Working dataset · 2026-12-18 (P2)
 
-Version 3 turns the catalogue into a platform that people outside cryptography can use. Every project now has a report card with a grade from A to E and a plain-language explanation, projects are sorted by institution type and repositories by purpose, exchanges and custodians join the catalogue, anyone can submit a lead through an Issue form, and AI assistants can query the database through a local MCP server.
+These figures cover the database built from this checkout, including all 30 cross-ecosystem benchmarks. The v3 downloads below contain the earlier release. [P0–P2 expansion report (Chinese)](reports/expansion/atlas-p0-p2-summary.zh-CN.md)
 
 | Evidence | Result |
 | --- | --- |
-| Projects · repositories | 247 projects in 10 institution types (79 L1, 38 L2, 30 Bridge, 28 ZK, 22 DeFi, 21 Wallet, 19 Infra, 7 CEX, 2 Custody/MPC, 1 Other); 647 repository records, each with a purpose; 645 pinned snapshots |
-| Dependencies | 54,837 repository → crypto library observations (888 mapped libraries) and 57,419 lockfile edges, now also from Python, Maven, Gradle, CocoaPods and CMake manifests |
-| Source code | 67,404 code findings; confirmed source evidence for 231 projects in 574 repositories |
-| Reachability | 14,149 Rust and Go findings checked against the crate and import graphs; 1,254 sit in code no entry point reaches |
-| On chain | 36 registered targets (21 Ethereum and 6 BNB Chain contracts, 9 Solana programs) with 122 findings |
-| Scores | 231 graded projects: 8 A, 57 B, 58 C, 65 D, 43 E; 16 more have no grade because the evidence is too thin to score |
+| Projects · repositories | 280 projects in 10 institution types (79 L1, 38 L2, 33 Bridge, 28 ZK, 44 DeFi, 21 Wallet, 26 Infra, 7 CEX, 3 Custody/MPC, 1 Other), 707 repository records and 705 pinned snapshots |
+| Dependencies | 57,780 repository → crypto library observations (888 mapped libraries) and 60,786 lockfile edges |
+| Source code | 75,594 code findings with confirmed source evidence for 262 projects in 626 repositories |
+| Reachability | 22,504 Rust, Go, Solidity and JS/TS results (16,705 reachable, 1,276 unreachable and 4,523 unresolved) |
+| On chain | 97 registered targets (74 Ethereum and 6 BNB Chain contracts, 17 Solana programs) with 366 findings |
+| Scores | 263 graded projects (14 A, 75 B, 64 C, 67 D, 43 E) and 17 ungraded projects |
 | Benchmark | 51 projects with 561 reviewed positive and 211 reviewed negative labels |
 
-On the benchmark, confirmed source matches reach 99.5% recall at 90.1% precision, compared with 87.0% and 76.5% for production dependencies. Labels were reviewed starting from scanner output, so source recall is probably overstated. [Benchmark report](reports/bench/v2-release.md) · [Label format and review](data/bench/README.md)
+On the benchmark, confirmed source matches reach 99.5% recall at 90.3% precision, compared with 88.6% and 76.8% for production dependencies. Labels were reviewed starting from scanner output, so source recall is probably overstated. [v2 benchmark report](reports/bench/v2-release.md) · [Label format and review](data/bench/README.md)
 
 Download `crypto_cbom.duckdb`, `crypto_cbom.sqlite`, the per-project CycloneDX 1.6 CBOMs (`crypto-cbom-cyclonedx-1.6.zip`) and `SHA256SUMS` from the [release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v3-2026-12-16), or run `cbom db download`. The [v2 release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v2-2026-12-08) is still available. Mappings describe what a library or code path can do; whether a given execution path calls it still depends on versions, features and call paths.
 
@@ -100,14 +100,14 @@ flowchart LR
 | L0 | Official claims from documentation and specifications | recorded in `data/projects/*.yaml` |
 | L1/L2 | Manifests and lockfiles at a pinned commit, tagged production, dev, test, docs or build | `python pipelines/scan_deps.py --all --cached` |
 | L3 | T0 path rules, T2 source matches and T3 comment-aware confirmation; on-chain bytecode, verified source and Solana syscalls | `cbom scan code`, `cbom scan onchain` |
-| L4 | Crate and package reachability from entry points (Rust, Go) | `cbom scan reach` |
+| L4 | Crate and package reachability (Rust, Go) and entry-point calls (Solidity, JS/TS) | `cbom scan reach` |
 
 Rules and mappings live in one knowledge base: [API rules](data/kb/api_rules.yaml), [constants](data/kb/constants.yaml), [path rules](data/kb/paths.yaml), [on-chain features](data/kb/onchain.yaml) and [library mappings](data/libs/). New long-tail libraries go through `cbom kb candidates`, a human review in [kb_decisions.tsv](data/reviewed/kb_decisions.tsv), and `cbom kb promote`.
 
 **Build path** · YAML / JSONL → schema validation → DuckDB / SQLite → `cbom export site` (sharded JSON) and `cbom export cyclonedx` → web explorer
 
 <!-- SNAPSHOT_START -->
-The explorer has **1,270 nodes and 56,379 edges**, including 54,837 dependency observations, 1,486 implementation mappings and 56 official claims. Expanding the repository layer gives **1,917 nodes and 57,026 edges**.
+The explorer has **1,303 nodes and 59,322 edges**, including 57,780 dependency observations, 1,486 implementation mappings and 56 official claims. Expanding the repository layer gives **2,010 nodes and 60,029 edges**.
 <!-- SNAPSHOT_END -->
 
 ## What it does
