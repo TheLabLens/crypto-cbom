@@ -1,6 +1,6 @@
 project_id: internet-computer
 name: Internet Computer
-category: DeFi
+category: L1
 repositories:
 - repo_id: internet-computer/dfinity/ic
   repo_url: https://github.com/dfinity/ic

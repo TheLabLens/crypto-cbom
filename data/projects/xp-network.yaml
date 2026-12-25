@@ -1,7 +1,7 @@
 # universe core cohort: Infra_Tooling
 project_id: xp-network
 name: XP Network
-category: Infra
+category: Bridge
 repositories:
 - repo_id: xp-network/xp-network/bridge-interface
   repo_url: https://github.com/xp-network/bridge-interface

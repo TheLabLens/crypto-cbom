@@ -1,6 +1,6 @@
 project_id: dogecoin
 name: Dogecoin
-category: DeFi
+category: L1
 repositories:
 - repo_id: dogecoin/dogecoin/dogecoin
   repo_url: https://github.com/dogecoin/dogecoin

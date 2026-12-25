@@ -9,7 +9,7 @@ test('board separates institutions in both views and opens the selected report',
   await page.goto(url + '#/zh/board')
   const tiles = page.locator('.bd-tile')
   await expect(tiles).toHaveCount(open.length)
-  for (const path of ['chains?tab=L1', 'chains?tab=L2', 'wallets', 'bridges', 'defi', 'zk']) {
+  for (const path of ['chains?tab=L1', 'chains?tab=L2', 'wallets', 'bridges', 'defi', 'zk?tab=framework', 'zk?tab=privacy']) {
     await expect(page.locator(`a.bd-cat-name[href="#/zh/${path}"]`)).toBeVisible()
   }
   await page.locator('a.bd-cat-name[href="#/zh/chains?tab=L2"]').click()
@@ -37,6 +37,21 @@ test('board separates institutions in both views and opens the selected report',
   await expect(page).toHaveURL(/focus=aave-v3/)
   await panel.locator('.btn.primary').click()
   await expect(page.locator('.rc-top')).toContainText('Aave V3')
+})
+
+test('ZK tabs match the exported project categories', async ({ page, request }) => {
+  const { projects } = await (await request.get(url + 'data/summary.json')).json()
+  const count = (category: string) => projects.filter((p: { category: string }) => p.category === category).length
+  const table = page.getByTestId('zk-projects')
+  await page.goto(url + '#/zh/zk?tab=privacy')
+  await expect(table).toHaveAttribute('aria-rowcount', String(count('Privacy')))
+  await expect(table.getByRole('link', { name: 'Privacy Boost', exact: true })).toBeVisible()
+  await page.locator('.track-page .k-seg-item').filter({ hasText: '零知识证明' }).click()
+  await expect(page).toHaveURL(/zk\?tab=framework$/)
+  await expect(table).toHaveAttribute('aria-rowcount', String(count('ZK')))
+  await expect(table.getByRole('link', { name: 'Privacy Boost', exact: true })).toHaveCount(0)
+  await page.locator('.track-page .k-seg-item').filter({ hasText: '全部' }).click()
+  await expect(table).toHaveAttribute('aria-rowcount', String(count('ZK') + count('Privacy')))
 })
 
 test('terms, related links and the guide share one method page', async ({ page }) => {

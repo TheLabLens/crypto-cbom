@@ -1,6 +1,6 @@
 project_id: railgun
 name: Railgun
-category: ZK
+category: Privacy
 repositories:
 - repo_id: railgun/railgun-community/engine
   repo_url: https://github.com/railgun-community/engine

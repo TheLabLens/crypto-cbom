@@ -2,7 +2,7 @@ import { RiskTag } from '../components/Metrics'
 import { TrackListPage } from '../components/TrackListPage'
 import { AiStatus, useTrackColumns } from '../components/trackColumns'
 import { useT } from '../i18n'
-import { isFramework, quantumTags, zkRoles } from '../lib/track'
+import { quantumTags, zkRoles } from '../lib/track'
 import { useStore } from '../store'
 
 export default function Zk() {
@@ -12,8 +12,8 @@ export default function Zk() {
   return <TrackListPage track="zk" description={() => t(`zk.${mode}`)} nameHeader={t('zk.name')}
     tabs={[
       { key: 'all', label: t('filter.all'), matches: () => true },
-      { key: 'framework', label: t('zk.framework'), matches: isFramework },
-      { key: 'privacy', label: t('zk.privacy'), matches: (row) => !isFramework(row) },
+      { key: 'framework', label: t('zk.framework'), matches: ({ p }) => p.category === 'ZK' },
+      { key: 'privacy', label: t('zk.privacy'), matches: ({ p }) => p.category === 'Privacy' },
     ]}
     columns={[
       grade, primitives(t('zk.proof')),

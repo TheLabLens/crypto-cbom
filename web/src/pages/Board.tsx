@@ -99,7 +99,9 @@ export default function BoardPage() {
   const visible = showClosed ? model.enriched : model.open
   function trackHref(cat: string) {
     const page = activePage('type', cat)
-    return page ? href(lang, page, '', page === 'chains' ? { tab: cat } : undefined) : href(lang, 'type', cat)
+    if (!page) return href(lang, 'type', cat)
+    if (page === 'zk') return href(lang, page, '', { tab: cat === 'Privacy' ? 'privacy' : 'framework' })
+    return href(lang, page, '', page === 'chains' ? { tab: cat } : undefined)
   }
   const activeDetail = detail?.id === activeEntry.p.id ? detail.data : undefined
   const activeScore = activeDetail?.score

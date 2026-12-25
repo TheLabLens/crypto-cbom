@@ -1,6 +1,6 @@
 project_id: tbtc
 name: tBTC
-category: DeFi
+category: Bridge
 repositories:
 - repo_id: tbtc/threshold-network/tbtc-v2
   repo_url: https://github.com/threshold-network/tbtc-v2

@@ -1,6 +1,6 @@
 import { libName, type Algorithm, type Library, type LibVersions, type SinglePoint } from '../data.ts'
 
-export const tracks = ['L1', 'L2', 'Wallet', 'Bridge', 'DeFi', 'ZK', 'Other'] as const
+export const tracks = ['L1', 'L2', 'Wallet', 'Bridge', 'DeFi', 'ZK', 'Privacy', 'Other'] as const
 export function trackFor(category: string) {
   return tracks.find(track => track === category) ?? 'Other'
 }

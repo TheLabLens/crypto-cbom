@@ -3,7 +3,7 @@
     {
       "project_id": "1inch",
       "name": "1inch",
-      "category": "Wallet",
+      "category": "DeFi",
       "ecosystem": null,
       "website_url": "https://1inch.io/",
       "docs_url": "https://business.1inch.com/portal/documentation/",
@@ -835,7 +835,7 @@
     {
       "project_id": "dogecoin",
       "name": "Dogecoin",
-      "category": "DeFi",
+      "category": "L1",
       "ecosystem": null,
       "website_url": "https://dogecoin.com",
       "docs_url": null,
@@ -900,7 +900,7 @@
     {
       "project_id": "encoins",
       "name": "Encoins",
-      "category": "ZK",
+      "category": "Privacy",
       "ecosystem": null,
       "website_url": null,
       "docs_url": null,
@@ -1368,7 +1368,7 @@
     {
       "project_id": "hopr",
       "name": "HOPR",
-      "category": "ZK",
+      "category": "Privacy",
       "ecosystem": null,
       "website_url": "https://hoprnet.org",
       "docs_url": null,
@@ -1394,7 +1394,7 @@
     {
       "project_id": "hyperliquid",
       "name": "Hyperliquid",
-      "category": "CEX",
+      "category": "DeFi",
       "ecosystem": null,
       "website_url": "https://hyperliquid.xyz",
       "docs_url": null,
@@ -1459,7 +1459,7 @@
     {
       "project_id": "internet-computer",
       "name": "Internet Computer",
-      "category": "DeFi",
+      "category": "L1",
       "ecosystem": null,
       "website_url": "https://internetcomputer.org/",
       "docs_url": null,
@@ -2356,7 +2356,7 @@
     {
       "project_id": "polkadot",
       "name": "Polkadot",
-      "category": "Other",
+      "category": "L1",
       "ecosystem": null,
       "website_url": "https://polkadot.com",
       "docs_url": null,
@@ -2421,7 +2421,7 @@
     {
       "project_id": "privacy-boost",
       "name": "Privacy Boost",
-      "category": "ZK",
+      "category": "Privacy",
       "ecosystem": null,
       "website_url": "https://www.privacyboost.io/",
       "docs_url": null,
@@ -2434,7 +2434,7 @@
     {
       "project_id": "privacy-pools-v1",
       "name": "Privacy Pools V1",
-      "category": "ZK",
+      "category": "Privacy",
       "ecosystem": null,
       "website_url": "https://privacypools.com/",
       "docs_url": "https://docs.privacypools.com",
@@ -2460,7 +2460,7 @@
     {
       "project_id": "pumpbtc",
       "name": "PumpBTC",
-      "category": "Bridge",
+      "category": "DeFi",
       "ecosystem": null,
       "website_url": "https://pumpbtc.xyz/",
       "docs_url": null,
@@ -2512,7 +2512,7 @@
     {
       "project_id": "railgun",
       "name": "Railgun",
-      "category": "ZK",
+      "category": "Privacy",
       "ecosystem": null,
       "website_url": "https://railgun.org",
       "docs_url": null,
@@ -2798,7 +2798,7 @@
     {
       "project_id": "ssv-network",
       "name": "SSV Network",
-      "category": "DeFi",
+      "category": "Infra",
       "ecosystem": null,
       "website_url": "https://ssv.network/",
       "docs_url": null,
@@ -3032,7 +3032,7 @@
     {
       "project_id": "tbtc",
       "name": "tBTC",
-      "category": "DeFi",
+      "category": "Bridge",
       "ecosystem": null,
       "website_url": "https://threshold.network/",
       "docs_url": null,
@@ -3188,7 +3188,7 @@
     {
       "project_id": "tornado-cash",
       "name": "Tornado Cash",
-      "category": "ZK",
+      "category": "Privacy",
       "ecosystem": null,
       "website_url": "https://tornadocash.eth.limo/",
       "docs_url": null,
@@ -3253,7 +3253,7 @@
     {
       "project_id": "umbra",
       "name": "Umbra",
-      "category": "ZK",
+      "category": "Privacy",
       "ecosystem": null,
       "website_url": "https://app.umbra.cash",
       "docs_url": null,
@@ -3422,7 +3422,7 @@
     {
       "project_id": "xp-network",
       "name": "XP Network",
-      "category": "Infra",
+      "category": "Bridge",
       "ecosystem": null,
       "website_url": null,
       "docs_url": null,
@@ -3578,7 +3578,7 @@
     {
       "project_id": "zkbob",
       "name": "zkBob",
-      "category": "ZK",
+      "category": "Privacy",
       "ecosystem": null,
       "website_url": "https://app.zkbob.com",
       "docs_url": null,

@@ -1,4 +1,5 @@
 import { EV, loadIndexed, loadLibVersions, type Algorithm, type Grade, type Indexed, type LibVersions } from '../data.ts'
+import { TRACKS } from '../nav.ts'
 import { enrichProjects, type EnrichedProject } from './board.ts'
 import { groupSinglePoints } from './groupSinglePoints.ts'
 import { PROD } from './qstate.ts'
@@ -63,7 +64,7 @@ export function trackStats(rows: TrackRow[], data: { idx: Pick<Indexed, 'summary
     if (row.shor.length) exposed++
     if (row.ai) ai++
     for (const a of focusedPrimitives(row)) {
-      if (row.p.category === 'ZK' && !isProofPrimitive(a) && a.family !== 'Pairing') continue
+      if (TRACKS.zk.includes(row.p.category) && !isProofPrimitive(a) && a.family !== 'Pairing') continue
       usage.set(a, (usage.get(a) ?? 0) + 1)
     }
   }
@@ -86,10 +87,6 @@ export function walletScope({ s, purposes }: TrackRow) {
   if (purposes.contracts) return 'purpose.contracts'
   if (purposes.sdk) return 'scope.sdk_only'
   return 'purpose.other'
-}
-
-export function isFramework({ purposes }: TrackRow) {
-  return !!(purposes.proof_system || purposes.crypto_library)
 }
 
 export function zkRoles({ purposes }: TrackRow) {
@@ -115,6 +112,7 @@ export function focusedPrimitives({ p, primitives }: TrackRow) {
       return primitives.filter((a) => ['Signature', 'MPC-TSS', 'Commitment', 'VRF'].includes(a.primitive)
         || a.family === 'Pairing' || isProofPrimitive(a))
     case 'ZK':
+    case 'Privacy':
       return primitives.filter((a) => isProofPrimitive(a) || ['Pairing', 'ECC'].includes(a.family) || a.primitive === 'Commitment')
     default:
       return primitives
@@ -124,7 +122,7 @@ export function focusedPrimitives({ p, primitives }: TrackRow) {
 // Prefer direct observations, then widely used primitives. Keep proof primitives first on L2.
 export function rankedPrimitives(row: TrackRow) {
   const priority = (a: Algorithm) => {
-    if (row.p.category === 'ZK' && (isProofPrimitive(a) || a.family === 'Pairing')) return row.direct.has(a) ? 5 : 4
+    if (TRACKS.zk.includes(row.p.category) && (isProofPrimitive(a) || a.family === 'Pairing')) return row.direct.has(a) ? 5 : 4
     if (row.p.category === 'L2' && isProofPrimitive(a)) return 4
     if (row.direct.has(a)) return a.quantum === 'vulnerable_shor' ? 3 : 2
     return a.quantum === 'vulnerable_shor' ? 1 : 0

@@ -1,6 +1,6 @@
 project_id: 1inch
 name: 1inch
-category: Wallet
+category: DeFi
 repositories:
 - repo_id: 1inch/1inch/wallet-core
   repo_url: https://github.com/1inch/wallet-core

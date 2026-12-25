@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { EV, type Algorithm, type LibVersions, type ProjectSummary, type ScoreView, type Summary } from '../data.ts'
-import { isFramework, matchesSearch, quantumTags, rankedPrimitives, trackRows, trackStats, walletScope, zkRoles } from './track.ts'
+import { TRACKS } from '../nav.ts'
+import { matchesSearch, quantumTags, rankedPrimitives, trackRows, trackStats, walletScope, zkRoles } from './track.ts'
 
 const algorithms = [
   { id: 'ed25519', name: 'Ed25519', family: 'ECC', primitive: 'Signature', projects: 100, quantum: 'vulnerable_shor' },
@@ -79,11 +80,16 @@ test('track-specific lists and top primitives use the same production evidence',
   assert.ok(!trackStats([row('ZK')], { idx }).top.some(([a]) => a.id === 'ed25519'))
 })
 
-test('ZK groups follow repository purposes and keep mixed quantum evidence visible', () => {
+test('the ZK track includes both categories once and keeps the same proof evidence filters', () => {
+  const projects = [project('proof', 'ZK', beta.p.e), project('pool', 'Privacy', beta.p.e), alpha.p]
+  const rows = trackRows({ ...idx, summary: { ...summary, projects } }, TRACKS.zk)
+  assert.deepEqual(rows.map(r => r.p.id), ['proof', 'pool'])
+  assert.deepEqual(rankedPrimitives(rows[1]), rankedPrimitives(rows[0]))
+  assert.ok(!trackStats(rows, { idx }).top.some(([a]) => a.id === 'ed25519'))
+})
+
+test('ZK roles and mixed quantum evidence remain visible', () => {
   const mixed = { ...beta, purposes: { contracts: 1, proof_system: 2 } }
-  assert.ok(isFramework(mixed))
-  assert.ok(isFramework({ ...alpha, purposes: { crypto_library: 1 } }))
-  assert.ok(!isFramework({ ...alpha, purposes: { contracts: 1 } }))
   assert.deepEqual(zkRoles(mixed), ['proof_system', 'contracts'])
   assert.deepEqual(quantumTags(mixed), ['vulnerable_shor', 'stark'])
   assert.deepEqual(quantumTags({ ...alpha, primitives: [], shor: [] }), ['unknown'])

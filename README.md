@@ -145,7 +145,7 @@ Since the [P2 snapshot](reports/expansion/atlas-p0-p2-summary.zh-CN.md), 49 proj
 
 | Evidence | Result |
 | --- | --- |
-| Projects · repositories | 280 projects in 10 institution types (79 L1, 38 L2, 33 Bridge, 28 ZK, 44 DeFi, 21 Wallet, 26 Infra, 7 CEX, 3 Custody/MPC, 1 Other), 707 repository records and 705 pinned snapshots |
+| Projects · repositories | 280 projects in 10 institution types (82 L1, 38 L2, 34 Bridge, 20 ZK, 8 Privacy, 43 DeFi, 20 Wallet, 26 Infra, 6 CEX, 3 Custody/MPC), 707 repository records and 705 pinned snapshots |
 | Dependencies | 57,780 repository → crypto library observations (888 mapped libraries) and 60,786 lockfile edges |
 | Source code | 75,594 code findings, including 46,014 T3 confirmations across 626 repositories in 262 projects |
 | Reachability | 22,504 Rust, Go, Solidity and JS/TS results (16,705 reachable, 1,276 unreachable and 4,523 unresolved) |

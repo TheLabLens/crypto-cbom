@@ -37,7 +37,7 @@ test('family totals include unused primitives, unknown status and only the two w
   assert.deepEqual(rows.map(isWatched), [false, true, true, false])
 })
 
-test('project tracks preserve the six named tracks and include remaining categories in Other', () => {
-  assert.deepEqual(['L1', 'L2', 'Wallet', 'Bridge', 'DeFi', 'ZK', 'Infra', 'CEX', 'Custody', 'Other'].map(trackFor),
-    ['L1', 'L2', 'Wallet', 'Bridge', 'DeFi', 'ZK', 'Other', 'Other', 'Other', 'Other'])
+test('primitive filters distinguish Privacy from ZK and Other', () => {
+  assert.deepEqual(['L1', 'L2', 'Wallet', 'Bridge', 'DeFi', 'ZK', 'Privacy', 'Infra', 'CEX', 'Custody', 'Other'].map(trackFor),
+    ['L1', 'L2', 'Wallet', 'Bridge', 'DeFi', 'ZK', 'Privacy', 'Other', 'Other', 'Other', 'Other'])
 })

@@ -17,7 +17,7 @@ const p = (key: PageId | 'home'): PageDef =>
   ({ key, page: key === 'home' ? '' : key, title: `page.${key}` as Key, desc: `page.${key}.d` as Key, keywords: KEYWORDS.has(key) ? `kw.${key}` as Key : undefined })
 
 export const TRACKS = {
-  chains: ['L1', 'L2'], wallets: ['Wallet'], bridges: ['Bridge'], defi: ['DeFi'], zk: ['ZK'],
+  chains: ['L1', 'L2'], wallets: ['Wallet'], bridges: ['Bridge'], defi: ['DeFi'], zk: ['ZK', 'Privacy'],
 } satisfies Partial<Record<PageId, string[]>>
 export const NAV_LABELS: Partial<Record<PageId, Key>> = {
   board: 'nav.board', libraries: 'nav.libraries', atlas: 'nav.atlas', method: 'nav.method',

@@ -1,7 +1,7 @@
 # universe core cohort: ZK_Privacy
 project_id: privacy-boost
 name: Privacy Boost
-category: ZK
+category: Privacy
 website_url: https://www.privacyboost.io/
 repositories:
 - repo_id: privacy-boost/sunnyside-io/privacy-boost-ceremony

@@ -1,7 +1,7 @@
 # universe core cohort: ZK_Privacy
 project_id: umbra
 name: Umbra
-category: ZK
+category: Privacy
 website_url: https://app.umbra.cash
 repositories:
 - repo_id: umbra/scopelift/umbra-protocol

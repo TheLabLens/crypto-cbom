@@ -1,6 +1,6 @@
 project_id: ssv-network
 name: SSV Network
-category: DeFi
+category: Infra
 repositories:
 - repo_id: ssv-network/ssvlabs/ssv
   repo_url: https://github.com/ssvlabs/ssv

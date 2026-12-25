@@ -1,7 +1,7 @@
 # universe core cohort: Bridge_DA_Oracle
 project_id: pumpbtc
 name: PumpBTC
-category: Bridge
+category: DeFi
 website_url: https://pumpbtc.xyz/
 repositories:
 - repo_id: pumpbtc/pumpbtc/pumpbtc-contract

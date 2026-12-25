@@ -1,6 +1,6 @@
 project_id: hyperliquid
 name: Hyperliquid
-category: CEX
+category: DeFi
 tags: [onchain_orderbook, exchange_api]
 website_url: https://hyperliquid.xyz
 github_org: hyperliquid-dex
