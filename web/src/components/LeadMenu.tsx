@@ -1,4 +1,5 @@
 import * as RMenu from '@radix-ui/react-dropdown-menu'
+import { Icon } from './Icons'
 import { useT } from '../i18n'
 import { intakeUrl } from '../nav'
 import { href } from '../router'
@@ -9,7 +10,7 @@ export function LeadMenu({ projectId }: { projectId: string }) {
   return (
     <RMenu.Root modal={false}>
       <RMenu.Trigger className="btn lead-trigger" data-testid="lead-menu">
-        {t('lead.menu')}
+        <Icon name="contribute" size={15} />{t('report.fix')}
         <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
       </RMenu.Trigger>
       <RMenu.Portal>

@@ -1,7 +1,7 @@
 // Report-card building blocks shared by the project page and the guide (design §5.3).
 import { useCallback, useMemo, type ReactNode } from 'react'
 import { motion } from 'motion/react'
-import { GRADES, libName, type Factor, type Grade, type Grading, type Indexed, type ProjectDetail, type ProjectScore, type Scope, type ScoreView, type Section } from '../data'
+import { componentEvidence, EV, topEvidence, GRADES, libName, type Factor, type Grade, type Grading, type Indexed, type ProjectDetail, type ProjectScore, type Scope, type ScoreView, type Section } from '../data'
 import { useT } from '../i18n'
 import { href, navigate } from '../router'
 import { keySentence as keySentenceKey } from '../lib/keySentence'
@@ -10,6 +10,7 @@ import type { Palette } from '../theme'
 import { Chart } from './Chart'
 import { Markup } from './Term'
 import { Panel } from './Panel'
+import { qColor } from './ui'
 
 type T = ReturnType<typeof useT>['t']
 
@@ -124,13 +125,13 @@ function GradeMetrics({ score }: { score: ProjectScore }) {
 const SECTIONS: Exclude<Section, 'grade'>[] = ['stuck', 'affected', 'fragile', 'certainty']
 
 /** The four plain-language sections (stuck, affected, fragile, certainty) as report rows: heading left, sentences right. */
-export function Explanations({ score }: { score: ProjectScore | null }) {
+export function Explanations({ score, hideEmpty }: { score: ProjectScore | null; hideEmpty?: boolean }) {
   const { t, lang } = useT()
   const text = score?.explanations[lang] ?? {}
   return (
     <Panel flush>
       <dl className="report-rows">
-        {SECTIONS.map((sec, i) => (
+        {SECTIONS.filter((sec) => !hideEmpty || text[sec]?.length).map((sec, i) => (
           <div key={sec} className={`report-row ex-${sec}`}>
             <dt><span className="explain-num mono">{String(i + 1).padStart(2, '0')}</span>{t(`rc.${sec}`)}</dt>
             <dd>
@@ -236,29 +237,59 @@ export function Dimensions({ score, grading, idx }: { score: ProjectScore; gradi
 const QUANTUM = ['vulnerable_shor', 'vulnerable_grover', 'quantum_safe', 'unknown'] as const
 
 /** Rows are repository purposes, columns quantum status: which primitives each part of the project uses (§5.3 item 4). */
-export function PurposePrimitives({ d, idx }: { d: ProjectDetail; idx: Indexed }) {
+export function PurposePrimitives({ d, idx, pills }: { d: ProjectDetail; idx: Indexed; pills?: boolean }) {
   const { t, lang } = useT()
   const rows = useMemo(() => {
     const purposeOf = new Map(d.repos.map((r) => [r.id, r.purpose]))
-    const sets = new Map<string, Set<string>>()
-    const add = (row: string, algos: string[]) => {
-      const s = sets.get(row) ?? sets.set(row, new Set()).get(row)!
-      for (const a of algos) s.add(a)
+    const sets = new Map<string, Map<string, number>>()
+    const add = (row: string, algos: string[], evidence: number) => {
+      const masks = sets.get(row) ?? new Map<string, number>()
+      for (const a of algos) masks.set(a, (masks.get(a) ?? 0) | evidence)
+      sets.set(row, masks)
     }
     for (const c of d.components) {
-      if (c.kind === 'onchain') add('onchain', c.algos)
-      else if (c.kind === 'code' || c.production) for (const r of c.repos) add(purposeOf.get(r) ?? 'other', c.algos)
+      if (c.kind === 'onchain') add('onchain', c.algos, EV.onchain)
+      else if (c.kind === 'code' || c.production) {
+        for (const r of c.repos) add(purposeOf.get(r) ?? 'other', c.algos, EV[componentEvidence(c)])
+      }
     }
-    if (d.claims.length) add('protocol', d.claims.map((c) => c.algo_id))
+    if (d.claims.length) add('protocol', d.claims.map((c) => c.algo_id), EV.claim)
     const order = [...idx.summary.taxonomy.purposes, 'onchain', 'protocol']
     return [...sets].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0])).map(([purpose, algos]) => {
       const byQ = Object.fromEntries(QUANTUM.map((q) => [q, [] as string[]])) as Record<string, string[]>
-      for (const a of algos) { const al = idx.algoById.get(a); if (al) byQ[al.quantum].push(a) }
+      for (const a of algos.keys()) { const al = idx.algoById.get(a); if (al) byQ[al.quantum].push(a) }
       for (const list of Object.values(byQ)) list.sort((x, y) => idx.algoById.get(x)!.name.localeCompare(idx.algoById.get(y)!.name))
-      return { purpose, byQ }
+      return { purpose, byQ, masks: algos }
     })
   }, [d, idx])
   if (!rows.length) return <p className="faint">{t('rc.noPrimitives')}</p>
+  if (pills) return (
+    <>
+      <p className="report-note">{t('report.legend')}</p>
+      <dl className="report-inventory">
+        {rows.map(({ purpose, byQ, masks }) => (
+          <div key={purpose}>
+            <dt>{t(`purpose.${purpose}`)} <span className="num">{masks.size}</span></dt>
+            <dd>
+              {QUANTUM.flatMap((q) => byQ[q].map((id) => {
+                const al = idx.algoById.get(id)!
+                const ev = topEvidence(masks.get(id)!)!
+                const ai = al.ai_math_status ?? 'unassessed'
+                const label = [al.name, t(`ev.${ev}`), `Q · ${t(`q.${q}`)}`, `AI · ${t(`ai.${ai}`)}`].join(' / ')
+                return (
+                  <a key={id} className="pp-algo" href={href(lang, 'primitive', id)} title={label} aria-label={label}>
+                    <i style={{ background: `var(--ev-${ev})` }} />{al.name}
+                    <small style={{ ['--quantum' as string]: qColor(q) }}>Q {q === 'vulnerable_shor' ? 'Shor' : q === 'vulnerable_grover' ? 'Grover' : t(`q.${q}`)}</small>
+                    <small className={`ai-${ai}`}>AI {ai === 'unassessed' ? '—' : t(`ai.${ai}`)}</small>
+                  </a>
+                )
+              }))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  )
   return (
     <div className="pp-wrap">
       <table className="table pp">
@@ -281,7 +312,7 @@ export function PurposePrimitives({ d, idx }: { d: ProjectDetail; idx: Indexed }
 }
 
 /** Sankey of the single-library events: repository purpose → library → primitive, sized by contribution to R. */
-export function SinglePointSankey({ score, idx }: { score: ProjectScore | null; idx: Indexed }) {
+export function SinglePointSankey({ score, idx, responsive }: { score: ProjectScore | null; idx: Indexed; responsive?: boolean }) {
   const { t, lang } = useT()
   const mode = useStore((s) => s.mode)
   const singles = useMemo(() => (score?.factors ?? []).filter((f) => f.dim === 'S' && f.lib && f.delta > 0), [score])
@@ -300,7 +331,7 @@ export function SinglePointSankey({ score, idx }: { score: ProjectScore | null; 
   const option = useCallback((p: Palette) => {
     const ids = new Set(flows.flatMap(([k]) => k.split('|')))
     const color = (id: string) => id.startsWith('z:') ? p.accent : id.startsWith('l:') ? p.ev.dep : p.q[idx.algoById.get(id.slice(2))?.quantum ?? 'unknown']
-    return {
+    const graph = {
       tooltip: { trigger: 'item', formatter: (x: { dataType: string; data: { source?: string; target?: string; value?: number; name?: string } }) => x.dataType === 'edge'
         ? `${label(x.data.source!)} → ${label(x.data.target!)}<br/>${mode === 'plain' ? t('rc.sankey.tip') : t('rc.contribution')}: <b>${x.data.value!.toFixed(1)}</b>`
         : label(x.data.name!) },
@@ -312,7 +343,15 @@ export function SinglePointSankey({ score, idx }: { score: ProjectScore | null; 
         links: flows.map(([k, v]) => { const [s, tt] = k.split('|'); return { source: s, target: tt, value: +v.toFixed(2) } }),
       }],
     }
-  }, [flows, label, idx, mode, t])
+    if (!responsive) return graph
+    return {
+      ...graph, tooltip: { ...graph.tooltip, confine: true },
+      media: [
+        { query: { maxWidth: 580 }, option: { series: [{ right: '29%', nodeWidth: 8, label: { width: 72, fontSize: 10, overflow: 'truncate' } }] } },
+        { option: { series: [{ right: 190, nodeWidth: 12, label: { width: 176, fontSize: 12, overflow: 'truncate' } }] } },
+      ],
+    }
+  }, [flows, label, idx, mode, t, responsive])
   if (!singles.length) return <p className="notice">{t('rc.noSingle')}</p>
   const table = {
     head: [t('rc.purpose'), t('kind.library'), t('kind.primitive'), t('rc.contribution')], align: ['left', 'left', 'left', 'right'] as ('left' | 'right')[],
