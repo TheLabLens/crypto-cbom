@@ -62,7 +62,10 @@ export function trackStats(rows: TrackRow[], data: { idx: Pick<Indexed, 'summary
     else ungraded++
     if (row.shor.length) exposed++
     if (row.ai) ai++
-    for (const a of row.primitives) usage.set(a, (usage.get(a) ?? 0) + 1)
+    for (const a of focusedPrimitives(row)) {
+      if (row.p.category === 'ZK' && !isProofPrimitive(a) && a.family !== 'Pairing') continue
+      usage.set(a, (usage.get(a) ?? 0) + 1)
+    }
   }
   const top = [...usage].sort((a, b) => b[1] - a[1] || a[0].id.localeCompare(b[0].id)).slice(0, 3)
   const libraries = groupSinglePoints(new Set(rows.map(({ p }) => p.id)), data.lv
@@ -74,12 +77,57 @@ export function isProofPrimitive(a: Algorithm) {
   return a.family === 'ZK' || ['bn254-pairing', 'poseidon', 'poseidon2', 'mimc', 'stark-pedersen'].includes(a.id)
 }
 
+export const walletForms = ['hardware_wallet', 'mpc', 'account_abstraction'] as const
+
+export function walletScope({ s, purposes }: TrackRow) {
+  if (s?.scope === 'sdk_only') return 'scope.sdk_only'
+  if (purposes.wallet) return 'wallets.source'
+  if (purposes.sdk && purposes.crypto_library) return 'wallets.sdkLib'
+  if (purposes.contracts) return 'purpose.contracts'
+  if (purposes.sdk) return 'scope.sdk_only'
+  return 'purpose.other'
+}
+
+export function isFramework({ purposes }: TrackRow) {
+  return !!(purposes.proof_system || purposes.crypto_library)
+}
+
+export function zkRoles({ purposes }: TrackRow) {
+  return ['proof_system', 'crypto_library', 'contracts', 'wallet', 'node_client', 'service', 'sdk', 'key_management', 'other']
+    .filter((role) => purposes[role])
+}
+
+// Keep mixed portfolios visible. STARK alone does not establish project-wide safety.
+export function quantumTags({ primitives, shor }: TrackRow) {
+  const tags: ('vulnerable_shor' | 'quantum_safe' | 'stark' | 'unknown')[] = []
+  if (shor.length) tags.push('vulnerable_shor')
+  if (primitives.some((a) => a.quantum === 'quantum_safe')) tags.push('quantum_safe')
+  else if (primitives.some((a) => a.id === 'stark')) tags.push('stark')
+  if (!tags.length) tags.push('unknown')
+  return tags
+}
+
+export function focusedPrimitives({ p, primitives }: TrackRow) {
+  switch (p.category) {
+    case 'Wallet':
+      return primitives.filter((a) => ['Signature', 'KDF', 'MPC-TSS', 'Key-Agreement'].includes(a.primitive))
+    case 'Bridge':
+      return primitives.filter((a) => ['Signature', 'MPC-TSS', 'Commitment', 'VRF'].includes(a.primitive)
+        || a.family === 'Pairing' || isProofPrimitive(a))
+    case 'ZK':
+      return primitives.filter((a) => isProofPrimitive(a) || ['Pairing', 'ECC'].includes(a.family) || a.primitive === 'Commitment')
+    default:
+      return primitives
+  }
+}
+
 // Prefer direct observations, then widely used primitives. Keep proof primitives first on L2.
-export function chainPrimitives(row: TrackRow) {
+export function rankedPrimitives(row: TrackRow) {
   const priority = (a: Algorithm) => {
+    if (row.p.category === 'ZK' && (isProofPrimitive(a) || a.family === 'Pairing')) return row.direct.has(a) ? 5 : 4
     if (row.p.category === 'L2' && isProofPrimitive(a)) return 4
     if (row.direct.has(a)) return a.quantum === 'vulnerable_shor' ? 3 : 2
     return a.quantum === 'vulnerable_shor' ? 1 : 0
   }
-  return [...row.primitives].sort((a, b) => priority(b) - priority(a) || b.projects - a.projects || a.id.localeCompare(b.id))
+  return [...focusedPrimitives(row)].sort((a, b) => priority(b) - priority(a) || b.projects - a.projects || a.id.localeCompare(b.id))
 }

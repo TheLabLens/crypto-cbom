@@ -3,7 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { libName } from '../data'
 import { useT } from '../i18n'
 import type { Cell } from '../lib/csv'
-import { loadTrack, matchesSearch, primitiveLabel, trackRows, trackStats, type TrackRow } from '../lib/track'
+import { loadTrack, matchesSearch, primitiveLabel, trackRows, trackStats, walletForms, type TrackRow } from '../lib/track'
 import { TRACKS } from '../nav'
 import { href, navigate, useRoute } from '../router'
 import { CompareBar, CompareCheck, useCompareSelection } from './CompareBar'
@@ -21,27 +21,32 @@ type TrackProps = {
   tabs?: Choice[]
   description: (tab: string) => string
   filters?: Choice[]
+  lastMetric?: ReactNode
   nameHeader: string
   nameBadge?: (row: TrackRow) => ReactNode
   columns: Column<TrackRow>[]
   csv: { head: string[]; values: (row: TrackRow) => Cell[] }
 }
 
-function TrackMetrics({ rows, data }: { rows: TrackRow[]; data: Awaited<ReturnType<typeof loadTrack>> }) {
+function TrackMetrics({ track, lastMetric, rows, data }: Pick<TrackProps, 'track' | 'lastMetric'> & { rows: TrackRow[]; data: Awaited<ReturnType<typeof loadTrack>> }) {
   const { t, num, lang, pct } = useT()
   const { grades, ungraded, exposed, ai, top, libraries } = trackStats(rows, data)
-  const ratio = rows.length ? exposed / rows.length : null
+  const ratio = rows.length ? exposed / rows.length : 0
+  const targets = rows.reduce((sum, row) => sum + row.p.onchain, 0)
   return (
     <div className="track-metrics">
       <section>
         <h2>{t('track.total')}</h2>
         <div className="track-figure"><b className="num">{num(rows.length)}</b>{ungraded > 0 && t('track.ungraded', { n: ungraded })}</div>
-        <GradeStrip counts={grades} size="sm" />
+        {rows.length > ungraded && <GradeStrip counts={grades} size="sm" />}
+        {track === 'wallets' && <div className="track-forms">{walletForms.map((key) =>
+          <span key={key} title={t(`tag.${key}`)}>{t(`wallets.${key}`)} {rows.filter(({ tags }) => tags.includes(key)).length}</span>)}</div>}
       </section>
       <section>
         <h2>{t('track.shor')}</h2>
         <div className="track-figure"><b className="num">{pct(ratio)}</b><span className="num">{exposed} / {rows.length}</span></div>
-        <div className="track-meter"><i style={{ width: pct(ratio ?? 0) }} /></div>
+        <div className="track-meter"><i style={{ width: pct(ratio) }} /></div>
+        {(track === 'bridges' || track === 'defi') && <span>{t('stat.onchain')} · {num(targets)}</span>}
       </section>
       <section>
         <h2>{t('track.ai')}</h2>
@@ -51,7 +56,7 @@ function TrackMetrics({ rows, data }: { rows: TrackRow[]; data: Awaited<ReturnTy
             title={`${a.name} · ${num(n)} ${t('common.projects')}`}>{primitiveLabel(a)}</a>
         ))}</div>
       </section>
-      <section>
+      {lastMetric ?? <section>
         <h2>{t('track.libraries')}</h2>
         {libraries.length ? libraries.map(({ lib, n }) => {
           const path = libName(lib)
@@ -59,12 +64,12 @@ function TrackMetrics({ rows, data }: { rows: TrackRow[]; data: Awaited<ReturnTy
             <span className="ellipsis">{path.replace(/^github\.com\//, '')}</span><b className="num">{num(n)}</b>
           </a>
         }) : <span className="muted">{t('track.noShared')}</span>}
-      </section>
+      </section>}
     </div>
   )
 }
 
-export function TrackListPage({ track, tabs, description, filters = [], nameHeader, nameBadge, columns, csv }: TrackProps) {
+export function TrackListPage({ track, tabs, description, filters = [], nameHeader, nameBadge, lastMetric, columns, csv }: TrackProps) {
   const { data, error } = useAsync(loadTrack, [])
   const { t, lang, num } = useT()
   const { query } = useRoute()
@@ -120,7 +125,7 @@ export function TrackListPage({ track, tabs, description, filters = [], nameHead
         options={tabs.map((item) => ({ value: item.key, label: <>{item.label} <span className="num">({num(all.filter(item.matches).length)})</span></> }))} />}
       <p className="track-description">{description(tab?.key ?? '')}</p>
       {!data.lv && <Notice>{t('track.partial')}</Notice>}
-      <TrackMetrics rows={rows} data={data} />
+      <TrackMetrics track={track} lastMetric={lastMetric} rows={rows} data={data} />
       <div className="track-tools">
         <label className="track-search">
           <Icon name="search" />

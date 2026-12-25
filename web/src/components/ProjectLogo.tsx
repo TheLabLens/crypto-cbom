@@ -20,7 +20,7 @@ export function ProjectLogo({
   }
 
   return (
-    <img key={id} className={`project-logo ${className}`} data-variant={variant} style={style} data-backing={backing[id]}
+    <img key={id} className={`project-logo ${className}`} data-variant={variant} style={style} data-backing={backing[id] ?? 'neutral'}
       src={`${import.meta.env.BASE_URL}${logos[id]}`} width={size} height={size}
       alt="" aria-hidden="true" loading="lazy" decoding="async" onError={() => setFailed(id)} />
   )

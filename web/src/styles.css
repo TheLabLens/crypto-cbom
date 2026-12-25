@@ -1103,6 +1103,13 @@ a.bar-row:hover .label { color: var(--accent); }
   background: var(--bg-raised);
 }
 [data-theme='light'] .project-logo:not([data-variant='hero']) { background-color: var(--bg-sunken); }
+[data-theme='dark'] .project-logo[data-variant='plain'] {
+  background-color: rgba(255, 255, 255, .12);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .24);
+}
+[data-theme='dark'] .project-logo[data-variant='plain'][data-backing='neutral'] {
+  background-color: rgba(255, 255, 255, .22);
+}
 .project-logo[data-variant='ring'] { box-shadow: 0 0 0 1px var(--line); }
 .project-logo[data-variant='hero'] { background: #fff; border: 1px solid var(--line-strong); object-fit: contain; padding: 3px; }
 /* Only add contrast behind transparent artwork. Leave the hero's white rim intact. */

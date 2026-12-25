@@ -91,7 +91,8 @@ export default function BoardPage() {
   const snapDate = idx.summary.generated_at?.slice(0, 16).replace('T', ' ') ?? '—'
   const version = idx.summary.grading?.scoring_version ?? '—'
   const bench = meth?.bench?.tracks?.['T2+T3 source (confirmed)']?.total
-  const precisionPct = pct(bench?.precision_reviewed)
+  const confirmed = Number.isFinite(counts.confirmed_code_findings)
+  const precision = bench?.precision_reviewed
   const activeEntry = model.byId.get(selectedId) ?? model.enriched[0]
   const closedIds = new Set(model.closed.flatMap(g => g.items.map(e => e.p.id)))
   const showClosed = (query.get('closed') ?? (filter === 'sdk' ? '1' : '0')) === '1' || closedIds.has(selectedId)
@@ -205,7 +206,11 @@ export default function BoardPage() {
           <span className="bd-hb-sep">·</span>
           <span>{t('bd.repos', { n: num(counts.repos) })}</span>
           <span className="bd-hb-sep">·</span>
-          <span>{t('bd.source', { n: num(counts.code_findings), confirmed: num(counts.confirmed_code_findings), m: precisionPct })}</span>
+          <span>
+            {t('bd.source', { n: num(counts.code_findings) })}
+            {confirmed && t('bd.sourceConfirmed', { n: num(counts.confirmed_code_findings) })}
+            {precision != null && t('bd.precision', { m: pct(precision) })}
+          </span>
           <span className="bd-hb-sep">·</span>
           <span>{t('bd.targets', { n: num(counts.onchain_targets) })}</span>
         </div>
@@ -683,11 +688,11 @@ export default function BoardPage() {
                 <tbody>
                   {model.spRows.slice(0, 10).map((sp) => (
                     <tr key={sp.lib}>
-                      <td>
+                      <td className="bd-library-name">
                         <a className="cell-strong mono" href={href(lang, 'library', sp.lib)} title={libName(sp.lib)}>
                           {libName(sp.lib).replace(/^github\.com\//, '')}
                         </a>
-                        {mode === 'expert' && <div className="faint mono small">{sp.lib}</div>}
+                        {mode === 'expert' && <div className="faint mono small" title={sp.lib}>{sp.lib}</div>}
                       </td>
                       <td className="r">
                         <MiniBar value={sp.n} max={model.spRows[0]?.n ?? 0} color="var(--ev-dep)" width={42} />
@@ -872,11 +877,13 @@ export default function BoardPage() {
 
           <div className="bd-fstep">
             <div className="bd-fstep-top">
-              <span className="bd-fstep-lvl" style={{ color: 'var(--ev-source)' }}>L3 · {t('bd.confirmed')}</span>
-              <span className="bd-fstep-num">{num(counts.confirmed_code_findings)}</span>
+              <span className="bd-fstep-lvl" style={{ color: 'var(--ev-source)' }}>L3 · {t(confirmed ? 'bd.confirmed' : 'stat.code')}</span>
+              <span className="bd-fstep-num">{num(confirmed ? counts.confirmed_code_findings : counts.code_findings)}</span>
             </div>
             <h3>{t('bd.ast')}</h3>
-            <p>{t('bd.astText', { n: num(counts.code_scanned_projects), m: precisionPct })}{mode === 'expert' && t('bd.recall', { value: pct(bench?.recall) })}</p>
+            <p>{t('bd.astText', { n: num(counts.code_scanned_projects) })}
+              {precision != null && t('bd.precision', { m: pct(precision) })}
+              {mode === 'expert' && bench?.recall != null && t('bd.recall', { value: pct(bench.recall) })}</p>
           </div>
 
           <div className="bd-fstep">

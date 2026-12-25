@@ -8,13 +8,16 @@ import { Loading } from './components/ui'
 import { useT } from './i18n'
 import { href, navigate, useRoute } from './router'
 import { useStore } from './store'
-import { GROUPS, REPO, TRACKS } from './nav'
+import { GROUPS, REPO } from './nav'
 import { Home } from './pages/Home'
 import type { PageId } from './routes'
 
-const TypePage = lazy(() => import('./pages/Type'))
 const pages = {
-  chains: lazy(() => import('./pages/Chains')), wallets: TypePage, bridges: TypePage, defi: TypePage, zk: TypePage,
+  chains: lazy(() => import('./pages/Chains')),
+  wallets: lazy(() => import('./pages/Wallets')),
+  bridges: lazy(() => import('./pages/Bridges')),
+  defi: lazy(() => import('./pages/DeFi')),
+  zk: lazy(() => import('./pages/Zk')),
   board: lazy(() => import('./pages/Board')),
   applications: lazy(() => import('./pages/Applications')),
   atlas: lazy(() => import('./pages/Atlas')),
@@ -27,7 +30,7 @@ const pages = {
   libraries: lazy(() => import('./pages/Libraries')),
   library: lazy(() => import('./pages/Library')),
   directory: lazy(() => import('./pages/Directory')),
-  type: TypePage,
+  type: lazy(() => import('./pages/Type')),
   scores: lazy(() => import('./pages/Scores')),
   'single-points': lazy(() => import('./pages/SinglePoints')),
   contribute: lazy(() => import('./pages/Contribute')),
@@ -66,9 +69,6 @@ export function App() {
 
   const Page = pages[route.page]
   const tool = TOOLS.has(route.page)
-  // Only the remaining aliases use TypePage and its category id.
-  const categories = Page === TypePage && Object.hasOwn(TRACKS, route.page) ? TRACKS[route.page as keyof typeof TRACKS] : undefined
-  const id = categories?.find((cat) => cat === route.query.get('type')) ?? categories?.[0] ?? route.id
   return (
     <TipProvider>
       <div className={`shell${FULL_BLEED.has(route.page) ? ' full' : tool ? ' tool' : ''}`}>
@@ -81,7 +81,7 @@ export function App() {
               initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}>
               <Suspense fallback={<Loading />}>
-                {Page ? <Page key={id} id={id} /> : <Home />}
+                {Page ? <Page key={route.id} id={route.id} /> : <Home />}
               </Suspense>
             </motion.div>
           </AnimatePresence>

@@ -14,6 +14,7 @@
 | **Phase 4** | [phase-4-cryptography.md](./phase-4-cryptography.md) | 密码学库 `/libraries`（融合单点依赖）+ 密码学原语 `/primitives` + 两个详情页 | Phase 3 验收通过后发送 |
 | **Phase 4B** | [phase-4b-project-logos.md](./phase-4b-project-logos.md) | 247 个项目 Logo 离线抓取本地化 + `<ProjectLogo />` 全站接入 | Phase 1–4 合并后发送 |
 | **Phase 5** | [phase-5-board-tools-docs.md](./phase-5-board-tools-docs.md) | 看板 `/board` 升级 + `/method`（合并 method/glossary/guide）+ 工具页校验 + 清理 Demo 路由 | Phase 4B 验收通过后发送 |
+| **Phase 6** | [phase-6-sidebar-layout.md](./phase-6-sidebar-layout.md) | 外壳升级为 ETHBEAT 式左侧固定边栏 + 极简顶栏（底部放 GCC/GitHub/Twitter 等） | Phase 5 全部验收完成后发送 |
 
 ## 全阶段共通铁律
 

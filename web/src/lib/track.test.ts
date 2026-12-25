@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { EV, type Algorithm, type LibVersions, type ProjectSummary, type ScoreView, type Summary } from '../data.ts'
-import { chainPrimitives, matchesSearch, trackRows, trackStats } from './track.ts'
+import { isFramework, matchesSearch, quantumTags, rankedPrimitives, trackRows, trackStats, walletScope, zkRoles } from './track.ts'
 
 const algorithms = [
-  { id: 'ed25519', name: 'Ed25519', projects: 100, quantum: 'vulnerable_shor' },
-  { id: 'bn254-pairing', name: 'BN254 pairing', projects: 50, ai_math_status: 'parameter_sensitive' },
+  { id: 'ed25519', name: 'Ed25519', family: 'ECC', primitive: 'Signature', projects: 100, quantum: 'vulnerable_shor' },
+  { id: 'bn254-pairing', name: 'BN254 pairing', family: 'Pairing', projects: 50, ai_math_status: 'parameter_sensitive' },
   { id: 'stark', name: 'STARK', family: 'ZK', projects: 10 },
   { id: 'kzg', name: 'KZG', family: 'ZK', projects: 30, ai_math_status: 'exploratory_watch' },
 ] as Algorithm[]
@@ -50,8 +50,8 @@ test('search considers full names, ids and production primitives, even outside t
   assert.ok(matchesSearch(beta, 'BN254 pairing'))
   assert.ok(matchesSearch(beta, 'ed25519'))
   assert.ok(!matchesSearch(alpha, 'BN254'))
-  assert.deepEqual(chainPrimitives(beta).map((a) => a.id), ['bn254-pairing', 'kzg', 'stark', 'ed25519'])
-  assert.equal(chainPrimitives(alpha)[0].id, 'ed25519')
+  assert.deepEqual(rankedPrimitives(beta).map((a) => a.id), ['bn254-pairing', 'kzg', 'stark', 'ed25519'])
+  assert.equal(rankedPrimitives(alpha)[0].id, 'ed25519')
 })
 
 test('per-project single points include unique libraries, group results require two filtered projects', () => {
@@ -61,4 +61,32 @@ test('per-project single points include unique libraries, group results require 
   assert.equal(trackRows(idx, ['L2'])[0].alone, undefined)
   assert.deepEqual(trackStats([beta, gamma], { idx, lv }).libraries.map((l) => l.lib), ['shared'])
   assert.deepEqual(trackStats([beta], { idx, lv }).libraries, [])
+})
+
+test('wallet scope follows exported coverage and keeps non-wallet repositories distinct', () => {
+  assert.equal(walletScope({ ...alpha, purposes: { wallet: 1, sdk: 2 } }), 'wallets.source')
+  assert.equal(walletScope({ ...alpha, purposes: { sdk: 1, crypto_library: 1 } }), 'wallets.sdkLib')
+  assert.equal(walletScope({ ...alpha, purposes: { contracts: 2 } }), 'purpose.contracts')
+  assert.equal(walletScope({ ...alpha, s: { ...beta.s!, scope: 'sdk_only' } }), 'scope.sdk_only')
+})
+
+test('track-specific lists and top primitives use the same production evidence', () => {
+  const row = (category: string) => ({ ...beta, p: { ...beta.p, category } })
+  assert.deepEqual(rankedPrimitives(row('Wallet')).map(a => a.id), ['ed25519'])
+  assert.equal(rankedPrimitives(row('Bridge')).length, 4)
+  assert.equal(rankedPrimitives(row('DeFi')).length, 4)
+  assert.deepEqual(rankedPrimitives(row('ZK')).slice(0, 2).map(a => a.id), ['bn254-pairing', 'kzg'])
+  assert.ok(!trackStats([row('ZK')], { idx }).top.some(([a]) => a.id === 'ed25519'))
+})
+
+test('ZK groups follow repository purposes and keep mixed quantum evidence visible', () => {
+  const mixed = { ...beta, purposes: { contracts: 1, proof_system: 2 } }
+  assert.ok(isFramework(mixed))
+  assert.ok(isFramework({ ...alpha, purposes: { crypto_library: 1 } }))
+  assert.ok(!isFramework({ ...alpha, purposes: { contracts: 1 } }))
+  assert.deepEqual(zkRoles(mixed), ['proof_system', 'contracts'])
+  assert.deepEqual(quantumTags(mixed), ['vulnerable_shor', 'stark'])
+  assert.deepEqual(quantumTags({ ...alpha, primitives: [], shor: [] }), ['unknown'])
+  const safe = { ...algorithms[0], quantum: 'quantum_safe' as const }
+  assert.deepEqual(quantumTags({ ...alpha, primitives: [...alpha.primitives, safe] }), ['vulnerable_shor', 'quantum_safe'])
 })

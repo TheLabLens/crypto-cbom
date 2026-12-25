@@ -9,7 +9,7 @@ export function GradeBadge({ grade, risk }: { grade: Grade | null; risk?: number
   return (
     <span className="metric-grade" role="img" aria-label={r ? `${label} · ${t('tbl.risk')} ${r}` : label}
       style={{ ['--g' as string]: `var(--grade-${grade ?? 'none'})` }}>
-      <b>{grade ?? '—'}</b>{r && <span>R {r}</span>}
+      <b>{grade ?? t('grade.none')}</b>{r && <span>R {r}</span>}
     </span>
   )
 }
@@ -19,12 +19,12 @@ const dimensions = [
   ['f', 'metric.f', '--ev-search'], ['c', 'metric.c', '--accent'],
 ] as const
 
-export function RiskMicroBars({ score, values = false }: { score?: ScoreView; values?: boolean }) {
+export function RiskMicroBars({ score, values = false, qsOnly = false }: { score?: ScoreView; values?: boolean; qsOnly?: boolean }) {
   const { t } = useT()
-  if (!score || score.status === 'unscored') return <span title={t('status.unscored')}>—</span>
+  if (!score || score.status === 'unscored') return <span title={t('status.unscored')}>{t('status.unscored.short')}</span>
   return (
     <span className="metric-bars">
-      {dimensions.map(([key, name, color]) => {
+      {(qsOnly ? dimensions.slice(0, 2) : dimensions).map(([key, name, color]) => {
         const label = `${key.toUpperCase()} · ${t(name)} ${score[key]} / 100`
         return (
           <Tip key={key} content={<span className="metric-tip"><strong>{label}</strong>{t(`dim.${key}.d`)}</span>}>

@@ -885,6 +885,7 @@
 }
 .bd-fstep-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
@@ -933,7 +934,9 @@
 .bd-insp-body, .bd-note-body, .bd-ruler-box { grid-template-columns: minmax(0, 1fr); }
 .bd-dual .panel-head { flex-wrap: wrap; }
 .bd-dual .bd-compact-table :is(th,td), .bd-inspector .bd-compact-table :is(th,td) { padding: 7px; }
-.bd-dual .bd-compact-table td:first-child { word-break: break-word; min-width: 120px; }
+.bd-dual .bd-compact-table td:first-child { min-width: 120px; }
+.bd-library-name { width: 32%; max-width: 0; }
+.bd-library-name > * { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bd-kpi, .bd-insp-title, .bd-ptag, .bd-fstep, .bd-active { overflow-wrap: anywhere; }
 .bd-inspector .btn { flex-shrink: 0; }
 @media (max-width: 680px) {
@@ -945,7 +948,7 @@
   .bd-ruler-box { padding: 10px; }
   .bd-title-left .bd-pill { white-space: normal; }
   .bd-insp-body { padding: 8px; }
-  .bd-anchor-head, .bd-fstep-top, .bd-kpi-head { flex-wrap: wrap; }
+  .bd-anchor-head, .bd-kpi-head { flex-wrap: wrap; }
   .bd-analysis .bd-tab-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bd-analysis .bd-tab { padding: 6px 2px; }
   /* Keep the reason and report visible together on narrow screens. */

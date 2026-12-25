@@ -1,6 +1,6 @@
 project_id: polkadot
 name: Polkadot
-category: Other
+category: L1
 repositories:
 - repo_id: polkadot/paritytech/polkadot-sdk
   repo_url: https://github.com/paritytech/polkadot-sdk
