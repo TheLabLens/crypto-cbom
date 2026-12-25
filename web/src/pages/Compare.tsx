@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ProjectPicker } from '../components/ProjectPicker'
 import { eventName, GradeBadge } from '../components/report'
@@ -105,7 +106,7 @@ function CompareTable({ idx, ids, slots, onRemove, onRetry }: {
     return (
       <div className="cmp-head">
         <div className="cmp-head-top">
-          <a className="cell-strong" href={href(lang, 'project', c.id)}>{p.name}</a>
+          <a className="cell-strong" href={href(lang, 'project', c.id)}><ProjectName id={p.id} name={p.name} size={24} variant="ring" /></a>
           <button type="button" className="cmp-remove" aria-label={t('cmp.remove', { name: p.name })} onClick={() => onRemove(c.id)}>×</button>
         </div>
         <span className="faint small">{category(p.category)}</span>

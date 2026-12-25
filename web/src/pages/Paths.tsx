@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useEffect, useState } from 'react'
 import { AUDIENCES, type Audience, type Example, type Target } from '../audiences'
 import { GradeBadge } from '../components/report'
@@ -136,7 +137,9 @@ function PathView({ a }: { a: Audience }) {
               {examples.map((e) => (
                 <tr key={e.id}>
                   <td className="ex-kind faint small">{t(`kind.${e.kind}`)}</td>
-                  <td className="ex-name"><a href={href(lang, e.kind, e.id)} data-testid={`example-${e.id}`}>{names.get(`${e.kind}:${e.id}`)}</a></td>
+                  <td className="ex-name"><a href={href(lang, e.kind, e.id)} data-testid={`example-${e.id}`}>
+                    {e.kind === 'project' ? <ProjectName id={e.id} name={names.get(`project:${e.id}`) ?? e.id} /> : names.get(`${e.kind}:${e.id}`)}
+                  </a></td>
                   <td className="ex-facts small">{facts(e)}</td>
                 </tr>
               ))}

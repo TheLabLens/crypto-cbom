@@ -1,3 +1,4 @@
+import { ProjectLogo } from './ProjectLogo'
 import type { Indexed } from '../data'
 import { useT } from '../i18n'
 import { peerView } from '../lib/peers'
@@ -19,7 +20,7 @@ export function PeerStrip({ idx, projectId }: { idx: Indexed; projectId: string 
   const x = (r: number) => `${Math.min(97, Math.max(3, r))}%`
   return (
     <div className="peer-strip" data-testid="peer-strip">
-      <p className="peer-text">{sentence}</p>
+      <p className="peer-text project-heading"><ProjectLogo id={projectId} name={p.name} size={16} />{sentence}</p>
       {others === 0 ? <p className="faint small">{t('peer.alone')}</p> : (
         <>
           <svg className="peer-line" width="100%" height="32" role="img"

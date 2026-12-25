@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useEffect, useMemo, useState } from 'react'
 import { CompareBar, CompareCheck, useCompareSelection } from '../components/CompareBar'
 import { DataTable, type Column } from '../components/DataTable'
@@ -87,7 +88,7 @@ export default function TypePage({ id }: { id: string }) {
       </span>
     ) },
     { key: 'name', header: t('tbl.name'), width: 'minmax(150px, 1.3fr)', sort: (p) => p.name.toLowerCase(),
-      render: (p) => <a className="cell-strong ellipsis" href={href(lang, 'project', p.id)} data-project={p.id} onClick={(e) => e.stopPropagation()}>{p.name}</a> },
+      render: (p) => <a className="cell-strong" href={href(lang, 'project', p.id)} data-project={p.id} onClick={(e) => e.stopPropagation()}><ProjectName id={p.id} name={p.name} size={20} /></a> },
     { key: 'grade', header: t('tbl.grade'), width: '88px', render: (p) => <GradeBadge grade={score(p)?.grade ?? null} scope={score(p)?.scope} size="sm" />,
       sort: (p) => { const s = score(p); return s?.grade ? GRADES.indexOf(s.grade) : 9 } },
     { key: 'r', header: t('tbl.risk'), width: '68px', align: 'right', sort: risk,

@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useCallback, useMemo } from 'react'
 import type { ECharts } from 'echarts/core'
 import { Chart } from '../components/Chart'
@@ -103,7 +104,7 @@ export default function ScoresPage() {
   const table = {
     head: [t('tbl.name'), t('tbl.type'), t('tbl.grade'), t('tbl.risk'), t('filter.scope')], align: ['left', 'left', 'left', 'right', 'left'] as ('left' | 'right')[],
     rows: sorted.map((q) => [
-      <a key="n" className="cell-strong" href={href(lang, 'project', q.p.id)}>{q.p.name}</a>, category(q.p.category),
+      <a key="n" className="cell-strong" href={href(lang, 'project', q.p.id)}><ProjectName id={q.p.id} name={q.p.name} /></a>, category(q.p.category),
       <GradeBadge key="g" grade={q.s.grade} scope={q.s.scope} size="sm" />, q.s.r.toFixed(1), t(`scope.${q.s.scope}`),
     ]),
   }
@@ -114,7 +115,7 @@ export default function ScoresPage() {
       {dropped.length > 0 && <Notice>{t('filter.ignored', { list: droppedText(dropped, lang === 'zh' ? '、' : ', ') })}</Notice>}
       <Section title={t('sc.scatter')} lede={<>{t('sc.scatter.d')} <Term id="reference-profile">{t('sc.refTerm')}</Term></>}
         aside={<span className="focus-pick">
-          {focus && <span className="chip" style={{ ['--c' as string]: 'var(--accent)' }}>{data.projectById.get(focus)?.name}
+          {focus && <span className="chip" style={{ ['--c' as string]: 'var(--accent)' }}><ProjectName id={focus} name={data.projectById.get(focus)?.name ?? focus} />
             <button type="button" className="chip-x" aria-label={t('cmp.remove', { name: data.projectById.get(focus)?.name ?? focus })} onClick={() => navigate(href(lang, 'scores'), true)}>×</button></span>}
           <ProjectPicker idx={data} label={t('sc.focus')} onPick={(id) => { clearDropped(); navigate(href(lang, 'scores', '', { focus: id }), true) }} />
         </span>}>

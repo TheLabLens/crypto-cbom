@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useMemo, useState } from 'react'
 import { CompareBar, CompareCheck, useCompareSelection } from '../components/CompareBar'
 import { DataTable, sortRows, type Column, type SortState } from '../components/DataTable'
@@ -96,7 +97,7 @@ export default function ProjectsPage() {
         <CompareCheck id={p.id} name={p.name} sel={sel} />
       </span>
     ) },
-    { key: 'name', header: t('tbl.name'), width: 'minmax(170px, 2fr)', render: (p) => <span className="cell-strong">{p.name}</span>, sort: (p) => p.name.toLowerCase() },
+    { key: 'name', header: t('tbl.name'), width: 'minmax(170px, 2fr)', render: (p) => <ProjectName id={p.id} name={p.name} size={20} className="cell-strong" />, sort: (p) => p.name.toLowerCase() },
     { key: 'cat', header: t('tbl.type'), width: '130px', render: (p) => <span className="muted">{category(p.category)}</span>, sort: (p) => p.category },
     { key: 'grade', header: t('tbl.grade'), width: '84px', render: (p) => <GradeBadge grade={score(p)?.grade ?? null} scope={score(p)?.scope} size="sm" />,
       sort: (p) => { const s = score(p); return s?.grade ? GRADES.indexOf(s.grade) : 9 } },

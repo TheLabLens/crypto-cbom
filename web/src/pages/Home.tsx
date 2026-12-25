@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { Icon } from '../components/Icons'
 import { GradeBadge } from '../components/Metrics'
@@ -86,7 +87,7 @@ function RiskCard({ model, math = false }: { model: HomeModel; math?: boolean })
       {top.map(({ p, grade, score, math: hits, pq: safe }, i) =>
         <a className="home-row" key={p.id} href={href(lang, 'project', p.id)}>
           <span className="num">{i + 1}</span>
-          <strong>{p.name}</strong>
+          <strong><ProjectName id={p.id} name={p.name} size={16} /></strong>
           <span className="home-category" title={category(p.category)}>{['L1', 'L2', 'ZK'].includes(p.category) ? p.category : category(p.category)}</span>
           <GradeBadge grade={grade} />
           {math ? <span className="home-match" title={hits.map(a => a.name).join(', ')}>
@@ -112,7 +113,7 @@ function TrackBar({ tracks }: Pick<HomeModel, 'tracks'>) {
           {grades.map(({ grade, count: n }) => n > 0 && <i key={grade} style={{ flex: n, background: `var(--grade-${grade})` }} />)}
         </div>
         <div className="home-picks">{picks.map(p =>
-          <a key={p.id} href={href(lang, 'project', p.id)}>{p.name}</a>)}</div>
+          <a key={p.id} href={href(lang, 'project', p.id)}><ProjectName id={p.id} name={p.name} size={16} /></a>)}</div>
       </article>
     })}
   </nav>

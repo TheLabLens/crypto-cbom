@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useCallback, useMemo, useState } from 'react'
 import { Chart } from '../components/Chart'
 import { DataTable, sortRows, type Column, type SortState } from '../components/DataTable'
@@ -51,7 +52,7 @@ export default function QuantumPage() {
   const base = [...rows].sort(defaultOrder)
   const score = (r: Row) => data.scores.get(r.p.id)
   const cols: Column<Row>[] = [
-    { key: 'name', header: t('tbl.name'), width: 'minmax(150px, 1.4fr)', render: (r) => <span className="cell-strong">{r.p.name}</span>, sort: (r) => r.p.name.toLowerCase() },
+    { key: 'name', header: t('tbl.name'), width: 'minmax(150px, 1.4fr)', render: (r) => <ProjectName id={r.p.id} name={r.p.name} className="cell-strong" />, sort: (r) => r.p.name.toLowerCase() },
     { key: 'cat', header: t('tbl.type'), width: '130px', render: (r) => <span className="muted">{category(r.p.category)}</span>, sort: (r) => r.p.category },
     { key: 'grade', header: t('tbl.grade'), width: '84px', render: (r) => <GradeBadge grade={score(r)?.grade ?? null} scope={score(r)?.scope} size="sm" />,
       sort: (r) => { const s = score(r); return s?.grade ? GRADES.indexOf(s.grade) : 9 } },

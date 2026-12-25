@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useMemo } from 'react'
 import { DataTable, type Column } from '../components/DataTable'
 import { Panel } from '../components/Panel'
@@ -30,7 +31,7 @@ export function LensWorkspace({ id }: { id?: string }) {
   if (!idx.data) return <Loading error={idx.error} />
   const cols: Column<Hit>[] = [
     { key: 'kind', header: t('tbl.type'), width: '110px', render: (h) => <span className="tag">{t(`kind.${h.kind}`)}</span>, sort: (h) => h.kind },
-    { key: 'name', header: t('tbl.name'), width: 'minmax(180px, 1.5fr)', render: (h) => <span className="cell-strong">{h.name}</span>, sort: (h) => h.name },
+    { key: 'name', header: t('tbl.name'), width: 'minmax(180px, 1.5fr)', render: (h) => h.kind === 'project' ? <ProjectName id={h.id} name={h.name} className="cell-strong" /> : <span className="cell-strong">{h.name}</span>, sort: (h) => h.name },
     { key: 'reason', header: t('tbl.reason'), width: 'minmax(240px, 3fr)', render: (h) => <span className="muted small ellipsis" title={h.reason}>{h.reason}</span>, sort: (h) => h.reason },
   ]
   const n = (l: (typeof lenses)[number], k: 'project' | 'crypto_lib' | 'algorithm') => l.nodes[k]?.length ?? 0

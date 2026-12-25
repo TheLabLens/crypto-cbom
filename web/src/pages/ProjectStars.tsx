@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { GraphCanvas, type CanvasGraph, type GraphHandle } from '../graph/GraphCanvas'
 import { SHAPE } from '../graph/renderer'
@@ -123,9 +124,13 @@ export function ProjectStars({ open }: { open: (market: typeof core, address: st
     .sort((a,b) => exact(b) - exact(a)) : []
   const catalog = term ? Object.entries(atlas.catalog).filter(([id,name]) => index?.projectById.has(id) && matches(name+' '+id)) : []
   const reserves = term ? core.assets.filter(a => matches(a.symbol+' '+a.address)) : assets
+  function nodeTitle(id: string, variant: 'plain' | 'ring' = 'plain') {
+    const formal = id === hub ? 'aave-v3' : atlas.projects[id]?.formal
+    return formal ? <ProjectName id={formal} name={title(id)} variant={variant} /> : title(id)
+  }
   function pick(id: string, hint?: string) {
     return <button key={id} onClick={() => choose(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover(undefined)}>
-      {title(id)}<small>{hint ?? labels[kind(id)]} →</small>
+      {nodeTitle(id)}<small>{hint ?? labels[kind(id)]} →</small>
     </button>
   }
   function entry(id: string) {
@@ -165,7 +170,7 @@ export function ProjectStars({ open }: { open: (market: typeof core, address: st
   return <>
     <div className="ax-bar">
       <button onClick={() => choose(hub,'all')}>{zh ? '全图' : 'Overview'}</button>
-      <span> / {title(root)}</span>
+      <span> / {nodeTitle(root)}</span>
       <select aria-label={zh ? '仓库依赖作用域' : 'Repository dependency scope'} value={scope} onChange={e => choose(root,e.target.value)}>
         {Object.entries(scopes).map(([k,v]) => <option key={k} value={k}>{v[zh ? 0 : 1]}</option>)}
       </select>
@@ -176,7 +181,7 @@ export function ProjectStars({ open }: { open: (market: typeof core, address: st
           onClick={i => { if (i != null && ids[i]) choose(ids[i]) }} />
         <div className="ap-key ap-code-key">{kinds.map(k => counts[k] > 0 &&
           <span key={k} style={{color:colors[k]}}>● {labels[k]} {counts[k]}</span>)}</div>
-        {hover && items.has(hover) && <div className="ax-hover">{title(hover)}</div>}
+        {hover && items.has(hover) && <div className="ax-hover">{nodeTitle(hover)}</div>}
         <div className="atlas-zoom glass">
           <button aria-label={t('atlas.zoomIn')} onClick={() => canvas.current?.zoomBy(1.4)}>+</button>
           <button aria-label={t('atlas.zoomOut')} onClick={() => canvas.current?.zoomBy(1 / 1.4)}>−</button>
@@ -190,9 +195,9 @@ export function ProjectStars({ open }: { open: (market: typeof core, address: st
             {!results.length && !catalog.length && !reserves.length && <p>{zh ? '没有匹配节点' : 'No matches'}</p>}
             {reserveButtons}{results.map(id => pick(id))}
             {catalog.length > 0 && <h3>{zh ? 'CBOM 档案 · 未接入本图' : 'CBOM profiles outside this graph'}</h3>}
-            {catalog.map(([id,name]) => <p key={id}><a href={href(lang,'project',id)}>{name} ↗</a></p>)}
+            {catalog.map(([id,name]) => <p key={id}><a href={href(lang,'project',id)}><ProjectName id={id} name={name} /> ↗</a></p>)}
           </> : <>
-            <h2>{title(root)}</h2>
+            <h2>{nodeTitle(root, 'ring')}</h2>
             {root === hub && <p>{zh ? '按储备数量排列，选择节点展开代码依赖。' : 'Ordered by reserve count. Select a node to explore its dependencies.'}</p>}
             {project?.formal && index?.projectById.has(project.formal) && <a href={href(lang,'project',project.formal)}>{zh ? '项目档案' : 'Project profile'} ↗</a>}
             {project && project.parent && <p>{zh ? '产品与上级项目分别登记，仓库归属不自动继承。' : 'Products and parents have separate repository bindings.'}</p>}

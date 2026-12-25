@@ -1,3 +1,4 @@
+import { ProjectName } from './ProjectLogo'
 import { Command } from 'cmdk'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Indexed } from '../data'
@@ -42,7 +43,7 @@ export function ProjectPicker({ idx, label, onPick, disabled = [], off }: {
                 return (
                   <Command.Item key={p.id} value={`${p.name} ${p.id}`} disabled={used} aria-disabled={used || undefined}
                     onSelect={() => { if (used) return; onPick(p.id); close() }}>
-                    <span>{p.name}</span><span className="cmdk-sub">{category(p.category)}{used ? ` · ${t('cmp.selected')}` : ''}</span>
+                    <ProjectName id={p.id} name={p.name} /><span className="cmdk-sub">{category(p.category)}{used ? ` · ${t('cmp.selected')}` : ''}</span>
                   </Command.Item>
                 )
               })}

@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useRef, useState } from 'react'
 import { DetailActions, MathTag, useCatalog } from '../components/Catalog'
 import { CopyButton } from '../components/CopyButton'
@@ -40,7 +41,7 @@ export default function LibraryPage({ id }: { id: string }) {
     { key: 'ai', header: t('cat.math'), width: 'minmax(180px, 1fr)', render: a => <MathTag algo={a} />, sort: a => a.ai_math_status ?? '' },
   ]
   const cols: Column<(typeof deps)[number]>[] = [
-    { key: 'name', header: t('kind.project'), width: 'minmax(165px, 1.5fr)', render: r => <span className="cell-strong">{r.name}</span>, sort: r => r.name.toLowerCase() },
+    { key: 'name', header: t('kind.project'), width: 'minmax(165px, 1.5fr)', render: r => <ProjectName id={r.id} name={r.name} className="cell-strong" />, sort: r => r.name.toLowerCase() },
     { key: 'cat', header: t('cat.track'), width: '158px', render: r => <span className="muted">{category(r.category)}</span>, sort: r => r.category },
     { key: 'grade', header: t('tbl.grade'), width: '84px', render: r => <GradeBadge grade={r.score?.grade ?? null} />,
       sort: r => r.score?.grade ? GRADES.indexOf(r.score.grade) : 9 },

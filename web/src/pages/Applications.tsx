@@ -1,3 +1,4 @@
+import { ProjectLogo, ProjectName } from '../components/ProjectLogo'
 import { useRef, useState } from 'react'
 import { PageHead, Section } from '../components/ui'
 import { useT } from '../i18n'
@@ -28,6 +29,13 @@ function underlyingName(address: string) {
 
 const [registration, trace, block] = snapshot.blocks
 const featured = ['wstETH', 'USDC', 'cbBTC', 'sUSDe', 'PT-USDG-28MAY2026']
+
+function partyLabel(node?: string | null) {
+  if (!node) return null
+  const name = items.get(node)?.title ?? node
+  const formal = atlas.projects[node]?.formal
+  return formal ? <ProjectName id={formal} name={name} /> : name
+}
 
 function Address({ value }: { value: string }) {
   return <a className="ap-address" title={value} href={`https://etherscan.io/address/${value}`} target="_blank" rel="noreferrer">
@@ -60,7 +68,7 @@ export default function Applications() {
   }
   const samples = record ? Object.entries(atlas.samples).filter(([,s]) => s.address === current.address) : []
   return <div className="page ap">
-    <PageHead kicker={`Ethereum Mainnet  /  ${t('page.applications')}`} title={zh ? 'Aave V3 应用依赖' : 'Aave V3 market dependencies'}
+    <PageHead kicker={`Ethereum Mainnet  /  ${t('page.applications')}`} title={<span className="project-heading"><ProjectLogo id="aave-v3" name="Aave V3" size={24} variant="ring" />{zh ? 'Aave V3 应用依赖' : 'Aave V3 market dependencies'}</span>}
       lede={zh ? `${snapshot.markets.length} 个市场登记了 ${symbols.size} 种资产。从 Core 的资产与定价关系追踪仓库、密码库和原语。`
         : `Explore ${symbols.size} assets across four markets. Follow Core connections to repositories, libraries and primitives.`} />
     <ApplicationStars code={showProjects} showCode={setShowProjects} open={(m, address) => {
@@ -83,13 +91,13 @@ export default function Applications() {
         <input type="search" aria-label={zh ? '搜索储备' : 'Search reserves'} placeholder={zh ? '搜索资产、项目或地址' : 'Asset, project or address'} value={query} onChange={e => setQuery(e.target.value)} />
         <div className="ap-list" key={market.name + query}>
           {results.map(a => <button key={a.address} aria-pressed={current === a} onClick={() => setSelected(a.address)}>
-            {a.symbol}<small>{a.asset ?? (core ? 'WETH9' : '')}</small>
+            {a.symbol}<small>{core ? partyLabel(atlas.reserves[a.address]?.party) ?? 'WETH9' : ''}</small>
           </button>)}
         </div>
       </aside>
       {current ? <div className="ap-map">
         <div className="ap-caption">
-          <a href={href(lang, 'project', 'aave-v3')}>Aave V3 / {names[market.name]} ↗</a>
+          <a href={href(lang, 'project', 'aave-v3')}><ProjectName id="aave-v3" name="Aave V3" /> / {names[market.name]} ↗</a>
           <span>{zh ? '登记储备' : 'Reserves'} · {market.count}</span>
         </div>
         <div className="ap-tree">
@@ -107,9 +115,9 @@ export default function Applications() {
             <strong>{party || unknown}</strong>
             {current.wrapper && <a href={`https://etherscan.io/address/${current.wrapper}`}>{zh ? '底层' : 'Underlying'} · {underlyingName(current.wrapper)} ↗</a>}
           </div>
-          <div><small>{zh ? '关联项目或机构' : 'Project or issuer'}</small><strong>{record?.party ? <a href={href(lang,'applications','',{node:record.party})} onClick={focusNode}>{current.asset} ↗</a> : selfWrapped ? 'WETH9 · ETH' : unknown}</strong></div>
+          <div><small>{zh ? '关联项目或机构' : 'Project or issuer'}</small><strong>{record?.party ? <a href={href(lang,'applications','',{node:record.party})} onClick={focusNode}>{partyLabel(record.party)} ↗</a> : selfWrapped ? 'WETH9 · ETH' : unknown}</strong></div>
           <div className="ap-price"><small>{zh ? '一级价格源' : 'Price source'}</small><Address value={current.oracle} /></div>
-          <div className="ap-price"><small>{zh ? '价格服务' : 'Feed provider'}</small><strong>{record?.feed ? <a href={href(lang,'applications','',{node:record.feed})} onClick={focusNode}>{current.price} ↗</a> : unknown}</strong></div>
+          <div className="ap-price"><small>{zh ? '价格服务' : 'Feed provider'}</small><strong>{record?.feed ? <a href={href(lang,'applications','',{node:record.feed})} onClick={focusNode}>{partyLabel(record.feed)} ↗</a> : unknown}</strong></div>
         </div>
         <div className="ap-foot">
           {shared.length ? <>{zh ? '共用该价格源' : 'Same price source'} {shared.map(a =>
@@ -125,7 +133,7 @@ export default function Applications() {
     </div>}
     {samples.map(([key,s]) => {
       const repo = atlas.repos[s.repo]
-      const link = (node: string) => <a href={href(lang,'applications','',{node})} onClick={focusNode}>{items.get(node)?.title}</a>
+      const link = (node: string) => <a href={href(lang,'applications','',{node})} onClick={focusNode}>{partyLabel(node)}</a>
       return <div className="ax-sample" key={key}>
         <strong>{key.endsWith('/price') ? (zh ? '定价路径' : 'Price path') : (zh ? '资产路径' : 'Asset path')}</strong>
         <div>

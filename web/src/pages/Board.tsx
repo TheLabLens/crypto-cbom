@@ -1,3 +1,4 @@
+import { ProjectLogo, ProjectName } from '../components/ProjectLogo'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Panel } from '../components/Panel'
 import * as Tabs from '@radix-ui/react-tabs'
@@ -434,7 +435,7 @@ export default function BoardPage() {
                   className={`bd-qchip${activeEntry.p.id === qid ? ' on' : ''}`}
                   onClick={() => selectProject(qid, 'quick')}
                 >
-                  {idx.projectById.get(qid)?.name ?? qid}
+                  <ProjectName id={qid} name={idx.projectById.get(qid)?.name ?? qid} />
                 </button>
               ))}
             </div>
@@ -444,7 +445,7 @@ export default function BoardPage() {
                 <div className="bd-insp-title">
                   <GradeBadge grade={activeEntry.grade} risk={activeEntry.s?.status !== 'unscored' ? activeEntry.s?.r : undefined} />
                   <div>
-                    <h3>{activeEntry.p.name}</h3>
+                    <h3 className="project-heading"><ProjectLogo id={activeEntry.p.id} name={activeEntry.p.name} size={24} variant="ring" />{activeEntry.p.name}</h3>
                     <div className="bd-insp-meta">
                       {category(activeEntry.p.category)} · {num(activeEntry.p.repos)} {t('bd.repoUnit')}
                       {activeScore ? ` · ${t('rc.confidence')}: ${t(`conf.${activeScore.confidence}`)}` : ''}
@@ -573,7 +574,7 @@ export default function BoardPage() {
                   title={`${e.p.name}: R = ${e.s!.r.toFixed(1)} (${e.grade})`}
                 >
                   <span className="bd-pin-stem" />
-                  <span className="bd-pin-tag">{e.p.name} · {e.s!.r.toFixed(0)}</span>
+                  <span className="bd-pin-tag"><ProjectName id={e.p.id} name={e.p.name} /> · {e.s!.r.toFixed(0)}</span>
                 </button>
               ))}
             </div>
@@ -701,7 +702,7 @@ export default function BoardPage() {
                               className="bd-pmini"
                               onClick={() => selectProject(pid)}
                             >
-                              {idx.projectById.get(pid)?.name ?? pid}
+                              <ProjectName id={pid} name={idx.projectById.get(pid)?.name ?? pid} />
                             </button>
                           ))}
                           {sp.projects.length > 3 && <span className="faint small">+{sp.projects.length - 3}</span>}
@@ -798,7 +799,7 @@ export default function BoardPage() {
                   {model.withPq.map((e) => (
                     <div key={e.p.id} className="bd-pq-chip">
                       <button type="button" onClick={() => selectProject(e.p.id)}>
-                        <span className="cell-strong">{e.p.name}</span>
+                        <ProjectName id={e.p.id} name={e.p.name} className="cell-strong" />
                       </button>
                       <span className="bd-pq-algos">{e.pq.map(id => <a key={id} href={href(lang, 'primitive', id)}>{id}</a>)}</span>
                     </div>
@@ -823,7 +824,7 @@ export default function BoardPage() {
                     <thead><tr>{['project', 'type', 'grade', 'reason', 'report'].map(k => <th key={k}>{t(`bd.col.${k}`)}</th>)}</tr></thead>
                     <tbody>{visibleGaps.map(({ id, entry, reason, primitive }) => (
                       <tr key={id}>
-                        <td><button className="bd-pmini" onClick={() => selectProject(id)}>{entry?.p.name ?? id}</button></td>
+                        <td><button className="bd-pmini" onClick={() => selectProject(id)}><ProjectName id={id} name={entry?.p.name ?? id} /></button></td>
                         <td>{entry ? <a href={trackHref(entry.p.category)}>{category(entry.p.category)}</a> : '—'}</td>
                         <td><GradeBadge grade={entry?.grade ?? null} /></td>
                         <td>{primitive ? <>{reason.slice(0, -primitive.length)}<a className="ent" href={href(lang, 'primitive', primitive)}>{primitive}</a></> : reason}</td>

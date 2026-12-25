@@ -1,3 +1,4 @@
+import { ProjectLogo, ProjectName } from '../components/ProjectLogo'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Icon } from '../components/Icons'
 import { EvidenceTicks, GradeBadge, RiskMicroBars, RiskTag } from '../components/Metrics'
@@ -39,7 +40,7 @@ function NodeCard({ idx, atlas, meta, name, close }: {
       <span>{t(`kind.${type}`)}</span>
       <button type="button" className="tool-btn icon" autoFocus aria-label={t('common.close')} onClick={close}>×</button>
     </header>
-    <h2>{name}</h2>
+    <h2 className="project-heading">{p && <ProjectLogo id={id} name={name} size={24} variant="ring" />}{name}</h2>
     {p && <>
       <div className="home-detail-line">
         {category(p.category)}
@@ -205,7 +206,9 @@ function MapView({ atlas, idx, compact }: { atlas: Atlas; idx: Indexed; compact:
           </button>)}
         {hover !== null && hover !== selected && <span className="home-tip" role="tooltip" style={{
           left: Math.max(94, Math.min(size.width - 94, points[hover].x)), top: points[hover].y < 55 ? points[hover].y + 24 : points[hover].y - 49,
-        }}>{graph.nodes[hover].label}</span>}
+        }}>{graph.meta[hover].type === 'project'
+          ? <ProjectName id={graph.meta[hover].id} name={graph.nodes[hover].label} />
+          : graph.nodes[hover].label}</span>}
       </>}
     </div>
     {!compact && <div className="home-map-hint">{lens === 1

@@ -1,3 +1,4 @@
+import { ProjectLogo, ProjectName } from '../components/ProjectLogo'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import formal from './atlas-data/formal.json'
 import { AnimatePresence, motion } from 'motion/react'
@@ -98,7 +99,9 @@ function TopologyView({ idx, d }: { idx: Indexed; d: ProjectDetail }) {
             <motion.div className="atlas-tip glass" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.1 }}
               style={{ left: hover.sx + 12, top: hover.sy + 12 }}>
               <span className="tag">{t(`kind.${hit.type}`)}</span>
-              <strong>{g.nodes[hover.index].label}</strong>
+              <strong>{hit.type === 'project'
+                ? <ProjectName id={hit.id} name={g.nodes[hover.index].label} />
+                : g.nodes[hover.index].label}</strong>
               {hit.type === 'component' && <span className="faint small">{(hit.data as Component).algos.map((a) => idx.algoById.get(a)?.name ?? a).join(', ')}</span>}
             </motion.div>
           )}
@@ -196,14 +199,14 @@ function ProjectHero({ idx, d }: ReportProps) {
       {limited && <div className="report-scope"><Icon name="single-points" />{t('report.scope')}</div>}
       <div className="rc-title">
         <div className="rc-tags">
-          <h1>{p.name}</h1>
+          <h1 className="project-heading"><ProjectLogo id={id} name={p.name} size={40} variant="hero" />{p.name}</h1>
           <a className="chip" href={href(lang, 'type', p.category)}>{category(p.category)}</a>
           {d.tags.map((tag) => <span key={tag} className="chip">{t(`tag.${tag}`)}</span>)}
         </div>
         {d.affiliations.length > 0 && <div className="rc-tags">
           {d.affiliations.map((a) => (
             <span key={`${a.direction}${a.project}${a.relation}`} className="rc-aff">
-              {withLink(t(`rel.${a.relation}.${a.direction}`), <a className="ent" href={href(lang, 'project', a.project)}>{idx.projectById.get(a.project)?.name ?? a.project}</a>)}
+              {withLink(t(`rel.${a.relation}.${a.direction}`), <a className="ent" href={href(lang, 'project', a.project)}><ProjectName size={16} id={a.project} name={idx.projectById.get(a.project)?.name ?? a.project} /></a>)}
               <a className="small" href={a.url}>{t('rc.source')} ↗</a>
             </span>
           ))}

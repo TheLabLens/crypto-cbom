@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useCallback, useMemo, useState } from 'react'
 import { Select } from '../components/kit'
 import { Chart } from '../components/Chart'
@@ -45,7 +46,7 @@ export default function OnchainPage() {
   }), [view])
   if (!view || !idx.data) return <Loading error={rows.error ?? idx.error} />
   const cols: Column<Target>[] = [
-    { key: 'project', header: t('kind.project'), width: '140px', render: (r) => <span className="cell-strong">{idx.data!.projectById.get(r.project)?.name ?? r.project}</span>, sort: (r) => r.project },
+    { key: 'project', header: t('kind.project'), width: '140px', render: (r) => <ProjectName id={r.project} name={idx.data!.projectById.get(r.project)?.name ?? r.project} className="cell-strong" />, sort: (r) => r.project },
     { key: 'target', header: t('tbl.target'), width: 'minmax(140px, 1fr)', render: (r) => <span className="mono small">{r.id.split('/')[1]}</span>, sort: (r) => r.id },
     { key: 'chain', header: t('tbl.chain'), width: '140px', render: (r) => <span className="muted small" title={r.chain}>{chainNames[r.chain] ?? r.chain}</span>, sort: (r) => chainNames[r.chain] ?? r.chain },
     { key: 'algos', header: t('tbl.primitives'), width: 'minmax(200px, 2fr)', render: (r) => <span className="small ellipsis">{[...r.algos].map((a) => idx.data!.algoById.get(a)?.name ?? a).join(', ')}</span>, sort: (r) => r.algos.size },

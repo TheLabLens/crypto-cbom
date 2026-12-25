@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useMemo } from 'react'
 import { Chart } from '../components/Chart'
 import { DataTable, type Column } from '../components/DataTable'
@@ -57,7 +58,7 @@ export default function AiMathPage() {
       itemStyle: { color: p.q[colors[s]], borderRadius: 2 }, data: data.categories.map((c) => view.byCategory.get(c)![s]) })),
   })
   const columns: Column<(typeof view.rows)[number]>[] = [
-    { key: 'name', header: t('tbl.name'), width: 'minmax(160px, 1.5fr)', render: (r) => <strong>{r.p.name}</strong>, sort: (r) => r.p.name },
+    { key: 'name', header: t('tbl.name'), width: 'minmax(160px, 1.5fr)', render: (r) => <strong><ProjectName id={r.p.id} name={r.p.name} /></strong>, sort: (r) => r.p.name },
     { key: 'category', header: t('tbl.category'), width: '120px', render: (r) => category(r.p.category), sort: (r) => category(r.p.category) },
     { key: 'sensitive', header: t('ai.parameter_sensitive'), width: '120px', align: 'right', render: (r) => <span className="num">{num(r.sensitive)}</span>, sort: (r) => r.sensitive },
     { key: 'watch', header: t('ai.exploratory_watch'), width: '120px', align: 'right', render: (r) => <span className="num">{num(r.watch)}</span>, sort: (r) => r.watch },

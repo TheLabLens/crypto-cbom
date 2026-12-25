@@ -1,3 +1,4 @@
+import { ProjectLogo } from '../components/ProjectLogo'
 import { useState } from 'react'
 import * as RTabs from '@radix-ui/react-tabs'
 import { AnimatePresence, motion } from 'motion/react'
@@ -33,7 +34,7 @@ export default function Guide() {
       <div className="method-example">
         <p className="muted">{t('gd.lede', { name })}</p>
         <a className="btn" href={href(lang, 'project', EXAMPLE)}>
-          {t('gd.full', { name })} <span className="arrow">→</span>
+          <ProjectLogo id={EXAMPLE} name={name} size={18} />{t('gd.full', { name })} <span className="arrow">→</span>
         </a>
       </div>
       <RTabs.Root className="guide" orientation="vertical" value={step} onValueChange={(v) => setStep(v as typeof step)}>
@@ -64,7 +65,7 @@ export default function Guide() {
               {i < STEPS.length - 1
                 ? <button className="btn primary" onClick={() => setStep(STEPS[i + 1])}>{t('gd.next')} <span className="arrow">→</span></button>
                 : <a className="btn primary" href={href(lang, 'project', EXAMPLE)}>
-                    {t('gd.full', { name })} <span className="arrow">→</span>
+                    <ProjectLogo id={EXAMPLE} name={name} size={18} />{t('gd.full', { name })} <span className="arrow">→</span>
                   </a>}
             </div>
           </RTabs.Content>

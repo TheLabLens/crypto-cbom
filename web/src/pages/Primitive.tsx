@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useState } from 'react'
 import { DetailActions, MathTag, SinglePointTag, useCatalog } from '../components/Catalog'
 import { DataTable, type Column } from '../components/DataTable'
@@ -31,7 +32,7 @@ export default function PrimitivePage({ id }: { id: string }) {
   const rows = track === 'all' ? users : users.filter(r => r.track === track)
   const impl = libs.filter(l => l.algos.includes(id))
   const userCols: Column<(typeof users)[number]>[] = [
-    { key: 'name', header: t('kind.project'), width: 'minmax(158px, 2fr)', render: r => <span className="cell-strong">{r.p.name}</span>, sort: r => r.p.name },
+    { key: 'name', header: t('kind.project'), width: 'minmax(158px, 2fr)', render: r => <ProjectName id={r.p.id} name={r.p.name} className="cell-strong" />, sort: r => r.p.name },
     { key: 'cat', header: t('cat.track'), width: 'minmax(148px, 1fr)', render: r => <span className="muted">{category(r.p.category)}</span>, sort: r => r.p.category },
     { key: 'grade', header: t('tbl.grade'), width: 'minmax(90px, 1fr)', render: r => <GradeBadge grade={r.score?.grade ?? null} />,
       sort: r => r.score?.grade ? GRADES.indexOf(r.score.grade) : 9 },

@@ -5,7 +5,8 @@ import { useT } from '../i18n'
 import { useStore } from '../store'
 import { palette, type Palette } from '../theme'
 import { ProjectStars } from './ProjectStars'
-import { snapshot } from './applicationData'
+import { ProjectName } from '../components/ProjectLogo'
+import { atlas, snapshot } from './applicationData'
 
 export const marketNames: Record<string, string> = { core: 'Core', etherfi: 'EtherFi', horizon: 'Horizon', lido: 'Lido' }
 type Market = typeof snapshot.markets[number]
@@ -15,6 +16,12 @@ const entries = snapshot.markets.flatMap(market => market.assets.map(asset => ({
   party: 'asset' in asset ? asset.asset : undefined,
 })))
 type Entry = typeof entries[number]
+
+function affiliation(asset: Entry, variant: 'plain' | 'ring' = 'plain') {
+  const party = atlas.reserves[asset.address]?.party
+  const id = party && atlas.projects[party]?.formal
+  return id && asset.party ? <ProjectName id={id} name={asset.party} variant={variant} /> : asset.party
+}
 
 function groupBy(rows: Entry[], key: (row: Entry) => string) {
   const groups = new Map<string, Entry[]>()
@@ -148,12 +155,13 @@ export function ApplicationStars({ code, showCode, open }: { code: boolean; show
           <span style={{color: view === 'shared' ? 'var(--ev-claim)' : 'var(--accent)'}}>● {zh ? '资产' : 'Assets'} · {reserves.length}</span>
           {view === 'all' && <span style={{color:'var(--ev-claim)'}}>● {zh ? '跨市场' : 'Shared'}</span>}
         </div>
-        <h2>{node?.label ?? tabs[view]}</h2>
+        <h2>{node?.band === 0 && marketView ? <ProjectName id="aave-v3" name={node.label} size={24} variant="ring" />
+          : node?.band === 1 && view === 'projects' ? affiliation(list[0], 'ring') : node?.label ?? tabs[view]}</h2>
         {focus === null || focus === 0 ? <>
           <p>{zh ? '选择资产，查看各市场的价格源。' : 'Select a reserve to compare price sources.'}</p>
           <div className="ap-picks">
             {reserves.map(([asset, ...rest], i) => <button key={asset.address} onClick={() => select(i + 1)}>
-              {asset.symbol}<small>{marketView ? `${rest.length + 1} ${zh ? '个市场' : 'markets'}` : view === 'prices' ? short(asset.oracle) : asset.party}</small>
+              {asset.symbol}<small>{marketView ? `${rest.length + 1} ${zh ? '个市场' : 'markets'}` : view === 'prices' ? short(asset.oracle) : affiliation(asset)}</small>
             </button>)}
           </div>
         </> : <>

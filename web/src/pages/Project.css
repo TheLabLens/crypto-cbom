@@ -18,7 +18,7 @@
 .report .report-scope svg { flex: none; }
 .report .rc-title { align-content: center; gap: 14px; padding: 28px 32px; min-width: 0; }
 .report .rc-tags { gap: 8px; }
-.report .rc-tags h1 { font-size: clamp(30px, 3.4vw, 44px); margin-right: 8px; }
+.report .rc-tags h1 { gap: 12px; font-size: clamp(30px, 3.4vw, 44px); margin-right: 8px; }
 .report .rc-tags .chip { --c: var(--text-2); border-radius: 99px; height: 24px; }
 .report .rc-tags a.chip { --c: var(--accent); font-weight: 600; }
 .report .rc-aff { color: var(--text-2); flex-wrap: wrap; }

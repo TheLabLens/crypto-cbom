@@ -1,3 +1,4 @@
+import { ProjectName } from '../components/ProjectLogo'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Chips, Select, Switch, Tip } from '../components/kit'
@@ -137,6 +138,8 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
       : m.type === 'library' ? href(lang, 'library', m.id) : href(lang, 'primitives')
   const typeLabel = (type: string) => t(`kind.${type}`)
   const nameOf = (i: number) => (graph.meta[i].type === 'family' ? family(graph.meta[i].id) : graph.nodes[i].label)
+  const nodeTitle = (i: number, variant: 'plain' | 'ring' = 'plain') => graph.meta[i].type === 'project'
+    ? <ProjectName id={graph.meta[i].id} name={nameOf(i)} variant={variant} /> : nameOf(i)
   const subOf = (m: AtlasGraph['meta'][number]) =>
     m.type === 'project' ? category(m.group) : m.type === 'library' ? `${m.extra} · ${family(m.group)}` : m.type === 'primitive' ? family(m.group) : `${num(m.weight)}`
 
@@ -213,7 +216,7 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
           <motion.div className="atlas-tip glass" key="tip" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: 0.12 }} style={{ left: hover.sx + 14, top: hover.sy + 14 }}>
             <span className="tag">{typeLabel(hoverMeta.type)}</span>
-            <strong>{nameOf(hover.index)}</strong>
+            <strong>{nodeTitle(hover.index)}</strong>
             <span className="faint small">{subOf(hoverMeta)} · {t('atlas.weight')} {num(hoverMeta.weight)}</span>
           </motion.div>
         )}
@@ -227,7 +230,7 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
               <span className="tag">{typeLabel(meta.type)}</span>
               <button className="tool-btn icon" onClick={() => setSelected(null)} aria-label={t('common.close')}>×</button>
             </div>
-            <h2>{nameOf(selected)}</h2>
+            <h2>{nodeTitle(selected, 'ring')}</h2>
             <p className="faint small">{subOf(meta)}</p>
             {meta.type === 'primitive' && meta.extra && <QuantumChip q={meta.extra} />}
             <div className="drawer-actions">
@@ -243,7 +246,7 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
                     {list.slice(0, 40).map((i) => (
                       <li key={i}>
                         <button className="link-btn" onClick={() => onClick(i)}>
-                          <span className="dotc" style={{ background: graph.nodes[i].rim }} />{nameOf(i)}
+                          <span className="dotc" style={{ background: graph.nodes[i].rim }} />{nodeTitle(i)}
                           <span className="faint num">{num(graph.meta[i].weight)}</span>
                         </button>
                       </li>

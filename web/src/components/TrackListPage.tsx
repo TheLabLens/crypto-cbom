@@ -1,3 +1,4 @@
+import { ProjectLogo } from './ProjectLogo'
 import { useMemo, useState, type ReactNode } from 'react'
 import { libName } from '../data'
 import { useT } from '../i18n'
@@ -99,6 +100,7 @@ export function TrackListPage({ track, tabs, description, filters = [], nameHead
           <span className="dt-check" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
             <CompareCheck id={row.p.id} name={row.p.name} sel={sel} />
           </span>
+          <ProjectLogo id={row.p.id} name={row.p.name} />
           <div>
             <a className="cell-strong ellipsis" title={row.p.name} href={href(lang, 'project', row.p.id)} onClick={(e) => e.stopPropagation()}
               onKeyDown={(e) => e.stopPropagation()}>{row.p.name}</a>

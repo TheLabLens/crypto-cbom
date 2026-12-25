@@ -1,3 +1,4 @@
+import { ProjectLogo, ProjectName } from '../components/ProjectLogo'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Segmented, Select, Switch } from '../components/kit'
 import { EvidenceChips, EvidenceLegend, Loading, useAsync } from '../components/ui'
@@ -7,7 +8,7 @@ import { href, navigate } from '../router'
 import { useStore } from '../store'
 import { palette } from '../theme'
 
-const CELL = 15, ROW_H = 18, LABEL_W = 210, HEAD_H = 150
+const CELL = 15, ROW_H = 18, LABEL_W = 236, HEAD_H = 150
 
 export default function MatrixPage() {
   const { data, error } = useAsync(loadIndexed, [])
@@ -24,6 +25,7 @@ function MatrixView({ idx }: { idx: Indexed }) {
   const [nonprod, setNonprod] = useState(false)
   const [tip, setTip] = useState<{ x: number; y: number; p: number; a: number } | null>(null)
   const scroller = useRef<HTMLDivElement>(null)
+  const logoColumn = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
 
   const rows = useMemo(() => {
@@ -34,6 +36,8 @@ function MatrixView({ idx }: { idx: Indexed }) {
     else list.sort((a, b) => a.category.localeCompare(b.category) || b.e.length - a.e.length)
     return list
   }, [idx, cat, sort, q])
+  const logos = useMemo(() => rows.map(p =>
+    <ProjectLogo key={p.id} id={p.id} name={p.name} size={18} />), [rows])
   const cols = useMemo(() => {
     const used = new Set(rows.flatMap((p) => p.e.map(([i]) => i)))
     return idx.summary.algorithms.map((a, i) => ({ a, i })).filter(({ i }) => used.has(i))
@@ -91,6 +95,8 @@ function MatrixView({ idx }: { idx: Indexed }) {
         ctx.fillStyle = tip?.a === c ? pal.accent : pal.text2; ctx.font = '11px IBM Plex Sans, sans-serif'
         ctx.fillText(a.name.length > 22 ? a.name.slice(0, 21) + '…' : a.name, 0, 0); ctx.restore()
       }
+      // Keep the DOM logo column below the frozen canvas header as rows scroll.
+      logoColumn.current!.style.clipPath = `inset(${sy}px 0 0)`
       // frozen labels
       ctx.fillStyle = pal.bg; ctx.fillRect(0, HEAD_H, LABEL_W, vh)
       ctx.font = '12px IBM Plex Sans, PingFang SC, sans-serif'
@@ -98,7 +104,7 @@ function MatrixView({ idx }: { idx: Indexed }) {
         const y = HEAD_H + r * ROW_H - sy
         ctx.fillStyle = pal.category(rows[r].category); ctx.fillRect(10, y + 6, 3, ROW_H - 12)
         ctx.fillStyle = tip?.p === r ? pal.accent : pal.text
-        ctx.fillText(rows[r].name.length > 26 ? rows[r].name.slice(0, 25) + '…' : rows[r].name, 20, y + 13)
+        ctx.fillText(rows[r].name.length > 26 ? rows[r].name.slice(0, 25) + '…' : rows[r].name, 46, y + 13)
       }
       ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, LABEL_W, HEAD_H)
       ctx.fillStyle = pal.text3; ctx.font = '11px IBM Plex Mono, monospace'
@@ -135,12 +141,16 @@ function MatrixView({ idx }: { idx: Indexed }) {
         onMouseMove={(e) => { const l = locate(e); setTip((old) => (l && old && l.p === old.p && l.a === old.a ? { ...old, x: l.x, y: l.y } : l)) }}
         onMouseLeave={() => setTip(null)}
         onClick={(e) => { const l = locate(e); if (l) navigate(href(lang, 'project', rows[l.p].id)) }}>
-        <canvas ref={canvas} />
-        <div style={{ width: W, height: H, marginTop: -1 }} />
+        <div style={{ position: 'relative', width: W, height: H, minHeight: '100%' }}>
+          <canvas ref={canvas} />
+          <div style={{ position: 'absolute', inset: 0, top: HEAD_H, pointerEvents: 'none' }}>
+            <div className="matrix-logos" ref={logoColumn} style={{ gridAutoRows: ROW_H }}>{logos}</div>
+          </div>
+        </div>
       </div>
       {tip && rows[tip.p] && cols[tip.a] && (
         <div className="tooltip glass" style={{ left: tip.x + 14, top: tip.y + 14 }}>
-          <strong>{rows[tip.p].name}</strong>
+          <strong><ProjectName id={rows[tip.p].id} name={rows[tip.p].name} /></strong>
           <span>{cols[tip.a].a.name} <span className="faint">· {family(cols[tip.a].a.family)}</span></span>
           {tipMask ? <EvidenceChips mask={tipMask} /> : <span className="faint">—</span>}
         </div>

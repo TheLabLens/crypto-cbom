@@ -1,3 +1,4 @@
+import { ProjectName } from './ProjectLogo'
 import { Command } from 'cmdk'
 import { useEffect, useMemo, useState } from 'react'
 import { loadIndexed, loadLibs, type Indexed, type Library } from '../data'
@@ -64,8 +65,9 @@ export function SearchPalette() {
         {data && ents && (
           <Command.Group heading={t('nav.entities')}>
             {data.idx.summary.projects.map((p, i) => (
-              <Command.Item key={`p${p.id}`} value={ents.projects[i].value} onSelect={() => go(href(lang, 'project', p.id))}>
-                <span className="cmdk-kind">{t('kind.project')}</span><span>{p.name}</span><span className="cmdk-sub">{category(p.category)}</span>
+              <Command.Item className="cmdk-project" key={`p${p.id}`} value={ents.projects[i].value} onSelect={() => go(href(lang, 'project', p.id))}>
+                <ProjectName id={p.id} name={p.name} />
+                <span className="cmdk-sub">{t('kind.project')} · {category(p.category)}</span>
               </Command.Item>
             ))}
             {data.idx.summary.algorithms.map((a, i) => (
