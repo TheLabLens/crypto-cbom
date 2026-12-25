@@ -1,61 +1,96 @@
-import { useMemo, useState } from 'react'
-import { DataTable, type Column } from '../components/DataTable'
+import { useState } from 'react'
+import { CatalogSearch, SinglePointTag, useCatalog, quantumKeys } from '../components/Catalog'
+import { DataTable, sortRows, type Column, type SortState } from '../components/DataTable'
+import { ExportButton } from '../components/ExportButton'
+import { Icon } from '../components/Icons'
 import { Select, Switch } from '../components/kit'
-import { Loading, Notice, PageHead, useAsync } from '../components/ui'
+import { Panel } from '../components/Panel'
+import { Loading, Notice, PageHead, qColor } from '../components/ui'
 import { MiniBar } from '../components/viz'
-import { loadIndexed, loadLibs, loadLibVersions, type Library } from '../data'
+import { libName, type Library } from '../data'
 import { useT } from '../i18n'
-import { href, navigate } from '../router'
-import { MixBar } from './Projects'
+import { libraryMatches, shortName } from '../lib/catalog'
+import { href, navigate, useRoute } from '../router'
+
+const ecosystems = ['golang', 'cargo', 'npm', 'solidity', 'pypi', 'cpp', 'maven', 'cocoapods']
 
 export default function LibrariesPage() {
-  const libs = useAsync(loadLibs, [])
-  const idx = useAsync(loadIndexed, [])
-  // "Relied on alone by" fills in when lib-versions.json resolves; the table does not wait for it.
-  const lv = useAsync(loadLibVersions, [])
+  const { data, libs, error, versions, singles } = useCatalog()
   const { t, lang, num } = useT()
+  const { query } = useRoute()
+  const onlySinglePoints = query.get('single') === 'true'
   const [q, setQ] = useState('')
   const [eco, setEco] = useState('all')
   const [usedOnly, setUsedOnly] = useState(true)
-  const ecos = useMemo(() => [...new Set((libs.data ?? []).map((l) => l.eco))].sort(), [libs.data])
-  const rows = useMemo(() => {
-    const needle = q.trim().toLowerCase()
-    return (libs.data ?? []).filter((l) => (eco === 'all' || l.eco === eco) && (!usedOnly || l.projects.length > 0) && (!needle || l.id.toLowerCase().includes(needle)))
-  }, [libs.data, q, eco, usedOnly])
-  const alone = useMemo(() => {
-    const n = new Map<string, number>()
-    for (const [lib, users] of Object.entries(lv.data ?? {})) n.set(lib, Object.values(users).filter((e) => e.alone).length)
-    return n
-  }, [lv.data])
-  if (!libs.data || !idx.data) return <Loading error={libs.error ?? idx.error} />
-  const name = (a: string) => idx.data!.algoById.get(a)?.name ?? a
-  const maxN = Math.max(1, ...libs.data.map((l) => l.projects.length))
-  const mix = (l: Library) => {
-    const m = { vulnerable_shor: 0, vulnerable_grover: 0, quantum_safe: 0, unknown: 0 } as Record<string, number>
-    for (const a of l.algos) { const al = idx.data!.algoById.get(a); if (al) m[al.quantum]++ }
-    return m
+  const [sort, setSort] = useState<SortState>({ key: 'n', desc: true })
+  if (!libs || !data) return <Loading error={error} />
+
+  function setSingle(on: boolean) {
+    const params = new URLSearchParams(query)
+    if (on) params.set('single', 'true')
+    else params.delete('single')
+    navigate(href(lang, 'libraries', '', params.size ? Object.fromEntries(params) : undefined))
   }
+  const alone = (l: Library) => singles.get(l.id)?.size ?? 0
+  const top = libs.filter(l => alone(l)).sort((a, b) => alone(b) - alone(a)).slice(0, 5)
+  const max = Math.max(1, ...libs.map(l => l.projects.length))
+  const needle = q.trim().toLowerCase()
+  const rows = libs.filter(l => (eco === 'all' || l.eco === eco) && (!usedOnly || l.projects.length)
+    && (!onlySinglePoints || alone(l)) && libraryMatches(l, needle, data.algoById))
+  const name = (id: string) => data.algoById.get(id)?.name ?? id
+  const displayName = (l: Library) => l.eco === 'golang' ? shortName(l.id) : libName(l.id)
   const cols: Column<Library>[] = [
-    { key: 'name', header: t('tbl.name'), width: 'minmax(200px, 2fr)', render: (l) => <span className="cell-strong mono ellipsis" title={l.name}>{l.name}</span>, sort: (l) => l.name },
-    { key: 'eco', header: t('tbl.eco'), width: '118px', render: (l) => <span className="muted">{l.eco}</span>, sort: (l) => l.eco },
-    { key: 'algos', header: t('tbl.algos'), width: 'minmax(200px, 3fr)', render: (l) => <span className="muted small ellipsis">{l.algos.map(name).join(', ')}</span>, sort: (l) => l.algos.length },
-    { key: 'n', header: t('tbl.projects'), width: '96px', align: 'right', sort: (l) => l.projects.length,
-      render: (l) => <MiniBar value={l.projects.length} max={maxN} color="var(--ev-dep)" width={28} /> },
-    { key: 'alone', header: t('lib.alone.n'), width: '120px', align: 'right', sort: (l) => (lv.data ? alone.get(l.id) ?? 0 : -1),
-      render: (l) => lv.error ? <span className="faint">—</span> : lv.data ? <span className="num">{num(alone.get(l.id) ?? 0)}</span> : <span className="faint">…</span> },
-    { key: 'q', header: t('tbl.quantum'), width: '110px', render: (l) => <MixBar mix={mix(l)} />, sort: (l) => mix(l).vulnerable_shor / Math.max(1, l.algos.length) },
+    { key: 'name', header: t('cat.libName'), width: 'minmax(225px, 1fr)', sort: displayName,
+      render: l => <div title={l.id}>
+        <div className="cat-name"><span className="mono cell-strong ellipsis">{displayName(l)}</span><span className="cat-eco">{l.eco}</span></div>
+        <span className="cat-sub mono ellipsis">{l.id}</span>
+      </div> },
+    { key: 'alone', header: t('cat.singleCol'), width: '203px', sort: alone, render: l => <SinglePointTag count={alone(l)} /> },
+    { key: 'n', header: t('cat.prodCount'), width: '146px', align: 'right', sort: l => l.projects.length,
+      render: l => <MiniBar value={l.projects.length} max={max} color="var(--ev-dep)" width={60} /> },
+    { key: 'nonprod', header: t('cat.nonprodCount'), width: '134px', align: 'right', sort: l => l.nonprod.length,
+      render: l => <span className="mono muted">{num(l.nonprod.length)}</span> },
+    { key: 'algos', header: t('cat.implements'), width: 'minmax(344px, 1.45fr)', sort: l => l.algos.length,
+      render: l => <div className="cat-algos">
+        {l.algos.slice(0, 3).map(id => {
+          const status = data.algoById.get(id)?.quantum ?? 'unknown'
+          return <a key={id} href={href(lang, 'primitive', id)} title={`${name(id)} · ${t(quantumKeys[status])}`}
+            onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()}>
+            <i style={{ background: qColor(status) }} /><span className="ellipsis">{name(id)}</span>
+          </a>
+        })}
+        {l.algos.length > 3 && <span className="muted small" title={l.algos.slice(3).map(name).join(', ')}>+{l.algos.length - 3}</span>}
+      </div> },
   ]
   return (
-    <div className="page wide">
-      <PageHead kicker={t('nav.catalog')} title={t('page.libraries')} lede={t('page.libraries.d')} />
-      {lv.error && <Notice>{t('lib.failed')}</Notice>}
+    <div className="page wide catalog">
+      <PageHead title={<><Icon name="libraries" />{t('nav.libraries')}</>} lede={t('cat.introLib')} />
+      {versions.error && <Notice>{t('cat.partial')}</Notice>}
+      {!!top.length && <Panel className="cat-alert" flush title={<><Icon name="single-points" />{t('cat.alert')}</>}
+        actions={<button className="btn" onClick={() => { setQ(''); setEco('all'); setSingle(true); setSort({ key: 'alone', desc: true }) }}>
+          <Icon name="filter" />{t('cat.filterSingle')} · {num(singles.size)}
+        </button>}>
+        <div className="cat-ranking">
+          {top.map(l => <a key={l.id} title={libName(l.id)} href={href(lang, 'library', l.id)}>
+            <div className="cat-name"><strong className="mono ellipsis">{shortName(l.id)}</strong><span className="cat-eco">{l.eco}</span></div>
+            <SinglePointTag count={alone(l)} />
+            <span className="cat-scale"><i style={{ width: `${100 * alone(l) / alone(top[0])}%` }} /></span>
+          </a>)}
+        </div>
+      </Panel>}
       <div className="toolbar-row">
-        <input className="k-input" type="search" placeholder={t('filter.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('filter.search')} />
-        <Select label={t('tbl.eco')} value={eco} onChange={setEco} options={[{ value: 'all', label: t('filter.all') }, ...ecos.map((e) => ({ value: e, label: e }))]} />
-        <Switch checked={usedOnly} onChange={setUsedOnly} label={t('l.projects')} />
+        <CatalogSearch label={t('cat.libSearch')} query={q} onChange={setQ} />
+        <Select label={t('tbl.eco')} value={eco} onChange={setEco} options={[{ value: 'all', label: t('filter.all') }, ...ecosystems.map(value => ({ value, label: value }))]} />
+        <Switch checked={usedOnly} onChange={setUsedOnly} label={t('cat.prodOnly')} />
+        <Switch checked={onlySinglePoints} onChange={setSingle} label={t('cat.single')} />
+        <ExportButton view={onlySinglePoints ? 'single-points' : 'libraries'} releaseDate={data.summary.generated_at.slice(0, 10)} count={rows.length}
+          head={['libId', 'library', 'eco', 'nAlone', 'projectIds'].map(k => t(`csv.${k}`)).concat(t('cat.prodCount'), t('cat.nonprodCount'), t('csv.primitives'))}
+          rows={() => sortRows(rows, cols, sort).map(l => [l.id, libName(l.id), l.eco, singles.has(l.id) || versions.data ? alone(l) : null,
+            [...(singles.get(l.id) ?? [])].join('; '), l.projects.length, l.nonprod.length, l.algos.map(name).join('; ')])} />
       </div>
-      <DataTable rows={rows} columns={cols} rowKey={(l) => l.id} onRow={(l) => navigate(href(lang, 'library', l.id))} initialSort={{ key: 'n', desc: true }}
-        height="calc(100vh - 360px)" minWidth={900} sticky={1} />
+      <DataTable testid="libraries-table" rows={rows} columns={cols} rowKey={l => l.id} onRow={l => navigate(href(lang, 'library', l.id))}
+        sort={sort} onSort={setSort} rowHeight={58} maxHeight={680} minWidth={1052} />
+      {!rows.length && <p className="muted">{t('common.noResults')}</p>}
     </div>
   )
 }

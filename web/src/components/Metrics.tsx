@@ -70,8 +70,14 @@ const tags = {
   sdk_only: ['scope.sdk_only', '--text-2'],
 } satisfies Record<string, [Key, string]>
 
-export function RiskTag({ kind, label }: { kind: keyof typeof tags; label?: string }) {
+const allTags = {
+  ...tags,
+  unknown: ['cat.unknown', '--q-unknown'],
+  conservative_baseline: ['cat.baseline', '--text-2'],
+} satisfies Record<string, [Key, string]>
+
+export function RiskTag({ kind, label }: { kind: keyof typeof allTags; label?: string }) {
   const { t } = useT()
-  const [key, color] = tags[kind]
+  const [key, color] = allTags[kind]
   return <span className={`chip metric-tag${kind === 'sdk_only' ? ' sdk' : ''}`} style={{ ['--c' as string]: `var(${color})` }}>{label ?? t(key)}</span>
 }
