@@ -1,9 +1,20 @@
 // English UI strings; typeof zh makes tsc reject missing or extra keys.
 import type { zh } from './zh'
 export const en: typeof zh = {
+  'nav.main': 'Main navigation', 'nav.board': 'Board', 'nav.crypto': 'Cryptography', 'nav.tools': 'Tools & views', 'nav.docs': 'Docs & data',
+  'nav.crypto.short': 'Crypto', 'nav.tools.short': 'Tools', 'nav.docs.short': 'Docs',
+  'nav.libraries': 'Cryptographic libraries', 'nav.atlas': 'Explore the atlas', 'nav.method': 'Methods & terms',
+  'nav.Infra': 'Infrastructure', 'nav.CEX': 'Exchanges', 'nav.Custody': 'Custodians',
+  'page.chains': 'Chains', 'page.chains.d': 'Browse Layer 1 and Layer 2 projects',
+  'page.wallets': 'Wallets', 'page.wallets.d': 'Browse wallet projects and their cryptographic evidence',
+  'page.bridges': 'Bridges', 'page.bridges.d': 'Browse bridges and their cryptographic evidence',
+  'page.defi': 'DeFi', 'page.defi.d': 'Browse decentralised finance protocols and their cryptographic evidence',
+  'page.zk': 'ZK', 'page.zk.d': 'Browse zero-knowledge proofs and privacy projects',
+  'metric.grover': 'Grover-halved', 'metric.sensitive': 'AI parameter-sensitive', 'metric.watch': 'AI watch',
+  'metric.none': 'No evidence', 'metric.clue': 'Indirect only', 'metric.f': 'Fragility', 'metric.c': 'Confidence',
   'nav.explore': 'Explore', 'nav.catalog': 'Directory', 'nav.risk': 'Risk',
   'page.applications': 'Applications', 'page.applications.d': 'Explore Aave V3 markets, reserves and price sources',
-  'page.home': 'Overview', 'page.atlas': 'Evidence atlas', 'page.matrix': 'Primitive matrix', 'page.flow': 'Evidence flow',
+  'page.home': 'Home', 'page.atlas': 'Evidence atlas', 'page.matrix': 'Primitive matrix', 'page.flow': 'Evidence flow',
   'page.projects': 'Projects', 'page.primitives': 'Primitives', 'page.libraries': 'Libraries',
   'page.ai-math': 'AI Math Risk',
   'page.ai-math.d': 'Primitives watched for AI reduction & symbolic solvers',

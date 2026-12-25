@@ -37,7 +37,8 @@ export function useT() {
     category: (k: string) => pick(CATEGORY, k),
     family: (k: string) => pick(FAMILY, k),
     primitive: (k: string) => pick(PRIMITIVE, k),
-    num: (n: number) => n.toLocaleString(lang === 'zh' ? 'zh-CN' : 'en-US'),
+    // Older exports omit some counts, including methodology source_repos and onchain_projects.
+    num: (n: number | null | undefined) => n == null ? '—' : n.toLocaleString(lang === 'zh' ? 'zh-CN' : 'en-US'),
     pct: (n: number | null | undefined) => (n == null ? '—' : `${(n * 100).toFixed(1)}%`),
   }
 }

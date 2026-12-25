@@ -1,85 +1,92 @@
 import * as NM from '@radix-ui/react-navigation-menu'
 import * as RSwitch from '@radix-ui/react-switch'
 import { useEffect, useRef, useState } from 'react'
+import { loadIndexed } from '../data'
+import { Icon } from './Icons'
 import { GccLogo } from './GccLogo'
 import { useT } from '../i18n'
-import { GROUPS, REPO, TYPES } from '../nav'
+import { activePage, DIRECT, GROUPS, NAV_LABELS, REPO } from '../nav'
 import { href, navigate, useRoute } from '../router'
 import { useStore } from '../store'
 
 export function Header() {
   const route = useRoute()
-  const { t, lang, category } = useT()
+  const { t, lang } = useT()
   const { setLang, toggleTheme, setSearchOpen, theme, mode, setMode } = useStore()
   const isMac = navigator.platform.toLowerCase().includes('mac')
-  // Below 860 px the menu row scrolls sideways; the fade on its right edge goes away at the end.
+  const [project, setProject] = useState<{ id: string; category: string }>()
+  useEffect(() => {
+    if (route.page !== 'project') return
+    let live = true
+    loadIndexed().then((idx) => { if (live) setProject(idx.projectById.get(route.id)) }, () => {})
+    return () => { live = false }
+  }, [route.page, route.id])
+  const projectCategory = project?.id === route.id ? project.category : undefined
+  const current = activePage(route.page, route.page === 'type' ? route.id : projectCategory)
+
+  // Keep the selected link in view after navigation, language changes and resizing.
   const list = useRef<HTMLUListElement>(null)
   const [atEnd, setAtEnd] = useState(false)
   useEffect(() => {
     const el = list.current
     if (!el) return
     const check = () => setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 2)
-    check()
-    el.addEventListener('scroll', check, { passive: true })
-    const ro = new ResizeObserver(check)
+    const ro = new ResizeObserver(() => {
+      check()
+      if (el.scrollWidth <= el.clientWidth) return
+      const active = el.querySelector<HTMLElement>('.nm-trigger.on')
+      el.scrollTo({ left: active ? active.offsetLeft - (el.clientWidth - active.offsetWidth) / 2 : 0 })
+    })
     ro.observe(el)
+    el.addEventListener('scroll', check, { passive: true })
     return () => { el.removeEventListener('scroll', check); ro.disconnect() }
-  }, [lang])
+  }, [current, lang])
+
   const switchLang = () => {
     const next = lang === 'zh' ? 'en' : 'zh'
     setLang(next)
     navigate(location.hash.replace(/^#\/(zh|en)/, `#/${next}`), true)
   }
-  const active = (page: string, id?: string) =>
-    (page === 'lenses' && route.page === 'lens') || (route.page === page && (!id || route.id === id))
-  const groupActive = (g: (typeof GROUPS)[number]) => g.pages.some((pg) => pg.page !== 'board' && active(pg.page, pg.id)) || (!!g.types && route.page === 'type')
   return (
     <header className="header">
       <div className="header-brand">
-        <a className="brand" href={href(lang)}>
+        <a className="brand" aria-current={!route.page ? 'page' : undefined} href={href(lang)}>
           <img src="./logo.svg" alt="" width={22} height={22} /><span>crypto-cbom</span>
         </a>
-        <a className="brand-credit" href="https://www.gccofficial.org/" target="_blank" rel="noopener noreferrer">
+        <a className="brand-credit" aria-label="by GCC" href="https://www.gccofficial.org/" target="_blank" rel="noopener noreferrer">
           by <GccLogo height={13} />
         </a>
       </div>
-      <NM.Root className="nm" delayDuration={80}>
+      <NM.Root className="nm" aria-label={t('nav.main')} delayDuration={100} skipDelayDuration={0}>
         <NM.List ref={list} className={`nm-list${atEnd ? ' at-end' : ''}`}>
-          <NM.Item>
-            <NM.Link asChild active={route.page === 'board'}>
-              <a className={`nm-trigger${route.page === 'board' ? ' on' : ''}`} href={href(lang, 'board')}>
-                {t('page.board')}
-              </a>
-            </NM.Link>
-          </NM.Item>
+          {DIRECT.map((pg) => (
+            <NM.Item key={pg.key}>
+              <NM.Link asChild active={current === pg.page}>
+                <a className={`nm-trigger${current === pg.page ? ' on' : ''}`} href={href(lang, pg.page)}>{t(NAV_LABELS[pg.page] ?? pg.title)}</a>
+              </NM.Link>
+            </NM.Item>
+          ))}
           {GROUPS.map((g) => (
             <NM.Item key={g.key} value={g.key}>
-              <NM.Trigger className={`nm-trigger${groupActive(g) ? ' on' : ''}`}>
-                {t(g.key)}<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
+              <NM.Trigger className={`nm-trigger${g.pages.some((pg) => pg.page === current) ? ' on' : ''}`}>
+                <span className="nm-full">{t(g.key)}</span>
+                <span className="nm-short">{t(`${g.key}.short`)}</span>
+                <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
               </NM.Trigger>
               <NM.Content className="nm-content">
                 <ul className="nm-grid">
                   {g.pages.map((pg) => (
                     <li key={pg.key}>
-                      <NM.Link asChild active={active(pg.page, pg.id)}>
-                        <a className="nm-link" href={href(lang, pg.page, pg.id)}>
-                          <span className="nm-title">{t(pg.title)}</span>
+                      <NM.Link asChild active={current === pg.page}>
+                        <a className="nm-link" href={href(lang, pg.page)}>
+                          <Icon name={pg.icon} />
+                          <span className="nm-title">{t(NAV_LABELS[pg.icon] ?? pg.title)}</span>
                           <span className="nm-desc">{t(pg.desc)}</span>
                         </a>
                       </NM.Link>
                     </li>
                   ))}
                 </ul>
-                {g.types && (
-                  <div className="nm-types">
-                    <span className="nm-types-label">{t('nav.types')}</span>
-                    {TYPES.map((c) => (
-                      <NM.Link asChild key={c} active={route.page === 'type' && route.id === c}>
-                        <a className="nm-type" href={href(lang, 'type', c)}>{category(c)}</a>
-                      </NM.Link>
-                    ))}
-                  </div>
-                )}
               </NM.Content>
             </NM.Item>
           ))}
@@ -89,7 +96,7 @@ export function Header() {
       </NM.Root>
       <div className="header-tools">
         <button className="tool-btn search-btn" aria-label={t('nav.search')} onClick={() => setSearchOpen(true)}>
-          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.5" /></svg>
+          <Icon name="search" size={15} />
           <span className="search-text">{t('nav.search')}</span><kbd>{isMac ? '⌘' : 'Ctrl'} K</kbd>
         </button>
         <label className="mode-switch" title={t(mode === 'plain' ? 'mode.plain.d' : 'mode.expert.d')}>
@@ -109,9 +116,7 @@ export function Header() {
           </svg>
         </a>
         <button className="tool-btn icon" onClick={toggleTheme} aria-label={t('nav.theme')} title={t('nav.theme')}>
-          {theme === 'dark'
-            ? <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor" /><g stroke="currentColor" strokeWidth="1.3">{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <line key={a} x1="8" y1="1.2" x2="8" y2="3" transform={`rotate(${a} 8 8)`} />)}</g></svg>
-            : <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.8 10.4A5.6 5.6 0 0 1 5.6 3.2a5.6 5.6 0 1 0 7.2 7.2z" fill="currentColor" /></svg>}
+          <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />
         </button>
       </div>
     </header>

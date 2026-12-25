@@ -8,11 +8,13 @@ import { Loading } from './components/ui'
 import { useT } from './i18n'
 import { href, navigate, useRoute } from './router'
 import { useStore } from './store'
-import { REPO } from './nav'
+import { REPO, TRACKS } from './nav'
 import { Home } from './pages/Home'
 import type { PageId } from './routes'
 
+const TypePage = lazy(() => import('./pages/Type'))
 const pages = {
+  chains: TypePage, wallets: TypePage, bridges: TypePage, defi: TypePage, zk: TypePage,
   board: lazy(() => import('./pages/Board')),
   applications: lazy(() => import('./pages/Applications')),
   atlas: lazy(() => import('./pages/Atlas')),
@@ -25,7 +27,7 @@ const pages = {
   libraries: lazy(() => import('./pages/Libraries')),
   library: lazy(() => import('./pages/Library')),
   directory: lazy(() => import('./pages/Directory')),
-  type: lazy(() => import('./pages/Type')),
+  type: TypePage,
   scores: lazy(() => import('./pages/Scores')),
   'single-points': lazy(() => import('./pages/SinglePoints')),
   guide: lazy(() => import('./pages/Guide')),
@@ -67,6 +69,8 @@ export function App() {
 
   const redirecting = !!REDIRECTS[route.page]
   const Page = pages[route.page]
+  const categories = Page === TypePage && Object.hasOwn(TRACKS, route.page) ? TRACKS[route.page as keyof typeof TRACKS] : undefined
+  const id = categories?.find((cat) => cat === route.query.get('type')) ?? categories?.[0] ?? route.id
   const full = FULL_BLEED.has(route.page)
   return (
     <TipProvider>
@@ -79,7 +83,9 @@ export function App() {
             <motion.div key={`${route.page}/${route.id}`} className="route"
               initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}>
-              <Suspense fallback={<Loading />}>{redirecting ? <Loading /> : Page ? <Page id={route.id} /> : <Home />}</Suspense>
+              <Suspense fallback={<Loading />}>
+                {redirecting ? <Loading /> : Page ? <Page key={id} id={id} /> : <Home />}
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>

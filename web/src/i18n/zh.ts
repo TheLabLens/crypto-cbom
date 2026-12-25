@@ -1,9 +1,20 @@
 // Chinese UI strings. Data only; en.ts must provide the same keys.
 export const zh = {
   // navigation
+  'nav.main': '主导航', 'nav.board': '看板', 'nav.crypto': '密码学', 'nav.tools': '工具与展示', 'nav.docs': '文档与数据',
+  'nav.crypto.short': '密码学', 'nav.tools.short': '工具', 'nav.docs.short': '文档',
+  'nav.libraries': '密码学库', 'nav.atlas': '自由探索星图', 'nav.method': '方法与术语',
+  'nav.Infra': '基础设施', 'nav.CEX': '中心化交易所', 'nav.Custody': '托管机构',
+  'page.chains': '链', 'page.chains.d': '浏览 L1 公链和 L2 项目',
+  'page.wallets': '钱包', 'page.wallets.d': '浏览钱包项目与密码学证据',
+  'page.bridges': '跨链桥', 'page.bridges.d': '浏览跨链桥项目与密码学证据',
+  'page.defi': 'DeFi', 'page.defi.d': '浏览去中心化金融协议与密码学证据',
+  'page.zk': 'ZK', 'page.zk.d': '浏览零知识证明与隐私项目',
+  'metric.grover': 'Grover 减半', 'metric.sensitive': 'AI 参数敏感', 'metric.watch': 'AI 观察',
+  'metric.none': '暂无证据', 'metric.clue': '仅线索', 'metric.f': '脆弱性', 'metric.c': '置信度',
   'nav.explore': '探索', 'nav.catalog': '目录', 'nav.risk': '风险',
   'page.applications': '应用依赖', 'page.applications.d': '追踪 Aave V3 的市场、储备资产与价格来源',
-  'page.home': '总览', 'page.atlas': '证据星图', 'page.matrix': '原语矩阵', 'page.flow': '证据流',
+  'page.home': '主界面', 'page.atlas': '证据星图', 'page.matrix': '原语矩阵', 'page.flow': '证据流',
   'page.projects': '项目', 'page.primitives': '密码学原语', 'page.libraries': '加密库',
   'page.ai-math': 'AI 数学风险',
   'page.ai-math.d': '受 AI 归约与符号推理关注的底层原语',
