@@ -18,7 +18,7 @@ export interface RLink { s: number; t: number; color: string; alpha: number }
 export interface RRing { radius: number; label: string }
 export interface Hit { index: number; sx: number; sy: number }
 /** maxDpr caps the pixel ratio; bloom: false never runs the post-processing passes (home hero). */
-export interface RendererOptions { maxDpr?: number; bloom?: boolean }
+export interface RendererOptions { maxDpr?: number; bloom?: boolean; fixed?: boolean }
 /** While the camera moves, only this many of the strongest links are drawn (design §12.2). */
 export const MOTION_LINK_LIMIT = 4000
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -148,7 +148,8 @@ export class GraphRenderer {
     this.io = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (this.visible) this.invalidate() })
     this.io.observe(el)
     document.addEventListener('visibilitychange', this.onVisibility)
-    this.bindInput()
+    if (opts.fixed) this.zoom = this.tz = 1
+    else this.bindInput()
     this.resize()
     this.invalidate()
   }
@@ -163,7 +164,7 @@ export class GraphRenderer {
     const animating = interactive || this.fade.value < 1
     if (this.lastInteractive && !interactive) this.dirty = true // settled frame: every link, bloom
     const ambient = this.ambient && !reducedMotion()
-    const pulsing = (this.focus.size > 0 || this.hover >= 0) && !reducedMotion()
+    const pulsing = !this.opts.fixed && (this.focus.size > 0 || this.hover >= 0) && !reducedMotion()
     const throttled = (ambient || pulsing) && !animating
     if (this.dirty || animating || (throttled && now - this.lastDraw >= 33)) this.draw(now, interactive)
     if (animating || ambient || pulsing || this.wheelUntil > now) this.schedule()
@@ -193,8 +194,11 @@ export class GraphRenderer {
     const g = new THREE.BufferGeometry()
     const fill = new Float32Array(n * 3), ring = new Float32Array(n * 3), size = new Float32Array(n), shape = new Float32Array(n)
     const c = new THREE.Color()
+    // The fixed light view renders directly, without the composer's sRGB output pass.
+    const color = (value: string) => this.opts.fixed && !this.dark
+      ? c.setStyle(value, THREE.LinearSRGBColorSpace) : c.set(value)
     nodes.forEach((nd, i) => {
-      c.set(nd.fill).toArray(fill, i * 3); c.set(nd.rim).toArray(ring, i * 3)
+      color(nd.fill).toArray(fill, i * 3); color(nd.rim).toArray(ring, i * 3)
       size[i] = nd.size; shape[i] = nd.shape
     })
     g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3))
@@ -259,7 +263,7 @@ export class GraphRenderer {
     const col = this.lines!.geometry.attributes.aColor as THREE.BufferAttribute
     this.links.forEach((l, i) => {
       let alpha = l.alpha
-      if (this.layerActive) {
+      if (this.layerActive && (!this.opts.fixed || alpha > 0)) {
         const incident = this.focus.has(l.s) || this.focus.has(l.t)
         alpha = incident ? Math.min(0.52, alpha * 2 + 0.08) : alpha * 0.16
       }
@@ -348,7 +352,11 @@ export class GraphRenderer {
     this.buildHighlightLines()
   }
   private buildHighlightLines() {
-    if (this.hiLines) { this.scene.remove(this.hiLines); this.hiLines.geometry.dispose() }
+    if (this.hiLines) {
+      this.scene.remove(this.hiLines)
+      this.hiLines.geometry.dispose()
+      this.hiLines.material.dispose()
+    }
     this.hiLines = undefined
     if (!this.highlightLinks.length) return
     const pos: number[] = [], col: number[] = []
@@ -361,7 +369,9 @@ export class GraphRenderer {
     }
     const g = new LineSegmentsGeometry()
     g.setPositions(pos); g.setColors(col)
-    const m = new LineMaterial({ linewidth: 1.8, vertexColors: true, dashed: true, dashSize: 14, gapSize: 9, transparent: true, opacity: 0.95, worldUnits: false })
+    const m = new LineMaterial(this.opts.fixed
+      ? { linewidth: 1.2, vertexColors: true, transparent: true, opacity: 0.72 }
+      : { linewidth: 1.8, vertexColors: true, dashed: true, dashSize: 14, gapSize: 9, transparent: true, opacity: 0.95, worldUnits: false })
     m.resolution.set(this.w, this.h)
     this.hiLines = new LineSegments2(g, m)
     this.hiLines.computeLineDistances()
@@ -514,7 +524,7 @@ export class GraphRenderer {
     const useComposer = this.opts.bloom !== false && this.dark && !interactive
     if (useComposer) this.composer.render(dt)
     else this.renderer.render(this.scene, this.camera)
-    if (!this.ambient) this.drawLabels()
+    if (!this.ambient && !this.opts.fixed) this.drawLabels()
     this.dirty = false
     this.lastInteractive = interactive
     this.frames++

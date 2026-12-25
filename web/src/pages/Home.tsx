@@ -1,163 +1,140 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
-import { motion } from 'motion/react'
-import { GccEmblem } from '../components/GccLogo'
-import { GradeByCategory } from '../components/report'
-import { Bars, EvidenceLegend, Notice, Reveal, StatStrip, useAsync, useMedia } from '../components/ui'
-import { Panel } from '../components/Panel'
-import { libName, loadIndexed } from '../data'
-import { topShor, topSinglePoints } from '../lib/rollups'
+import { lazy, Suspense, useMemo, useState } from 'react'
+import { Icon } from '../components/Icons'
+import { GradeBadge } from '../components/Metrics'
+import { Notice, useAsync } from '../components/ui'
+import { loadIndexed, type Algorithm, type Indexed } from '../data'
 import { useT } from '../i18n'
-import { REPO } from '../nav'
+import { homeModel, type HomeModel } from '../lib/home'
 import { href } from '../router'
-import { useStore } from '../store'
-import { AudienceIndex } from './Paths'
+import './home.css'
 
 const HeroAtlas = lazy(() => import('./HeroAtlas'))
-const QUICK = ['binance', 'coinbase', 'ethereum', 'solana', 'metamask', 'uniswap-v3']
 
-/** Mounts the decorative hero atlas once the browser is idle, and never with reduced motion (design §5). */
-function useDeferredHero() {
-  const [ready, setReady] = useState(false)
-  const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-  useEffect(() => {
-    if (reduced) return
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void }
-    if (w.requestIdleCallback) {
-      const id = w.requestIdleCallback(() => setReady(true), { timeout: 2000 })
-      return () => w.cancelIdleCallback?.(id)
-    }
-    const id = window.setTimeout(() => setReady(true), 600)
-    return () => window.clearTimeout(id)
-  }, [reduced])
-  return { ready, reduced }
+function Overview({ idx }: { idx?: Indexed }) {
+  const { lang, num } = useT()
+  const zh = lang === 'zh'
+  const c = idx?.summary.counts
+  const stats = [
+    [zh ? '项目数' : 'Projects', c?.projects, href(lang, 'board')],
+    [zh ? '密码学原语' : 'Primitives', c?.primitives, href(lang, 'primitives')],
+    [zh ? '开源加密库' : 'Open-source libraries', c?.libraries, href(lang, 'libraries')],
+    [zh ? '高危单点库（精选）' : 'Top single-point libraries', c?.single_points ?? idx?.summary.single_points.length, href(lang, 'libraries', '', { single: 'true' })],
+  ] as const
+  return <header className="home-overview">
+    <div>
+      <h1>{zh ? 'Web3 开源密码学清单与风险监测' : 'Web3 open-source cryptography and risk monitor'}</h1>
+      <p>{zh ? '基于开源代码扫描、依赖清单与链上验证，追踪项目使用的密码学原语和加密库。'
+        : 'Based on source code scans, dependency manifests and on-chain verification.'}</p>
+    </div>
+    <div className="home-stats">
+      {stats.map(([label, value, url], i) => <a key={url} href={url}
+        title={i === 3 ? (zh ? '按单点依赖项目数选取，点击查看全部单点库' : 'Ranked by sole-dependency project count. View all single-point libraries.') : undefined}>
+        <strong className="num">{num(value)}</strong><span>{label}</span>
+      </a>)}
+    </div>
+  </header>
+}
+
+export function PrimitiveLinks({ items }: { items: Algorithm[] }) {
+  const { lang } = useT()
+  return <div className="home-primitives">
+    {items.map(a => <a key={a.id} href={href(lang, 'primitive', a.id)} title={a.name}>{a.id}</a>)}
+  </div>
+}
+
+function RiskCard({ model, math = false }: { model: HomeModel; math?: boolean }) {
+  const { lang, num, pct, category } = useT()
+  const zh = lang === 'zh'
+  const [pq, setPq] = useState(false)
+  const page = math ? 'ai-math' : 'quantum'
+  const total = math ? model.total : model.open
+  const count = math ? model.math.length : model.exposure.length
+  const share = pct(total ? count / total : 0)
+  const top = (math ? model.math : pq ? model.pioneers : model.exposure).slice(0, 5)
+  const title = math ? (zh ? 'AI 数学风险（前沿关注）' : 'AI math risk (research watch)')
+    : (zh ? '量子风险（Shor 威胁）' : 'Quantum risk (Shor’s algorithm)')
+  const label = math ? (zh ? '涉及项目' : 'Projects in scope') : (zh ? '受影响的开源项目' : 'Exposed open-source projects')
+  return <article className={`home-risk home-${page}`}>
+    <header>
+      <h2><Icon name={page} />{title}</h2>
+      <a href={href(lang, page)}>{zh ? '查看完整分析' : 'Full analysis'} →</a>
+    </header>
+    <div className="home-measure">
+      <strong className="num">{num(count)}</strong><span className="num">/ {num(total)}</span>
+      <span>{label}</span>
+      <b className="num">{share}</b>
+    </div>
+    <div className="home-meter" role="meter" aria-label={label} aria-valuenow={count} aria-valuemax={total || 1} aria-valuemin={0}>
+      <i style={{ width: share }} />
+    </div>
+    <p>{math
+      ? (zh ? `关注 ${model.watched.length} 个原语，其中 ${model.sensitive} 个参数敏感，${model.exploratory} 个处于探索观察期。`
+        : `${model.watched.length} watched primitives · ${model.sensitive} parameter-sensitive · ${model.exploratory} exploratory`)
+      : (zh ? '项目使用了受 Shor 算法威胁的原语。统计不含交易所和托管机构。'
+        : 'Projects using Shor-vulnerable primitives, excluding exchanges and custodians.')}</p>
+    <PrimitiveLinks items={math ? model.watched.slice(0, 4) : model.shor} />
+    <div className="home-rank">
+      <div className="home-ranking-head">
+        <strong>Top 5</strong>
+        {math ? <span>{zh ? '命中关注原语最多' : 'Most watched primitives'}</span> :
+          <div className="home-switch">
+            {[zh ? '暴露面最高' : 'Most exposed', zh ? '抗量子先行' : 'PQC leaders'].map((name, i) =>
+              <button key={name} aria-pressed={pq === Boolean(i)} onClick={() => setPq(Boolean(i))}>{name}</button>)}
+          </div>}
+        <span>{math ? (zh ? '命中原语' : 'Matches') : (zh ? '暴露原语数' : 'Exposed')}</span>
+      </div>
+      {top.map(({ p, grade, score, math: hits, pq: safe }, i) =>
+        <a className="home-row" key={p.id} href={href(lang, 'project', p.id)}>
+          <span className="num">{i + 1}</span>
+          <strong>{p.name}</strong>
+          <span className="home-category" title={category(p.category)}>{['L1', 'L2', 'ZK'].includes(p.category) ? p.category : category(p.category)}</span>
+          <GradeBadge grade={grade} />
+          {math ? <span className="home-match" title={hits.map(a => a.name).join(', ')}>
+            <span className="ellipsis">{hits[0].id.replace('-pairing', '').toUpperCase()}</span>{hits.length > 1 && <b>+{hits.length - 1}</b>}
+          </span> : <span className="home-surface num">{pq && <small>PQ {safe.length} ·</small>}{num(score?.qSurface)}</span>}
+        </a>)}
+      {!top.length && <p>{zh ? '暂无匹配项目' : 'No matching projects'}</p>}
+    </div>
+  </article>
+}
+
+function TrackBar({ tracks }: Pick<HomeModel, 'tracks'>) {
+  const { t, lang, num } = useT()
+  return <nav className="home-tracks" aria-label={lang === 'zh' ? '赛道快捷入口' : 'Browse by sector'}>
+    {tracks.map(({ page, count, grades, picks }) => {
+      const dist = grades.map(g => `${g.grade} ${g.count}`).join(' · ')
+      return <article key={page}>
+        <a className="home-track-head" href={href(lang, page)}>
+          <Icon name={page} />{t(`page.${page}`)}{page === 'chains' && ' (L1/L2)'}
+          <span className="num">{num(count)}</span><span>→</span>
+        </a>
+        <div className="home-meter" role="img" aria-label={dist} title={dist}>
+          {grades.map(({ grade, count: n }) => n > 0 && <i key={grade} style={{ flex: n, background: `var(--grade-${grade})` }} />)}
+        </div>
+        <div className="home-picks">{picks.map(p =>
+          <a key={p.id} href={href(lang, 'project', p.id)}>{p.name}</a>)}</div>
+      </article>
+    })}
+  </nav>
 }
 
 export function Home() {
-  const idx = useAsync(loadIndexed, [])
-  const { t, lang } = useT()
-  const setSearchOpen = useStore((s) => s.setSearchOpen)
-  const hero = useDeferredHero()
-  const phone = useMedia('(max-width: 859px)')
-  const c = idx.data?.summary.counts
-  const quick = idx.data ? QUICK.filter((id) => idx.data!.projectById.has(id)) : []
-  // Fixed-height body until the summary loads, so the glance panels do not shift (design §5.1).
-  const placeholder = <div className="sp-placeholder" aria-hidden="true" />
-  const go = (page: 'scores' | 'single-points' | 'quantum', label: string) => <a className="btn sm" href={href(lang, page)}>{label} <span className="arrow">→</span></a>
-  const ringsSvg = (
-    <svg className="rings-svg" viewBox="-210 -210 420 420" role="img" aria-label={t('home.layers')}>
-                {[{ r: 38, k: 'family' }, { r: 92, k: 'primitive' }, { r: 146, k: 'library' }, { r: 196, k: 'project' }].map((ring, i) => (
-                  <g key={ring.k} className={`ring-g r${i}`}>
-                    <circle r={ring.r} className="ring-line" />
-                    {Array.from({ length: 6 + i * 6 }, (_, j) => {
-                      const a = (j / (6 + i * 6)) * Math.PI * 2 + i
-                      return <circle key={j} cx={Math.cos(a) * ring.r} cy={Math.sin(a) * ring.r} r={i === 0 ? 6 : 4 - i * 0.6} className={`ring-dot d${i}`} />
-                    })}
-                    <text y={-ring.r - 6} className="ring-text">{t(`layer.${ring.k}`)}</text>
-                  </g>
-                ))}
-              </svg>
-  )
-  return (
-    <>
-      <section className="hero">
-        <div className="hero-gl" aria-hidden="true">
-          <div className="hero-atlas-stage">
-            <div className="hero-atlas-emblem"><GccEmblem /></div>
-            {hero.ready ? <Suspense fallback={null}><HeroAtlas /></Suspense> : hero.reduced ? <div className="hero-static">{ringsSvg}</div> : null}
-          </div>
-        </div>
-        <div className="hero-fade" aria-hidden="true" />
-        <div className="hero-inner">
-          <motion.span className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}>{t('hero.kicker')}</motion.span>
-          <h1>{t('hero.title')}</h1>
-          <motion.p className="lede" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.08 }}>{t('hero.lede')}</motion.p>
-          <motion.div className="cta" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.14 }}>
-            <button className="btn primary lg" data-testid="hero-search" onClick={() => setSearchOpen(true)}>
-              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.5" /></svg>
-              {t('hero.lookup')}<kbd>/</kbd>
-            </button>
-            <a className="btn lg" href={href(lang, 'for')}>{t('hero.paths')} <span className="arrow">→</span></a>
-          </motion.div>
-          <a className="hero-atlas-link small" href={href(lang, 'atlas')}>{t('hero.atlasLink')} <span className="arrow">→</span></a>
-          <StatStrip size="lg" items={[
-            [c?.projects ?? null, t('stat.projects')], [c?.repos ?? null, t('stat.repos')], [c?.libraries ?? null, t('stat.libraries')],
-            [c?.primitives ?? null, t('stat.primitives')], [c?.code_findings ?? null, t('stat.code')], [c?.dependencies ?? null, t('stat.deps')],
-          ]} />
-        </div>
+  const { data, error } = useAsync(loadIndexed, [])
+  const { t } = useT()
+  const model = useMemo(() => data && homeModel(data), [data])
+  const loading = <div className="home-skeleton" role="status" aria-label={t('common.loading')} />
+  return <div className="page wide home">
+    <Overview idx={data} />
+    {error ? <Notice>{t('common.error')} · {error.message}</Notice> :
+      <section className="home-map" aria-label={t('page.atlas')}>
+        <Suspense fallback={loading}>{data ? <HeroAtlas idx={data} fallback={loading} /> : loading}</Suspense>
+      </section>}
+    {model && <>
+      <section className="home-risks">
+        <RiskCard model={model} />
+        <RiskCard model={model} math />
       </section>
-      <div className="page">
-        <section className="section first" id="audiences">
-          <div className="section-head"><div><span className="kicker">{t('nav.paths')}</span><h2>{t('home.aud')}</h2><p>{t('home.aud.d')}</p></div></div>
-          <AudienceIndex />
-        </section>
-        {idx.error && <Notice>{t('common.error')}: {idx.error.message}</Notice>}
-        <section className="section quick-pick">
-          <h2 className="sub-h">{t('home.quick')}</h2>
-          <div className="chip-row quick-chips">
-            {idx.data ? quick.map((id) => (
-              <a key={id} className="chip quick-chip" style={{ ['--c' as string]: 'var(--accent)' }} href={href(lang, 'project', id)} data-testid={`quick-${id}`}>{idx.data!.projectById.get(id)!.name}</a>
-            )) : <span className="chip-ph" aria-hidden="true" />}
-          </div>
-        </section>
-        <section className="section">
-          <div className="section-head"><div><span className="kicker">{t('page.scores')}</span><h2>{t('home.glance')}</h2></div></div>
-          <div className="glance-grid">
-            <Panel title={t('home.grades')} lede={t('home.grades.d')} actions={go('scores', t('page.scores'))}>
-              {idx.data ? <GradeByCategory idx={idx.data} height={80 + idx.data.categories.length * (phone ? 24 : 30)} /> : placeholder}
-            </Panel>
-            <Panel title={t('home.glance.sp')} lede={t('home.glance.sp.d')} actions={go('single-points', t('page.single-points'))}>
-              {idx.data ? <Bars rows={topSinglePoints(idx.data, 8).map((r) => ({
-                key: r.lib, label: libName(r.lib), sub: r.lib.match(/^pkg:([^/]+)\//)?.[1], value: r.n, color: 'var(--ev-dep)', href: href(lang, 'library', r.lib),
-              }))} /> : placeholder}
-            </Panel>
-            <Panel title={t('home.glance.shor')} lede={t('home.glance.shor.d')} actions={go('quantum', t('page.quantum'))}>
-              {idx.data ? <Bars rows={topShor(idx.data, 8).map((a) => ({
-                key: a.id, label: a.name, value: a.projects, color: 'var(--q-shor)', href: href(lang, 'primitive', a.id),
-              }))} /> : placeholder}
-            </Panel>
-          </div>
-        </section>
-        <section className="section">
-          <div className="section-head"><div><span className="kicker">{t('page.data')}</span><h2>{t('home.use')}</h2><p>{t('home.use.d')}</p></div></div>
-          <Panel flush testid="data-access">
-            <table className="table access-table">
-              <thead><tr><th>{t('home.access.col.name')}</th><th>{t('home.access.col.what')}</th><th>{t('home.access.col.how')}</th><th className="r">{t('home.access.col.action')}</th></tr></thead>
-              <tbody>
-                <tr>
-                  <td className="cell-strong">{t('home.access.mcp')}</td>
-                  <td className="muted">{t('home.access.mcp.d')}</td>
-                  <td className="mono small">cbom mcp</td>
-                  <td className="r"><a className="btn sm" href={href(lang, 'data', '', { section: 'mcp' })}>{t('home.access.mcp.go')} <span className="arrow">→</span></a></td>
-                </tr>
-                <tr>
-                  <td className="cell-strong">{t('home.access.db')}</td>
-                  <td className="muted">{t('home.access.db.d')}</td>
-                  <td className="mono small">cbom db download</td>
-                  <td className="r"><a className="btn sm" href={`${REPO}/releases`} target="_blank" rel="noopener noreferrer">{t('home.access.db.go')} <span className="arrow">↗</span></a></td>
-                </tr>
-                <tr>
-                  <td className="cell-strong">{t('home.access.csv')}</td>
-                  <td className="muted">{t('home.access.csv.d')}</td>
-                  <td className="small">{t('home.access.csv.how')}</td>
-                  <td className="r"><a className="btn sm" href={href(lang, 'projects')}>{t('page.projects')} <span className="arrow">→</span></a></td>
-                </tr>
-              </tbody>
-            </table>
-          </Panel>
-        </section>
-        <section className="section">
-          <div className="rings-explainer">
-            <Reveal>
-              <span className="kicker">{t('page.atlas')}</span>
-              <h2>{t('home.layers')}</h2>
-              <p className="lede">{t('home.layers.d')}</p>
-              <EvidenceLegend />
-              <a className="btn" href={href(lang, 'atlas')} style={{ marginTop: 24 }}>{t('hero.atlas')} <span className="arrow">→</span></a>
-            </Reveal>
-            <Reveal delay={0.1}>{ringsSvg}</Reveal>
-          </div>
-        </section>
-      </div>
-    </>
-  )
+      <TrackBar tracks={model.tracks} />
+    </>}
+  </div>
 }

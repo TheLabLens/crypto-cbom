@@ -7,6 +7,8 @@ export interface CanvasGraph {
   nodes: (RNode & { band: number; sector?: number })[]
   links: RLink[]
   rings: RRing[]
+  /** Fixed, centred pixel coordinates for an embedded graph with its own accessible controls. */
+  positions?: Float32Array
 }
 export interface GraphHandle {
   renderer: GraphRenderer | null
@@ -21,12 +23,13 @@ export const GraphCanvas = forwardRef<GraphHandle, {
   onHover?: (hit: Hit | null) => void
   onClick?: (index: number | null) => void
   onProgress?: (p: number) => void
+  onUnavailable?: () => void
   className?: string
   ticks?: number
   ambient?: boolean
   /** hero: pixel ratio 1 and no bloom (decorative home atlas, design §12.3). */
   quality?: 'full' | 'hero'
-}>(function GraphCanvas({ graph, onHover, onClick, onProgress, className, ticks, ambient, quality = 'full' }, ref) {
+}>(function GraphCanvas({ graph, onHover, onClick, onProgress, onUnavailable, className, ticks, ambient, quality = 'full' }, ref) {
   const host = useRef<HTMLDivElement>(null)
   const [r, setR] = useState<GraphRenderer | null>(null)
   const theme = useStore((s) => s.theme)
@@ -34,9 +37,17 @@ export const GraphCanvas = forwardRef<GraphHandle, {
   handlers.current = { onHover, onClick, onProgress }
 
   useEffect(() => {
-    const renderer = new GraphRenderer(host.current!, quality === 'hero'
-      ? { maxDpr: 1, bloom: false }
-      : { maxDpr: graph.links.length > 5000 ? 1.5 : 2 })
+    const options = graph.positions ? { fixed: true }
+      : quality === 'hero' ? { maxDpr: 1, bloom: false }
+      : { maxDpr: graph.links.length > 5000 ? 1.5 : 2 }
+    let renderer: GraphRenderer
+    try {
+      renderer = new GraphRenderer(host.current!, options)
+    } catch (error) {
+      if (!onUnavailable) throw error
+      onUnavailable()
+      return
+    }
     renderer.onHover = (h) => handlers.current.onHover?.(h)
     renderer.onClick = (i) => handlers.current.onClick?.(i)
     setR(renderer)
@@ -50,6 +61,11 @@ export const GraphCanvas = forwardRef<GraphHandle, {
   useEffect(() => {
     if (!r) return
     r.setGraph(graph.nodes, graph.links, graph.rings)
+    if (graph.positions) {
+      r.setPositions(graph.positions)
+      handlers.current.onProgress?.(1)
+      return
+    }
     const n = graph.nodes.length
     const input: LayoutInput = {
       ring: Uint8Array.from(graph.nodes.map((x) => x.band)),
