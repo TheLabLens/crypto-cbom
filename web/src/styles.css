@@ -823,7 +823,7 @@ a.bar-row:hover .label { color: var(--accent); }
 @media (max-width: 860px) {
   .atlas-filters-btn { top: auto; bottom: 84px; }
   .atlas-filters-btn + .atlas-controls { top: auto; bottom: 128px; max-height: calc(100% - 260px); overflow: auto; }
-  .atlas-legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: calc(100% - 80px); white-space: nowrap; }
+  .atlas-legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: calc(100% - 100px); white-space: nowrap; }
   .atlas-legend::-webkit-scrollbar { display: none; }
 }
 /* =========================================================================
@@ -1105,3 +1105,20 @@ a.bar-row:hover .label { color: var(--accent); }
 .metric-tag { color: color-mix(in srgb, var(--c) 80%, var(--text)); }
 [data-theme='light'] .metric-tag { color: color-mix(in srgb, var(--c) 69%, var(--text)); }
 .metric-tag.sdk { border-style: dashed; }
+
+/* Scrollable tools share the viewport width. Atlas and Matrix own their scrolling. */
+.shell.tool .page { max-width: none; padding-block: 28px 56px; }
+.method-page .page-head { gap: 8px; border: 0; padding-bottom: 10px; }
+.method-page h1 { display: flex; align-items: center; gap: 12px; font-size: clamp(26px, 3vw, 38px); }
+.method-page h1 svg { color: var(--accent); }
+.method-example { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; margin-bottom: 20px; }
+.method-example p { margin: 0; }
+.method-page .k-tab { height: auto; min-height: 44px; padding-block: 6px; }
+@media (max-width: 620px) {
+  .guide-stage .grade-panel { padding: 14px; gap: 14px; }
+  .guide-stage .grade-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .guide-stage .grade-metric { padding: 0; border: 0; }
+  .guide-stage .grade-metric:first-child { grid-column: 1 / -1; }
+  .guide-stage .grade-metric dt { flex-wrap: wrap; }
+  .method-page .k-tab { flex: 1; padding-inline: 2px; font-size: 13px; }
+}

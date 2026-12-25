@@ -3,6 +3,7 @@ import { CodeBlock } from '../components/CodeBlock'
 import { Loading, PageHead, Section, useAsync } from '../components/ui'
 import { useSectionParam } from './Project'
 import { loadSummary } from '../data'
+import { href } from '../router'
 import { useT } from '../i18n'
 
 const CLI = `python -m pip install .
@@ -56,7 +57,7 @@ const MCP_TOOLS = ['search', 'get_project_report', 'get_project_scores', 'get_pr
 
 export default function DataPage() {
   const { data, error } = useAsync(loadSummary, [])
-  const { t } = useT()
+  const { t, lang } = useT()
   useSectionParam()
   if (!data) return <Loading error={error} />
   return (
@@ -65,6 +66,7 @@ export default function DataPage() {
         <div className="head-actions">
           <a className="btn primary" href={`${REPO}/releases`}>{t('common.download')} <span className="arrow">→</span></a>
           <a className="btn" href={REPO}>{t('common.github')}</a>
+          <a className="btn" href={href(lang, 'contribute')}>{t('page.contribute')} →</a>
         </div>
       </PageHead>
       <Section id="mcp" kicker={t('d.k.mcp')} title={t('d.mcp')} lede={t('d.mcp.d')}>

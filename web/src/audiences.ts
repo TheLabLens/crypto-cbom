@@ -18,9 +18,9 @@ export const AUDIENCES: Audience[] = [
   {
     id: 'newcomer', icon: '◎',
     steps: [
-      { key: 'read', to: { page: 'guide' } },
+      { key: 'read', to: { page: 'method', query: { tab: 'guide' } } },
       { key: 'lookup', to: { page: 'project', id: 'binance' } },
-      { key: 'words', to: { page: 'glossary' } },
+      { key: 'words', to: { page: 'method', query: { tab: 'glossary' } } },
       { key: 'compare', to: { page: 'scores' } },
     ],
     examples: projects('binance', 'coinbase', 'ethereum', 'solana', 'metamask', 'uniswap-v3'),
@@ -74,7 +74,7 @@ export const AUDIENCES: Audience[] = [
       { key: 'overview', to: { page: 'quantum' } },
       { key: 'cex', to: { page: 'quantum', query: { type: 'CEX' } } },
       { key: 'ecdsa', to: { page: 'primitive', id: 'ecdsa-secp256k1' } },
-      { key: 'pqc', to: { page: 'glossary', query: { term: 'pqc' } } },
+      { key: 'pqc', to: { page: 'method', query: { tab: 'glossary', term: 'pqc' } } },
       { key: 'ai', to: { page: 'ai-math' } },
     ],
     examples: primitives('ecdsa-secp256k1', 'ed25519', 'rsa'),

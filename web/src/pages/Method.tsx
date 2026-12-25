@@ -1,3 +1,8 @@
+import * as Tabs from '@radix-ui/react-tabs'
+import { Icon } from '../components/Icons'
+import { href, navigate, useRoute } from '../router'
+import Glossary from './Glossary'
+import Guide from './Guide'
 import { useCallback, type ReactNode } from 'react'
 import { Chart } from '../components/Chart'
 import { Accordion } from '../components/kit'
@@ -135,7 +140,28 @@ function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
   )
 }
 
+const sections = ['method', 'glossary', 'guide'] as const
+
 export default function MethodPage() {
+  const { t, lang } = useT()
+  const { query } = useRoute()
+  const tab = query.has('term') ? 'glossary' : sections.find(key => key === query.get('tab')) ?? 'method'
+  return (
+    <div className="page method-page">
+      <PageHead title={<><Icon name="method" size={22} />{t('nav.method')}</>} lede={t('page.method.d')} />
+      <Tabs.Root value={tab} onValueChange={tab => navigate(href(lang, 'method', '', { tab }))}>
+        <Tabs.List className="k-tab-list" aria-label={t('nav.method')}>
+          {sections.map(key => <Tabs.Trigger key={key} value={key} className="k-tab">{t(`m.tab.${key}`)}</Tabs.Trigger>)}
+        </Tabs.List>
+        <Tabs.Content value="method"><Scoring /></Tabs.Content>
+        <Tabs.Content value="glossary"><Glossary /></Tabs.Content>
+        <Tabs.Content value="guide"><Guide /></Tabs.Content>
+      </Tabs.Root>
+    </div>
+  )
+}
+
+function Scoring() {
   const { data, error } = useAsync(loadMethodology, [])
   const { t, pct, num } = useT()
   const tracks = data?.bench ? Object.entries(data.bench.tracks) : []
@@ -163,9 +189,8 @@ export default function MethodPage() {
   }
   const coverMax = Math.max(1, ...data.coverage.map((c) => c.repos))
   return (
-    <div className="page">
-      <PageHead kicker={t('nav.participate')} title={t('m.title')} lede={t('m.lede')} />
-      <Section title={t('m.levels')}>
+    <>
+      <Section first title={t('m.levels')} lede={t('m.lede')}>
         <table className="table levels-table">
           <thead><tr><th className="lv-swatch"><span className="sr-only">{t('m.col.colour')}</span></th><th>{t('m.col.level')}</th><th>{t('m.col.meaning')}</th></tr></thead>
           <tbody>{EV_ORDER.map((k) => (
@@ -194,6 +219,6 @@ export default function MethodPage() {
       <Section title={t('m.limits')}>
         <ol className="limits">{(['m.limit1', 'm.limit2', 'm.limit3', 'm.limit4'] as const).map((k) => <li key={k}>{t(k, scope)}</li>)}</ol>
       </Section>
-    </div>
+    </>
   )
 }

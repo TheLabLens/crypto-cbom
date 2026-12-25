@@ -53,6 +53,8 @@ export function enrichProjects(idx: Pick<Indexed, 'summary' | 'scores'>): Enrich
 
 const GRADE_ORDER: Record<string, number> = { E: 0, D: 1, C: 2, B: 3, A: 4, '?': 5 }
 
+export const isClosedInstitution = (category: string) => category === 'CEX' || category === 'Custody'
+
 export function buildBoardModel(idx: Indexed) {
   const enriched = enrichProjects(idx)
   const byId = new Map(enriched.map((e) => [e.p.id, e]))
@@ -112,6 +114,8 @@ export function buildBoardModel(idx: Indexed) {
   })
 
   return {
+    open: enriched.filter(e => !isClosedInstitution(e.p.category)),
+    closed: grouped.filter(g => isClosedInstitution(g.cat)),
     enriched, byId, gradeCounts, scoredCount, ungradedCount, sdkCount,
     highRiskCount, highRiskPct, lowRiskCount,
     shorExposed, shorNoPq, withPq, withSensitive,

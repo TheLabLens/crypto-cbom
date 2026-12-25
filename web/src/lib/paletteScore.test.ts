@@ -37,3 +37,14 @@ test('audience items score at most half and pages that match score at least 0.6'
   assert.equal(paletteScore('abcmcp', 'mcp'), 0.6)
   assert.equal(paletteScore('anything', ''), 1)
 })
+
+test('zero-use libraries and primitives remain searchable by id and name', () => {
+  const values = entityValues({
+    projects: [{ id: 'hidden', name: 'Off-menu project' }],
+    algorithms: [{ id: 'unused', name: 'Unlinked primitive', projects: 0 }],
+  }, [{ id: 'pkg:cargo/example', name: 'Example', projects: [] }])
+  for (const group of Object.values(values)) {
+    assert.equal(group.length, 1)
+    assert.ok(paletteScore(group[0].value, group[0].id) > 0)
+  }
+})

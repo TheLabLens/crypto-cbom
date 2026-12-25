@@ -1,5 +1,6 @@
 import { ComparisonGrid } from '../components/ComparisonGrid'
 import { PageHead, Section } from '../components/ui'
+import { href } from '../router'
 import { useT } from '../i18n'
 import { intakeUrl, LEADS_URL, REPO } from '../nav'
 
@@ -8,7 +9,7 @@ const STEPS = [1, 2, 3, 4, 5]
 
 /** Four lead types, each opening its GitHub Issue form; then how a lead is reviewed (CONTRIBUTING.md). */
 export default function ContributePage() {
-  const { t } = useT()
+  const { t, lang } = useT()
   return (
     <div className="page">
       <PageHead kicker={t('nav.participate')} title={t('page.contribute')} lede={t('ct.lede')}>
@@ -16,6 +17,7 @@ export default function ContributePage() {
           <a className="btn primary" href={LEADS_URL} target="_blank" rel="noopener noreferrer" data-testid="lead-tracker">{t('ct.follow')} <span className="arrow">↗</span></a>
           <a className="btn" href={`${REPO}/blob/main/CONTRIBUTING.md`}>{t('ct.guide')} <span className="arrow">↗</span></a>
           <a className="btn" href={`${REPO}/blob/main/SECURITY.md`}>{t('ct.securityPolicy')} <span className="arrow">↗</span></a>
+          <a className="btn" href={href(lang, 'data')}>{t('page.data')} →</a>
         </div>
       </PageHead>
       <ComparisonGrid className="lead-types" narrow="tabs" labelWidth={128}

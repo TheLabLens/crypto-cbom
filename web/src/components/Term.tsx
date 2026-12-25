@@ -12,7 +12,7 @@ export function useGlossary() {
   return useAsync(glossaryMap, []).data
 }
 
-/** A glossary term: the tooltip shows the short definition on hover or focus; Enter or click opens glossary?term=:id. */
+/** A glossary term: the tooltip shows the short definition on hover or focus; Enter or click opens the corresponding glossary entry. */
 export function Term({ id, children }: { id: string; children?: ReactNode }) {
   const { lang } = useT()
   const term = useGlossary()?.get(id)

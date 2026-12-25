@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { en } from './i18n/en.ts'
 import { zh } from './i18n/zh.ts'
-import { activePage, ALL_PAGES, DIRECT, GROUPS, TRACKS } from './nav.ts'
+import { activePage, ALL_PAGES, DIRECT, GROUPS, SHORTCUTS, TRACKS } from './nav.ts'
 import { PAGE_IDS } from './routes.ts'
 
 test('header and search destinations are registered and translated', () => {
@@ -10,6 +10,13 @@ test('header and search destinations are registered and translated', () => {
   assert.deepEqual(GROUPS.map((g) => g.pages.map((p) => p.page)), [
     ['libraries', 'primitives'], ['atlas', 'compare', 'matrix', 'applications', 'flow'], ['data', 'method', 'contribute'],
   ])
+  assert.deepEqual(SHORTCUTS.map(p => p.page), ['', ...DIRECT.map(p => p.page), ...GROUPS.flatMap(g => g.pages.map(p => p.page))])
+  for (const key of ['guide', 'glossary', 'demo']) assert.ok(!PAGE_IDS.some(page => page === key))
+  for (const tab of ['guide', 'glossary']) {
+    const item = ALL_PAGES.find(p => p.key === tab)
+    assert.equal(item?.page, 'method')
+    assert.deepEqual(item?.query, { tab })
+  }
   for (const page of [...DIRECT, ...GROUPS.flatMap((g) => g.pages), ...ALL_PAGES]) {
     if (page.page) assert.ok(PAGE_IDS.includes(page.page), page.page)
     for (const dict of [zh, en]) {

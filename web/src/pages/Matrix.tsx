@@ -119,15 +119,16 @@ function MatrixView({ idx }: { idx: Indexed }) {
     const c = Math.floor((x - LABEL_W + sc.scrollLeft) / CELL), r = Math.floor((y - HEAD_H + sc.scrollTop) / ROW_H)
     return r >= 0 && r < rows.length && c >= 0 && c < cols.length ? { x: e.clientX, y: e.clientY, p: r, a: c } : null
   }
-  const tipMask = tip ? cells[tip.p].get(cols[tip.a].i) ?? 0 : 0
+  const tipMask = tip && cells[tip.p] && cols[tip.a] ? cells[tip.p].get(cols[tip.a].i) ?? 0 : 0
   return (
     <div className="matrix-page">
       <div className="matrix-bar">
-        <div><span className="kicker">{t('nav.explore')}</span><h1>{t('page.matrix')}</h1></div>
+        <div><span className="kicker">{t('nav.tools')}</span><h1>{t('page.matrix')}</h1></div>
         <input className="k-input" type="search" placeholder={t('filter.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('filter.search')} />
         <Select label={t('tbl.category')} value={cat} onChange={setCat} options={[{ value: 'all', label: t('filter.all') }, ...idx.categories.map((c) => ({ value: c, label: category(c) }))]} />
         <Segmented label={t('tbl.name')} value={sort} onChange={setSort} options={[{ value: 'count', label: t('tbl.primitives') }, { value: 'name', label: t('tbl.name') }, { value: 'category', label: t('tbl.category') }]} />
         <Switch checked={nonprod} onChange={setNonprod} label={t('filter.nonprod')} />
+        <a className="btn sm" href={href(lang, 'flow')}>{t('page.flow')} →</a>
         <EvidenceLegend compact kinds={['onchain', 'source', 'dep', 'path', 'claim']} />
       </div>
       <div className="matrix-scroll" ref={scroller}
@@ -137,7 +138,7 @@ function MatrixView({ idx }: { idx: Indexed }) {
         <canvas ref={canvas} />
         <div style={{ width: W, height: H, marginTop: -1 }} />
       </div>
-      {tip && (
+      {tip && rows[tip.p] && cols[tip.a] && (
         <div className="tooltip glass" style={{ left: tip.x + 14, top: tip.y + 14 }}>
           <strong>{rows[tip.p].name}</strong>
           <span>{cols[tip.a].a.name} <span className="faint">· {family(cols[tip.a].a.family)}</span></span>

@@ -11,7 +11,7 @@ export const intakeUrlWith = (kind: IntakeKind, fields: Record<string, string>) 
 export const intakeUrl = (kind: IntakeKind, projectId?: string) => intakeUrlWith(kind, projectId ? { project_id: projectId } : {})
 /** Open intake Issues, for following submitted leads. */
 export const LEADS_URL = `${REPO}/issues?q=is%3Aissue+label%3Aintake`
-export interface PageDef { key: string; page: PageId | ''; id?: string; title: Key; desc: Key; keywords?: Key }
+export interface PageDef { key: string; page: PageId | ''; id?: string; query?: Record<string, string>; title: Key; desc: Key; keywords?: Key }
 const KEYWORDS = new Set(['board', 'data', 'projects', 'compare', 'quantum', 'contribute', 'for'])
 const p = (key: PageId | 'home'): PageDef =>
   ({ key, page: key === 'home' ? '' : key, title: `page.${key}` as Key, desc: `page.${key}.d` as Key, keywords: KEYWORDS.has(key) ? `kw.${key}` as Key : undefined })
@@ -35,9 +35,12 @@ export const GROUPS = [
 // Keep legacy pages and categories discoverable even when they have no header link.
 const categoryLink = (id: 'Infra' | 'CEX' | 'Custody'): PageDef =>
   ({ key: id, page: 'type', id, title: `nav.${id}`, desc: `type.${id}.short` })
+export const SHORTCUTS: PageDef[] = [p('home'), ...DIRECT, ...GROUPS.flatMap((group) => group.pages)]
+  .map(pg => ({ ...pg, title: pg.page ? NAV_LABELS[pg.page] ?? pg.title : pg.title }))
+const methodTab = (tab: 'guide' | 'glossary'): PageDef =>
+  ({ key: tab, page: 'method', query: { tab }, title: `page.${tab}`, desc: `page.${tab}.d` })
 export const ALL_PAGES: PageDef[] = [
-  p('home'), ...DIRECT, ...GROUPS.flatMap((group) => group.pages),
-  p('for'), p('guide'), p('glossary'), p('directory'), p('projects'), p('scores'), p('single-points'),
+  ...SHORTCUTS, p('for'), methodTab('guide'), methodTab('glossary'), p('directory'), p('projects'), p('scores'), p('single-points'),
   p('quantum'), p('ai-math'), p('lenses'), p('onchain'), categoryLink('Infra'), categoryLink('CEX'), categoryLink('Custody'),
 ]
 

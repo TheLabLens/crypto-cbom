@@ -26,11 +26,11 @@ interface EntitySource {
   projects: { id: string; name: string }[]
   algorithms: { id: string; name: string; projects: number }[]
 }
-/** cmdk values of project, primitive (with projects) and library (with projects) items. */
+/** cmdk values of project, primitive and library items. */
 export function entityValues(summary: EntitySource, libs: { id: string; name: string; projects: string[] }[]) {
   return {
     projects: summary.projects.map((p) => ({ id: p.id, value: `${p.name} ${p.id}` })),
-    primitives: summary.algorithms.filter((a) => a.projects).map((a) => ({ id: a.id, value: `${a.name} ${a.id}` })),
-    libraries: libs.filter((l) => l.projects.length).map((l) => ({ id: l.id, value: `${l.name} ${l.id}` })),
+    primitives: summary.algorithms.map((a) => ({ id: a.id, value: `${a.name} ${a.id}` })),
+    libraries: libs.map((l) => ({ id: l.id, value: `${l.name} ${l.id}` })),
   }
 }

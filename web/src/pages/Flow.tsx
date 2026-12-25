@@ -3,6 +3,7 @@ import { Chart } from '../components/Chart'
 import { Loading, PageHead, useAsync } from '../components/ui'
 import { Panel } from '../components/Panel'
 import { EV, EV_ORDER, loadIndexed, type EvidenceKey } from '../data'
+import { href } from '../router'
 import { useT } from '../i18n'
 import type { Palette } from '../theme'
 
@@ -10,7 +11,7 @@ const KINDS: EvidenceKey[] = EV_ORDER.filter((k) => k !== 'depNonprod')
 
 export default function FlowPage() {
   const { data, error } = useAsync(loadIndexed, [])
-  const { t, category, family } = useT()
+  const { t, lang, category, family } = useT()
   const flows = useMemo(() => {
     if (!data) return null
     const a = new Map<string, number>(), b = new Map<string, number>()
@@ -48,8 +49,13 @@ export default function FlowPage() {
   }
   return (
     <div className="page wide">
-      <PageHead kicker={t('nav.explore')} title={t('flow.title')} lede={t('flow.lede')} />
-      <Panel flush><Chart option={option} height={760} table={table} label={t('flow.title')} /></Panel>
+      <PageHead kicker={t('nav.tools')} title={t('flow.title')} lede={t('flow.lede')}>
+        <div className="head-actions">
+          <a className="btn" href={href(lang, 'matrix')}>{t('page.matrix')} →</a>
+          <a className="btn" href={href(lang, 'atlas')}>{t('nav.atlas')} →</a>
+        </div>
+      </PageHead>
+      <Panel flush><Chart option={option} height={760} narrowView="table" table={table} label={t('flow.title')} /></Panel>
     </div>
   )
 }

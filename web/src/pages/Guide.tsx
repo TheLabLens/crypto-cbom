@@ -2,7 +2,7 @@ import { useState } from 'react'
 import * as RTabs from '@radix-ui/react-tabs'
 import { AnimatePresence, motion } from 'motion/react'
 import { Dimensions, Explanations, GradePanel, PurposePrimitives, SinglePointSankey } from '../components/report'
-import { Loading, PageHead, useAsync } from '../components/ui'
+import { Loading, useAsync } from '../components/ui'
 import { Panel } from '../components/Panel'
 import { loadIndexed, loadProject } from '../data'
 import { useT } from '../i18n'
@@ -12,7 +12,7 @@ const EXAMPLE = 'ethereum'
 const STEPS = ['grade', 'explain', 'dims', 'purposes', 'single'] as const
 
 /** A real report read in five steps; every step shows the live report-card component for the example project. */
-export default function GuidePage() {
+export default function Guide() {
   const idx = useAsync(loadIndexed, [])
   const d = useAsync(() => loadProject(EXAMPLE), [])
   const { t, lang } = useT()
@@ -29,13 +29,13 @@ export default function GuidePage() {
     single: <SinglePointSankey score={score} idx={idx.data} />,
   }[step]
   return (
-    <div className="page wide">
-      <PageHead kicker={t('nav.start')} title={t('page.guide')} lede={t('gd.lede', { name })}>
-        <div className="head-actions">
-          <a className="btn" href={href(lang, 'project', EXAMPLE)}>{t('gd.full', { name })} <span className="arrow">→</span></a>
-          <a className="btn" href={href(lang, 'glossary')}>{t('page.glossary')}</a>
-        </div>
-      </PageHead>
+    <>
+      <div className="method-example">
+        <p className="muted">{t('gd.lede', { name })}</p>
+        <a className="btn" href={href(lang, 'project', EXAMPLE)}>
+          {t('gd.full', { name })} <span className="arrow">→</span>
+        </a>
+      </div>
       <RTabs.Root className="guide" orientation="vertical" value={step} onValueChange={(v) => setStep(v as typeof step)}>
         <RTabs.List className="guide-steps" aria-label={t('page.guide')}>
           {STEPS.map((s, n) => (
@@ -63,11 +63,13 @@ export default function GuidePage() {
               <button className="btn" disabled={i === 0} onClick={() => setStep(STEPS[i - 1])}>← {t('gd.prev')}</button>
               {i < STEPS.length - 1
                 ? <button className="btn primary" onClick={() => setStep(STEPS[i + 1])}>{t('gd.next')} <span className="arrow">→</span></button>
-                : <a className="btn primary" href={href(lang, 'project', EXAMPLE)}>{t('gd.full', { name })} <span className="arrow">→</span></a>}
+                : <a className="btn primary" href={href(lang, 'project', EXAMPLE)}>
+                    {t('gd.full', { name })} <span className="arrow">→</span>
+                  </a>}
             </div>
           </RTabs.Content>
         ))}
       </RTabs.Root>
-    </div>
+    </>
   )
 }

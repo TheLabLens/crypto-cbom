@@ -1,16 +1,20 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Panel } from '../components/Panel'
-import { GradeBadge, GradeStrip, eventName, keySentence } from '../components/report'
+import * as Tabs from '@radix-ui/react-tabs'
+import { Switch } from '../components/kit'
+import { EvidenceTicks, GradeBadge, RiskMicroBars, EVIDENCE_LEVELS } from '../components/Metrics'
+import { activePage } from '../nav'
+import { GradeStrip, eventName, keySentence } from '../components/report'
 import { Markup } from '../components/Term'
 import { Loading, Notice, useAsync } from '../components/ui'
 import { MiniBar } from '../components/viz'
 import {
-  GRADES, gradeOfR, libName, loadIndexed, loadMethodology, loadProject,
+  EV, GRADES, gradeOfR, libName, loadIndexed, loadMethodology, loadProject,
   type ProjectDetail,
 } from '../data'
 import { useT } from '../i18n'
 import { replacementKind, replacementLabelKey } from '../lib/pq'
-import { buildBoardModel, derivePostureTags, matchesBoardFilter, type EntityHighlight, type FilterId } from '../lib/board'
+import { buildBoardModel, derivePostureTags, isClosedInstitution, matchesBoardFilter, type EntityHighlight, type FilterId } from '../lib/board'
 import { droppedText, useValidatedQuery } from '../components/useFilters'
 import { href, navigate } from '../router'
 import { useStore } from '../store'
@@ -21,7 +25,8 @@ const QUICK_BENCHMARKS = ['ethereum', 'bitcoin', 'solana', 'aave-v3', 'aptos', '
 const RULER_SAMPLES = ['algorand', 'bitcoin', 'solana', 'ethereum', 'aave-v3', 'zksync-era', 'arbitrum']
 const filters: FilterId[] = ['all', 'high', 'low', 'pqc', 'math', 'sdk']
 const views = ['type', 'grade']
-const tabs = ['math', 'shor', 'pqc']
+const tabs = ['math', 'shor', 'pqc', 'gap'] as const
+const tabLabels = { math: 'bd.tabMath', shor: 'bd.tabShor', pqc: 'bd.tabPq', gap: 'bd.tabGap' } as const
 
 function ShareBar({ count, total, color }: { count: number; total: number; color: string }) {
   return <div className="bd-kpi-bar" title={`${count} / ${total}`}>
@@ -38,12 +43,12 @@ export default function BoardPage() {
   const num = (n: number) => Number.isFinite(n) ? format(n) : '—'
   const pal = palette(theme)
   const allowed = useMemo(() => idx ? {
-    filter: new Set(filters), view: new Set(views), tab: new Set(tabs), focus: new Set(idx.projectById.keys()),
+    closed: new Set(['1', '0']), filter: new Set(filters), view: new Set(views), tab: new Set(tabs), focus: new Set(idx.projectById.keys()),
   } : null, [idx])
   const { query, dropped, clearDropped } = useValidatedQuery('board', '', allowed)
   const filter = (query.get('filter') ?? 'all') as FilterId
   const view = query.get('view') ?? 'type'
-  const threatTab = query.get('tab') ?? 'math'
+  const threatTab = tabs.find(tab => tab === query.get('tab')) ?? 'math'
   const selectedId = query.get('focus') ?? 'ethereum'
   function update(params: Record<string, string>) {
     clearDropped()
@@ -57,6 +62,14 @@ export default function BoardPage() {
   const mapRef = useRef<HTMLElement>(null)
   const [detail, setDetail] = useState<{ id: string; data?: ProjectDetail }>()
   const inspectorRef = useRef<HTMLElement>(null)
+  const analysisRef = useRef<HTMLDivElement>(null)
+  const initialQuery = useRef(query)
+  useEffect(() => {
+    if (!idx) return
+    const entry = initialQuery.current
+    if (entry.has('focus')) inspectorRef.current?.scrollIntoView({ block: 'start' })
+    else if (entry.has('tab')) analysisRef.current?.scrollIntoView({ block: 'start' })
+  }, [idx])
 
   useEffect(() => {
     if (!idx) return
@@ -79,6 +92,13 @@ export default function BoardPage() {
   const bench = meth?.bench?.tracks?.['T2+T3 source (confirmed)']?.total
   const precisionPct = pct(bench?.precision_reviewed)
   const activeEntry = model.byId.get(selectedId) ?? model.enriched[0]
+  const closedIds = new Set(model.closed.flatMap(g => g.items.map(e => e.p.id)))
+  const showClosed = (query.get('closed') ?? (filter === 'sdk' ? '1' : '0')) === '1' || closedIds.has(selectedId)
+  const visible = showClosed ? model.enriched : model.open
+  function trackHref(cat: string) {
+    const page = activePage('type', cat)
+    return page ? href(lang, page, '', page === 'chains' ? { tab: cat } : undefined) : href(lang, 'type', cat)
+  }
   const activeDetail = detail?.id === activeEntry.p.id ? detail.data : undefined
   const activeScore = activeDetail?.score
 
@@ -87,7 +107,7 @@ export default function BoardPage() {
     block: 'start',
   }))
   function selectProject(id: string, origin: 'below' | 'tile' | 'quick' = 'below') {
-    update({ focus: id })
+    update({ focus: id, ...(showClosed || closedIds.has(id) ? { closed: '1' } : {}) })
     // A sticky inspector's visual offset changes during scrolling. Target its fixed grid origin on desktop.
     if (window.innerWidth <= 1080) {
       if (origin !== 'quick') scroll(inspectorRef.current)
@@ -97,31 +117,36 @@ export default function BoardPage() {
     return <button className="bd-pmini bd-highlight" onClick={() => {
       setEntity({ kind, id, projects: new Set(ids) })
       setSearch('')
-      update({ filter: 'all' })
+      update({ filter: 'all', ...(ids.some(id => closedIds.has(id)) ? { closed: '1' } : {}) })
       scroll(mapRef.current)
     }}>{t('bd.highlight')}</button>
   }
-  const matches = new Set(model.enriched.filter(e => matchesBoardFilter(e, filter, search, entity)))
-  // Lens reasons arrive as Chinese text in both languages. Keep the primitive suffix intact.
+  const matches = new Set(visible.filter(e => matchesBoardFilter(e, filter, search, entity)))
   const gapQuery = gapSearch.trim().toLowerCase()
-  const gapRows = model.gaps.map(([id, raw]) => ({
-    id, entry: model.byId.get(id), reason: raw.replace(/^仅见代码依赖/, t('bd.codeOnly')),
-  })).filter(({ id, entry, reason }) =>
-    [id, entry?.p.name, reason, category(entry?.p.category ?? '')].some(v => v?.toLowerCase().includes(gapQuery)))
+  const gapRows = threatTab === 'gap' ? model.gaps.map(([id, raw]) => {
+    const reason = raw.replace(/^仅见代码依赖/, t('bd.codeOnly'))
+    const suffix = reason.split(' · ').at(-1)
+    const primitive = suffix && idx.algoById.has(suffix) ? suffix : null
+    return { id, entry: model.byId.get(id), reason, primitive }
+  }).filter(({ id, entry, reason }) =>
+    [id, entry?.p.name, reason, category(entry?.p.category ?? '')].some(v => v?.toLowerCase().includes(gapQuery))) : []
   const visibleGaps = gapQuery || showAll ? gapRows : gapRows.slice(0, 30)
-  const shorTop = model.shorPrimitives.slice(0, 2).map(a => `${a.name} (${a.projects})`).join(' · ') || '—'
-  const nextLibs = model.spRows.slice(1, 3).map(sp => `${libName(sp.lib).split('/').pop()} (${sp.n})`).join(' · ') || '—'
-  const mathTop = ['bn254-pairing', 'poseidon', 'kzg'].map(id => {
-    const algo = idx.algoById.get(id)
-    const count = model.mathUse.get(id) ?? (algo?.ai_math_status ? 0 : '—')
-    return `${algo?.name.replace('-PAIRING', '') ?? id} (${count})`
-  }).join(' · ')
+  const summaryLinks = (page: 'library' | 'primitive', items: [string, string, number | string][]) =>
+    items.length ? items.map(([id, name, count], i) => (
+      <Fragment key={id}>{i > 0 && ' · '}<a href={href(lang, page, id)}>{name} ({count})</a></Fragment>
+    )) : '—'
+  const shorTop = summaryLinks('primitive', model.shorPrimitives.slice(0, 2).map(a => [a.id, a.name, a.projects]))
+  const nextLibs = summaryLinks('library', model.spRows.slice(1, 3).map(sp => [sp.lib, libName(sp.lib).split('/').pop()!, sp.n]))
+  const mathTop = summaryLinks('primitive', ['bn254-pairing', 'poseidon', 'kzg'].filter(id => idx.algoById.has(id)).map(id => {
+    const algo = idx.algoById.get(id)!
+    return [id, algo.name.replace('-PAIRING', ''), model.mathUse.get(id) ?? (algo.ai_math_status ? 0 : '—')]
+  }))
 
   const cuts = idx.summary.grading?.cuts ?? meth?.scoring?.grade_cuts
   const anchors = idx.summary.grading?.anchors ?? meth?.scoring?.grade_anchors
   const boundaries = cuts && [0, cuts.A, cuts.B, cuts.C, cuts.D, 100]
   const groups = view === 'type'
-    ? model.grouped.map(g => ({ ...g, wide: g.items.length >= 45 }))
+    ? model.grouped.filter(g => !isClosedInstitution(g.cat)).map(g => ({ ...g, wide: g.items.length >= 45 }))
     : (['E', 'D', 'C', 'B', 'A', '?'] as const).map(cat => {
         const grade = cat === '?' ? null : cat
         const index = grade ? GRADES.indexOf(grade) : -1
@@ -130,11 +155,12 @@ export default function BoardPage() {
           : ''
         return {
           cat, grade, wide: cat !== 'A' && cat !== '?',
-          items: model.enriched.filter(e => e.grade === grade),
+          items: model.open.filter(e => e.grade === grade),
           definition: grade ? range + t(`ref.${grade}`) : t('bd.pendingReason'),
         }
       })
-  const quickList = QUICK_BENCHMARKS.filter((id) => idx.projectById.has(id))
+  const closedGroups = showClosed ? model.closed.map(g => ({ ...g, wide: false })) : []
+  const quickList = QUICK_BENCHMARKS.filter(id => visible.some(e => e.p.id === id))
   const rulerPins = RULER_SAMPLES
     .map((id) => model.byId.get(id))
     .filter((x): x is typeof activeEntry => !!x && x.s != null && x.s.status === 'scored')
@@ -225,7 +251,7 @@ export default function BoardPage() {
               {t('bd.hasPq', { n: num(model.withPq.length) })}
             </span>
           </div>
-          <div className="bd-kpi-sub" title={shorTop}>{shorTop}</div>
+          <div className="bd-kpi-sub">{shorTop}</div>
           <div className="bd-kpi-bar">
             <span style={{ flexGrow: model.shorNoPq.length, background: 'var(--q-shor)' }} />
             <span style={{ flexGrow: model.withPq.length, background: 'var(--q-grover)' }} />
@@ -248,10 +274,10 @@ export default function BoardPage() {
           </div>
           <div className="bd-kpi-main">
             <span className="bd-kpi-val">
-              {model.topSp ? libName(model.topSp.lib).split('/').pop() : '—'} · {model.topSp?.n ?? 0}{t('bd.users')}
+              {model.topSp ? <a href={href(lang, 'library', model.topSp.lib)}>{libName(model.topSp.lib).split('/').pop()}</a> : '—'} · {model.topSp?.n ?? 0}{t('bd.users')}
             </span>
           </div>
-          <div className="bd-kpi-sub" title={nextLibs}>{nextLibs}</div>
+          <div className="bd-kpi-sub">{nextLibs}</div>
           <ShareBar count={model.topSp?.n ?? 0} total={counts.projects} color="var(--ev-dep)" />
           <p className="bd-kpi-explain">{t('bd.libIntro')}</p>
           <div className="bd-kpi-foot">
@@ -272,7 +298,7 @@ export default function BoardPage() {
             </span>
             <span className="bd-kpi-extra">{t('bd.diff', { n: num(model.gapLensCount) })}</span>
           </div>
-          <div className="bd-kpi-sub" title={mathTop}>{mathTop}</div>
+          <div className="bd-kpi-sub">{mathTop}</div>
           <ShareBar count={model.withSensitive.length} total={counts.projects} color="var(--grade-E)" />
           <p className="bd-kpi-explain">{t('bd.mathIntro')}</p>
           <div className="bd-kpi-foot">
@@ -287,9 +313,13 @@ export default function BoardPage() {
         <div className="bd-sec-head">
           <div className="bd-sec-title">
             <h2 id="bd-map-heading">{t('bd.mapTitle')}</h2>
-            <span className="bd-pill ok">{t('bd.matched', { n: num(matches.size), m: num(counts.projects) })}</span>
+            <span className="bd-pill ok">{t('bd.matched', { n: num(matches.size), m: num(visible.length) })}</span>
           </div>
           <div className="bd-grade-legend">
+            <span>{t('bd.scaleKey')}</span>
+            {EVIDENCE_LEVELS.map(kind => (
+              <span key={kind} className="bd-gl-item"><EvidenceTicks compact mask={EV[kind]} />{t(`ev.${kind}`)}</span>
+            ))}
             {GRADES.map((g) => (
               <span key={g} className="bd-gl-item" title={t(`ref.${g}`)}>
                 <span className="bd-gl-swatch" style={{ background: `var(--grade-${g})` }} />
@@ -317,7 +347,7 @@ export default function BoardPage() {
                 onClick={() => update({ filter: fid })}
               >
                 <span>{t(`bd.filter.${fid}`)}</span>
-                <span className="num">{model.enriched.filter(e => matchesBoardFilter(e, fid, search, entity)).length}</span>
+                <span className="num">{visible.filter(e => matchesBoardFilter(e, fid, search, entity)).length}</span>
               </button>
             ))}
             <input type="search" aria-label={t('bd.search')} placeholder={t('bd.search')} value={search} onChange={e => setSearch(e.target.value)} />
@@ -325,6 +355,10 @@ export default function BoardPage() {
           <div className="bd-tab-strip">
             {views.map(v => <button key={v} className={`bd-tab${view === v ? ' on' : ''}`} aria-pressed={view === v}
               onClick={() => update({ view: v })}>{t(`bd.view.${v}`)}</button>)}
+            <Switch checked={showClosed} label={t('bd.closed')} onChange={checked => update({
+              closed: checked ? '1' : '0',
+              ...(!checked && closedIds.has(selectedId) ? { focus: 'ethereum' } : {}),
+            })} />
           </div>
           {entity && <button className="bd-fbtn bd-active" onClick={() => setEntity(null)}>
             {t('bd.active', { name: entity.id, n: entity.projects.size })} ×
@@ -334,54 +368,58 @@ export default function BoardPage() {
         <div className="bd-cockpit-grid">
           {/* Left: Dense Categorized Tile Map */}
           <div className="bd-treemap">
-            {groups.map((g) => (
-              <div key={g.cat} className={`bd-cat-box${g.wide ? ' span-2' : ''}`}>
-                <div className="bd-cat-head">
-                  {'grade' in g ? (
-                    <>
-                      <strong className="bd-cat-name">
-                        <GradeBadge grade={g.grade} size="sm" />
-                        {g.grade ? t('grade.aria', { g: g.grade }) : t('grade.none')} ({g.items.length})
-                      </strong>
-                      <span className="bd-cat-meta">{g.definition}</span>
-                    </>
-                  ) : (
-                    <>
-                      <a className="bd-cat-name" href={href(lang, 'type', g.cat)}>
-                        <span className="dotc" style={{ ['--c' as string]: pal.category(g.cat) }} />
-                        <span>{category(g.cat)}</span>
-                        <span className="faint mono">({g.items.length})</span>
-                      </a>
-                      <span className="bd-cat-meta">
-                        {g.median != null && cuts
-                          ? t('bd.median', { n: g.median.toFixed(1), m: gradeOfR(g.median, cuts) })
-                          : t('bd.noMedian')}
-                      </span>
-                    </>
-                  )}
+            {[...groups, ...closedGroups].map((g, index) => (
+              <Fragment key={g.cat}>
+                {index === groups.length && <h3 className="bd-closed-title">{t('bd.closedTitle')}</h3>}
+                <div className={`bd-cat-box${g.wide ? ' span-2' : ''}`}>
+                  <div className="bd-cat-head">
+                    {'grade' in g ? (
+                      <>
+                        <strong className="bd-cat-name">
+                          <GradeBadge grade={g.grade} />
+                          {g.grade ? t('grade.aria', { g: g.grade }) : t('grade.none')} ({g.items.length})
+                        </strong>
+                        <span className="bd-cat-meta">{g.definition}</span>
+                      </>
+                    ) : (
+                      <>
+                        <a className="bd-cat-name" href={trackHref(g.cat)}>
+                          <span className="dotc" style={{ ['--c' as string]: pal.category(g.cat) }} />
+                          <span>{category(g.cat)} ↗</span>
+                          <span className="faint mono">({g.items.length})</span>
+                        </a>
+                        <span className="bd-cat-meta">
+                          {g.median != null && cuts
+                            ? t('bd.median', { n: g.median.toFixed(1), m: gradeOfR(g.median, cuts) })
+                            : t('bd.noMedian')}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  <div className="bd-tiles">
+                    {g.items.map((e) => {
+                      const hit = matches.has(e)
+                      const isSel = activeEntry.p.id === e.p.id
+                      const gKey = e.grade ?? 'none'
+                      return (
+                        <button
+                          key={e.p.id}
+                          type="button"
+                          className={`bd-tile${e.s?.scope === 'sdk_only' ? ' sdk' : ''}${isSel ? ' active' : ''}${!hit ? ' dim' : ''}`}
+                          style={{ ['--tc' as string]: `var(--grade-${gKey})` }}
+                          onClick={() => selectProject(e.p.id, 'tile')}
+                          aria-pressed={isSel}
+                          title={`${e.p.name} · ${category(e.p.category)} · ${e.grade ? `${t('bd.grade')} ${e.grade} (R=${e.s?.r.toFixed(1)})` : t('grade.none')}`}
+                        >
+                          <span className="bd-tile-g">{e.grade ?? '?'}</span>
+                          <span className="bd-tile-n">{e.p.name}</span>
+                          <EvidenceTicks compact mask={e.mask} scope={e.s?.scope} />
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
-                <div className="bd-tiles">
-                  {g.items.map((e) => {
-                    const hit = matches.has(e)
-                    const isSel = activeEntry.p.id === e.p.id
-                    const gKey = e.grade ?? 'none'
-                    return (
-                      <button
-                        key={e.p.id}
-                        type="button"
-                        className={`bd-tile${e.s?.scope === 'sdk_only' ? ' sdk' : ''}${isSel ? ' active' : ''}${!hit ? ' dim' : ''}`}
-                        style={{ ['--tc' as string]: `var(--grade-${gKey})` }}
-                        onClick={() => selectProject(e.p.id, 'tile')}
-                        aria-pressed={isSel}
-                        title={`${e.p.name} · ${category(e.p.category)} · ${e.grade ? `${t('bd.grade')} ${e.grade} (R=${e.s?.r.toFixed(1)})` : t('grade.none')}`}
-                      >
-                        <span className="bd-tile-g">{e.grade ?? '?'}</span>
-                        <span className="bd-tile-n">{e.p.name}</span>
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
+              </Fragment>
             ))}
           </div>
 
@@ -404,7 +442,7 @@ export default function BoardPage() {
             <div className="bd-insp-body">
               <div className="bd-insp-head">
                 <div className="bd-insp-title">
-                  <GradeBadge grade={activeEntry.grade} scope={activeEntry.s?.scope} size="md" />
+                  <GradeBadge grade={activeEntry.grade} risk={activeEntry.s?.status !== 'unscored' ? activeEntry.s?.r : undefined} />
                   <div>
                     <h3>{activeEntry.p.name}</h3>
                     <div className="bd-insp-meta">
@@ -428,26 +466,10 @@ export default function BoardPage() {
                 ))}
               </div>
 
-              {/* 5-Dimension Compact Bars */}
-              {activeEntry.s && activeEntry.s.status !== 'unscored' && (
-                <div className="bd-dims">
-                  {([
-                    ['r', t('bd.risk'), activeEntry.s.r, `var(--grade-${activeEntry.grade ?? 'none'})`],
-                    ['q', t('bd.q'), activeEntry.s.q, 'var(--q-shor)'],
-                    ['s', t('bd.s'), activeEntry.s.s, 'var(--ev-dep)'],
-                    ['f', t('bd.f'), activeEntry.s.f, 'var(--grade-E)'],
-                    ['c', t('bd.c'), activeEntry.s.c, 'var(--q-safe)'],
-                  ] as const).map(([key, lbl, val, col]) => (
-                    <div key={key} className="bd-dim-row">
-                      <span className="bd-dim-lbl">{lbl}{mode === 'expert' && ` ${key.toUpperCase()}`}</span>
-                      <div className="bd-dim-bar">
-                        <div className="bd-dim-fill" style={{ width: `${Math.min(100, Math.max(0, val))}%`, background: col }} />
-                      </div>
-                      <span className="num">{val.toFixed(1)}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
+              <div className="bd-dims">
+                <RiskMicroBars score={activeEntry.s} values />
+                <span>{t('track.evidence')} <EvidenceTicks mask={activeEntry.mask} scope={activeEntry.s?.scope} /></span>
+              </div>
 
               {/* 4 Plain-Language Core Explanations */}
               {detail?.id !== activeEntry.p.id ? (
@@ -546,11 +568,11 @@ export default function BoardPage() {
                   key={e.p.id}
                   type="button"
                   className="bd-pin"
-                  style={{ left: `${Math.min(96, Math.max(4, e.s!.r))}%` }}
+                  style={{ left: `${Math.min(96, Math.max(4, e.s!.r))}%`, ['--pin-row' as string]: i % 4 }}
                   onClick={() => selectProject(e.p.id)}
                   title={`${e.p.name}: R = ${e.s!.r.toFixed(1)} (${e.grade})`}
                 >
-                  <span className="bd-pin-stem" style={{ height: 8 + (i % 4) * 23 }} />
+                  <span className="bd-pin-stem" />
                   <span className="bd-pin-tag">{e.p.name} · {e.s!.r.toFixed(0)}</span>
                 </button>
               ))}
@@ -561,7 +583,7 @@ export default function BoardPage() {
             {GRADES.map((g) => (
               <div key={g} className="bd-anchor-card">
                 <div className="bd-anchor-head">
-                  <span><GradeBadge grade={g} size="sm" /> {t('bd.anchor')}</span>
+                  <span><GradeBadge grade={g} /> {t('bd.anchor')}</span>
                   <span>R = {anchors[g]}</span>
                 </div>
                 <div>{t(`ref.${g}`)}</div>
@@ -589,9 +611,9 @@ export default function BoardPage() {
                   const de = (r.grades.D ?? 0) + (r.grades.E ?? 0)
                   const dePct = highShare ? Math.round((100 * de) / highShare) : 0
                   return (
-                    <tr key={r.cat} onClick={() => navigate(href(lang, 'type', r.cat))} style={{ cursor: 'pointer' }}>
+                    <tr key={r.cat} onClick={() => navigate(trackHref(r.cat))} style={{ cursor: 'pointer' }}>
                       <td>
-                        <a className="cell-strong" href={href(lang, 'type', r.cat)} onClick={e => e.stopPropagation()}>
+                        <a className="cell-strong" href={trackHref(r.cat)} onClick={e => e.stopPropagation()}>
                           <span className="dotc" style={{ ['--c' as string]: pal.category(r.cat) }} />
                           {category(r.cat)}
                         </a>
@@ -693,31 +715,12 @@ export default function BoardPage() {
             </div>
           </Panel>
 
-          {/* Right Panel: Switchable AI/Math Watch | Shor Migration | PQC Pioneers */}
-          <Panel
-            title={
-              threatTab === 'math'
-                ? (t('bd.mathTitle'))
-                : threatTab === 'shor'
-                  ? (t('bd.shorTitle'))
-                  : (t('bd.pqTitle', { n: num(model.withPq.length) }))
-            }
-            actions={
-              <div className="bd-tab-strip" role="tablist">
-                <button type="button" role="tab" aria-selected={threatTab === 'math'} className={`bd-tab${threatTab === 'math' ? ' on' : ''}`} onClick={() => update({ tab: 'math' })}>
-                  {t('bd.tabMath')}
-                </button>
-                <button type="button" role="tab" aria-selected={threatTab === 'shor'} className={`bd-tab${threatTab === 'shor' ? ' on' : ''}`} onClick={() => update({ tab: 'shor' })}>
-                  {t('bd.tabShor')}
-                </button>
-                <button type="button" role="tab" aria-selected={threatTab === 'pqc'} className={`bd-tab${threatTab === 'pqc' ? ' on' : ''}`} onClick={() => update({ tab: 'pqc' })}>
-                  {t('bd.tabPq', { n: model.withPq.length })}
-                </button>
-              </div>
-            }
-            flush
-          >
-            {threatTab === 'math' && (
+          <Tabs.Root ref={analysisRef} className="bd-analysis" value={threatTab} onValueChange={tab => update({ tab })}>
+            <Tabs.List className="bd-tab-strip" aria-label={t('bd.threats')}>
+              {tabs.map(tab => <Tabs.Trigger key={tab} value={tab} className="bd-tab">{t(tabLabels[tab])}</Tabs.Trigger>)}
+            </Tabs.List>
+            <Tabs.Content value="math">
+              <h3>{t('bd.mathTitle')}</h3>
               <div className="table-scroll">
                 <table className="bd-compact-table">
                   <thead>
@@ -752,9 +755,10 @@ export default function BoardPage() {
                   </tbody>
                 </table>
               </div>
-            )}
+            </Tabs.Content>
 
-            {threatTab === 'shor' && (
+            <Tabs.Content value="shor">
+              <h3>{t('bd.shorTitle')}</h3>
               <div className="table-scroll">
                 <table className="bd-compact-table">
                   <thead>
@@ -782,29 +786,55 @@ export default function BoardPage() {
                   </tbody>
                 </table>
               </div>
-            )}
+            </Tabs.Content>
 
-            {threatTab === 'pqc' && (
+            <Tabs.Content value="pqc">
+              <h3>{t('bd.pqTitle', { n: num(model.withPq.length) })}</h3>
               <div className="bd-pq-grid">
                 <p className="muted small" style={{ margin: 0 }}>
                   {t('bd.pqNote')}
                 </p>
                 <div className="bd-pq-cards">
                   {model.withPq.map((e) => (
-                    <button
-                      key={e.p.id}
-                      type="button"
-                      className="bd-pq-chip"
-                      onClick={() => selectProject(e.p.id)}
-                    >
-                      <span className="cell-strong">{e.p.name}</span>
-                      <span className="bd-pq-algos">{e.pq.join(' · ')}</span>
-                    </button>
+                    <div key={e.p.id} className="bd-pq-chip">
+                      <button type="button" onClick={() => selectProject(e.p.id)}>
+                        <span className="cell-strong">{e.p.name}</span>
+                      </button>
+                      <span className="bd-pq-algos">{e.pq.map(id => <a key={id} href={href(lang, 'primitive', id)}>{id}</a>)}</span>
+                    </div>
                   ))}
                 </div>
               </div>
-            )}
-          </Panel>
+            </Tabs.Content>
+            <Tabs.Content value="gap">
+              <h3>{t('bd.gaps', { n: num(model.gapLensCount) })}</h3>
+              <div className="bd-note-body">
+                <div className="bd-filters">
+                  <input type="search" value={gapSearch} aria-label={t('bd.findGap')} placeholder={t('bd.findGap')}
+                    onChange={e => setGapSearch(e.target.value)} />
+                  {!gapQuery && gapRows.length > 30 && <button className="bd-pmini" onClick={() => setShowAll(!showAll)}>
+                    {t(showAll ? 'bd.less' : 'bd.more')}
+                  </button>}
+                  {highlight('gap', t('bd.gap'), model.gaps.map(([id]) => id))}
+                  <span>{t('bd.showing', { shown: visibleGaps.length, n: gapRows.length })}</span>
+                </div>
+                <div className="table-scroll">
+                  <table className="bd-compact-table">
+                    <thead><tr>{['project', 'type', 'grade', 'reason', 'report'].map(k => <th key={k}>{t(`bd.col.${k}`)}</th>)}</tr></thead>
+                    <tbody>{visibleGaps.map(({ id, entry, reason, primitive }) => (
+                      <tr key={id}>
+                        <td><button className="bd-pmini" onClick={() => selectProject(id)}>{entry?.p.name ?? id}</button></td>
+                        <td>{entry ? <a href={trackHref(entry.p.category)}>{category(entry.p.category)}</a> : '—'}</td>
+                        <td><GradeBadge grade={entry?.grade ?? null} /></td>
+                        <td>{primitive ? <>{reason.slice(0, -primitive.length)}<a className="ent" href={href(lang, 'primitive', primitive)}>{primitive}</a></> : reason}</td>
+                        <td><a href={href(lang, 'project', id)}>{t('bd.report')} →</a></td>
+                      </tr>
+                    ))}</tbody>
+                  </table>
+                </div>
+              </div>
+            </Tabs.Content>
+          </Tabs.Root>
         </div>
       </section>
 
@@ -866,34 +896,6 @@ export default function BoardPage() {
             <p>{t('bd.contractText', { n: num(counts.onchain_targets) })}</p>
           </div>
         </div>
-        <details className="bd-note">
-          <summary>{t('bd.gaps', { n: model.gapLensCount })}</summary>
-          <div className="bd-note-body">
-            <div className="bd-filters">
-              <input type="search" value={gapSearch} aria-label={t('bd.findGap')} placeholder={t('bd.findGap')}
-                onChange={e => setGapSearch(e.target.value)} />
-              {!gapQuery && gapRows.length > 30 && <button className="bd-pmini" onClick={() => setShowAll(!showAll)}>
-                {t(showAll ? 'bd.less' : 'bd.more')}
-              </button>}
-              {highlight('gap', t('bd.gap'), model.gaps.map(([id]) => id))}
-              <span>{t('bd.showing', { shown: visibleGaps.length, n: gapRows.length })}</span>
-            </div>
-            <div className="table-scroll">
-              <table className="bd-compact-table">
-                <thead><tr>{['project', 'type', 'grade', 'reason', 'report'].map(k => <th key={k}>{t(`bd.col.${k}`)}</th>)}</tr></thead>
-                <tbody>{visibleGaps.map(({ id, entry, reason }) => (
-                  <tr key={id}>
-                    <td><button className="bd-pmini" onClick={() => selectProject(id)}>{entry?.p.name ?? id}</button></td>
-                    <td>{entry ? category(entry.p.category) : '—'}</td>
-                    <td><GradeBadge grade={entry?.grade ?? null} size="sm" /></td>
-                    <td>{reason}</td>
-                    <td><a href={href(lang, 'project', id)}>{t('bd.report')} →</a></td>
-                  </tr>
-                ))}</tbody>
-              </table>
-            </div>
-          </div>
-        </details>
       </section>
     </div>
   )

@@ -19,7 +19,7 @@ const dimensions = [
   ['f', 'metric.f', '--ev-search'], ['c', 'metric.c', '--accent'],
 ] as const
 
-export function RiskMicroBars({ score }: { score?: ScoreView }) {
+export function RiskMicroBars({ score, values = false }: { score?: ScoreView; values?: boolean }) {
   const { t } = useT()
   if (!score || score.status === 'unscored') return <span title={t('status.unscored')}>—</span>
   return (
@@ -30,6 +30,7 @@ export function RiskMicroBars({ score }: { score?: ScoreView }) {
           <Tip key={key} content={<span className="metric-tip"><strong>{label}</strong>{t(`dim.${key}.d`)}</span>}>
             <span role="img" tabIndex={0} aria-label={label}>
               {key.toUpperCase()}<i><i style={{ width: `${score[key]}%`, background: `var(${color})` }} /></i>
+              {values && <span className="num">{score[key].toFixed(1)}</span>}
             </span>
           </Tip>
         )
@@ -44,19 +45,21 @@ export function evidenceLevel(mask: number) {
   return EVIDENCE_LEVELS.reduce((best, key, i) => mask & EV[key] ? i : best, -1)
 }
 
-export function EvidenceTicks({ mask, scope }: { mask: number; scope?: Scope }) {
+export function EvidenceTicks({ mask, scope, compact = false }: { mask: number; scope?: Scope; compact?: boolean }) {
   const { t } = useT()
   const level = evidenceLevel(mask)
   const kind = EVIDENCE_LEVELS[level] ?? topEvidence(mask)
   const sdk = scope === 'sdk_only'
   const label = [kind ? t(`ev.${kind}`) : t('metric.none'), sdk && t('scope.sdk_only')].filter(Boolean).join(' · ')
   const ticks = (
-    <span className={`metric-ticks${sdk ? ' sdk' : ''}`} role="img" aria-label={label} tabIndex={0}
+    <span className={`metric-ticks${sdk ? ' sdk' : ''}`} role="img" aria-label={label} tabIndex={compact ? undefined : 0}
       style={{ ['--tick' as string]: kind ? `var(--ev-${kind})` : 'var(--text-3)' }}>
       {EVIDENCE_LEVELS.map((key, i) => <i key={key} className={i <= level ? 'filled' : undefined} />)}
-      {kind && level < 0 && <small>{t('metric.clue')}</small>}
+      {!compact && kind && level < 0 && <small>{t('metric.clue')}</small>}
     </span>
   )
+  // A tile is already a button. Keep a single focus target and tooltip.
+  if (compact) return ticks
   return <Tip content={<span className="metric-tip"><strong>{label}</strong>{kind && t(`ev.${kind}.d`)}{sdk && <span>{t('scope.sdk_only.d')}</span>}</span>}>{ticks}</Tip>
 }
 

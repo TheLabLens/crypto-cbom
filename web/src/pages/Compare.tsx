@@ -54,8 +54,8 @@ function CompareView({ idx }: { idx: Indexed }) {
   )
   return (
     <div className="page wide compare-page">
-      <PageHead kicker={t('nav.catalog')} title={t('page.compare')} lede={t('cmp.lede')}>
-        <div className="head-actions">{picker}</div>
+      <PageHead kicker={t('nav.tools')} title={t('page.compare')} lede={t('cmp.lede')}>
+        <div className="head-actions">{picker}<a className="btn" href={href(lang, 'board')}>{t('nav.board')} →</a></div>
       </PageHead>
       {dropped.length > 0 && <Notice>{t('cmp.dropped', { list: dropped.join(lang === 'zh' ? '、' : ', ') })}</Notice>}
       {ids.length < 2

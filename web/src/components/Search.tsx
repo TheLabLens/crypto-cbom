@@ -1,12 +1,12 @@
 import { Command } from 'cmdk'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { loadIndexed, loadLibs, type Indexed, type Library } from '../data'
 import { AUDIENCES } from '../audiences'
 import { useT } from '../i18n'
 import { en } from '../i18n/en'
 import { zh } from '../i18n/zh'
 import { audienceValue, entityValues, paletteScore, paletteValues } from '../lib/paletteScore'
-import { ALL_PAGES } from '../nav'
+import { ALL_PAGES, SHORTCUTS } from '../nav'
 import { href, navigate } from '../router'
 import { useStore } from '../store'
 
@@ -28,15 +28,15 @@ export function SearchPalette() {
   }, [setOpen])
   useEffect(() => {
     if (open && !data) Promise.all([loadIndexed(), loadLibs()]).then(([idx, libs]) => setData({ idx, libs }))
-    if (open) setQ('')
   }, [open, data])
+  useEffect(() => { if (!open) setQ('') }, [open])
 
   const go = (url: string) => { setOpen(false); navigate(url) }
   const dict = (lang === 'zh' ? zh : en) as Record<string, string>
   const pageValues = new Map(paletteValues(dict, ALL_PAGES).map((x) => [x.key, x.value]))
-  const libs = data ? data.libs.filter((l) => l.projects.length).sort((a, b) => b.projects.length - a.projects.length) : []
-  const ents = data ? entityValues(data.idx.summary, libs) : null
-  const showLibs = q.trim().length >= 2
+  const libs = useMemo(() => data ? [...data.libs].sort((a, b) => b.projects.length - a.projects.length) : [], [data])
+  const ents = useMemo(() => data ? entityValues(data.idx.summary, libs) : null, [data, libs])
+  const searching = !!q.trim()
   return (
     <Command.Dialog open={open} onOpenChange={setOpen} label={t('nav.search')} className="cmdk" overlayClassName="cmdk-veil"
       filter={paletteScore}>
@@ -48,9 +48,9 @@ export function SearchPalette() {
       <Command.List className="cmdk-list">
         <Command.Empty className="cmdk-empty">{data ? t('common.noResults') : t('common.loading')}</Command.Empty>
         <Command.Group heading={t('nav.pages')}>
-          {ALL_PAGES.map((pg) => (
-            <Command.Item key={pg.key} value={pageValues.get(pg.key)!} onSelect={() => go(href(lang, pg.page, pg.id))}>
-              <span className="cmdk-kind">{t('kind.page')}</span><span>{t(pg.title)}</span><span className="cmdk-sub">{t(pg.desc)}</span>
+          {(searching ? ALL_PAGES : SHORTCUTS).map((pg) => (
+            <Command.Item key={pg.key} value={pageValues.get(pg.key)!} onSelect={() => go(href(lang, pg.page, pg.id, pg.query))}>
+              <span className="cmdk-kind">{t('kind.page')}</span><span>{t(pg.title)}</span><span className="cmdk-sub">{t(pg.desc, { n: data?.idx.summary.projects.length ?? '—' })}</span>
             </Command.Item>
           ))}
         </Command.Group>
@@ -68,12 +68,12 @@ export function SearchPalette() {
                 <span className="cmdk-kind">{t('kind.project')}</span><span>{p.name}</span><span className="cmdk-sub">{category(p.category)}</span>
               </Command.Item>
             ))}
-            {data.idx.summary.algorithms.filter((a) => a.projects).map((a, i) => (
+            {data.idx.summary.algorithms.map((a, i) => (
               <Command.Item key={`a${a.id}`} value={ents.primitives[i].value} onSelect={() => go(href(lang, 'primitive', a.id))}>
                 <span className="cmdk-kind">{t('kind.primitive')}</span><span>{a.name}</span><span className="cmdk-sub">{family(a.family)}</span>
               </Command.Item>
             ))}
-            {showLibs && libs.map((l, i) => (
+            {searching && libs.map((l, i) => (
               <Command.Item key={`l${l.id}`} value={ents.libraries[i].value} onSelect={() => go(href(lang, 'library', l.id))}>
                 <span className="cmdk-kind">{t('kind.library')}</span><span>{l.name}</span><span className="cmdk-sub">{l.eco}</span>
               </Command.Item>

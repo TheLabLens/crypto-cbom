@@ -8,7 +8,7 @@ import { Loading } from './components/ui'
 import { useT } from './i18n'
 import { href, navigate, useRoute } from './router'
 import { useStore } from './store'
-import { REPO, TRACKS } from './nav'
+import { GROUPS, REPO, TRACKS } from './nav'
 import { Home } from './pages/Home'
 import type { PageId } from './routes'
 
@@ -30,8 +30,6 @@ const pages = {
   type: TypePage,
   scores: lazy(() => import('./pages/Scores')),
   'single-points': lazy(() => import('./pages/SinglePoints')),
-  guide: lazy(() => import('./pages/Guide')),
-  glossary: lazy(() => import('./pages/Glossary')),
   contribute: lazy(() => import('./pages/Contribute')),
   'ai-math': lazy(() => import('./pages/AiMath')),
   quantum: lazy(() => import('./pages/Quantum')),
@@ -44,9 +42,8 @@ const pages = {
   compare: lazy(() => import('./pages/Compare')),
 } satisfies Record<PageId, React.LazyExoticComponent<(p: { id: string }) => React.ReactNode>> as Partial<Record<string, React.LazyExoticComponent<(p: { id: string }) => React.ReactNode>>>
 
+const TOOLS = new Set<string>(GROUPS.flatMap(group => group.key === 'nav.tools' ? group.pages.map(p => p.page) : []))
 const FULL_BLEED = new Set(['atlas', 'matrix'])
-/** Old routes replaced by the two-dimensional directory; the id (a category) carries over. */
-const REDIRECTS: Partial<Record<string, string>> = { ecosystems: 'directory', ecosystem: 'type' }
 
 export function App() {
   const route = useRoute()
@@ -54,12 +51,12 @@ export function App() {
   const { t } = useT()
 
   useEffect(() => {
-    const target = REDIRECTS[route.page]
-    if (!/^#\/(zh|en)\b/.test(location.hash)) navigate(href(lang, route.page, route.id), true)
-    else if (target) navigate(href(route.lang, target, route.id), true)
-    else if (route.lang !== lang) setLang(route.lang)
+    if (!/^#\/(zh|en)\b/.test(location.hash)) {
+      navigate(href(lang, route.page, route.id, route.query.size ? Object.fromEntries(route.query) : undefined), true)
+    } else if (route.lang !== lang) setLang(route.lang)
   }, [route, lang, setLang])
-  useEffect(() => { window.scrollTo({ top: 0 }) }, [route.page, route.id])
+  const methodTab = route.page === 'method' ? route.query.get('tab') : null
+  useEffect(() => { window.scrollTo({ top: 0 }) }, [route.page, route.id, methodTab])
   useEffect(() => { document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en' }, [lang])
   useEffect(() => {
     const titleKey = route.page ? `page.${route.page}` : 'page.home'
@@ -67,14 +64,14 @@ export function App() {
     document.title = `${label === titleKey ? 'crypto-cbom' : label} · crypto-cbom`
   }, [route.page, t])
 
-  const redirecting = !!REDIRECTS[route.page]
   const Page = pages[route.page]
+  const tool = TOOLS.has(route.page)
+  // Only the remaining aliases use TypePage and its category id.
   const categories = Page === TypePage && Object.hasOwn(TRACKS, route.page) ? TRACKS[route.page as keyof typeof TRACKS] : undefined
   const id = categories?.find((cat) => cat === route.query.get('type')) ?? categories?.[0] ?? route.id
-  const full = FULL_BLEED.has(route.page)
   return (
     <TipProvider>
-      <div className={`shell${full ? ' full' : ''}`}>
+      <div className={`shell${FULL_BLEED.has(route.page) ? ' full' : tool ? ' tool' : ''}`}>
         <a className="sr-only" href="#main">Skip to content</a>
         <Header />
         <main id="main">
@@ -84,12 +81,12 @@ export function App() {
               initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}>
               <Suspense fallback={<Loading />}>
-                {redirecting ? <Loading /> : Page ? <Page key={id} id={id} /> : <Home />}
+                {Page ? <Page key={id} id={id} /> : <Home />}
               </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>
-        {!full && (
+        {!tool && (
           <footer className="footer">
             <div className="inner">
               <span>{t('footer.note')}</span>

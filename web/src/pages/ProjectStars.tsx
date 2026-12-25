@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { GraphCanvas, type CanvasGraph, type GraphHandle } from '../graph/GraphCanvas'
 import { SHAPE } from '../graph/renderer'
+import { loadIndexed } from '../data'
+import { useAsync } from '../components/ui'
 import { useT } from '../i18n'
 import { href, navigate, useRoute } from '../router'
 import { useStore } from '../store'
@@ -82,6 +84,7 @@ export function ProjectStars({ open }: { open: (market: typeof core, address: st
   const [hover, setHover] = useState<string>()
   const [proof, inspect] = useState('')
   const route = useRoute()
+  const { data: index } = useAsync(loadIndexed, [])
   const node = route.query.get('node') || hub
   const root = items.has(node) ? node : hub
   const requested = route.query.get('scope') || 'all'
@@ -118,7 +121,7 @@ export function ProjectStars({ open }: { open: (market: typeof core, address: st
   const exact = (id: string) => Number([title(id), id].some(s => s.toLowerCase() === term))
   const results = term ? [...items.keys()].filter(id => matches(title(id)+' '+id))
     .sort((a,b) => exact(b) - exact(a)) : []
-  const catalog = term ? Object.entries(atlas.catalog).filter(([id,name]) => matches(name+' '+id)) : []
+  const catalog = term ? Object.entries(atlas.catalog).filter(([id,name]) => index?.projectById.has(id) && matches(name+' '+id)) : []
   const reserves = term ? core.assets.filter(a => matches(a.symbol+' '+a.address)) : assets
   function pick(id: string, hint?: string) {
     return <button key={id} onClick={() => choose(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover(undefined)}>
@@ -191,7 +194,7 @@ export function ProjectStars({ open }: { open: (market: typeof core, address: st
           </> : <>
             <h2>{title(root)}</h2>
             {root === hub && <p>{zh ? '按储备数量排列，选择节点展开代码依赖。' : 'Ordered by reserve count. Select a node to explore its dependencies.'}</p>}
-            {project?.formal && <a href={href(lang,'project',project.formal)}>{zh ? '项目档案' : 'Project profile'} ↗</a>}
+            {project?.formal && index?.projectById.has(project.formal) && <a href={href(lang,'project',project.formal)}>{zh ? '项目档案' : 'Project profile'} ↗</a>}
             {project && project.parent && <p>{zh ? '产品与上级项目分别登记，仓库归属不自动继承。' : 'Products and parents have separate repository bindings.'}</p>}
             {project && !neighbors.some(id => kind(id) === 'repo') && <p>{zh ? '暂无直接关联的仓库。' : 'No direct repository binding.'}</p>}
             {project && !assets.length && root !== protocol && <p>{zh ? '尚无直接的 Core 储备关联。' : 'No direct Core reserve association.'}</p>}

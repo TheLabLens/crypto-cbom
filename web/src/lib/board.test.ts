@@ -97,3 +97,17 @@ test('filters intersect with case-insensitive search and every highlight source'
     assert.ok(!matchesBoardFilter(e, 'all', '', entity))
   }
 })
+
+test('institution grouping is independent of SDK scope and evidence strength', () => {
+  const summary = structuredClone(fixture)
+  summary.taxonomy.categories = ['L1', 'CEX', 'Custody']
+  summary.projects = summary.taxonomy.categories.map((category, i) => ({
+    ...fixture.projects[i], category, e: [[0, EV.claim], [1, EV.source]],
+    score: [20, 20, 0, 0, 75, 1, summary.grading.scopes.indexOf(i ? 'full' : 'sdk_only'), 0, 1],
+  }))
+  const board = buildBoardModel(indexed(summary))
+  assert.deepEqual(board.open.map(e => e.p.category), ['L1'])
+  assert.deepEqual(board.closed.flatMap(g => g.items.map(e => e.p.category)), ['CEX', 'Custody'])
+  assert.ok(matchesBoardFilter(board.open[0], 'sdk'))
+  assert.equal(board.open[0].mask, EV.claim | EV.source)
+})
