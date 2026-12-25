@@ -43,7 +43,7 @@ export function SplitView({ toolbar, rows, groupLabel, selected, detail, empty }
       return
     }
     if (tapped) return
-    const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 60
+    const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 52
     window.scrollTo({ top: row.getBoundingClientRect().top + window.scrollY - headerH - 8 })
     row.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true })
     // `phone` is read for the current layout only; a resize does not re-run the selection behaviour.

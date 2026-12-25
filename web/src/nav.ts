@@ -3,6 +3,7 @@ import type { IconName } from './components/Icons'
 import type { PageId } from './routes'
 
 export const REPO = 'https://github.com/TheLabLens/crypto-cbom'
+export const TWITTER_URL = 'https://x.com/TheLabLens'
 export type IntakeKind = 'project' | 'dependency' | 'security' | 'mapping'
 /** Issue form for a lead with prefilled input and textarea fields (GitHub prefills those, not dropdowns). */
 export const intakeUrlWith = (kind: IntakeKind, fields: Record<string, string>) =>
@@ -19,24 +20,26 @@ const p = (key: PageId | 'home'): PageDef =>
 export const TRACKS = {
   chains: ['L1', 'L2'], wallets: ['Wallet'], bridges: ['Bridge'], defi: ['DeFi'], zk: ['ZK', 'Privacy'],
 } satisfies Partial<Record<PageId, string[]>>
-export const NAV_LABELS: Partial<Record<PageId, Key>> = {
+const NAV_LABELS: Partial<Record<PageId, Key>> = {
   board: 'nav.board', libraries: 'nav.libraries', atlas: 'nav.atlas', method: 'nav.method',
 }
-const direct = (page: PageId) => ({ ...p(page), page })
-export const DIRECT = [direct('board'), direct('chains'), direct('wallets'), direct('bridges'), direct('defi'), direct('zk')]
-
-const menu = (key: PageId & IconName) => ({ ...p(key), icon: key })
+const menu = (key: (PageId | 'home') & IconName) => {
+  const item = p(key)
+  const categories = Object.hasOwn(TRACKS, key) ? TRACKS[key as keyof typeof TRACKS] : undefined
+  return { ...item, icon: key, categories, title: key === 'home' ? item.title : NAV_LABELS[key] ?? item.title }
+}
 export const GROUPS = [
+  { key: 'nav.overview', pages: [menu('home'), menu('board')] },
+  { key: 'nav.tracks', pages: [menu('chains'), menu('wallets'), menu('bridges'), menu('defi'), menu('zk')] },
   { key: 'nav.crypto', pages: [menu('libraries'), menu('primitives')] },
   { key: 'nav.tools', pages: [menu('atlas'), menu('compare'), menu('matrix'), menu('applications'), menu('flow')] },
   { key: 'nav.docs', pages: [menu('data'), menu('method'), menu('contribute')] },
 ] as const
 
-// Keep legacy pages and categories discoverable even when they have no header link.
+// Keep legacy pages and categories discoverable even when they have no sidebar link.
 const categoryLink = (id: 'Infra' | 'CEX' | 'Custody'): PageDef =>
   ({ key: id, page: 'type', id, title: `nav.${id}`, desc: `type.${id}.short` })
-export const SHORTCUTS: PageDef[] = [p('home'), ...DIRECT, ...GROUPS.flatMap((group) => group.pages)]
-  .map(pg => ({ ...pg, title: pg.page ? NAV_LABELS[pg.page] ?? pg.title : pg.title }))
+export const SHORTCUTS: PageDef[] = GROUPS.flatMap(group => group.pages)
 const methodTab = (tab: 'guide' | 'glossary'): PageDef =>
   ({ key: tab, page: 'method', query: { tab }, title: `page.${tab}`, desc: `page.${tab}.d` })
 export const ALL_PAGES: PageDef[] = [

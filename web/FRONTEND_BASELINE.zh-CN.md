@@ -1,18 +1,22 @@
 # crypto-cbom 前端界面与跳转基线
-## Phase 5 · Demo 5 当前基线
+## Phase 6 · 当前基线
 
 页面入口以 [路由注册表](src/routes.ts)、[路由解析](src/router.ts)、[布局](src/App.tsx) 和 [导航与搜索](src/nav.ts) 为准。所有站内路径前加 `#/:lang`，语言取 `zh` 或 `en`。例如 `#/zh/board?view=grade&closed=1`。项目有 30 个注册页面标识，其中 `single-points` 只办理兼容跳转。首页单独处理。
 
-### 顶栏和全局搜索
+### 侧栏、顶栏和全局搜索
 
-品牌回到主界面，GCC 标识打开官网。顶栏有 6 个直达入口和 3 个下拉菜单。⌘K、Ctrl+K 及输入框外的 / 打开全局搜索。默认的 17 个页面快捷入口与下表一致。输入后还可找到旧版分析页、身份路径、术语表、导览及 Infra、CEX、Custody 分类。
+桌面端从 960px 起显示 [分组侧栏](src/components/Sidebar.tsx)。品牌回到主界面，左上角切换语言和主题，底部提供 GCC 官网、[X（@TheLabLens）](https://x.com/TheLabLens)、GitHub、下载和 NOTICE。点击折叠按钮或按 `[` 可在 228px 和 58px 之间切换。浏览器本地保存侧栏状态（`cbom.sidebarCollapsed`）及最近浏览的三个项目 ID（`cbom.recent`）。
+
+[顶栏](src/components/Header.tsx) 高 52px，桌面端显示面包屑、搜索和通俗／专业开关。窄屏从左上角打开导航抽屉，选中链接、点击遮罩或按 Esc 关闭。语言和主题移至顶栏，模式开关移至抽屉。项目报告在 1320px 及以上显示 200px 右侧目录，其他宽度显示横向锚点条。
+
+⌘K、Ctrl+K 及输入框外的 / 打开全局搜索。默认的 17 个页面快捷入口与下表一致。输入后还可找到旧版分析页、身份路径、术语表、导览及 Infra、CEX、Custody 分类。
 
 | 位置 | 名称 | 路径与参数 |
 |---|---|---|
-| 品牌 | 主界面 | `/`，实际 Hash 为 `#/zh` 或 `#/en` |
-| 直达 | 看板 | `/board`，支持 `view`、`filter`、`closed`、`focus`、`tab` |
-| 直达 | 链 | `/chains?tab=L1`、`/chains?tab=L2`，默认 L1，兼容 `?type=L2` |
-| 直达 | 钱包、跨链桥、DeFi、ZK | `/wallets`、`/bridges`、`/defi`、`/zk` |
+| 概览 | 主界面 | `/`，实际 Hash 为 `#/zh` 或 `#/en` |
+| 概览 | 看板 | `/board`，支持 `view`、`filter`、`closed`、`focus`、`tab` |
+| 生态赛道 | 链 | `/chains?tab=L1`、`/chains?tab=L2`，默认 L1，兼容 `?type=L2` |
+| 生态赛道 | 钱包、跨链桥、DeFi、ZK | `/wallets`、`/bridges`、`/defi`、`/zk` |
 | 密码学 | 密码学库、密码学原语 | `/libraries`、`/primitives`，单点库筛选为 `/libraries?single=true` |
 | 工具与展示 | 自由探索星图 | `/atlas`，可带 `lens` 或 `focus=project:ethereum` 等节点键 |
 | 工具与展示 | 项目对比 | `/compare?ids=ethereum,bitcoin`，最多 4 项 |

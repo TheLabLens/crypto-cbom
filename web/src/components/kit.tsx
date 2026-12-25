@@ -81,12 +81,12 @@ export function Tabs({ tabs, defaultValue }: { tabs: { value: string; label: Rea
   )
 }
 
-export function Tip({ content, children }: { content: ReactNode; children: ReactNode }) {
+export function Tip({ content, children, side }: { content: ReactNode; children: ReactNode; side?: 'top' | 'right' }) {
   return (
     <RTooltip.Root delayDuration={150}>
       <RTooltip.Trigger asChild>{children}</RTooltip.Trigger>
       <RTooltip.Portal>
-        <RTooltip.Content className="k-tip" sideOffset={6}>{content}<RTooltip.Arrow className="k-tip-arrow" /></RTooltip.Content>
+        <RTooltip.Content className="k-tip" side={side} sideOffset={6}>{content}<RTooltip.Arrow className="k-tip-arrow" /></RTooltip.Content>
       </RTooltip.Portal>
     </RTooltip.Root>
   )

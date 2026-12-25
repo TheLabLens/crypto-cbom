@@ -1,14 +1,16 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { GccEmblem, GccLogo } from './components/GccLogo'
-import { Header } from './components/Header'
+import { GccEmblem } from './components/GccLogo'
+import { Sidebar } from './components/Sidebar'
+import { TopBar } from './components/Header'
 import { TipProvider } from './components/kit'
 import { SearchPalette } from './components/Search'
-import { Loading } from './components/ui'
+import { loadSummary } from './data'
+import { Loading, useAsync, useMedia } from './components/ui'
 import { useT } from './i18n'
 import { href, navigate, useRoute } from './router'
 import { useStore } from './store'
-import { GROUPS, REPO } from './nav'
+import { GROUPS } from './nav'
 import { Home } from './pages/Home'
 import type { PageId } from './routes'
 
@@ -50,7 +52,12 @@ const FULL_BLEED = new Set(['atlas', 'matrix'])
 
 export function App() {
   const route = useRoute()
-  const { lang, setLang } = useStore()
+  const { lang, setLang, searchOpen } = useStore()
+  const desktop = useMedia('(min-width: 960px)')
+  const [drawer, setDrawer] = useState(false)
+  const { data } = useAsync(loadSummary, [])
+  const project = route.page === 'project' ? data?.projects.find(p => p.id === route.id) : undefined
+  useEffect(() => { setDrawer(false) }, [desktop, route.page, route.id, searchOpen])
   const { t } = useT()
 
   useEffect(() => {
@@ -72,35 +79,32 @@ export function App() {
   return (
     <TipProvider>
       <div className={`shell${FULL_BLEED.has(route.page) ? ' full' : tool ? ' tool' : ''}`}>
-        <a className="sr-only" href="#main">Skip to content</a>
-        <Header />
-        <main id="main">
-          {Page && <div className="gcc-watermark" aria-hidden="true"><GccEmblem /></div>}
-          <AnimatePresence mode="wait">
-            <motion.div key={`${route.page}/${route.id}`} className="route"
-              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}>
-              <Suspense fallback={<Loading />}>
-                {Page ? <Page key={route.id} id={route.id} /> : <Home />}
-              </Suspense>
-            </motion.div>
-          </AnimatePresence>
-        </main>
-        {!tool && (
-          <footer className="footer">
-            <div className="inner">
-              <span>{t('footer.note')}</span>
-              <span className="footer-links">
-                <a href={`${REPO}/blob/main/NOTICE`}>NOTICE</a>
-                <a href={REPO}>{t('common.github')}</a>
-                <a href={`${REPO}/releases`}>{t('common.download')}</a>
-                <a className="footer-support" href="https://www.gccofficial.org/" target="_blank" rel="noopener noreferrer">
-                  {lang === 'zh' ? '由' : 'Initiated and supported by'} <GccLogo /> {lang === 'zh' && '发起并支持'}
-                </a>
-              </span>
-            </div>
-          </footer>
-        )}
+        <a className="skip-link" href="#main" onClick={e => {
+          e.preventDefault()
+          document.getElementById('main')?.focus()
+        }}>{lang === 'zh' ? '跳至正文' : 'Skip to content'}</a>
+        <Sidebar desktop={desktop} open={drawer} onClose={() => setDrawer(false)} project={project} projects={data?.projects} />
+        <div className="shell-main">
+          <TopBar desktop={desktop} onOpen={() => setDrawer(true)} project={project} />
+          <main id="main" tabIndex={-1}>
+            {Page && <div className="gcc-watermark" aria-hidden="true"><GccEmblem /></div>}
+            <AnimatePresence mode="wait">
+              <motion.div key={`${route.page}/${route.id}`} className="route"
+                initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}>
+                <Suspense fallback={<Loading />}>
+                  {Page ? <Page key={route.id} id={route.id} /> : <Home />}
+                </Suspense>
+              </motion.div>
+            </AnimatePresence>
+          </main>
+          {!tool && (
+            <footer className="footer" title={t('footer.note')}>
+              <span>{t('footer.license')}</span>
+              {data && <span>{t('footer.generated')} <time dateTime={data.generated_at}>{data.generated_at.slice(0, 10)}</time></span>}
+            </footer>
+          )}
+        </div>
         <SearchPalette />
       </div>
     </TipProvider>

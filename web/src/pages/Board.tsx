@@ -113,7 +113,7 @@ export default function BoardPage() {
   function selectProject(id: string, origin: 'below' | 'tile' | 'quick' = 'below') {
     update({ focus: id, ...(showClosed || closedIds.has(id) ? { closed: '1' } : {}) })
     // A sticky inspector's visual offset changes during scrolling. Target its fixed grid origin on desktop.
-    if (window.innerWidth <= 1080) {
+    if (inspectorRef.current && getComputedStyle(inspectorRef.current).position === 'static') {
       if (origin !== 'quick') scroll(inspectorRef.current)
     } else if (origin === 'below') scroll(mapRef.current)
   }

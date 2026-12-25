@@ -2,7 +2,10 @@
 import type { zh } from './zh'
 export const en: typeof zh = {
   'nav.main': 'Main navigation', 'nav.board': 'Board', 'nav.crypto': 'Cryptography', 'nav.tools': 'Tools & views', 'nav.docs': 'Docs & data',
-  'nav.crypto.short': 'Crypto', 'nav.tools.short': 'Tools', 'nav.docs.short': 'Docs',
+  'nav.overview': 'Overview', 'nav.tracks': 'Ecosystem', 'nav.recent': 'Recently viewed',
+  'nav.collapse': 'Collapse sidebar', 'nav.expand': 'Expand sidebar', 'nav.menu': 'Open navigation',
+  'nav.support': 'Initiated & supported by', 'nav.twitterPending': 'Twitter / X unavailable',
+  'footer.license': 'Code Apache-2.0 · Data CC BY-SA 4.0', 'footer.generated': 'Data generated',
   'nav.libraries': 'Cryptographic libraries', 'nav.atlas': 'Explore the atlas', 'nav.method': 'Methods & terms',
   'nav.Infra': 'Infrastructure', 'nav.CEX': 'Exchanges', 'nav.Custody': 'Custodians',
   'page.chains': 'Chains', 'page.chains.d': 'Browse Layer 1 and Layer 2 projects',

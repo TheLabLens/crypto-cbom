@@ -2,7 +2,10 @@
 export const zh = {
   // navigation
   'nav.main': '主导航', 'nav.board': '看板', 'nav.crypto': '密码学', 'nav.tools': '工具与展示', 'nav.docs': '文档与数据',
-  'nav.crypto.short': '密码学', 'nav.tools.short': '工具', 'nav.docs.short': '文档',
+  'nav.overview': '概览', 'nav.tracks': '生态赛道', 'nav.recent': '最近浏览',
+  'nav.collapse': '收起侧栏', 'nav.expand': '展开侧栏', 'nav.menu': '打开主导航',
+  'nav.support': '发起并支持', 'nav.twitterPending': 'Twitter / X 暂未开放',
+  'footer.license': '代码 Apache-2.0 · 数据 CC BY-SA 4.0', 'footer.generated': '数据生成于',
   'nav.libraries': '密码学库', 'nav.atlas': '自由探索星图', 'nav.method': '方法与术语',
   'nav.Infra': '基础设施', 'nav.CEX': '中心化交易所', 'nav.Custody': '托管机构',
   'page.chains': '链', 'page.chains.d': '浏览 L1 公链和 L2 项目',

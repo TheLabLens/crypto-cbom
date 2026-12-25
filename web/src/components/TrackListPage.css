@@ -87,12 +87,12 @@
 .track-badge { color: var(--accent); background: var(--row-selected); }
 /* Motion animates transform, so center independently of its inline styles. */
 .track-page .compare-bar { inset-inline: 0; margin-inline: auto; width: max-content; transform: none; }
-@media (max-width: 1060px) {
+@container content (max-width: 1060px) {
   .track-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .track-metrics section { min-height: 110px; padding: 11px 12px; }
   .track-tools { gap: 9px; }
 }
-@media (max-width: 720px) {
+@container content (max-width: 720px) {
   .page.track-page { padding: 18px 12px 100px; }
   .track-title { margin-bottom: 10px; }
   .track-title h1 { font-size: 26px; }
@@ -111,7 +111,7 @@
   .track-page .compare-bar { padding: 8px; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .track-page .compare-bar .btn { padding-inline: 9px; }
 }
-@media (max-width: 600px) {
+@container content (max-width: 600px) {
   .track-page .k-seg { max-width: 100%; border-radius: 18px; }
   .track-page .k-seg-item { height: auto; min-height: 34px; padding: 3px 8px; font-size: 13px; line-height: 1.2; }
   .track-page .k-seg-item .num { font-size: 11px; }

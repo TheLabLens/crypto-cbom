@@ -32,8 +32,8 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
   const [cat, setCat] = useState('all')
   const requestedLens = route.query.get('lens')
   const [legend, setLegend] = useState<AtlasType | 'vulnerable_shor' | null>(null)
-  // Below 860 px the filter panel starts collapsed behind a "Filters" button (design §12.5).
-  const [panel, setPanel] = useState(() => !matchMedia('(max-width: 860px)').matches)
+  // Only the initial layout depends on width. Keep the user's choice on resize.
+  const [panel, setPanel] = useState(() => (document.getElementById('main')?.clientWidth ?? window.innerWidth) > 860)
   const [lens, setLens] = useState('none')
   useEffect(() => {
     setLens(idx.summary.lenses.find((l) => l.id === requestedLens)?.id ?? 'none')
