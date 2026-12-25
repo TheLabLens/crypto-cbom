@@ -12,6 +12,7 @@ export interface EntityHighlight {
 const PROD_STRICT = EV.dep | EV.path | EV.source | EV.onchain
 
 export interface EnrichedProject {
+  mask: number
   p: ProjectSummary
   s: ScoreView | undefined
   grade: Grade | null
@@ -23,15 +24,15 @@ export interface EnrichedProject {
   onchain: boolean
 }
 
-function enrichProjects(idx: Indexed): EnrichedProject[] {
+export function enrichProjects(idx: Pick<Indexed, 'summary' | 'scores'>): EnrichedProject[] {
   return idx.summary.projects.map((p) => {
     const s = idx.scores.get(p.id)
     const q = projectQuantum(idx, p)
     const sensitive: Algorithm[] = []
     const watch: Algorithm[] = []
-    let onchain = p.onchain > 0
+    let evidence = 0
     for (const [ai, mask] of p.e) {
-      if (mask & EV.onchain) onchain = true
+      evidence |= mask
       if (!(mask & PROD_STRICT)) continue
       const algo = idx.summary.algorithms[ai]
       if (algo.ai_math_status === 'parameter_sensitive') sensitive.push(algo)
@@ -44,7 +45,8 @@ function enrichProjects(idx: Indexed): EnrichedProject[] {
       ...q,
       sensitive,
       watch,
-      onchain,
+      mask: evidence,
+      onchain: p.onchain > 0 || !!(evidence & EV.onchain),
     }
   })
 }

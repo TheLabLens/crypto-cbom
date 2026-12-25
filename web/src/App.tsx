@@ -14,7 +14,7 @@ import type { PageId } from './routes'
 
 const TypePage = lazy(() => import('./pages/Type'))
 const pages = {
-  chains: TypePage, wallets: TypePage, bridges: TypePage, defi: TypePage, zk: TypePage,
+  chains: lazy(() => import('./pages/Chains')), wallets: TypePage, bridges: TypePage, defi: TypePage, zk: TypePage,
   board: lazy(() => import('./pages/Board')),
   applications: lazy(() => import('./pages/Applications')),
   atlas: lazy(() => import('./pages/Atlas')),

@@ -1,0 +1,96 @@
+.page.track-page { padding-top: 26px; }
+.track-title, .track-tools, .track-actions, .track-filters, .track-name, .track-pills, .track-quantum {
+  display: flex; align-items: center; gap: 10px;
+}
+.track-title { margin-bottom: 14px; }
+.track-title svg { color: var(--accent); }
+.track-title h1 { font-size: 30px; }
+.track-title .num { font-size: 13px; padding: 1px 9px; border: 1px solid var(--line-strong); color: var(--text-2); border-radius: 20px; background: var(--bg-raised); }
+.track-page .k-seg { border-radius: 30px; }
+.track-page .k-seg-item { height: 34px; padding: 0 24px; border-radius: 20px; font-size: 16px; font-weight: 600; color: var(--text-2); }
+.track-page .k-seg-item .num { font-size: 13px; font-weight: 500; }
+.track-page .k-seg-item[data-state='on'] { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.track-description { margin: 10px 0 14px; padding: 9px 14px; font-size: 14px; color: var(--text-2); background: var(--bg-raised); border-left: 3px solid var(--accent); }
+
+.track-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.track-metrics section {
+  display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: 122px;
+  padding: 13px 16px; gap: 4px; font-size: 12px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--bg-raised);
+}
+.track-metrics h2 { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--text-2); line-height: 1.4; }
+.track-figure { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 10px; color: var(--text-2); }
+.track-figure b { font-size: 27px; line-height: 1.2; font-weight: 500; letter-spacing: -.04em; color: var(--text); }
+.track-metrics .grade-strip.sm { max-width: none; height: 14px; margin-bottom: 4px; }
+.track-meter { height: 6px; background: var(--line); border-radius: 4px; margin-block: 8px; }
+.track-meter i { display: block; height: 100%; border-radius: inherit; background: var(--q-shor); }
+.track-library { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.track-library:hover .ellipsis { text-decoration: underline; text-underline-offset: 3px; }
+.track-library .num { font-weight: 500; color: var(--text-2); }
+.track-pills { gap: 5px; min-width: 0; color: var(--text-2); font: 11.5px var(--font-mono); }
+.track-pill {
+  padding: 3px 6px; border-radius: 5px; border: 1px solid var(--line); background: var(--bg-sunken);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.track-metrics .track-pills { flex-wrap: wrap; }
+.track-metrics .track-pill { color: var(--accent); background: var(--row-hover); }
+.track-metrics .track-pill:hover { border-color: var(--accent); }
+.track-tools { flex-wrap: wrap; margin: 18px 0 12px; gap: 10px 16px; }
+.track-search { position: relative; flex: 0 1 245px; }
+.track-search svg { position: absolute; top: 10px; left: 11px; color: var(--text-2); }
+.track-search .k-input { width: 100%; min-width: 0; padding-left: 34px; font-size: 13px; }
+.track-search input::placeholder { color: var(--text-2); }
+.track-filters { flex-wrap: wrap; gap: 6px; }
+.track-filters button { background: var(--bg-raised); padding: 5px 12px; font-size: 13px; color: var(--text-2); border-radius: 18px; border: 1px solid var(--line); cursor: pointer; }
+.track-filters button:hover { border-color: var(--line-strong); color: var(--text); }
+.track-filters button[aria-pressed=true] { color: var(--accent); background: var(--row-selected); border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.track-actions { margin-left: auto; font-size: 13px; color: var(--text-2); gap: 14px; }
+.track-actions .btn, .track-empty .btn { height: 34px; padding-inline: 12px; font-size: 13px; color: var(--text); }
+.track-empty { text-align: center; color: var(--text-2); padding: 32px 0; }
+.track-empty .btn { margin-left: 12px; }
+
+.track-page .dt-th, .track-page .dt-td { padding-inline: 10px; }
+.track-page .dt-th { color: var(--text-2); font-size: 12.5px; text-transform: none; letter-spacing: 0; font-weight: 500; }
+.track-page .dt-th[aria-sort=descending]:not(.dt-parts), .track-page .dt-th[aria-sort=ascending]:not(.dt-parts) { color: var(--accent); }
+.track-page .dt-th:first-child { padding-left: 40px; }
+.track-page .dt-parts { cursor: default; gap: 4px; }
+.track-page .dt-parts button { padding: 0 3px; height: 32px; white-space: nowrap; border: none; cursor: pointer; background: none; font-weight: 500; }
+.track-page .dt-parts button:hover, .track-page .dt-parts button[aria-pressed=true] { color: var(--accent); }
+.track-page .dt-parts button:first-child { padding-left: 0; }
+.track-page .dt-parts button:nth-child(2):last-child::before { content: '/'; padding-right: 8px; color: var(--text-2); }
+.track-page .dt-row:focus-visible, .track-page .dt-th:focus-visible { outline-offset: -2px; }
+.track-page .dt-scroll { scroll-padding-top: 42px; }
+.track-name { gap: 8px; }
+.track-name > div { min-width: 0; }
+.track-name .cell-strong { display: block; line-height: 1.3; font-weight: 600; }
+.track-name small, .track-coverage small { display: block; color: var(--text-2); font-size: 11px; line-height: 1.45; }
+.track-coverage .num { font-size: 13px; }
+.track-quantum { gap: 8px; }
+.track-quantum .num { min-width: 2ch; text-align: right; }
+.track-quantum .metric-tag { font-size: 11.5px; padding: 0 6px; }
+/* Motion animates transform, so center independently of its inline styles. */
+.track-page .compare-bar { inset-inline: 0; margin-inline: auto; width: max-content; transform: none; }
+@media (max-width: 1060px) {
+  .track-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .track-metrics section { min-height: 110px; padding: 11px 12px; }
+  .track-tools { gap: 9px; }
+}
+@media (max-width: 720px) {
+  .page.track-page { padding: 18px 12px 100px; }
+  .track-title { margin-bottom: 10px; }
+  .track-title h1 { font-size: 26px; }
+  .track-description { margin: 8px 0 10px; font-size: 13px; padding: 8px 10px; }
+  .track-metrics section { padding: 9px; }
+  .track-metrics h2 { font-size: 12px; }
+  .track-figure b { font-size: 23px; }
+  .track-metrics .track-pills { gap: 3px; font-size: 10.5px; }
+  .track-metrics .track-pill { padding: 3px 4px; }
+  .track-tools { margin: 12px 0 8px; }
+  .track-search { flex: 1 0 100%; }
+  .track-filters button { font-size: 12px; padding-inline: 9px; }
+  .track-metrics .track-library .ellipsis { overflow-wrap: anywhere; white-space: normal; line-height: 1.25; }
+  .track-actions { width: 100%; justify-content: space-between; }
+  .track-page .track-name { gap: 7px; font-size: 12px; }
+  .track-page .dt-th:first-child { padding-left: 37px; }
+  .track-page .compare-bar { padding: 8px; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .track-page .compare-bar .btn { padding-inline: 9px; }
+}

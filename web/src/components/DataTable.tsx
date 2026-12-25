@@ -12,18 +12,21 @@ export interface Column<T> {
   align?: 'left' | 'right'
   render: (row: T) => ReactNode
   sort?: (row: T) => number | string
+  /** Separate sort buttons for numeric fields sharing a single cell. */
+  sortParts?: { key: string; label: string; title?: string; sort: (row: T) => number }[]
 }
 export type SortState = { key: string; desc: boolean } | null
 
 /** Rows in the order a column sort gives; shared with callers that export the table in its visible order. */
 export function sortRows<T>(rows: T[], columns: Column<T>[], sort: SortState): T[] {
-  const col = columns.find((c) => c.key === sort?.key)
-  if (!col?.sort) return rows
-  const get = col.sort
+  if (!sort) return rows
+  const get = columns.find((c) => c.key === sort.key)?.sort
+    ?? columns.flatMap((c) => c.sortParts ?? []).find((part) => part.key === sort.key)?.sort
+  if (!get) return rows
   return [...rows].sort((a, b) => {
     const x = get(a), y = get(b)
     const r = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y))
-    return sort!.desc ? -r : r
+    return sort.desc ? -r : r
   })
 }
 
@@ -49,6 +52,7 @@ export function DataTable<T>({ rows, columns, rowKey, onRow, height, maxHeight, 
   const [own, setOwn] = useState<SortState>(initialSort ?? null)
   const sort = sortProp !== undefined ? sortProp : own
   const setSort = (s: SortState) => (onSort ? onSort(s) : setOwn(s))
+  const toggleSort = (key: string) => setSort({ key, desc: sort?.key === key ? !sort.desc : true })
   const sorted = useMemo(() => sortRows(rows, columns, sort), [rows, columns, sort])
   const scroller = useRef<HTMLDivElement>(null)
   const head = useRef<HTMLDivElement>(null)
@@ -88,11 +92,21 @@ export function DataTable<T>({ rows, columns, rowKey, onRow, height, maxHeight, 
   const stickyClass = (i: number) => (i < nSticky ? ` dt-sticky${i === nSticky - 1 ? ' dt-sticky-last' : ''}` : '')
   const headRow = (
     <div ref={head} className="dt-head" role="row" style={{ gridTemplateColumns: template }}>
-      {columns.map((c, i) => (
+      {columns.map((c, i) => c.sortParts ? (
+        <div key={c.key} role="columnheader" className={`dt-th dt-parts${stickyClass(i)}`} style={stickyStyle(i)}
+          aria-sort={c.sortParts.some((p) => p.key === sort?.key) ? (sort?.desc ? 'descending' : 'ascending') : 'none'}>
+          {c.header}
+          {c.sortParts.map((p) => (
+            <button type="button" key={p.key} title={p.title} aria-pressed={sort?.key === p.key} onClick={() => toggleSort(p.key)}>
+              {p.label}{sort?.key === p.key && <span className="dt-sort">{sort.desc ? '↓' : '↑'}</span>}
+            </button>
+          ))}
+        </div>
+      ) : (
         <button key={c.key} role="columnheader" className={`dt-th${c.align === 'right' ? ' r' : ''}${stickyClass(i)}`} disabled={!c.sort}
           style={stickyStyle(i)} title={typeof c.header === 'string' ? c.header : undefined}
           aria-sort={sort?.key === c.key ? (sort.desc ? 'descending' : 'ascending') : 'none'}
-          onClick={() => c.sort && setSort(sort?.key === c.key ? { key: c.key, desc: !sort.desc } : { key: c.key, desc: true })}>
+          onClick={() => c.sort && toggleSort(c.key)}>
           <span className="dt-th-text">{c.header}</span>{sort?.key === c.key && <span className="dt-sort">{sort.desc ? '↓' : '↑'}</span>}
         </button>
       ))}
