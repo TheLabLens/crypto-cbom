@@ -48,3 +48,6 @@ CLAUDE.md
 !/.env.example
 *.pem
 *.key
+
+# web test output
+web/output/**
