@@ -188,6 +188,7 @@ function LibraryImpact({ m, id }: { m: Model; id: string }) {
         <h3 className="sub-h">{t('bld.via')}</h3>
         {b.via.length ? <DataTable testid="bld-via" rows={b.via} columns={viaCols} rowKey={v => String(v.pkg)} maxHeight={420} minWidth={440} />
           : <p className="muted">{t('bld.noEdges', { eco: pkgEco(id) })}</p>}
+        {b.via.length > 0 && <p className="muted small">{t('bld.reached.note')}</p>}
       </div>
       <div>
         <h3 className="sub-h">{t('bld.upstream')}</h3>
