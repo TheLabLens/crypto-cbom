@@ -112,6 +112,33 @@
     zh: 这里的影响范围按生产依赖统计：直接引用、内置（子模块或拷贝）、间接引入和深度未知的都算。单独依赖这个库的项目受影响最大，因为同一功能没有别的实现可以替代。
     en: Here the blast radius counts production dependencies of every kind, direct, bundled (submodule or vendored copy), transitive and depth unknown. Projects that rely on the library alone are hit hardest, because no other implementation covers the same function.
   see_also: [single-point, dependency, transitive-dependency]
+- id: kzg-commitment
+  topic: basics
+  term: {zh: "KZG 承诺", en: "KZG commitment"}
+  short: {zh: "用一个很短的值承诺一大段数据，以太坊的 blob 数据可用性依赖它。", en: "Commits to a large blob of data with one short value; Ethereum blobs use it."}
+  long:
+    zh: KZG 承诺基于 BLS12-381 曲线上的配对，需要一次可信设置。以太坊用它承诺二层网络提交的 blob 数据。它依赖椭圆曲线，所以会受量子计算机威胁；以太坊研究者希望最终换成抗量子、无需可信设置的方案。
+    en: KZG commitments use pairings on the BLS12-381 curve and need a trusted setup. Ethereum uses them to commit to the blob data that layer-2 networks post. They rely on elliptic curves and are therefore exposed to quantum computers; Ethereum researchers want to replace them eventually with a quantum-resistant scheme that needs no trusted setup.
+  algo_ids: [kzg]
+  see_also: [trusted-setup, quantum]
+- id: verkle-tree
+  topic: basics
+  term: {zh: "Verkle 树", en: "Verkle tree"}
+  short: {zh: "一种用向量承诺代替哈希的状态树，证明更短，但不抗量子。", en: "A state tree built on vector commitments: short proofs, not quantum-safe."}
+  long:
+    zh: Verkle 树曾被提议替换以太坊现有的 Merkle Patricia 状态树，它用 Bandersnatch 曲线上的 IPA 承诺，让状态证明短得多。因为它依赖椭圆曲线，以太坊路线图讨论过跳过它，直接改用配合 STARK 的二叉哈希树。
+    en: Verkle trees were proposed to replace Ethereum's Merkle Patricia state tree. They use IPA commitments on the Bandersnatch curve and make state proofs much shorter. Because they rely on elliptic curves, the Ethereum roadmap discusses skipping them in favour of a binary hash tree proven with STARKs.
+  algo_ids: [verkle-ipa, ipa, bandersnatch]
+  see_also: [kzg-commitment, quantum]
+- id: light-client
+  topic: basics
+  term: {zh: "轻客户端", en: "Light client"}
+  short: {zh: "不下载全部数据、只验证少量签名来跟踪链状态的客户端。", en: "Follows a chain by checking a few signatures instead of all the data."}
+  long:
+    zh: 以太坊的轻客户端只验证同步委员会（随机抽取的一部分验证者）的 BLS 签名，不检查链是否遵守全部协议规则。多数钱包连轻客户端都不运行，而是直接相信 RPC 提供方返回的数据。
+    en: An Ethereum light client verifies the BLS signatures of the sync committee, a random subset of validators, and does not check that the chain follows every protocol rule. Most wallets do not run even a light client and trust the data their RPC provider returns.
+  algo_ids: [bls12-381-signature]
+  see_also: [signature]
 - id: open-source
   topic: basics
   term: {zh: "开源", en: "Open source"}

@@ -1,0 +1,32 @@
+/* v6 articles (design-2 §6.4): ruled index and a reading measure for the text. */
+.articles .page-head h1 { display: flex; align-items: center; gap: 10px; }
+.art-index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: 920px; }
+.art-index li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.art-index time { font-size: 13px; padding-top: 3px; }
+.art-title { font-size: 18px; font-weight: 600; color: var(--text); }
+.art-index p { margin: 6px 0; line-height: 1.6; }
+.art-sections { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.art { max-width: 72ch; margin: 0 auto; }
+.art-head h1 { font-size: 30px; line-height: 1.3; margin: 4px 0 8px; }
+.art-head p { margin: 0 0 24px; font-size: 13.5px; }
+.art-body { font-size: 16.5px; line-height: 1.8; color: var(--text); }
+.art-body h2 { font-size: 21px; margin: 36px 0 12px; line-height: 1.4; }
+.art-body h3 { font-size: 17px; margin: 28px 0 10px; }
+.art-body p { margin: 0 0 16px; }
+.art-body ul, .art-body ol { margin: 0 0 16px; padding-left: 22px; display: grid; gap: 6px; }
+.art-body blockquote { margin: 0 0 18px; padding: 2px 0 2px 16px; border-left: 3px solid var(--accent); color: var(--text-2); font-style: italic; }
+.art-body blockquote p { margin: 0 0 8px; }
+.art-body a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.art-body a:hover { text-decoration-color: var(--accent); }
+.art-body code { font-size: .88em; padding: 1px 5px; border-radius: 4px; background: var(--bg-sunken); overflow-wrap: anywhere; }
+.art-body .table-scroll { margin: 0 0 18px; }
+.art-body .table { font-size: 14px; line-height: 1.5; }
+.art-facts { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+.art-facts h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); font-weight: 500; margin: 0 0 10px; }
+.art-facts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.art-facts a { overflow-wrap: anywhere; }
+@media (max-width: 859px) {
+  .art-index li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .art-head h1 { font-size: 24px; }
+  .art-body { font-size: 16px; }
+}

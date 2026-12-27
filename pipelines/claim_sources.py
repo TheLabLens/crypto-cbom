@@ -39,8 +39,8 @@ def public(url):
         raise ValueError('unsupported URL')
     for info in socket.getaddrinfo(p.hostname, p.port or 443, type=socket.SOCK_STREAM):
         address = ipaddress.ip_address(info[4][0])
-        # Some desktop proxies resolve public hostnames to RFC 2544 synthetic IPv4.
-        if (address in ipaddress.ip_network('198.18.0.0/15') and '.' in p.hostname
+        # Some desktop proxies resolve public hostnames to the benchmarking ranges (RFC 2544 IPv4, RFC 5180 IPv6).
+        if (any(address in ipaddress.ip_network(n) for n in ('198.18.0.0/15', '2001:2::/48')) and '.' in p.hostname
                 and re.search('[a-z]', p.hostname, re.I) and not p.hostname.endswith('.local')):
             continue
         if not address.is_global:
@@ -48,6 +48,8 @@ def public(url):
 
 
 class Fetcher:
+    max_bytes = 8_000_000
+
     def __init__(self, cache, refresh, timeout, gate):
         self.gate = gate
         self.cache, self.refresh, self.timeout = cache, refresh, timeout
@@ -96,8 +98,8 @@ class Fetcher:
                         buf = bytearray()
                         for chunk in r.iter_content(65536):
                             buf.extend(chunk)
-                            if len(buf) > 8_000_000:
-                                raise ValueError('response exceeds 8 MB')
+                            if len(buf) > self.max_bytes:
+                                raise ValueError(f'response exceeds {self.max_bytes // 1_000_000} MB')
                         if buf.startswith(b'%PDF-'):
                             try:
                                 extracted = subprocess.run(['pdftotext', '-nopgbrk', '-', '-'], input=buf,

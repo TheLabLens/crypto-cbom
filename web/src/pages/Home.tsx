@@ -3,7 +3,7 @@ import { lazy, Suspense, useMemo, useState } from 'react'
 import { Icon } from '../components/Icons'
 import { GradeBadge } from '../components/Metrics'
 import { Notice, useAsync } from '../components/ui'
-import { loadIndexed, type Algorithm, type Indexed } from '../data'
+import { loadArticles, loadIndexed, type Algorithm, type Indexed } from '../data'
 import { useT } from '../i18n'
 import { homeModel, type HomeModel } from '../lib/home'
 import { href } from '../router'
@@ -40,6 +40,8 @@ function Overview({ idx }: { idx?: Indexed }) {
 /** One row per audience section (v6 design-1 §4.4), then the role-guide hub. */
 function AudienceBar({ idx }: { idx?: Indexed }) {
   const { t, lang, num } = useT()
+  const articles = useAsync(loadArticles, [])
+  const latest = articles.data?.[0]
   return <nav className="home-audiences" aria-label={t('nav.audiences')}>
     <ol>
       {SECTIONS.map(s => {
@@ -56,6 +58,13 @@ function AudienceBar({ idx }: { idx?: Indexed }) {
       <li className="home-aud-hub">
         <a href={href(lang, 'for')}><span className="home-aud-title"><Icon name="for" />{t('nav.for')}</span>
           <span className="home-aud-q">{t('sec.hub.q')}</span><span className="arrow" aria-hidden="true">→</span></a>
+      </li>
+      <li className="home-aud-articles">
+        <a href={latest ? href(lang, 'articles', latest.slug) : href(lang, 'articles')} data-testid="home-articles">
+          <span className="home-aud-title"><Icon name="articles" />{t('page.articles')}</span>
+          <span className="home-aud-q">{latest ? latest.title[lang] : t('sec.articles.q')}</span>
+          {latest && <span className="home-aud-fact">{t('sec.articles.latest', { date: latest.date })}</span>}
+          <span className="arrow" aria-hidden="true">→</span></a>
       </li>
     </ol>
   </nav>

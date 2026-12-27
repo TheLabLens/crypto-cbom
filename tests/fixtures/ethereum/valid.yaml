@@ -1,0 +1,53 @@
+# Smallest valid data/kb/ethereum.yaml for tests/test_ethereum_kb.py (projects alpha, beta, gamma; libs ethers, noble).
+reviewed: {index: "https://vitalik.eth.limo/", from: "2022-01-26", to: "2026-12-07", posts: 2, checked: "2026-12-28"}
+stack_libs:
+  - pkg:npm/ethers
+groups:
+  - id: clients
+    title: {zh: 客户端, en: Clients}
+    short: {zh: 客户端, en: Clients}
+    criterion: {zh: 明确列入, en: Listed explicitly}
+    rule: {}
+    include:
+      - id: alpha
+        why: {zh: 客户端仓库, en: Client repository}
+        evidence_url: https://github.com/acme/alpha
+  - id: l2
+    title: {zh: 二层, en: L2}
+    short: {zh: L2, en: L2}
+    criterion: {zh: 类别 L2, en: Category L2}
+    rule: {categories: [L2], signal: any}
+    exclude:
+      - id: gamma
+        why: {zh: 范围不同, en: Different scope}
+posts:
+  - {id: futures2, title: "Possible futures of the Ethereum protocol, part 2: The Surge", date: "2024-10-17", url: "https://vitalik.eth.limo/general/2024/10/17/futures2.html"}
+  - {id: wallets, title: "What I would love to see in a wallet", date: "2024-12-03", url: "https://vitalik.eth.limo/general/2024/12/03/wallets.html"}
+concerns:
+  - id: kzg-replacement
+    title: {zh: KZG 终将被替换, en: KZG must eventually be replaced}
+    summary: {zh: 摘要, en: Summary}
+    mapping: {zh: 对应, en: Mapping}
+    match: primitives
+    algos: [kzg]
+    libs: ["pkg:npm/ethers"]
+    groups: [l2]
+    quotes:
+      - post: futures2
+        text: "We also want to eventually migrate away from KZG to a quantum-resistant, trusted-setup-free alternative."
+  - id: zk-email-dkim
+    title: {zh: DKIM, en: DKIM}
+    summary: {zh: 摘要, en: Summary}
+    mapping: {zh: 对应, en: Mapping}
+    match: named
+    groups: [l2]
+    named:
+      - {project: beta, as: Beta, post: wallets}
+    quotes:
+      - post: wallets
+        text: "one practical challenge with zk-email specifically is that it depends on DKIM signatures"
+open_questions:
+  - id: pir
+    title: {zh: 私密读取, en: Private reads}
+    post: wallets
+    text: "Figuring out the right combination of techniques to maximize privacy"

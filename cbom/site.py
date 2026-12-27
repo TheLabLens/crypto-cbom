@@ -10,6 +10,8 @@ Layout under the output directory (default web/public/data):
                         and `alone: true` for every pair that relies on the library alone (all S rows)
   deps.json             production dependency structure for the builders section: use kind per (library, project),
                         lockfile parent->child edges per repository, and every S row that relies on one library
+  ethereum.json         Ethereum section: project groups and Vitalik's concerns mapped to projects (cbom/ethereum.py)
+  articles.json         article index; articles/<slug>.<lang>.md the article texts (cbom/articles.py)
 
 Evidence masks are bit sets per (project, primitive):
   1 official claim, 2 production dependency, 4 non-production dependency only,
@@ -34,6 +36,8 @@ from cbom.paths import DATA, DIST, ROOT, SCHEMA, SQLITE_DB
 from cbom.score import GRADES, SCOPES, STATUSES
 
 CLAIM, DEP, DEP_NONPROD, PATH, SOURCE, ONCHAIN, SEARCH = 1, 2, 4, 8, 16, 32, 64
+# Production evidence (claims and remote search hits alone do not count); same bits as web/src/lib/home.ts.
+PRODUCTION = DEP | PATH | SOURCE | ONCHAIN
 # Display order of the two classification axes; summary.projects[] refers to purposes and tags by index.
 TAXONOMY = dict(
     categories=["L1", "L2", "Bridge", "DeFi", "CEX", "Wallet", "Custody", "Infra", "ZK", "Privacy", "Other"],
@@ -231,7 +235,8 @@ def gzip_sizes(out: Path):
     shards = sorted(size(p) for p in (out / "project").glob("*.json"))
     return dict(summary=size(out / "summary.json"), shard_median=statistics.median(shards), shard_max=shards[-1],
                 lib_versions=size(out / "lib-versions.json") if (out / "lib-versions.json").exists() else 0,
-                deps=size(out / "deps.json") if (out / "deps.json").exists() else 0)
+                deps=size(out / "deps.json") if (out / "deps.json").exists() else 0,
+                ethereum=size(out / "ethereum.json") if (out / "ethereum.json").exists() else 0)
 
 
 def export(out: Path, db_path: Path = SQLITE_DB):
@@ -416,6 +421,15 @@ def export(out: Path, db_path: Path = SQLITE_DB):
             alone_libraries=len(alone),
             alone_projects=len({p for ps in alone.values() for p in ps}),
         )
+        eth_kb = DATA / "kb" / "ethereum.yaml"
+        eth = None
+        if eth_kb.exists():
+            from cbom import ethereum
+            eth = ethereum.build(db, yaml.safe_load(eth_kb.read_text(encoding="utf-8")), masks,
+                                 {lib: ps[0] for lib, ps in lib_projects.items()}, lib_algos,
+                                 {p["project_id"]: p["category"] for p in projects}, tags)
+            counts.update(eth_projects=eth["counts"]["members"], eth_concerns=eth["counts"]["concerns"],
+                          eth_posts=eth["counts"]["posts"])
         algo_index = {a["algo_id"]: i for i, a in enumerate(algos)}
         summary = dict(
             generated_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -452,6 +466,9 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                                         nonprod=sorted(lib_projects[l["lib_id"]][1]))
                                    for l in libs])
         _write(out / "deps.json", _deps(db))
+        (out / "ethereum.json").unlink(missing_ok=True)
+        if eth is not None:
+            _write(out / "ethereum.json", eth)
         _write(out / "atlas.json", _atlas(algos, projects, libs, lib_algos, lib_use, masks))
         _write(out / "onchain.json", _rows(db, """
             SELECT t.target_id, t.project_id, t.chain, t.address, t.role, t.source_url,
@@ -469,12 +486,15 @@ def export(out: Path, db_path: Path = SQLITE_DB):
             scoring=_methodology_scoring(meta, scores, projects),
         ))
         _write(out / "glossary.json", yaml.safe_load((DATA / "kb" / "glossary.yaml").read_text(encoding="utf-8")))
+    from cbom import articles
+    articles.export(out, DATA / "articles")
     size = sum(f.stat().st_size for f in out.rglob("*.json"))
     print(f"export site: {len(projects)} project shards, {size / 1e6:.1f} MB under {out}")
     sizes = gzip_sizes(out)
     print(f"export site: gzip summary.json {sizes['summary'] / 1024:.1f} KB, project shards median "
           f"{sizes['shard_median'] / 1024:.1f} KB, max {sizes['shard_max'] / 1024:.1f} KB, "
-          f"lib-versions.json {sizes['lib_versions'] / 1024:.1f} KB, deps.json {sizes['deps'] / 1024:.1f} KB")
+          f"lib-versions.json {sizes['lib_versions'] / 1024:.1f} KB, deps.json {sizes['deps'] / 1024:.1f} KB, "
+          f"ethereum.json {sizes['ethereum'] / 1024:.1f} KB")
     return 0
 
 

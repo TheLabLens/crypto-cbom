@@ -17,4 +17,7 @@ test('every audience section is a page, has texts and sits in the By role group'
   }
   assert.equal(SECTIONS[0].fact({ counts: { alone_libraries: 75, alone_projects: 162 } } as never)?.libs, 75)
   assert.equal(SECTIONS[0].fact({ counts: {} } as never), null)
+  assert.deepEqual(SECTIONS.map(s => s.id), ['builders', 'ethereum'])
+  assert.deepEqual(SECTIONS[1].fact({ counts: { eth_concerns: 24, eth_posts: 26, eth_projects: 143 } } as never), { concerns: 24, posts: 26, projects: 143 })
+  assert.equal(SECTIONS[1].fact({ counts: {} } as never), null)
 })

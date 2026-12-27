@@ -4,7 +4,7 @@ import type { IconName } from './components/Icons'
 import type { Summary } from './data'
 import type { PageId } from './routes'
 export interface AudienceSection {
-  id: 'builders'
+  id: 'builders' | 'ethereum'
   page: PageId & IconName
   /** Values for the sec.<id>.fact template; null when the export predates the counts. */
   fact: (s: Summary) => Record<string, number> | null
@@ -12,4 +12,6 @@ export interface AudienceSection {
 export const SECTIONS: AudienceSection[] = [
   { id: 'builders', page: 'builders', fact: s => s.counts.alone_libraries == null ? null
       : { libs: s.counts.alone_libraries, projects: s.counts.alone_projects } },
+  { id: 'ethereum', page: 'ethereum', fact: s => s.counts.eth_concerns == null ? null
+      : { concerns: s.counts.eth_concerns, posts: s.counts.eth_posts, projects: s.counts.eth_projects } },
 ]

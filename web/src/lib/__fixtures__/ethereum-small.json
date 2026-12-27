@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "reviewed": {"index": "https://vitalik.eth.limo/", "from": "2022-01-26", "to": "2026-12-07", "posts": 9, "checked": "2026-12-28"},
+  "counts": {"members": 4, "concerns": 4, "posts": 3, "open_questions": 1, "outside_stack": 2},
+  "groups": [
+    {"id": "l2", "title": {"zh": "二层", "en": "L2"}, "short": {"zh": "L2", "en": "L2"}, "criterion": {"zh": "c", "en": "c"}, "section": true,
+     "rule": {"categories": ["L2"], "signal": "any"}, "rule_text": {"zh": "r", "en": "r"}, "include": [], "excluded": [],
+     "members": [["a", ["evm1", "stack"]], ["b", ["stack"]]], "algos": [["kzg", 2]], "alone": [["lib:x", 1]], "concerns": [["kzg", 2], ["empty", 0]]},
+    {"id": "wallets", "title": {"zh": "钱包", "en": "Wallets"}, "short": {"zh": "钱包", "en": "Wallets"}, "criterion": {"zh": "c", "en": "c"}, "section": true,
+     "rule": {"categories": ["Wallet"], "signal": "any"}, "rule_text": {"zh": "r", "en": "r"}, "include": [], "excluded": [],
+     "members": [["c", ["evm1"]], ["d", []]], "algos": [], "alone": [], "concerns": [["rpc", 2], ["empty", 0]]},
+    {"id": "cex", "title": {"zh": "交易所", "en": "CEX"}, "short": {"zh": "CEX", "en": "CEX"}, "criterion": {"zh": "c", "en": "c"}, "section": false,
+     "rule": {"categories": ["CEX"], "signal": "none"}, "rule_text": {"zh": "r", "en": "r"}, "include": [], "excluded": [],
+     "members": [["e", []]], "algos": [], "alone": [], "concerns": [["por", 1]]}
+  ],
+  "posts": [
+    {"id": "p1", "title": "One", "date": "2023-01-20", "url": "https://vitalik.eth.limo/general/2023/01/20/one.html"},
+    {"id": "p2", "title": "Two", "date": "2024-10-17", "url": "https://vitalik.eth.limo/general/2024/10/17/two.html"},
+    {"id": "p3", "title": "Three", "date": "2022-11-19", "url": "https://vitalik.eth.limo/general/2022/11/19/three.html"}
+  ],
+  "concerns": [
+    {"id": "kzg", "title": {"zh": "K", "en": "K"}, "summary": {"zh": "s", "en": "s"}, "mapping": {"zh": "m", "en": "m"}, "match": "primitives",
+     "algos": ["kzg"], "libs": [], "tags": [], "named": [], "groups": ["l2"], "quotes": [{"post": "p2", "text": "q"}, {"post": "p1", "text": "q"}],
+     "projects": [["a", ["kzg"], []], ["b", ["kzg"], []]], "libraries": [["lib:x", 2, 1], ["lib:y", 1, 0]], "outside": 3},
+    {"id": "rpc", "title": {"zh": "R", "en": "R"}, "summary": {"zh": "s", "en": "s"}, "mapping": {"zh": "m", "en": "m"}, "match": "group",
+     "algos": [], "libs": [], "tags": [], "named": [], "groups": ["wallets"], "quotes": [{"post": "p1", "text": "q"}],
+     "projects": [["c", [], []], ["d", [], []]], "libraries": [], "outside": 0},
+    {"id": "empty", "title": {"zh": "E", "en": "E"}, "summary": {"zh": "s", "en": "s"}, "mapping": {"zh": "m", "en": "m"}, "match": "primitives",
+     "algos": ["verkle-ipa"], "libs": [], "tags": [], "named": [], "groups": [], "quotes": [{"post": "p1", "text": "q"}],
+     "projects": [], "libraries": [["lib:x", 1, 3]], "outside": 0},
+    {"id": "por", "title": {"zh": "P", "en": "P"}, "summary": {"zh": "s", "en": "s"}, "mapping": {"zh": "m", "en": "m"}, "match": "tags",
+     "algos": [], "libs": [], "tags": ["proof_of_reserves"], "named": [], "groups": ["cex"], "quotes": [{"post": "p3", "text": "q"}],
+     "projects": [["e", [], []]], "libraries": [["lib:y", 1, 1]], "outside": 0}
+  ],
+  "shared_libs": [["lib:x", {"l2": 2, "wallets": 1}, 1]],
+  "open_questions": [{"id": "vdf", "title": {"zh": "V", "en": "V"}, "post": "p2", "text": "open"}]
+}

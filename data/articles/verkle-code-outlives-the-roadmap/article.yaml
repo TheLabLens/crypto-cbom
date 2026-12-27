@@ -1,0 +1,40 @@
+slug: verkle-code-outlives-the-roadmap
+date: "2026-12-28"
+title:
+  zh: 路线图可能跳过 Verkle 树，它的代码却已散进几十个项目
+  en: The roadmap may skip Verkle trees, but their code has already spread
+summary:
+  zh: Vitalik 的路线图文章认为 Verkle 树不抗量子、可能被跳过。我们扫描的上游 Geth 里已经看不到 Verkle 依赖，它的 Go 库却出现在数十个项目的生产依赖里，包括 Geth 的分叉，其中多数只有这一个实现。
+  en: Vitalik argues Verkle trees are not quantum-safe and may be skipped. The upstream Geth we scanned does not use them, yet their Go libraries ship in dozens of projects, Geth forks included, most relying on them alone.
+sections: [ethereum, builders]
+facts:
+  - id: goipa-projects
+    value: "36"
+    check: {kind: lib_projects, lib: "pkg:golang/github.com/crate-crypto/go-ipa"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fcrate-crypto%2Fgo-ipa"
+  - id: goipa-alone
+    value: "29"
+    check: {kind: alone_projects, lib: "pkg:golang/github.com/crate-crypto/go-ipa"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fcrate-crypto%2Fgo-ipa"
+  - id: goverkle-projects
+    value: "26"
+    check: {kind: lib_projects, lib: "pkg:golang/github.com/ethereum/go-verkle"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fethereum%2Fgo-verkle"
+  - id: goverkle-alone
+    value: "19"
+    check: {kind: alone_projects, lib: "pkg:golang/github.com/ethereum/go-verkle"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fethereum%2Fgo-verkle"
+  - id: eth-projects
+    value: "143"
+    check: {kind: count, key: eth_projects}
+    link: "site:ethereum?tab=groups"
+  - id: verkle-touched
+    value: "24"
+    check: {kind: eth_concern_projects, concern: verkle-not-pq}
+    link: "site:ethereum?tab=concerns&concern=verkle-not-pq"
+  - id: verkle-touched-l2
+    value: "14"
+    check: {kind: eth_concern_projects, concern: verkle-not-pq, group: l2}
+    link: "site:ethereum?tab=concerns&concern=verkle-not-pq"
+literals:
+  - {text: "L2", why: "name of the post topic (cross-L2 reads), not a count"}

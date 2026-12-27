@@ -14,7 +14,7 @@ export const intakeUrl = (kind: IntakeKind, projectId?: string) => intakeUrlWith
 /** Open intake Issues, for following submitted leads. */
 export const LEADS_URL = `${REPO}/issues?q=is%3Aissue+label%3Aintake`
 export interface PageDef { key: string; page: PageId | ''; id?: string; query?: Record<string, string>; title: Key; desc: Key; keywords?: Key }
-const KEYWORDS = new Set(['board', 'data', 'projects', 'compare', 'quantum', 'contribute', 'for', 'builders'])
+const KEYWORDS = new Set(['board', 'data', 'projects', 'compare', 'quantum', 'contribute', 'for', 'builders', 'ethereum', 'articles'])
 const p = (key: PageId | 'home'): PageDef =>
   ({ key, page: key === 'home' ? '' : key, title: `page.${key}` as Key, desc: `page.${key}.d` as Key, keywords: KEYWORDS.has(key) ? `kw.${key}` as Key : undefined })
 
@@ -23,6 +23,7 @@ export const TRACKS = {
 } satisfies Partial<Record<PageId, string[]>>
 const NAV_LABELS: Partial<Record<PageId, Key>> = {
   board: 'nav.board', libraries: 'nav.libraries', atlas: 'nav.atlas', method: 'nav.method', for: 'nav.for',
+  articles: 'nav.articles',
 }
 const menu = (key: (PageId | 'home') & IconName) => {
   const item = p(key)
@@ -30,7 +31,7 @@ const menu = (key: (PageId | 'home') & IconName) => {
   return { ...item, icon: key, categories, title: key === 'home' ? item.title : NAV_LABELS[key] ?? item.title }
 }
 export const GROUPS = [
-  { key: 'nav.overview', pages: [menu('home'), menu('board')] },
+  { key: 'nav.overview', pages: [menu('home'), menu('board'), menu('articles')] },
   { key: 'nav.audiences', pages: [...SECTIONS.map(s => menu(s.page)), menu('for')] },
   { key: 'nav.tracks', pages: [menu('chains'), menu('wallets'), menu('bridges'), menu('defi'), menu('zk')] },
   { key: 'nav.crypto', pages: [menu('libraries'), menu('primitives')] },

@@ -141,6 +141,25 @@ export type LibVersions = Record<string, Record<string, { v: string[]; alone?: t
 export const loadLibVersions = () => load<LibVersions>('lib-versions.json')
 /** Dependency structure for the builders section (lib/deps.ts); loaded only by that page. */
 export const loadDeps = () => load<import('./lib/deps').Deps>('deps.json')
+/** Ethereum section (lib/ethereum.ts); loaded only by that page. */
+export const loadEthereum = () => load<import('./lib/ethereum').Ethereum>('ethereum.json')
+export interface ArticleMeta {
+  slug: string; date: string; title: { zh: string; en: string }; summary: { zh: string; en: string }
+  sections: string[]; facts: { id: string; value: string; link: string }[]
+}
+/** Article index, newest first (about 1 KB); Home reads the latest title. */
+export const loadArticles = () => load<ArticleMeta[]>('articles.json')
+/** One article's Markdown in one language. */
+export function loadArticleText(slug: string, lang: 'zh' | 'en'): Promise<string> {
+  const path = `articles/${encodeURIComponent(slug)}.${lang}.md`
+  if (!cache.has(path)) {
+    cache.set(path, fetch(`./data/${path}`, { cache: 'no-cache' }).then((r) => {
+      if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`)
+      return r.text()
+    }))
+  }
+  return cache.get(path) as Promise<string>
+}
 /** Drop a cached file and fetch it again (retry after a failed load). */
 export function reload<T>(path: string): Promise<T> {
   cache.delete(path)

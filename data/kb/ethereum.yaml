@@ -1,0 +1,609 @@
+# Ethereum ecosystem section (v6 cycle 2): project groups, the cited posts of Vitalik Buterin's blog (2022 onward),
+# the cryptography concerns they raise with verbatim quotes, and the open questions our data cannot map.
+# Checked by pipelines/validate.py (references) and pipelines/verify_vitalik.py (quotes against the live posts).
+# Quotes are exact substrings of the post text after whitespace is collapsed; `gloss.zh` is our translation.
+reviewed: {index: "https://vitalik.eth.limo/", from: "2022-01-26", to: "2026-12-07", posts: 93, checked: "2026-12-28"}
+
+# PURL prefixes of Ethereum-specific crypto libraries; production use of any of them is the "stack" signal.
+stack_libs:
+  - pkg:npm/ethers
+  - pkg:npm/viem
+  - pkg:npm/ethereum-cryptography
+  - pkg:npm/%40ethersproject/
+  - pkg:npm/ethereumjs
+  - pkg:npm/%40ethereumjs/
+  - pkg:npm/%40nomicfoundation/ethereumjs
+  - pkg:cargo/alloy-
+  - pkg:cargo/ethers-
+  - pkg:cargo/c-kzg
+  - pkg:cargo/ethereum_hashing
+  - pkg:golang/github.com/ethereum/
+  - pkg:golang/github.com/ethereum-optimism/
+  - pkg:golang/github.com/crate-crypto/go-eth-kzg
+  - pkg:golang/github.com/crate-crypto/go-kzg-4844
+  - pkg:maven/org.web3j/
+  - pkg:pypi/ckzg
+
+# A project joins the first group (in this order) that includes it, or whose rule it meets and that does not exclude it.
+# signal: any = Ethereum mainnet contract (evm1) or Ethereum-specific library in production (stack); evm1 = evm1 only;
+# none = no signal required.
+groups:
+  - id: clients
+    title: {zh: 客户端与协议核心, en: Clients and protocol core}
+    short: {zh: 客户端, en: Clients}
+    criterion:
+      zh: 收录以太坊主网执行层或共识层客户端仓库的项目记录。只按明确列入的项目计，因为很多其他链也复用了 Geth 代码。
+      en: Project records that hold Ethereum mainnet execution or consensus client repositories. Members are listed explicitly, because many other chains reuse Geth code.
+    rule: {}
+    include:
+      - id: ethereum
+        why: {zh: 包含 go-ethereum 和 Lighthouse 两个主网客户端仓库, en: Holds the go-ethereum and Lighthouse mainnet client repositories}
+        evidence_url: https://github.com/ethereum/go-ethereum
+      - id: status
+        why: {zh: 包含 Nimbus 执行层客户端 nimbus-eth1 和 BLS 库 nim-blscurve, en: Holds the Nimbus execution client nimbus-eth1 and the nim-blscurve BLS library}
+        evidence_url: https://github.com/status-im/nimbus-eth1
+  - id: l2
+    title: {zh: 二层网络, en: Layer 2 networks}
+    short: {zh: L2, en: L2}
+    criterion:
+      zh: 类别为 L2，并且在以太坊主网有合约，或在生产中使用以太坊专用库。
+      en: Category L2, with a contract on Ethereum mainnet or an Ethereum-specific library in production.
+    rule: {categories: [L2], signal: any}
+  - id: zk
+    title: {zh: 零知识证明系统, en: ZK proof systems}
+    short: {zh: ZK, en: ZK}
+    criterion:
+      zh: 类别为 ZK，并且在以太坊主网有合约，或在生产中使用以太坊专用库。
+      en: Category ZK, with a contract on Ethereum mainnet or an Ethereum-specific library in production.
+    rule: {categories: [ZK], signal: any}
+    exclude:
+      - id: zcash-via-near-intents
+        why: {zh: 唯一的信号是前端用到 viem；这个项目记录的范围是 Zcash, en: "Its only signal is viem in a front end; the project record is scoped to Zcash"}
+  - id: privacy
+    title: {zh: 隐私协议, en: Privacy protocols}
+    short: {zh: 隐私, en: Privacy}
+    criterion:
+      zh: 类别为隐私，并且在以太坊主网有合约，或在生产中使用以太坊专用库。
+      en: Category Privacy, with a contract on Ethereum mainnet or an Ethereum-specific library in production.
+    rule: {categories: [Privacy], signal: any}
+  - id: wallets
+    title: {zh: 钱包, en: Wallets}
+    short: {zh: 钱包, en: Wallets}
+    criterion:
+      zh: 类别为钱包，并且在以太坊主网有合约，或在生产中使用以太坊专用库。
+      en: Category Wallet, with a contract on Ethereum mainnet or an Ethereum-specific library in production.
+    rule: {categories: [Wallet], signal: any}
+  - id: bridges
+    title: {zh: 跨链桥, en: Bridges}
+    short: {zh: 桥, en: Bridges}
+    criterion:
+      zh: 类别为跨链桥，并且在以太坊主网有合约，或在生产中使用以太坊专用库。
+      en: Category Bridge, with a contract on Ethereum mainnet or an Ethereum-specific library in production.
+    rule: {categories: [Bridge], signal: any}
+  - id: defi
+    title: {zh: DeFi 协议, en: DeFi protocols}
+    short: {zh: DeFi, en: DeFi}
+    criterion:
+      zh: 类别为 DeFi，并且在以太坊主网有合约。只用以太坊库而不在主网部署的 DeFi 不算。
+      en: Category DeFi, with a contract on Ethereum mainnet. DeFi projects that only use Ethereum libraries without a mainnet deployment are left out.
+    rule: {categories: [DeFi], signal: evm1}
+  - id: infra
+    title: {zh: 基础设施与开发工具, en: Infrastructure and developer tools}
+    short: {zh: 基础设施, en: Infra}
+    criterion:
+      zh: 类别为基础设施，并且在以太坊主网有合约；另外明确列入三个以太坊开发与出块工具。
+      en: Category Infra with a contract on Ethereum mainnet, plus three Ethereum block-building and developer tools listed explicitly.
+    rule: {categories: [Infra], signal: evm1}
+    include:
+      - id: flashbots
+        why: {zh: mev-boost 和 rbuilder 是以太坊主网的出块工具, en: mev-boost and rbuilder are Ethereum mainnet block-building software}
+        evidence_url: https://github.com/flashbots/mev-boost
+      - id: foundry
+        why: {zh: 以太坊智能合约开发工具链, en: Ethereum smart contract development toolchain}
+        evidence_url: https://github.com/foundry-rs/foundry
+      - id: hardhat
+        why: {zh: 以太坊智能合约开发环境，含 EDR 执行引擎, en: "Ethereum smart contract development environment, including the EDR execution engine"}
+        evidence_url: https://github.com/nomicfoundation/hardhat
+  - id: cex
+    title: {zh: 交易所与托管（下一轮）, en: Exchanges and custody (next cycle)}
+    short: {zh: CEX, en: CEX}
+    criterion:
+      zh: 类别为中心化交易所或托管机构。它们不在以太坊专区里，只作为交易所专区（下一轮）的参照组。
+      en: Category CEX or Custody. They are not part of the Ethereum section and serve as the reference group for the exchange section (next cycle).
+    rule: {categories: [CEX, Custody], signal: none}
+    section: false
+
+posts:
+  - {id: complexity, title: "Encapsulated vs systemic complexity in protocol design", date: "2022-02-28", url: "https://vitalik.eth.limo/general/2022/02/28/complexity.html"}
+  - {id: trustedsetup, title: "How do trusted setups work?", date: "2022-03-14", url: "https://vitalik.eth.limo/general/2022/03/14/trustedsetup.html"}
+  - {id: zkevm, title: "The different types of ZK-EVMs", date: "2022-08-04", url: "https://vitalik.eth.limo/general/2022/08/04/zkevm.html"}
+  - {id: solvency, title: "Having a safe CEX: proof of solvency and beyond", date: "2022-11-19", url: "https://vitalik.eth.limo/general/2022/11/19/proof_of_solvency.html"}
+  - {id: stealth, title: "An incomplete guide to stealth addresses", date: "2023-01-20", url: "https://vitalik.eth.limo/general/2023/01/20/stealth.html"}
+  - {id: zkmulticlient, title: "How will Ethereum's multi-client philosophy interact with ZK-EVMs?", date: "2023-03-31", url: "https://vitalik.eth.limo/general/2023/03/31/zkmulticlient.html"}
+  - {id: dont-overload, title: "Don't overload Ethereum's consensus", date: "2023-05-21", url: "https://vitalik.eth.limo/general/2023/05/21/dont_overload.html"}
+  - {id: three-transitions, title: "The Three Transitions", date: "2023-06-09", url: "https://vitalik.eth.limo/general/2023/06/09/three_transitions.html"}
+  - {id: deeperdive, title: "Deeper dive on cross-L2 reading for wallets and other use cases", date: "2023-06-20", url: "https://vitalik.eth.limo/general/2023/06/20/deeperdive.html"}
+  - {id: binius, title: "Binius: highly efficient proofs over binary fields", date: "2024-04-29", url: "https://vitalik.eth.limo/general/2024/04/29/binius.html"}
+  - {id: multidim, title: "Multidimensional gas pricing", date: "2024-05-09", url: "https://vitalik.eth.limo/general/2024/05/09/multidim.html"}
+  - {id: circlestarks, title: "Exploring circle STARKs", date: "2024-07-23", url: "https://vitalik.eth.limo/general/2024/07/23/circlestarks.html"}
+  - {id: futures1, title: "Possible futures of the Ethereum protocol, part 1: The Merge", date: "2024-10-14", url: "https://vitalik.eth.limo/general/2024/10/14/futures1.html"}
+  - {id: futures2, title: "Possible futures of the Ethereum protocol, part 2: The Surge", date: "2024-10-17", url: "https://vitalik.eth.limo/general/2024/10/17/futures2.html"}
+  - {id: futures3, title: "Possible futures of the Ethereum protocol, part 3: The Scourge", date: "2024-10-20", url: "https://vitalik.eth.limo/general/2024/10/20/futures3.html"}
+  - {id: futures4, title: "Possible futures of the Ethereum protocol, part 4: The Verge", date: "2024-10-23", url: "https://vitalik.eth.limo/general/2024/10/23/futures4.html"}
+  - {id: futures5, title: "Possible futures of the Ethereum protocol, part 5: The Purge", date: "2024-10-26", url: "https://vitalik.eth.limo/general/2024/10/26/futures5.html"}
+  - {id: futures6, title: "Possible futures of the Ethereum protocol, part 6: The Splurge", date: "2024-10-29", url: "https://vitalik.eth.limo/general/2024/10/29/futures6.html"}
+  - {id: wallets, title: "What I would love to see in a wallet", date: "2024-12-03", url: "https://vitalik.eth.limo/general/2024/12/03/wallets.html"}
+  - {id: simplel1, title: "Simplifying the L1", date: "2025-05-03", url: "https://vitalik.eth.limo/general/2025/05/03/simplel1.html"}
+  - {id: stages, title: "The math of when stage 1 and stage 2 make sense", date: "2025-05-06", url: "https://vitalik.eth.limo/general/2025/05/06/stages.html"}
+  - {id: openness, title: "The importance of full-stack openness and verifiability", date: "2025-09-24", url: "https://vitalik.eth.limo/general/2025/09/24/openness_and_verifiability.html"}
+  - {id: fv, title: "A shallow dive into formal verification", date: "2026-05-18", url: "https://vitalik.eth.limo/general/2026/05/18/fv.html"}
+  - {id: obfuscation1, title: "Obfuscation: building the final boss of cryptography (Part I)", date: "2026-06-29", url: "https://vitalik.eth.limo/general/2026/06/29/obfuscation1.html"}
+  - {id: obfuscation3, title: "Obfuscation (Part III): Local Mixing", date: "2026-08-21", url: "https://vitalik.eth.limo/general/2026/08/21/obfuscation_part_iii_local_mixing.html"}
+  - {id: world-computer, title: "The cryptographic world computer", date: "2026-09-27", url: "https://vitalik.eth.limo/general/2026/09/27/the_cryptographic_world_computer.html"}
+
+# match: primitives = projects in scope that ship one of `algos` in production or use one of `libs` in production,
+#        plus the `named` projects; group = every project in scope; named = the `named` projects only;
+#        tags = projects in scope that carry one of `tags`. Scope = members of `groups` (empty: every section group).
+concerns:
+  - id: pq-elliptic-curves
+    title: {zh: 以太坊里所有依赖椭圆曲线的部分都要换成抗量子方案, en: Every elliptic-curve part of Ethereum needs a quantum-resistant replacement}
+    summary:
+      zh: 文章说，协议中每个依赖椭圆曲线的部分最终都需要基于哈希或其他抗量子的替代方案，所以不能假定可以一直依靠 BLS 聚合来处理大量验证者的签名。后续文章把“抗量子”列为路线图的收尾工作之一。
+      en: The posts say every part of the protocol that depends on elliptic curves will need a hash-based or otherwise quantum-resistant replacement, so BLS aggregation over a large validator set cannot be relied on forever. A later post lists making everything quantum-safe as part of the roadmap's end state.
+    mapping:
+      zh: 我们把它对应到 BLS12-381 签名与配对、secp256k1 上的 ECDSA 与群运算，以及 KZG 承诺，范围是客户端、L2、DeFi 和基础设施。数字表示这些项目在生产代码里有这些原语。
+      en: We map it to BLS12-381 signatures and pairings, ECDSA and group operations on secp256k1, and KZG commitments, for clients, L2s, DeFi and infrastructure. The counts show projects whose production code ships these primitives.
+    match: primitives
+    algos: [bls12-381-signature, bls12-381-pairing, ecdsa-secp256k1, secp256k1-group, kzg]
+    groups: [clients, l2, defi, infra]
+    quotes:
+      - post: futures1
+        text: "each piece of the Ethereum protocol that currently depends on elliptic curves will need to have some hash-based or otherwise quantum-resistant replacement. This particularly means that we cannot assume that we will be able to lean on the excellent properties of BLS aggregation to process signatures from a large validator set forever."
+        gloss: {zh: 以太坊协议中目前依赖椭圆曲线的每个部分，都需要某种基于哈希或其他抗量子的替代方案。这尤其意味着，我们不能假定可以永远依靠 BLS 聚合的优良特性来处理大规模验证者集合的签名。}
+      - post: simplel1
+        text: "Removal of the need for most precompiles, perhaps with the exception of highly-optimized elliptic curve operations (though those too will go away once quantum computers hit)"
+        gloss: {zh: 不再需要大多数预编译，也许高度优化的椭圆曲线运算除外（不过一旦量子计算机到来，它们也会消失）。}
+      - post: world-computer
+        text: "Everything after that involves recursive STARKs, automated formal verification, highly optimized consensus algorithms, and making it all quantum-safe."
+        gloss: {zh: 此后的一切工作包括递归 STARK、自动化形式化验证、高度优化的共识算法，以及让这一切都抗量子。}
+  - id: pq-account-signatures
+    title: {zh: 账户目前只能用 ECDSA 验证，抗量子签名要靠账户抽象, en: Accounts verify only with ECDSA; quantum safety needs account abstraction}
+    summary:
+      zh: 文章说，现在一笔交易只能用一种方式验证：ECDSA 签名。账户抽象原本就是为了让验证逻辑可以是任意 EVM 代码；为了不依赖中继的隐私应用和抗量子，它的验证限制需要逐步放宽。
+      en: The post says a transaction can be verified in only one way today, by an ECDSA signature. Account abstraction was meant to let the verification logic be arbitrary EVM code, and its validation bounds have to loosen over time for relayer-free privacy applications and for quantum resistance.
+    mapping:
+      zh: 对应到 secp256k1 上的 ECDSA，范围是钱包。几乎所有钱包都内置 ECDSA，所以这一条衡量的是迁移面有多大，而不是哪个钱包更弱。
+      en: Mapped to ECDSA on secp256k1, for wallets. Nearly every wallet ships ECDSA, so this row measures the size of the migration, not which wallet is weaker.
+    match: primitives
+    algos: [ecdsa-secp256k1]
+    groups: [wallets]
+    quotes:
+      - post: futures6
+        text: "Today, a transaction can only be verified in one way: ECDSA signatures. Originally, account abstraction was meant to expand beyond this, and allow an account's verification logic to be arbitrary EVM code."
+        gloss: {zh: 现在一笔交易只能用一种方式验证：ECDSA 签名。账户抽象最初就是要突破这一点，让账户的验证逻辑可以是任意 EVM 代码。}
+      - post: futures6
+        text: "over time we would need to loosen these bounds, because allowing privacy-preserving applications to work without relayers, and quantum resistance, are both very important."
+        gloss: {zh: 随着时间推移，我们需要放宽这些限制，因为让隐私应用不依赖中继就能运行，以及抗量子，都非常重要。}
+  - id: kzg-replacement
+    title: {zh: KZG 终将被替换，但还没有合适的候选, en: KZG must eventually be replaced and no suitable candidate is known yet}
+    summary:
+      zh: 文章说，以太坊希望最终从 KZG 迁移到抗量子、无需可信设置的方案，但目前还不知道有哪个候选适合分布式出块。
+      en: The post says Ethereum wants to migrate away from KZG to a quantum-resistant, trusted-setup-free alternative eventually, but no known candidate is friendly to distributed block building.
+    mapping:
+      zh: 对应到 KZG 承诺，范围是客户端、L2 和 ZK 证明系统。生产代码里有 KZG 的项目，在 KZG 被替换时都要跟着改。
+      en: Mapped to KZG commitments, for clients, L2s and ZK proof systems. Projects that ship KZG in production would have to change with it when it is replaced.
+    match: primitives
+    algos: [kzg]
+    groups: [clients, l2, zk]
+    quotes:
+      - post: futures2
+        text: "We also want to eventually migrate away from KZG to a quantum-resistant, trusted-setup-free alternative. Currently, we do not know of candidates that are friendly to distributed block building."
+        gloss: {zh: 我们最终也希望从 KZG 迁移到一种抗量子、无需可信设置的替代方案。目前我们还不知道有哪些候选方案适合分布式出块。}
+  - id: trusted-setup
+    title: {zh: SNARK 与 KZG 的安全依赖“N 人中有 1 人诚实”的可信设置, en: SNARK and KZG security rests on a 1-of-N trusted setup}
+    summary:
+      zh: 文章解释，powers-of-tau 类型的可信设置只要有一个参与者诚实就安全。文章也提到一种可能：量子计算机让所有基于椭圆曲线的方案不再可用，届时只能使用无需可信设置、基于哈希的协议。
+      en: The post explains that powers-of-tau setups are secure if at least one participant is honest. It also raises the possibility that quantum computers make anything based on elliptic curves non-viable, which would leave only trusted-setup-free, hash-based protocols.
+    mapping:
+      zh: 对应到需要可信设置的 KZG、Groth16 和 PLONK，范围是 L2、ZK 证明系统和隐私协议。
+      en: Mapped to KZG, Groth16 and PLONK, which need a trusted setup, for L2s, ZK proof systems and privacy protocols.
+    match: primitives
+    algos: [kzg, groth16, plonk]
+    groups: [l2, zk, privacy]
+    quotes:
+      - post: trustedsetup
+        text: "Everyone using Zcash at that point was effectively trusting that at least one of the six participants was honest. More modern protocols usually use the powers-of-tau setup, which has a 1-of-N trust model"
+        gloss: {zh: 当时每个使用 Zcash 的人，实际上都在相信六个参与者中至少有一个是诚实的。更现代的协议通常使用 powers-of-tau 设置，它采用 N 人中 1 人诚实的信任模型。}
+      - post: trustedsetup
+        text: "or that quantum computers will make anything based on elliptic curves non-viable ten years from now and we'll be stuck working with trusted-setup-free hash-based protocols."
+        gloss: {zh: 或者十年后量子计算机让一切基于椭圆曲线的东西都不再可行，我们只能使用无需可信设置、基于哈希的协议。}
+  - id: verkle-not-pq
+    title: {zh: Verkle 树不抗量子，可能被跳过, en: Verkle trees are not quantum-resistant and may be skipped}
+    summary:
+      zh: 文章说，Verkle 树会被量子计算机攻破；如果先把 Keccak Merkle Patricia 树换成 Verkle 树，之后还要再换一次。Verkle 树也不适合新一代 STARK 证明系统；替代方案是配合 SNARK 友好哈希的二叉哈希树。
+      en: The posts say Verkle trees are vulnerable to quantum computers, so replacing the Keccak Merkle Patricia tree with Verkle trees means replacing the trees again later. Verkle trees are also not optimal for newer STARK proving systems; the alternative is a binary hash tree with a SNARK-friendly hash.
+    mapping:
+      zh: 对应到 Verkle 承诺（verkle-ipa）和 Bandersnatch 曲线，另把为 Verkle 树写的 IPA 库 go-ipa 计入，范围是整个以太坊专区。通用的内积论证（例如 Halo 2、Bulletproofs 里的 IPA）与 Verkle 无关，不计入。
+      en: Mapped to Verkle commitments (verkle-ipa) and the Bandersnatch curve, plus go-ipa, the IPA library written for Verkle trees, across the whole Ethereum section. General inner-product arguments, such as the IPA in Halo 2 or Bulletproofs, are unrelated to Verkle and not counted.
+    match: primitives
+    algos: [verkle-ipa, bandersnatch]
+    libs: ["pkg:golang/github.com/crate-crypto/go-ipa"]
+    groups: []
+    quotes:
+      - post: futures4
+        text: "Verkle trees are vulnerable to quantum computers, and so if we replace the current KECCAK Merkle Patricia tree with Verkle trees, we will later have to replace the trees again."
+        gloss: {zh: Verkle 树会被量子计算机攻破，所以如果我们把现在的 KECCAK Merkle Patricia 树换成 Verkle 树，之后还得再换一次。}
+      - post: multidim
+        text: "However, Verkle trees are not quantum-resistant, and are not optimal for newer waves of STARK proving systems."
+        gloss: {zh: 然而，Verkle 树不抗量子，对新一波 STARK 证明系统来说也不是最优的。}
+      - post: deeperdive
+        text: "Once quantum computers become an issue, or once proving Merkle branches becomes efficient enough, Verkle trees could be replaced in-place with a binary hash tree with a suitable SNARK-friendly hash function."
+        gloss: {zh: 一旦量子计算机成为问题，或者证明 Merkle 分支变得足够高效，Verkle 树可以被原地替换为使用合适的 SNARK 友好哈希函数的二叉哈希树。}
+  - id: poseidon-maturity
+    title: {zh: Poseidon 证明起来快，但还没有被充分信任, en: Poseidon is fast to prove but not yet trusted}
+    summary:
+      zh: 文章说，Poseidon 相对不成熟，很多人还不信任它的安全性，需要对 Poseidon 等“STARK 友好”哈希做更多安全分析。另一篇文章说，只要愿意信任 Poseidon2，高效 ZK-EVM 最难的部分之一就基本解决了。
+      en: The posts say Poseidon is relatively immature and many do not yet trust it, so Poseidon and other STARK-friendly hash functions need more security analysis. Another post says that if one is willing to trust Poseidon2, one of the hardest parts of an efficient ZK-EVM is effectively solved.
+    mapping:
+      zh: 对应到 Poseidon 和 Poseidon2，范围是整个以太坊专区。
+      en: Mapped to Poseidon and Poseidon2, across the whole Ethereum section.
+    match: primitives
+    algos: [poseidon, poseidon2]
+    groups: []
+    quotes:
+      - post: futures4
+        text: "However, Poseidon is relatively immature, and so many do not yet trust it for security."
+        gloss: {zh: 然而，Poseidon 相对不成熟，所以很多人还不信任它的安全性。}
+      - post: futures4
+        text: "More security analysis of Poseidon, Ajtai and other \"STARK-friendly\" hash functions"
+        gloss: {zh: 对 Poseidon、Ajtai 以及其他“STARK 友好”哈希函数做更多安全分析。}
+      - post: circlestarks
+        text: "provided we're willing to trust Poseidon2 as a hash function, one of the hardest parts of making an efficient ZK-EVM is effectively solved."
+        gloss: {zh: 只要我们愿意信任 Poseidon2 作为哈希函数，构建高效 ZK-EVM 最难的部分之一实际上就解决了。}
+  - id: hash-proving-cost
+    title: {zh: 保守的哈希证明起来慢，Keccak 对 ZK 不友好, en: Conservative hashes are slow to prove and Keccak is ZK-unfriendly}
+    summary:
+      zh: 文章说，ZK-EVM 提速的主要办法是去掉以太坊里复杂且对 ZK 不友好的密码学，尤其是 Keccak 和基于 RLP 的 Merkle Patricia 树。另一篇文章说，用 SHA256、BLAKE 这类保守哈希时，消费级笔记本上的证明速度只有每秒约 1 万到 3 万次哈希。
+      en: The posts say ZK-EVMs gain prover speed mainly by removing needlessly complicated, ZK-unfriendly cryptography, in particular Keccak and the RLP-based Merkle Patricia tree. Another post says provers on a consumer laptop manage only about 10-30k hashes per second with conservative hashes such as SHA256 or BLAKE.
+    mapping:
+      zh: 对应到 Keccak-256、Keccak-f[1600]、Merkle Patricia 树、SHA-256 和 BLAKE3，范围是客户端、L2 和 ZK 证明系统。
+      en: Mapped to Keccak-256, Keccak-f[1600], the Merkle Patricia tree, SHA-256 and BLAKE3, for clients, L2s and ZK proof systems.
+    match: primitives
+    algos: [keccak-256, keccak-f1600, merkle-patricia-trie, sha-256, blake3]
+    groups: [clients, l2, zk]
+    quotes:
+      - post: zkevm
+        text: "Type 2 ZK-EVMs provide faster prover times than Type 1 mainly by removing parts of the Ethereum stack that rely on needlessly complicated and ZK-unfriendly cryptography. Particularly, they might change Ethereum's Keccak and RLP-based Merkle Patricia tree"
+        gloss: {zh: 第 2 类 ZK-EVM 比第 1 类证明更快，主要是因为去掉了以太坊技术栈中依赖不必要的复杂、对 ZK 不友好的密码学的部分。尤其是，它们可能会改动以太坊的 Keccak 和基于 RLP 的 Merkle Patricia 树。}
+      - post: futures4
+        text: "Starkware's circle STARK provers at the time of this writing can only prove ~10-30k hashes per second on a consumer laptop if they are proving conservative hash functions."
+        gloss: {zh: 在撰写本文时，Starkware 的 circle STARK 证明器在消费级笔记本上证明保守哈希函数时，每秒只能证明约 1 万到 3 万次哈希。}
+  - id: bridge-history-proofs
+    title: {zh: 验证 Keccak Merkle 证明的跨链桥会在换哈希时失效, en: Bridges that verify Keccak Merkle proofs break when the hash changes}
+    summary:
+      zh: 文章说，有些应用（例如跨链桥）通过验证历史区块的 Merkle 证明来确认历史交易、收据或状态；如果 ZK-EVM 把 Keccak 换成别的哈希，这些证明就会失效。
+      en: The post says some applications, bridges among them, verify Merkle proofs of historical Ethereum blocks to check past transactions, receipts or state, and a ZK-EVM that replaces Keccak with another hash would break these proofs.
+    mapping:
+      zh: 对应到 Keccak-256 和 Merkle Patricia 树，范围是跨链桥。数据只能说明这些桥在生产代码中有 Keccak，不能说明哪些桥真的验证历史区块证明。
+      en: Mapped to Keccak-256 and the Merkle Patricia tree, for bridges. Our data shows that these bridges ship Keccak code; it cannot show which of them verify historical block proofs.
+    match: primitives
+    algos: [keccak-256, merkle-patricia-trie]
+    groups: [bridges]
+    quotes:
+      - post: zkevm
+        text: "One incompatibility arises for applications that verify Merkle proofs of historical Ethereum blocks to verify claims about historical transactions, receipts or state (eg. bridges sometimes do this). A ZK-EVM that replaces Keccak with a different hash function would break these proofs."
+        gloss: {zh: 有一种不兼容出现在那些通过验证历史以太坊区块的 Merkle 证明来核实历史交易、收据或状态的应用上（例如跨链桥有时会这样做）。把 Keccak 换成其他哈希函数的 ZK-EVM 会让这些证明失效。}
+  - id: proof-system-bugs
+    title: {zh: 证明系统的代码缺陷让 rollup 迟迟无法去信任化, en: Bugs in proof systems hold rollups back from being trustless}
+    summary:
+      zh: 文章说，多数 rollup 仍有可以推翻证明系统的安全委员会，原因是担心代码有缺陷；出路包括多证明系统（且它们出问题的原因互不相关）和形式化验证。文章还希望数据方能按证明系统的实现、而不是按整个 rollup 展示审计和成熟度。
+      en: The posts say most rollups still keep a security council that can override the proof system, because of concern about bugs in the code. Remedies include multiple proof systems that would break for unrelated reasons, and formal verification. They also ask data providers to show audits and maturity per proof-system implementation rather than per rollup.
+    mapping:
+      zh: 对应到 STARK、PLONK、Groth16 和 FRI，范围是 L2 和 ZK 证明系统。这里的“相关的库”就是证明系统实现这一层，正是文章希望单独展示成熟度的那一层。
+      en: Mapped to STARK, PLONK, Groth16 and FRI, for L2s and ZK proof systems. The related libraries below are the proof-system implementations, the level at which the post wants maturity shown.
+    match: primitives
+    algos: [stark, plonk, groth16, fri]
+    groups: [l2, zk]
+    quotes:
+      - post: futures2
+        text: "Today, most rollups are not yet actually trustless; there is a security council that has the ability to override the behavior of the (optimistic or validity) proof system."
+        gloss: {zh: 如今大多数 rollup 实际上还不是去信任化的；有一个安全委员会能够推翻（乐观或有效性）证明系统的结果。}
+      - post: futures2
+        text: "The reason why rollups have not gone further is concern about bugs in the code. We need trustless rollups, and so we need to tackle this problem head on."
+        gloss: {zh: rollup 没有更进一步的原因是担心代码里有缺陷。我们需要去信任化的 rollup，所以必须正面解决这个问题。}
+      - post: futures2
+        text: "we need to get enough confidence in at least two different proof systems, both that they are reasonably safe individually and that if they break, they would break for different and unrelated reasons (and so they would not break at the same time)."
+        gloss: {zh: 我们需要对至少两个不同的证明系统建立足够的信心：它们各自都相当安全，而且即便出问题，也是出于不同且无关的原因（因此不会同时出问题）。}
+      - post: stages
+        text: "Ideally, data providers like l2beat should show proof system audits and maturity metrics (ideally of the proof system implementation, not the rollup as a whole, so we can reuse) along with the stage."
+        gloss: {zh: 理想情况下，l2beat 这样的数据方应当在阶段之外，展示证明系统的审计和成熟度指标（最好针对证明系统的实现，而不是整个 rollup，这样可以复用）。}
+      - post: fv
+        text: "Bugs in computer code become even more scary when this all gets wrapped in zero-knowledge proofs, so if someone manages to hack the zero-knowledge proof system, they can extract all the money, and we have no idea what went wrong"
+        gloss: {zh: 当这一切都被包进零知识证明里时，代码缺陷就更可怕了：如果有人攻破了零知识证明系统，他们可以提走所有资金，而我们完全不知道哪里出了问题。}
+  - id: multi-client
+    title: {zh: 客户端多样性限制单个客户端缺陷的破坏，ZK-EVM 将成为第三类客户端, en: Client diversity contains a buggy client; ZK-EVMs become a third client type}
+    summary:
+      zh: 文章说，如果一个在同类中占三分之一到三分之二份额的客户端（Prysm、Lighthouse 或 Geth）出现缺陷，链会继续出块但停止最终确定，给开发者介入的时间。ZK-EVM 将实际上成为第三类以太坊客户端，对网络安全同样重要。
+      en: The post says that if a client with a one-third to two-thirds share of its category (Prysm, Lighthouse or Geth) has a bug, the chain keeps adding blocks but stops finalizing, which gives developers time to intervene. ZK-EVMs will de facto become a third type of Ethereum client, just as important to security.
+    mapping:
+      zh: 这是关于实现数量的关注点，不对应某个原语，所以按客户端组整体匹配。我们扫描了 Geth、Lighthouse 和 Nimbus 执行层客户端；文章点名的 Prysm 没有扫描。
+      en: The concern is about the number of implementations, not a primitive, so it matches the clients group as a whole. We scan Geth, Lighthouse and the Nimbus execution client; Prysm, which the post names, is not scanned.
+    match: group
+    groups: [clients]
+    quotes:
+      - post: zkmulticlient
+        text: "If a client with between 1/3 and 2/3 share in its category (so, Prysm, Lighthouse or Geth) has a bug, the chain would continue adding blocks, but it would stop finalizing blocks, giving time for developers to intervene."
+        gloss: {zh: 如果一个在同类客户端中占三分之一到三分之二份额的客户端（也就是 Prysm、Lighthouse 或 Geth）出现缺陷，链会继续出块，但会停止最终确定区块，从而给开发者留出介入的时间。}
+      - post: zkmulticlient
+        text: "Once that happens, ZK-EVMs de-facto become a third type of Ethereum client, just as important to the network's security as execution clients and consensus clients are today."
+        gloss: {zh: 一旦那样，ZK-EVM 实际上就成了第三类以太坊客户端，对网络安全的重要性与今天的执行层和共识层客户端相同。}
+  - id: consensus-proving
+    title: {zh: 证明共识时，BLS12-381 运算的开销很大, en: Proving BLS12-381 operations adds large overhead to SNARK-verified consensus}
+    summary:
+      zh: 文章说，信标链的状态转换主要由验证 BLS 签名的椭圆曲线加法和配对以及 SHA256 哈希构成；证明 BLS12-381 运算的一大难点是找不到曲线阶等于 BLS12-381 域大小的方便曲线，这给任何证明系统都带来了相当大的额外开销。
+      en: The post says the beacon chain state transition is dominated by elliptic-curve additions and pairings for BLS signatures and by SHA256 hashes. A major challenge in proving BLS12-381 is that no convenient curve has an order equal to the BLS12-381 field size, which adds considerable overhead to any proving system.
+    mapping:
+      zh: 对应到 BLS12-381 签名与配对和 SHA-256，范围是客户端和 ZK 证明系统。
+      en: Mapped to BLS12-381 signatures and pairings and SHA-256, for clients and ZK proof systems.
+    match: primitives
+    algos: [bls12-381-signature, bls12-381-pairing, sha-256]
+    groups: [clients, zk]
+    quotes:
+      - post: futures4
+        text: "A major challenge with proving BLS12-381 operations is that there is no convenient curve whose curve order equals the BLS12-381 field size, which adds considerable overhead to any proving system."
+        gloss: {zh: 证明 BLS12-381 运算的一大难点是，没有一条方便的曲线，其曲线阶等于 BLS12-381 的域大小，这给任何证明系统都增加了相当大的开销。}
+  - id: light-client-trust
+    title: {zh: 钱包信任 RPC 提供方，轻客户端只检查同步委员会, en: Wallets trust RPC providers; light clients only check the sync committee}
+    summary:
+      zh: 文章说，今天的钱包对链上的任何信息都只能信任 RPC 提供方；轻客户端只验证随机抽取的同步委员会的签名，并不验证链是否遵守协议规则。
+      en: The posts say wallets today trust their RPC providers for any information about a chain, and a light client only verifies the signatures of a random subset of validators, the sync committee, not whether the chain follows the protocol rules.
+    mapping:
+      zh: 这是关于钱包如何获取链上数据的关注点，不对应某个原语，所以按钱包组整体匹配。我们的数据看不到钱包如何处理 RPC 返回的数据。
+      en: The concern is about how wallets obtain chain data, not about one primitive, so it matches the wallets group as a whole. Our data cannot see what a wallet does with RPC responses.
+    match: group
+    groups: [wallets]
+    quotes:
+      - post: zkmulticlient
+        text: "a light client merely verifies the signatures of a random subset of validators called the sync committee, and does not verify that the chain actually follows the protocol rules."
+        gloss: {zh: 轻客户端只验证一个被称为同步委员会的随机验证者子集的签名，并不验证链是否真正遵守协议规则。}
+      - post: wallets
+        text: "Today, wallets trust their RPC providers to tell them any information about a chain."
+        gloss: {zh: 如今，钱包对于链上的任何信息，都要信任它们的 RPC 提供方。}
+  - id: zk-email-dkim
+    title: {zh: zk-email 依赖会轮换、且没有上级签名的 DKIM 密钥, en: zk-email depends on rotating DKIM keys that no authority signs}
+    summary:
+      zh: 文章说，zk-email 的一个实际难点是它依赖 DKIM 签名，而 DKIM 密钥每几个月轮换一次，且这些密钥本身没有被任何其他机构签名。
+      en: The post says one practical challenge with zk-email is that it depends on DKIM signatures, whose keys are rotated every few months and are not themselves signed by any other authority.
+    mapping:
+      zh: 只对应到 zk-email 这一个项目（按名称匹配）。DKIM 密钥通常是 RSA，但文章没有提 RSA；按 RSA 广泛匹配会把与 DKIM 无关的 TLS 和 JWT 代码也算进来。
+      en: Mapped to the zk-email project only, by name. DKIM keys are commonly RSA, but the post does not name RSA, and a broad RSA match would pull in TLS and JWT code that has nothing to do with DKIM.
+    match: named
+    groups: [zk]
+    named:
+      - {project: zk-email, as: zk-email, post: wallets}
+    quotes:
+      - post: wallets
+        text: "one practical challenge with zk-email specifically is that it depends on DKIM signatures, which use keys that are rotated once every few months, and these keys are not themselves signed by any other authority."
+        gloss: {zh: zk-email 特有的一个实际难点是它依赖 DKIM 签名，而 DKIM 使用的密钥每几个月就会轮换一次，这些密钥本身也没有被任何其他机构签名。}
+  - id: encrypted-data-key
+    title: {zh: 隐私数据加密后存在链上，只靠一把私钥解密, en: Private data stored encrypted on-chain under a single key}
+    summary:
+      zh: 文章说，一些较新的隐私协议把数据加密后存在链上，用一把私钥解密；一旦密钥泄露，或者量子计算机变得可行，这些数据就全部公开。另一篇文章说，看到你加密密钥的人能看到所有用这把密钥加密的内容。
+      en: The posts say some newer privacy protocols save data encrypted on-chain and decrypt it with a single private key, which is risky because a leaked key, or viable quantum computers, would make all of it public. Whoever sees an encryption key sees everything encrypted to it.
+    mapping:
+      zh: 对应到 ECIES、X25519、secp256k1 上的 ECDH 和 XSalsa20-Poly1305，范围是隐私协议。生产代码里有这些原语，不能说明项目把加密数据存在链上。
+      en: Mapped to ECIES, X25519, ECDH on secp256k1 and XSalsa20-Poly1305, for privacy protocols. Shipping these primitives does not show that a project stores encrypted data on-chain.
+    match: primitives
+    algos: [ecies, x25519, ecdh-secp256k1, xsalsa20-poly1305]
+    groups: [privacy]
+    quotes:
+      - post: wallets
+        text: "More modern privacy protocols sometimes save the data encrypted onchain, and use a single private key to decrypt it. This is risky, because if the key is ever leaked, or if quantum computers ever become viable, the data all becomes public."
+        gloss: {zh: 更现代的隐私协议有时把数据加密后存在链上，并用一把私钥解密。这有风险，因为一旦密钥泄露，或者量子计算机变得可行，这些数据就会全部公开。}
+      - post: three-transitions
+        text: "And on the flip side, if someone sees your encryption key, they see everything that was encrypted to that key."
+        gloss: {zh: 反过来，如果有人看到了你的加密密钥，他们就能看到所有用这把密钥加密的内容。}
+  - id: mpc-recovery
+    title: {zh: 通过 MPC 做社交恢复，过去的守护人也可能合谋, en: Social recovery through MPC lets past guardians collude}
+    summary:
+      zh: 文章说，用秘密分享把密钥分给多个守护人做社交恢复，对钱包来说不够，因为不仅现在的、连过去的守护人也可能合谋盗取资产，这个风险高得无法接受。
+      en: The post says social recovery through MPC, splitting a key between guardians by secret sharing, is not sufficient for wallets, because current and also previous guardians could collude to steal the assets, an unacceptably high risk.
+    mapping:
+      zh: 对应到门限签名 GG20 和 FROST，范围是钱包和基础设施。有这些原语不等于用它做社交恢复。交易所专区（下一轮）会复用这一条。
+      en: Mapped to the GG20 and FROST threshold signatures, for wallets and infrastructure. Shipping them does not mean using them for social recovery. The exchange section (next cycle) reuses this concern.
+    match: primitives
+    algos: [gg20, frost]
+    groups: [wallets, infra]
+    quotes:
+      - post: three-transitions
+        text: "This kind of social recovery via MPC is not a sufficient solution for wallets, because it means that not only current guardians but also previous guardians could collude to steal your assets, which is an unacceptably high risk."
+        gloss: {zh: 这种通过 MPC 的社交恢复对钱包来说不是足够的方案，因为这意味着不仅现在的守护人，过去的守护人也可能合谋盗取你的资产，这个风险高得无法接受。}
+  - id: schnorr-multisig
+    title: {zh: Schnorr 多签需要交互，还要防范密钥抵消攻击, en: Schnorr multisignatures need interaction and defences against key cancellation}
+    summary:
+      zh: 文章比较 BLS 和 Schnorr：Schnorr 多签需要两轮交互，还有棘手的密钥抵消攻击要处理，这些复杂性会暴露给上层系统；而 BLS 把复杂性封装在配对运算里。
+      en: The post compares BLS and Schnorr. A Schnorr multisignature needs two rounds of interaction and has tricky key cancellation attacks to handle, complexity that the systems built on it have to deal with, while BLS keeps its complexity inside the pairing.
+    mapping:
+      zh: 对应到 FROST（Schnorr 门限签名），范围是整个以太坊专区。没有用单签名的 BIP-340，因为凡是带 secp256k1 库的项目都有它，不能说明用了多签。
+      en: Mapped to FROST, the Schnorr threshold scheme, across the whole Ethereum section. Single-signer BIP-340 is not used, because it is present wherever a secp256k1 library is and does not indicate multisignature use.
+    match: primitives
+    algos: [frost]
+    groups: []
+    quotes:
+      - post: complexity
+        text: "But a Schnorr multi-signature requires two rounds of interaction, and there are tricky key cancellation attacks that need to be dealt with."
+        gloss: {zh: 但 Schnorr 多重签名需要两轮交互，而且还有棘手的密钥抵消攻击需要处理。}
+  - id: stealth-pq
+    title: {zh: 隐身地址依赖椭圆曲线，抗量子的替代各有风险, en: Stealth addresses rely on elliptic curves; post-quantum options carry risks}
+    summary:
+      zh: 文章说，现有的隐身地址方案依赖椭圆曲线，会被量子计算机攻破。候选替代是同源和格：同源密码学的数学非常复杂，可能有攻击藏在这种复杂性之下。
+      en: The post says the stealth address scheme depends on elliptic curves, which are vulnerable to quantum computers. The candidate replacements are isogenies and lattices, and the main weakness of isogenies is their highly complicated mathematics, under which attacks may be hidden.
+    mapping:
+      zh: 对应到 secp256k1 上的 ECDH 和群运算，范围是隐私协议、ZK 证明系统和钱包，另外按名称加上钱包文章点名的 Umbra。我们的目录里没有基于同源的原语。
+      en: Mapped to ECDH and group operations on secp256k1, for privacy protocols, ZK proof systems and wallets, plus Umbra by name, which the wallets post mentions. Our catalogue has no isogeny-based primitive.
+    match: primitives
+    algos: [ecdh-secp256k1, secp256k1-group]
+    groups: [privacy, zk, wallets]
+    named:
+      - {project: umbra, as: Umbra, post: wallets}
+    quotes:
+      - post: stealth
+        text: "The above scheme depends on elliptic curves, which are great but are unfortunately vulnerable to quantum computers."
+        gloss: {zh: 上面的方案依赖椭圆曲线；椭圆曲线很好，但不幸的是会被量子计算机攻破。}
+      - post: stealth
+        text: "The main weakness of isogeny-based cryptography is its highly complicated underlying mathematics, and the risk that possible attacks are hidden under this complexity."
+        gloss: {zh: 基于同源的密码学的主要弱点，是它底层的数学非常复杂，可能的攻击有藏在这种复杂性之下的风险。}
+  - id: address-collision
+    title: {zh: 160 位地址的碰撞，资源充足的攻击者已经算得出来, en: 160-bit address collisions are within reach of well-resourced attackers}
+    summary:
+      zh: 文章说，生成一次地址碰撞所需的计算量，对资源极其充足的参与者来说已经可行，将来这类攻击会对越来越多的人开放；地址空间的问题无论是否实施状态过期都必须解决。
+      en: The post says generating an address collision is already a feasible computational load for extremely well-resourced actors, that such attacks will become open to more and more people, and that the address-space issues have to be addressed whether or not state expiry ships.
+    mapping:
+      zh: 对应到 Keccak-256（以太坊地址由它派生），范围是钱包、跨链桥和 DeFi。每个 EVM 项目都用 Keccak 派生地址，所以这一行展示的是普遍程度，不能区分出哪个项目更危险。
+      en: Mapped to Keccak-256, from which Ethereum addresses are derived, for wallets, bridges and DeFi. Every EVM project derives addresses with Keccak, so this row shows how universal the issue is and cannot single out a project.
+    match: primitives
+    algos: [keccak-256]
+    groups: [wallets, bridges, defi]
+    quotes:
+      - post: futures5
+        text: "a computational load that is already feasible for extremely well-resourced actors"
+        gloss: {zh: 这样的计算量对资源极其充足的参与者来说已经可行。}
+      - post: futures5
+        text: "In the future, such attacks will become open to more and more people."
+        gloss: {zh: 将来，这类攻击会对越来越多的人开放。}
+  - id: precompile-near-misses
+    title: {zh: 很少使用的预编译占了共识故障险情的很大比例, en: Rarely used precompiles cause many consensus failure near-misses}
+    summary:
+      zh: 文章说，以太坊现有的许多预编译既不必要地复杂，又几乎没人用，却占了共识故障险情的很大比例；同一段把 RIPEMD160、MODEXP 和 BLAKE 列为之后可移除的候选。
+      en: The post says many of Ethereum's precompiles are needlessly complex and relatively unused, yet make up a large share of consensus failure near-misses. The same paragraph names RIPEMD160, MODEXP and BLAKE as later removal candidates.
+    mapping:
+      zh: 对应到 RIPEMD-160 和 BLAKE2b（BLAKE 预编译是 BLAKE2 的 F 压缩函数，我们的目录把它归在 BLAKE2b 下），范围是客户端。MODEXP 在目录里没有对应的原语。
+      en: Mapped to RIPEMD-160 and BLAKE2b (the BLAKE precompile is BLAKE2's F compression function, which our catalogue files under BLAKE2b), for clients. MODEXP has no primitive in the catalogue.
+    match: primitives
+    algos: [ripemd-160, blake2b]
+    groups: [clients]
+    quotes:
+      - post: futures5
+        text: "many of the precompiles that Ethereum has today are both needlessly complex and relatively unused, and make up a large percentage of consensus failure near-misses while not actually being used by any applications."
+        gloss: {zh: 以太坊现有的许多预编译既不必要地复杂，又相对没人用；它们占了共识故障险情的很大比例，却实际上没有被任何应用使用。}
+  - id: small-field-soundness
+    title: {zh: 小域上的 STARK 需要从扩域里取随机挑战, en: Small-field STARKs need challenges sampled from an extension field}
+    summary:
+      zh: 文章说，在 31 位这样的小域上只有约 20 亿个可能的挑战值；反复伪造证明 20 亿次直到碰上一次，完全在攻击者能力范围内，所以随机挑战要从扩域中取。这是每个实现都要设对的可靠性参数。
+      en: The posts say a small field has only about two billion possible challenge values, and faking a proof two billion times until one gets lucky is well within an attacker's means, so random challenges have to come from an extension field. Each implementation has to get this soundness parameter right.
+    mapping:
+      zh: 对应到 STARK 和 FRI，范围是 ZK 证明系统和 L2。
+      en: Mapped to STARK and FRI, for ZK proof systems and L2s.
+    match: primitives
+    algos: [stark, fri]
+    groups: [zk, l2]
+    quotes:
+      - post: binius
+        text: "Trying to fake a proof two billion times until one gets lucky is absolutely within the range of an attacker's capabilities."
+        gloss: {zh: 尝试伪造证明 20 亿次，直到有一次碰巧成功，完全在攻击者的能力范围之内。}
+      - post: circlestarks
+        text: "With STARKs over smaller fields, we have a problem: there are only about two billion possible values of"
+        gloss: {zh: 在更小的域上做 STARK，我们会遇到一个问题：可能的取值只有大约 20 亿个。}
+  - id: verified-code-gaps
+    title: {zh: 做过形式化验证的密码库，缺陷出在没被验证的部分, en: Formally verified cryptography still shipped bugs in its unverified parts}
+    summary:
+      zh: 文章引用 Nadim Kobeissi 的描述：经过形式化验证的 libcrux-ml-dsa v0.0.3 在不同平台上对相同的确定性输入生成了不同的公钥和签名，缺陷在一个没被验证的 SHA-3 底层包装里。文章把“只验证部分代码，而未验证的部分比预想更容易出错”列为形式化验证的局限之一。
+      en: The post quotes Nadim Kobeissi on libcrux-ml-dsa v0.0.3, a formally verified library that produced different public keys and signatures on different platforms from identical deterministic inputs, through a bug in an unverified SHA-3 intrinsic wrapper. It lists partial verification, with the unverified code buggier than expected, as a limit of formal verification.
+    mapping:
+      zh: 对应到 ML-DSA 三个参数集，再加上文章讨论的 libcrux-ml-dsa 和 libcrux-sha3 两个库，范围是整个以太坊专区。这里列出的是已经在生产中带有 ML-DSA 代码的项目。
+      en: Mapped to the three ML-DSA parameter sets plus the libcrux-ml-dsa and libcrux-sha3 crates the post discusses, across the whole Ethereum section. The rows are the projects that already ship ML-DSA code in production.
+    match: primitives
+    algos: [ml-dsa-44, ml-dsa-65, ml-dsa-87]
+    libs: ["pkg:cargo/libcrux-ml-dsa", "pkg:cargo/libcrux-sha3"]
+    groups: []
+    quotes:
+      - post: fv
+        text: "libcrux-ml- dsa v0.0.3 produced different public keys and signatures on different platforms given identical deterministic inputs."
+        gloss: {zh: libcrux-ml-dsa v0.0.3 在相同的确定性输入下，在不同平台上生成了不同的公钥和签名。（原文在 ml- 与 dsa 之间断行）}
+      - post: fv
+        text: "Situations where only part of the code is being verified (because verifying the rest is too hard), and it turns out that the non-verified code is more buggy (and in more critical ways) than the author imagined"
+        gloss: {zh: 只验证了部分代码（因为验证其余部分太难），结果没被验证的代码比作者想象的更容易出错（而且错在更关键的地方）。}
+  - id: closed-hardware
+    title: {zh: 闭源硬件依赖让侧信道漏洞更难被发现, en: Closed hardware dependencies hide side channels}
+    summary:
+      zh: 文章说，硬件安全依赖大量组件，其中多数是闭源的，任何一个疏忽都可能造成无法接受的安全后果；像 EUCLEAK 这样的攻击所依赖的漏洞，正因为许多组件是专有的才更难被发现。
+      en: The post says hardware security depends on a large number of components, most of them closed source, any one of which can cause unacceptable outcomes if negligent, and that vulnerabilities behind attacks like EUCLEAK are much harder to find because so many components are proprietary.
+    mapping:
+      zh: 按我们的“硬件钱包”标签匹配钱包组中的项目。文章没有点名任何厂商，这里的对应只来自我们的标签。
+      en: Matched by our hardware-wallet tag within the wallets group. The post names no vendor; the mapping comes from our tag alone.
+    match: tags
+    tags: [hardware_wallet]
+    groups: [wallets]
+    quotes:
+      - post: openness
+        text: "the problem is that there is a large number of dependencies, most of which are closed source, and any one of them being negligent can cause unacceptable security outcomes."
+        gloss: {zh: 问题在于依赖数量庞大，其中大多数是闭源的，任何一个出现疏忽都可能造成无法接受的安全后果。}
+      - post: openness
+        text: "Attacks like EUCLEAK depend on vulnerabilities that are much harder to find because of how many components are proprietary."
+        gloss: {zh: 像 EUCLEAK 这样的攻击所依赖的漏洞，正因为有那么多组件是专有的，才更难被发现。}
+  - id: lattice-assumptions
+    title: {zh: 格的安全假设不如哈希稳固, en: Lattice assumptions are less robust than hash assumptions}
+    summary:
+      zh: 文章说，在所有抗量子原语中，格背后的基本 LWE 假设通常被认为不如哈希稳固，但比几乎其他一切（包括更复杂的格假设）都更稳固；也有人在认真（虽然至今没有成功）地尝试攻击格。
+      en: The posts say that among quantum-safe primitives, the basic LWE assumption behind lattices is usually considered less robust than hashes but more robust than almost anything else, including more complex lattice assumptions, and that there are serious, so far unsuccessful, attempts to attack lattices.
+    mapping:
+      zh: 对应到基于格的 ML-DSA、ML-KEM、Kyber、Dilithium 和 Falcon，范围是整个以太坊专区。基于哈希的 SLH-DSA / SPHINCS+ 不计入。
+      en: Mapped to the lattice-based ML-DSA, ML-KEM, Kyber, Dilithium and Falcon, across the whole Ethereum section. Hash-based SLH-DSA and SPHINCS+ are not counted.
+    match: primitives
+    algos: [ml-dsa-44, ml-dsa-65, ml-dsa-87, ml-kem, kyber, dilithium, falcon]
+    groups: []
+    quotes:
+      - post: obfuscation1
+        text: "Among all quantum-safe primitives, the basic LWE assumption underlying lattices is typically considered less robust than hashes, but more robust than almost anything else (including more complex lattice assumptions)."
+        gloss: {zh: 在所有抗量子原语中，格背后的基本 LWE 假设通常被认为不如哈希稳固，但比几乎其他一切（包括更复杂的格假设）都更稳固。}
+      - post: obfuscation3
+        text: "there are serious (though so far unsuccessful) attempts at even attacking lattices"
+        gloss: {zh: 甚至有人在认真地（虽然至今没有成功）尝试攻击格。}
+  - id: proof-of-solvency
+    title: {zh: 交易所的负债证明需要 Merkle 求和树, en: Exchange liability proofs need Merkle sum trees}
+    summary:
+      zh: 文章说，负债证明方案的一个微妙之处是可能出现负余额，这正是需要 Merkle 求和树而不是普通 Merkle 树的原因；也可以用 ZK-SNARK 证明 Merkle 树或 KZG 承诺里的余额都非负。
+      en: The post says one subtlety of proof of liabilities is the possibility of negative balances, which is why a Merkle sum tree rather than a regular Merkle tree is needed. A ZK-SNARK over a Merkle tree or a KZG commitment can also prove that all balances are non-negative.
+    mapping:
+      zh: 按我们的“储备证明”标签匹配交易所与托管参照组。它不在以太坊专区里，交易所专区（下一轮）会使用它。
+      en: Matched by our proof-of-reserves tag within the exchange and custody reference group. It sits outside the Ethereum section; the exchange section (next cycle) uses it.
+    match: tags
+    tags: [proof_of_reserves]
+    groups: [cex]
+    quotes:
+      - post: solvency
+        text: "One important subtlety of the scheme is the possibility of negative balances"
+        gloss: {zh: 这个方案的一个重要微妙之处是可能出现负余额。}
+      - post: solvency
+        text: "this is the reason why we specifically need a Merkle sum tree and not a regular Merkle tree."
+        gloss: {zh: 这就是为什么我们特别需要 Merkle 求和树，而不是普通的 Merkle 树。}
+
+open_questions:
+  - id: pq-ssle
+    title: {zh: 抗量子的单一秘密领导者选举, en: Quantum-resistant single secret leader election}
+    post: futures1
+    text: "Figuring out an efficient-enough quantum-resistant SSLE implementation is also an open problem."
+  - id: vdf
+    title: {zh: 令人满意的可验证延迟函数, en: A satisfactory verifiable delay function}
+    post: futures6
+    text: "Currently, there is no VDF construction that fully satisfies Ethereum researchers on all axes."
+  - id: encrypted-mempool
+    title: {zh: 加密内存池, en: Encrypted mempools}
+    post: futures3
+    text: "The two leading techniques for this are (i) threshold decryption, and (ii) delay encryption, a primitive closely related to verifiable delay functions (VDFs)."
+  - id: blinded-proof-aggregation
+    title: {zh: 聚合盲化的跨 L2 证明, en: Aggregating blinded cross-L2 proofs}
+    post: deeperdive
+    text: "Aggregation of blinded proofs, however, is an open problem that requires more attention."
+  - id: wallet-pir
+    title: {zh: 钱包的私密状态读取, en: Private state reads for wallets}
+    post: wallets
+    text: "Figuring out the right combination of techniques to maximize privacy while maintaining practicality in the Ethereum context is an open research problem, and I welcome cryptographers trying their hand at it."
+  - id: tee-multiprover
+    title: {zh: TEE 只能作为多证明系统中的一员, en: TEEs only as one member of a multi-prover}
+    post: dont-overload
+    text: "I strongly anti-endorse SGX-like systems as a sole guarantor of security, but as a member of a 2-of-3 system they could be valuable."
+  - id: passkeys
+    title: {zh: 只靠通行密钥不足以保护储蓄, en: Passkeys alone are not enough for life savings}
+    post: wallets
+    text: "Realistically, passkeys are a valuable security gain for ordinary users, but they alone are not strong enough to protect a user's life savings."

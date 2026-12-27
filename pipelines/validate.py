@@ -192,13 +192,129 @@ def load_scoring(db, data_dir, checks):
     return dict(config, explain=templates)
 
 
+POST_URL = re.compile(r"^https://vitalik\.eth\.limo/general/(\d{4})/(\d{2})/(\d{2})/[A-Za-z0-9_.-]+\.html$")
+
+
+def check_ethereum_kb(db, path, checker):
+    """Referential checks of data/kb/ethereum.yaml (v6 design-2 §4.2); needs projects, libraries and algorithms."""
+    from cbom.site import TAXONOMY
+
+    kb, marks = read_yaml(path)
+    check(checker, kb, marks, path)
+    link = dict(path=path, marks=marks)
+
+    def known(table, column, value):
+        return db.execute(f"SELECT 1 FROM {table} WHERE {column} = ?", (value,)).fetchone() is not None
+
+    for i, prefix in enumerate(kb["stack_libs"]):
+        if not db.execute("SELECT 1 FROM crypto_libs WHERE substr(lib_id, 1, length(?)) = ?", (prefix, prefix)).fetchone():
+            fail(link, ("stack_libs",), i, f"unknown library prefix {prefix!r}")
+    groups = set()
+    for i, g in enumerate(kb["groups"]):
+        parts = ("groups", i)
+        if g["id"] in groups:
+            fail(link, parts, "id", f"duplicate group {g['id']!r}")
+        groups.add(g["id"])
+        for cat in g["rule"].get("categories", []):
+            if cat not in TAXONOMY["categories"]:
+                fail(link, parts + ("rule",), "categories", f"unknown category {cat!r}")
+        for key in ("include", "exclude"):
+            for j, row in enumerate(g.get(key, [])):
+                if not known("projects", "project_id", row["id"]):
+                    fail(link, parts + (key, j), "id", f"unknown project {row['id']!r}")
+                if key == "include" and not (row.get("why") and str(row.get("evidence_url", "")).startswith("https://")):
+                    fail(link, parts + (key, j), "why", "include needs why and evidence_url")
+                if key == "exclude" and not row.get("why"):
+                    fail(link, parts + (key, j), "why", "exclude needs why")
+    posts, cited = {}, set()
+    for i, p in enumerate(kb["posts"]):
+        parts = ("posts", i)
+        if p["id"] in posts:
+            fail(link, parts, "id", f"duplicate post {p['id']!r}")
+        posts[p["id"]] = i
+        m = POST_URL.match(p["url"])
+        if not m:
+            fail(link, parts, "url", "not a vitalik.eth.limo post URL")
+        if "-".join(m.groups()) != p["date"]:
+            fail(link, parts, "url", f"url date differs from date {p['date']}")
+        if p["date"] < "2022-01-01":
+            fail(link, parts, "date", "post before 2022")
+
+    def post_ref(parts, field, value):
+        if value not in posts:
+            fail(link, parts, field, f"unknown post {value!r}")
+        cited.add(value)
+
+    concerns = set()
+    for i, c in enumerate(kb["concerns"]):
+        parts = ("concerns", i)
+        if c["id"] in concerns:
+            fail(link, parts, "id", f"duplicate concern {c['id']!r}")
+        concerns.add(c["id"])
+        if not c["quotes"]:
+            fail(link, parts, "quotes", "empty quote list")
+        for j, q in enumerate(c["quotes"]):
+            post_ref(parts + ("quotes", j), "post", q["post"])
+        for algo in c.get("algos", []):
+            if not known("algorithms", "algo_id", algo):
+                fail(link, parts, "algos", f"unknown algorithm {algo!r}")
+        for lib in c.get("libs", []):
+            if not known("crypto_libs", "lib_id", lib):
+                fail(link, parts, "libs", f"unknown library {lib!r}")
+        for tag in c.get("tags", []):
+            if tag not in TAXONOMY["tags"]:
+                fail(link, parts, "tags", f"unknown tag {tag!r}")
+        for g in c["groups"]:
+            if g not in groups:
+                fail(link, parts, "groups", f"unknown group {g!r}")
+        for j, n in enumerate(c.get("named", [])):
+            if not known("projects", "project_id", n["project"]):
+                fail(link, parts + ("named", j), "project", f"unknown project {n['project']!r}")
+            post_ref(parts + ("named", j), "post", n["post"])
+        need = dict(primitives=bool(c.get("algos") or c.get("libs")), named=bool(c.get("named")),
+                    tags=bool(c.get("tags")), group=bool(c["groups"]))[c["match"]]
+        if not need:
+            field = dict(primitives="algos", named="named", tags="tags", group="groups")[c["match"]]
+            fail(link, parts, "match", f"match {c['match']} needs {field}")
+    questions = set()
+    for i, q in enumerate(kb["open_questions"]):
+        parts = ("open_questions", i)
+        if q["id"] in questions:
+            fail(link, parts, "id", f"duplicate open question {q['id']!r}")
+        questions.add(q["id"])
+        post_ref(parts, "post", q["post"])
+    for pid, i in posts.items():
+        if pid not in cited:
+            fail(link, ("posts", i), "id", f"uncited post {pid!r}")
+    return kb
+
+
+def check_articles(root, checker):
+    """data/articles/<slug>/: metadata against the schema, slug equal to the directory, zh.md and en.md present
+    and without a leading `# ` title line (the title comes from article.yaml). Facts are checked by pytest after export."""
+    if not root.is_dir():
+        return
+    for path in sorted(root.glob("*/article.yaml")):
+        meta, marks = read_yaml(path)
+        check(checker, meta, marks, path)
+        if meta["slug"] != path.parent.name:
+            raise ValueError(f"{path}:{marks.get(('slug',), 1)}: slug: must match the directory name")
+        for lang in ("zh", "en"):
+            md = path.parent / f"{lang}.md"
+            if not md.is_file():
+                raise ValueError(f"{path}:1: missing {md.name}")
+            for number, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
+                if line.startswith("# "):
+                    raise ValueError(f"{md}:{number}: the title comes from article.yaml; use ## headings")
+
+
 def compile_catalogue(db, data_dir=DATA):
     """Validate every catalogue file into `db` and return the checked scoring configuration (or None)."""
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript((SCHEMA / "schema.sql").read_text())
     checks = {}
     for kind in ("algorithms", "libs", "project", "scan", "bench", "kb_paths", "code_finding", "onchain_finding", "reach_finding",
-                 "native_packages", "code_scan", "scoring", "explain", "glossary", "security_lead"):
+                 "native_packages", "code_scan", "scoring", "explain", "glossary", "security_lead", "ethereum", "article"):
         schema = json.loads((SCHEMA / f"{kind}.schema.json").read_text())
         Draft202012Validator.check_schema(schema)
         checks[kind] = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -457,6 +573,10 @@ def compile_catalogue(db, data_dir=DATA):
         """).fetchone()
         if invalid:
             raise ValueError(f"{edges}: edge lacks matching pinned evidence: {invalid}")
+    path = data_dir / "kb" / "ethereum.yaml"
+    if path.exists():
+        check_ethereum_kb(db, path, checks["ethereum"])
+    check_articles(data_dir / "articles", checks["article"])
     db.commit()
     return config
 

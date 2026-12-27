@@ -1,0 +1,55 @@
+/* v6 Ethereum section (design-2 §5.4): reuses the builders report rows; quotes, group detail, signal chips. */
+.ethereum .eth-note { margin: 8px 0 0; }
+.eth-gradebar { display: inline-flex; width: 96px; height: 8px; border-radius: 2px; overflow: hidden; background: var(--line); vertical-align: middle; }
+.eth-gradebar i { display: block; height: 100%; }
+.eth-kv-grade { display: inline-flex; align-items: center; gap: 10px; }
+.bld-mini tr.clickable { cursor: pointer; }
+.bld-mini tr.clickable:hover > td { background: var(--row-hover); }
+.eth-lib { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; }
+.eth-lib a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eth-concern-list { display: flex; gap: 10px; align-items: baseline; white-space: nowrap; max-width: 520px; overflow: hidden; }
+.eth-concern-list a { overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.eth-shared th span { cursor: help; border-bottom: 1px dotted var(--line-strong); }
+.bld-mini td.eth-per { white-space: normal; min-width: 180px; font-size: 12.5px; }
+.eth-signals { display: inline-flex; flex-wrap: nowrap; gap: 4px; overflow: hidden; }
+.eth-signals .chip { height: 20px; padding: 0 6px; font-size: 11.5px; }
+.eth-sig-evm1 { --c: var(--ev-onchain); }
+.eth-sig-stack { --c: var(--ev-dep); }
+.eth-sig-role { --c: var(--ev-source); }
+.eth-match { --c: var(--text-2); cursor: help; }
+.eth-match-primitives { --c: var(--accent); }
+.eth-match-tags { --c: var(--ev-claim); }
+.eth-tip { display: grid; gap: 3px; max-width: 360px; }
+.eth-group-row { display: flex !important; justify-content: space-between; align-items: baseline; gap: 12px; }
+.eth-group { display: grid; gap: var(--space-section, 28px); min-width: 0; }
+.eth-criterion { margin: 0 0 6px; line-height: 1.6; }
+.eth-reasons { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 4px; font-size: 13.5px; }
+.eth-rule-json { margin: 8px 0; padding: 8px 10px; background: var(--bg-sunken); border-radius: 6px; overflow-x: auto; }
+.eth-sub .sub-h { margin-bottom: 10px; }
+.eth-summary { margin: 0 0 12px; line-height: 1.65; max-width: 90ch; }
+.eth-summary .tag { margin-right: 4px; }
+.eth-h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); margin: 18px 0 10px; font-weight: 500; }
+.eth-quotes { display: grid; gap: 14px; margin-bottom: 8px; }
+.eth-quote { margin: 0; padding: 2px 0 2px 16px; border-left: 3px solid var(--accent); }
+.eth-quote blockquote { margin: 0; font-size: 15px; line-height: 1.65; color: var(--text); font-style: italic; }
+.eth-quote blockquote p { margin: 0; }
+.eth-quote figcaption { margin-top: 6px; font-size: 13px; color: var(--text-2); }
+.eth-quote figcaption a { overflow-wrap: anywhere; }
+.eth-gloss { margin: 6px 0 0; line-height: 1.6; }
+.eth-concern { display: grid; gap: var(--space-section, 28px); min-width: 0; }
+.eth-concern > .bld-back { margin-bottom: -16px; }
+.eth-posts td, .eth-open td { white-space: normal !important; vertical-align: top; }
+.eth-cited { display: grid; gap: 3px; }
+.eth-qbtn { padding: 0; border: 0; background: none; color: var(--text-2); font: inherit; text-align: left; cursor: pointer; }
+.eth-qbtn:hover { color: var(--accent); }
+.eth-inline-quote { margin: 0; font-style: italic; color: var(--text-2); line-height: 1.55; max-width: 70ch; }
+.eth-open td:first-child { min-width: 160px; }
+@media (max-width: 859px) {
+  .eth-quote blockquote { font-size: 14px; }
+  .eth-concern-list { max-width: 300px; }
+  .eth-open td:first-child { min-width: 120px; }
+}
+/* Grid children default to min-width: auto, which lets wide tables push the page sideways; tables scroll in their own frame. */
+.eth-group > *, .eth-concern > *, .ethereum .split-detail > * { min-width: 0; }
+.eth-group .cat-algos, .eth-concern .cat-algos { flex-wrap: wrap; }
+.eth-group .mini-bar { white-space: nowrap; }
