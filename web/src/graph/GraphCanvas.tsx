@@ -29,7 +29,9 @@ export const GraphCanvas = forwardRef<GraphHandle, {
   ambient?: boolean
   /** hero: pixel ratio 1 and no bloom (decorative home atlas, design §12.3). */
   quality?: 'full' | 'hero'
-}>(function GraphCanvas({ graph, onHover, onClick, onProgress, onUnavailable, className, ticks, ambient, quality = 'full' }, ref) {
+  /** false: plain wheel scrolls the page; Ctrl/⌘ + wheel zooms. */
+  scrollZoom?: boolean
+}>(function GraphCanvas({ graph, onHover, onClick, onProgress, onUnavailable, className, ticks, ambient, quality = 'full', scrollZoom = true }, ref) {
   const host = useRef<HTMLDivElement>(null)
   const [r, setR] = useState<GraphRenderer | null>(null)
   const theme = useStore((s) => s.theme)
@@ -39,7 +41,7 @@ export const GraphCanvas = forwardRef<GraphHandle, {
   useEffect(() => {
     const options = graph.positions ? { fixed: true }
       : quality === 'hero' ? { maxDpr: 1, bloom: false }
-      : { maxDpr: graph.links.length > 5000 ? 1.5 : 2 }
+      : { maxDpr: graph.links.length > 5000 ? 1.5 : 2, scrollZoom }
     let renderer: GraphRenderer
     try {
       renderer = new GraphRenderer(host.current!, options)

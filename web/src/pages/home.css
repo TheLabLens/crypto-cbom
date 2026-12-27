@@ -11,7 +11,7 @@
 .home-map, .home-risk, .home-tracks article {
   background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--r-panel);
 }
-.home-map { height: 508px; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; }
+.home-map { height: clamp(560px, 72vh, 760px); position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; }
 .home-map::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
   background: radial-gradient(circle, color-mix(in srgb, var(--text-2) 13%, transparent) .7px, transparent 1px) 0 0 / 24px 24px,
@@ -150,7 +150,7 @@
   .home-overview p { line-height: 1.5; }
   .home-stats strong { font-size: 22px; }
   .home-stats span { font-size: 11px; line-height: 1.3; }
-  .home-map { height: 340px; }
+  .home-map { height: 460px; }
   .home-map-tools { padding: 10px 8px 0; gap: 7px 3px; }
   .home-legend { gap: 3px; }
   .home-legend button, .home-switch button, .home-map-tools .btn { font-size: 11px; padding: 5px; gap: 3px; }
@@ -184,3 +184,17 @@
   .home-stats a { grid-template-rows: max-content auto; }
   .home-surface small { font-size: 11px; }
 }
+
+/* Full-atlas hero: the WebGL ring starfield fills the panel; tools float on top. */
+.home-map:has(.home-stars) { background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--accent) 7%, var(--bg-raised)), var(--bg-raised) 72%); }
+.home-map:has(.home-stars)::before { opacity: .45; }
+.home-map:has(.home-stars) .home-map-tools { position: relative; z-index: 2; }
+.home-stage.home-stars { position: absolute; inset: 60px 0 30px; margin: 0; }
+@container content (max-width: 950px) { .home-stage.home-stars { inset: 100px 0 30px; } }
+@container content (max-width: 700px) { .home-stage.home-stars { inset: 92px 0 6px; } }
+.home-stage.home-stars .gl-host { pointer-events: auto; inset: 0; }
+.home-stars .home-tip { pointer-events: none; z-index: 3; }
+.home-stars-progress { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--accent); transition: width .2s; }
+.home-legend b { font-weight: 500; color: var(--text-3, var(--text-2)); font-size: 12px; }
+.home-map:has(.home-stars) .home-map-hint { z-index: 2; }
+.home-map:has(.home-stars) .home-detail { z-index: 4; }

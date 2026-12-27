@@ -18,7 +18,8 @@ export interface RLink { s: number; t: number; color: string; alpha: number }
 export interface RRing { radius: number; label: string }
 export interface Hit { index: number; sx: number; sy: number }
 /** maxDpr caps the pixel ratio; bloom: false never runs the post-processing passes (home hero). */
-export interface RendererOptions { maxDpr?: number; bloom?: boolean; fixed?: boolean }
+/** scrollZoom: false leaves plain wheel events to the page and zooms only with Ctrl/⌘ (embedded hero). */
+export interface RendererOptions { maxDpr?: number; bloom?: boolean; fixed?: boolean; scrollZoom?: boolean }
 /** While the camera moves, only this many of the strongest links are drawn (design §12.2). */
 export const MOTION_LINK_LIMIT = 4000
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -170,7 +171,7 @@ export class GraphRenderer {
     if (animating || ambient || pulsing || this.wheelUntil > now) this.schedule()
   }
 
-  /** Slow decorative rotation; disables picking. */
+  /** Slow decorative rotation. Picking, labels and flyTo follow the rotated scene. */
   setAmbient(on: boolean) { this.ambient = on; this.invalidate() }
 
   setTheme(dark: boolean) {
@@ -316,7 +317,8 @@ export class GraphRenderer {
   }
 
   flyTo(index: number, zoom?: number) {
-    this.tx = this.pos[index * 3]; this.ty = this.pos[index * 3 + 1]
+    const { x, y } = this.rotate(this.pos[index * 3], this.pos[index * 3 + 1], 1)
+    this.tx = x; this.ty = y
     if (zoom) this.tz = zoom
     this.vx = this.vy = 0
     this.flying = true
@@ -416,7 +418,8 @@ export class GraphRenderer {
   }
   private key(x: number, y: number) { return (x + 4096) * 8192 + (y + 4096) }
   private pick(sx: number, sy: number): number {
-    const { x, y } = this.toWorld(sx, sy)
+    const w = this.toWorld(sx, sy)
+    const { x, y } = this.rotate(w.x, w.y, -1)
     const gx = Math.floor(x / this.cell), gy = Math.floor(y / this.cell)
     let best = -1, bestD = Infinity
     const reach = Math.ceil((8 / this.zoom) / this.cell) + 1
@@ -430,7 +433,17 @@ export class GraphRenderer {
     return best
   }
   private toWorld(sx: number, sy: number) { return { x: this.cx + (sx - this.w / 2) / this.zoom, y: this.cy - (sy - this.h / 2) / this.zoom } }
-  private toScreen(x: number, y: number) { return { sx: (x - this.cx) * this.zoom + this.w / 2, sy: -(y - this.cy) * this.zoom + this.h / 2 } }
+  /** Scene (graph) coordinates to camera coordinates for sign 1, and back for sign -1. */
+  private rotate(x: number, y: number, sign: 1 | -1) {
+    const a = this.scene.rotation.z * sign
+    if (!a) return { x, y }
+    const c = Math.cos(a), s = Math.sin(a)
+    return { x: x * c - y * s, y: x * s + y * c }
+  }
+  private toScreen(gx: number, gy: number) {
+    const { x, y } = this.rotate(gx, gy, 1)
+    return { sx: (x - this.cx) * this.zoom + this.w / 2, sy: -(y - this.cy) * this.zoom + this.h / 2 }
+  }
 
   private bindInput() {
     const c = this.renderer.domElement
@@ -446,7 +459,6 @@ export class GraphRenderer {
         this.invalidate()
         return
       }
-      if (this.ambient) return
       const i = this.pick(e.clientX - r.left, e.clientY - r.top)
       if (i !== this.hover) {
         this.hover = i
@@ -467,6 +479,7 @@ export class GraphRenderer {
     })
     c.addEventListener('pointerleave', () => { this.hover = -1; this.onHover?.(null); if (!this.focus.size) this.applyHighlight(); this.invalidate() })
     c.addEventListener('wheel', (e) => {
+      if (this.opts.scrollZoom === false && !e.ctrlKey && !e.metaKey) return
       e.preventDefault()
       const r = c.getBoundingClientRect()
       const sx = e.clientX - r.left, sy = e.clientY - r.top
@@ -524,7 +537,7 @@ export class GraphRenderer {
     const useComposer = this.opts.bloom !== false && this.dark && !interactive
     if (useComposer) this.composer.render(dt)
     else this.renderer.render(this.scene, this.camera)
-    if (!this.ambient && !this.opts.fixed) this.drawLabels()
+    if (!this.opts.fixed) this.drawLabels()
     this.dirty = false
     this.lastInteractive = interactive
     this.frames++
