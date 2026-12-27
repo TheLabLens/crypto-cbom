@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { test } from 'node:test'
-import { blast, carriers, chainsTo, coverage, hasParent, indexDeps, pkgEco, pkgName, type Deps } from './deps.ts'
+import { blast, carriers, chainsTo, coverage, hasParent, indexDeps, pkgEco, pkgLabels, pkgName, type Deps } from './deps.ts'
 
 const d = JSON.parse(fs.readFileSync(new URL('./__fixtures__/deps-small.json', import.meta.url), 'utf8')) as Deps
 const ix = indexDeps(d)
@@ -28,6 +28,10 @@ test('names and ecosystems drop prefixes and qualifiers', () => {
   assert.equal(pkgName('pkg:npm/%40noble/hashes'), '@noble/hashes')
   assert.equal(pkgName('pkg:golang/github.com/x/go-lib'), 'go-lib')
   assert.equal(pkgEco('pkg:golang/github.com/x/go-lib'), 'golang')
+})
+test('labels show the path only where two packages share a name', () => {
+  const l = pkgLabels(['pkg:golang/github.com/ethereum/go-verkle', 'pkg:golang/github.com/gballet/go-verkle', 'pkg:npm/%40noble/hashes'])
+  assert.deepEqual([...l.values()], ['ethereum/go-verkle', 'gballet/go-verkle', '@noble/hashes'])
 })
 
 test('blast radius counts users by kind and parents by distinct project', () => {

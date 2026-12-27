@@ -145,7 +145,7 @@ export const loadDeps = () => load<import('./lib/deps').Deps>('deps.json')
 export const loadEthereum = () => load<import('./lib/ethereum').Ethereum>('ethereum.json')
 export interface ArticleMeta {
   slug: string; date: string; title: { zh: string; en: string }; summary: { zh: string; en: string }
-  sections: string[]; facts: { id: string; value: string; link: string }[]
+  sections: string[]; facts: { id: string; label: { zh: string; en: string }; value: string; link: string }[]
 }
 /** Article index, newest first (about 1 KB); Home reads the latest title. */
 export const loadArticles = () => load<ArticleMeta[]>('articles.json')

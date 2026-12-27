@@ -35,7 +35,8 @@ def export(out: Path, root: Path):
             target.write_text(text, encoding="utf-8")
         index.append(dict(slug=meta["slug"], date=meta["date"], title=meta["title"], summary=meta["summary"],
                           sections=meta["sections"],
-                          facts=[dict(id=f["id"], value=f["value"], link=f["link"]) for f in meta["facts"]]))
+                          facts=[dict(id=f["id"], label=f["label"], value=f["value"], link=f["link"])
+                                 for f in meta["facts"]]))
     (out / "articles.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
@@ -111,11 +112,9 @@ def problems(meta, texts, data: Export, page_ids, known):
     for lang, text in texts.items():
         if text.lstrip().startswith("# ") or re.search(r"^# ", text, re.M):
             out.append(f"{lang}.md: starts a line with '# '")
-        # Digits allowed: inside the label of a link to a fact, a declared literal, or an ISO date.
+        # Digits allowed: a declared literal, an ISO date, or, inside the label of a link to a fact, the value of
+        # one of the facts that share that link.
         allowed = []
-        for m in _LINK.finditer(text):
-            if any(m.group(2) == f["link"] for f in facts):
-                allowed.append(m.span(1))
         for lit in literals:
             for m in re.finditer(re.escape(lit), text):
                 allowed.append(m.span())
@@ -123,10 +122,21 @@ def problems(meta, texts, data: Export, page_ids, known):
             allowed.append(m.span())
         for m in _IGNORED.finditer(text):
             allowed.append(m.span())
+        fact_labels = []
+        for m in _LINK.finditer(text):
+            values = {f["value"].rstrip("%") for f in facts if f["link"] == m.group(2)}
+            if values:
+                fact_labels.append((*m.span(1), values))
         for m in _DIGITS.finditer(text):
-            if not any(a <= m.start() and m.end() <= b for a, b in allowed):
-                line = text.count("\n", 0, m.start()) + 1
-                out.append(f"{lang}.md:{line}: number {m.group()!r} is neither a linked fact nor a declared literal")
+            if any(a <= m.start() and m.end() <= b for a, b in allowed):
+                continue
+            line = text.count("\n", 0, m.start()) + 1
+            label = next((values for a, b, values in fact_labels if a <= m.start() and m.end() <= b), None)
+            if label is not None:
+                if m.group() not in label:
+                    out.append(f"{lang}.md:{line}: number {m.group()!r} in a fact link is none of {sorted(label)}")
+                continue
+            out.append(f"{lang}.md:{line}: number {m.group()!r} is neither a linked fact nor a declared literal")
         for target in re.findall(r"\]\((site:[^)\s]+)\)", text):
             path, _, query = target[5:].partition("?")
             page, _, ident = path.partition("/")

@@ -82,7 +82,7 @@ function Reader({ a }: { a: ArticleMeta }) {
       <ul>{a.facts.map(f => {
         const [page, ...rest] = f.link.slice(5).split('?')[0].split('/')
         const qs = f.link.split('?')[1]
-        return <li key={f.id}><span className="num cell-strong">{f.value}</span> → <a href={href(lang, page, rest.map(decodeURIComponent).join('/'), qs ? Object.fromEntries(new URLSearchParams(qs)) : undefined)}>
+        return <li key={f.id}><span className="num cell-strong">{f.value}</span> {f.label[lang]} → <a href={href(lang, page, rest.map(decodeURIComponent).join('/'), qs ? Object.fromEntries(new URLSearchParams(qs)) : undefined)}>
           {t(`page.${page}`)}{rest.length ? ` / ${decodeURIComponent(rest.join('/'))}` : ''}</a></li>
       })}</ul>
     </footer>}

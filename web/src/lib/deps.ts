@@ -81,6 +81,17 @@ export function pkgName(purl: string): string {
   try { return decodeURIComponent(path) } catch { return path }
 }
 
+/** pkgName for each id, widened to the purl path (host dropped for Go) where two ids share a name. */
+export function pkgLabels(ids: string[]): Map<string, string> {
+  const count = new Map<string, number>()
+  for (const id of ids) count.set(pkgName(id), (count.get(pkgName(id)) ?? 0) + 1)
+  return new Map(ids.map(id => {
+    if (count.get(pkgName(id))! < 2) return [id, pkgName(id)]
+    const path = id.split('?')[0].replace(/^pkg:[^/]+\//, '').replace(/^github\.com\//, '')
+    try { return [id, decodeURIComponent(path)] } catch { return [id, path] }
+  }))
+}
+
 const projectsOf = (ix: DepIndex, repos: number[]) => new Set(repos.map(r => ix.d.repo_project[r]))
 const byName = (ix: DepIndex) => (a: { pkg: number; projects: number }, b: { pkg: number; projects: number }) =>
   b.projects - a.projects || pkgName(ix.d.pkgs[a.pkg]).localeCompare(pkgName(ix.d.pkgs[b.pkg]))

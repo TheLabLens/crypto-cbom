@@ -16,7 +16,7 @@
 
 反直觉的地方在于上游。我们扫描的 go-ethereum 提交（`91bc0a9`）的 go.mod 里，go-ipa 和 go-verkle 都不在生产依赖中；而 Polygon 的 bor 和 Gnosis 维护的 go-ethereum 分叉，都把 go-ipa 写成了直接依赖（见 [Polygon](site:project/polygon) 和 [Gnosis](site:project/gnosis) 的项目报告，对照 [以太坊](site:project/ethereum)）。其余多数项目是间接引入：go.mod 把它标成别的模块所需要的依赖。也就是说，上游客户端里已经看不到的代码，仍留在它的分叉里，也留在其他还把它写在 go.mod 里的项目里。
 
-放到以太坊专区看，[143 个项目](site:ethereum?tab=groups)里有 [24 个](site:ethereum?tab=concerns&concern=verkle-not-pq)在生产代码中带有 Verkle 承诺、Bandersnatch 曲线或 go-ipa，其中二层网络占 [14 个](site:ethereum?tab=concerns&concern=verkle-not-pq)，前面提到的 Polygon 和 Gnosis 都在其中。这些项目有的是经由 go-ipa 依赖计入的，有的是源码扫描在客户端分叉里发现了 Verkle 相关的代码，例如 Optimism 的 op-geth。
+放到以太坊专区看，[143 个项目](site:ethereum?tab=groups)里有 [24 个](site:ethereum?tab=concerns&concern=verkle-not-pq)的生产代码涉及 Verkle：承诺库、Bandersnatch 曲线，或者 Verkle 分叉开关与状态树的处理逻辑。其中二层网络占 [14 个](site:ethereum?tab=concerns&concern=verkle-not-pq)，前面提到的 Polygon 和 Gnosis 都在其中。这些项目大多是经由 go-ipa 依赖计入的；也有的是源码扫描在客户端分叉里发现了 Verkle 状态树代码，例如 Optimism 的 op-geth。证据强弱并不一样：Arbitrum 的客户端 Nitro 只因一行提到 Verkle 的注释和一处读取 `enableVerkleAtGenesis` 配置的检查而命中；Arbitrum、Arbitrum Nova、Deri Chain 和 Xai 这四条二层链都基于 Nitro，都是这样被计入的。
 
 ## 为什么这值得长期关注
 
@@ -30,4 +30,6 @@
 
 - 间接依赖不等于代码被调用。go.mod 里出现一个模块，不能说明二进制里执行了它的 Verkle 逻辑。
 - Go 的依赖清单不记录“谁引入了谁”，所以我们说不出每个项目是经由哪个模块拿到 go-ipa 的。
+- 源码扫描的 Verkle 规则也会匹配分叉开关、配置项和注释，例如 Nitro 里的 `enableVerkleAtGenesis` 检查。这类命中说明代码知道 Verkle 这次分叉，不说明它带有承诺实现。
+- 依赖的“生产”标记来自清单本身。Yearn 和 M0 的合约仓库在 yarn.lock 里记录了 `@nomicfoundation/ethereumjs-verkle` 和 `rust-verkle-wasm`，扫描没有拿到它们是否属于开发依赖的标记，所以按生产依赖计入，我们也看不出是哪个包把它们带进来的。
 - “涉及”只表示生产代码里有这些原语或库，不等于存在漏洞。完整的名单和每条原文在 [Verkle 树这一条关注点](site:ethereum?tab=concerns&concern=verkle-not-pq)里。

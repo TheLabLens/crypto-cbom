@@ -19,9 +19,11 @@
     "facts": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false, "required": ["id", "value", "check", "link"],
+        "type": "object", "additionalProperties": false, "required": ["id", "label", "value", "check", "link"],
         "properties": {
           "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+          "label": {"allOf": [{"$ref": "#/$defs/pair"},
+                              {"properties": {"zh": {"maxLength": 60}, "en": {"maxLength": 60}}}]},
           "value": {"type": "string", "pattern": "^[0-9][0-9,.]*%?$"},
           "check": {
             "type": "object", "required": ["kind"],

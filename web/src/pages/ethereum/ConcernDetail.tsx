@@ -6,6 +6,7 @@ import { Panel } from '../../components/Panel'
 import { GradeBadge } from '../../components/report'
 import { Notice } from '../../components/ui'
 import { useT } from '../../i18n'
+import { pkgLabels } from '../../lib/deps'
 import { concernScope, inSection, scopeSize } from '../../lib/ethereum'
 import { href, navigate } from '../../router'
 import { TOUCH_NOTE } from './columns'
@@ -36,6 +37,7 @@ export function ConcernDetail({ m, id }: { m: Model; id: string }) {
     { key: 'libs', header: t('eth.col.matchedLibs'), width: 'minmax(160px, 1fr)', sort: r => r.libs.length,
       render: r => r.libs.length ? <span className="bld-libs">{r.libs.map(l => <LibLink key={l} id={l} eco={false} />)}</span> : <span className="faint">—</span> },
   ]
+  const libLabels = pkgLabels(c.libraries.map(([lib]) => lib))
   const scope = concernScope(m.eth, c)
   const release = m.idx.summary.generated_at.slice(0, 10)
   const back = href(lang, 'ethereum', '', { tab: 'concerns' })
@@ -72,7 +74,7 @@ export function ConcernDetail({ m, id }: { m: Model; id: string }) {
         <h3 className="sub-h">{t('eth.relatedLibs')}</h3>
         <div className="table-scroll"><table className="table bld-mini" data-testid="eth-concern-libs">
           <thead><tr><th>{t('kind.library')}</th><th className="r">{t('eth.col.libUsers')}</th><th className="r">{t('eth.col.libAlone')}</th></tr></thead>
-          <tbody>{c.libraries.map(([lib, users, alone]) => <tr key={lib}><td><LibLink id={lib} /></td>
+          <tbody>{c.libraries.map(([lib, users, alone]) => <tr key={lib}><td><LibLink id={lib} label={libLabels.get(lib)} /></td>
             <td className="r num">{num(users)}</td><td className="r num">{alone ? num(alone) : '—'}</td></tr>)}</tbody>
         </table></div>
         <p className="muted small">{t('eth.relatedLibs.note')}</p>

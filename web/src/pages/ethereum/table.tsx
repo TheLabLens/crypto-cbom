@@ -34,10 +34,10 @@ export function useTouch() {
   })
 }
 
-export function LibLink({ id, eco = true }: { id: string; eco?: boolean }) {
+export function LibLink({ id, eco = true, label }: { id: string; eco?: boolean; label?: string }) {
   const { lang } = useT()
   return <span className="eth-lib">
-    <a className="mono" href={href(lang, 'builders', '', { tab: 'impact', lib: id })} title={id} onClick={e => e.stopPropagation()}>{pkgName(id)}</a>
+    <a className="mono" href={href(lang, 'builders', '', { tab: 'impact', lib: id })} title={id} onClick={e => e.stopPropagation()}>{label ?? pkgName(id)}</a>
     {eco && <span className="cat-eco">{pkgEco(id)}</span>}
   </span>
 }

@@ -47,3 +47,14 @@ def test_checker_catches_drift_and_stray_numbers(tmp_path):
     assert sum("'17'" in p for p in found) == 2
     assert any("javascript:y" in p for p in found)
     assert not any("2024" in p for p in found)
+
+
+def test_checker_catches_a_wrong_number_inside_a_fact_link(tmp_path):
+    (tmp_path / "summary.json").write_text(json.dumps({"counts": {"projects": 280, "repos": 707}}))
+    facts = [dict(id="p", label=dict(zh="p", en="p"), value="280", check=dict(kind="count", key="projects"), link="site:board"),
+             dict(id="r", label=dict(zh="r", en="r"), value="707", check=dict(kind="count", key="repos"), link="site:board")]
+    meta = dict(slug="x", facts=facts, literals=[], sections=[])
+    text = "[280 projects](site:board), [707 repos](site:board) and [150 of them](site:board)."
+    found = articles.problems(meta, dict(zh=text, en=text), articles.Export(tmp_path), {"board"}, lambda k, i: True)
+    assert sum("'150' in a fact link" in p for p in found) == 2
+    assert not any("number '280'" in p or "number '707'" in p for p in found)

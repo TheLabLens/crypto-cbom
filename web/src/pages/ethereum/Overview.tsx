@@ -78,9 +78,9 @@ export function Overview({ m }: { m: Model }) {
             <thead><tr><th>{t('kind.library')}</th><th>{t('eth.col.concerns')}</th><th className="r">{t('eth.col.sectionUsers')}</th><th className="r">{t('eth.col.aloneMax')}</th></tr></thead>
             <tbody>{multi.slice(0, 8).map(r => <tr key={r.lib}>
               <td><LibLink id={r.lib} /></td>
-              <td className="eth-concern-list"><span className="num cell-strong">{num(r.concerns.length)}</span>
+              <td><div className="eth-concern-list"><span className="num cell-strong">{num(r.concerns.length)}</span>
                 {r.concerns.slice(0, 2).map(id => <a key={id} href={concernHref(id)} title={m.concern.get(id)?.title[lang]}>{m.concern.get(id)?.title[lang]}</a>)}
-                {r.concerns.length > 2 && <span className="faint">+{r.concerns.length - 2}</span>}</td>
+                {r.concerns.length > 2 && <span className="faint">+{r.concerns.length - 2}</span>}</div></td>
               <td className="r num">{num(r.section)}</td><td className="r num">{r.alone ? num(r.alone) : '—'}</td>
             </tr>)}</tbody>
           </table></div>

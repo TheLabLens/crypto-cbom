@@ -7,8 +7,8 @@
 .bld-mini tr.clickable:hover > td { background: var(--row-hover); }
 .eth-lib { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; }
 .eth-lib a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.eth-concern-list { display: flex; gap: 10px; align-items: baseline; white-space: nowrap; max-width: 520px; overflow: hidden; }
-.eth-concern-list a { overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.eth-concern-list { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; max-width: 400px; }
+.eth-concern-list a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
 .eth-shared th span { cursor: help; border-bottom: 1px dotted var(--line-strong); }
 .bld-mini td.eth-per { white-space: normal; min-width: 180px; font-size: 12.5px; }
 .eth-signals { display: inline-flex; flex-wrap: nowrap; gap: 4px; overflow: hidden; }

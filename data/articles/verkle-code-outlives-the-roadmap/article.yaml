@@ -9,32 +9,40 @@ summary:
 sections: [ethereum, builders]
 facts:
   - id: goipa-projects
+    label: {zh: "go-ipa：生产依赖它的项目", en: "go-ipa: projects with it in production"}
     value: "36"
     check: {kind: lib_projects, lib: "pkg:golang/github.com/crate-crypto/go-ipa"}
     link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fcrate-crypto%2Fgo-ipa"
   - id: goipa-alone
+    label: {zh: "go-ipa：只靠它实现 IPA 承诺的项目", en: "go-ipa: projects relying on it alone"}
     value: "29"
     check: {kind: alone_projects, lib: "pkg:golang/github.com/crate-crypto/go-ipa"}
     link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fcrate-crypto%2Fgo-ipa"
   - id: goverkle-projects
+    label: {zh: "go-verkle（ethereum）：生产依赖它的项目", en: "go-verkle (ethereum): projects with it in production"}
     value: "26"
     check: {kind: lib_projects, lib: "pkg:golang/github.com/ethereum/go-verkle"}
     link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fethereum%2Fgo-verkle"
   - id: goverkle-alone
+    label: {zh: "go-verkle（ethereum）：只靠它的项目", en: "go-verkle (ethereum): projects relying on it alone"}
     value: "19"
     check: {kind: alone_projects, lib: "pkg:golang/github.com/ethereum/go-verkle"}
     link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fethereum%2Fgo-verkle"
   - id: eth-projects
+    label: {zh: "以太坊专区的项目", en: "projects in the Ethereum section"}
     value: "143"
     check: {kind: count, key: eth_projects}
     link: "site:ethereum?tab=groups"
   - id: verkle-touched
+    label: {zh: "Verkle 关注点：涉及的项目", en: "Verkle concern: projects touched"}
     value: "24"
     check: {kind: eth_concern_projects, concern: verkle-not-pq}
     link: "site:ethereum?tab=concerns&concern=verkle-not-pq"
   - id: verkle-touched-l2
+    label: {zh: "Verkle 关注点：涉及的二层网络", en: "Verkle concern: L2 networks touched"}
     value: "14"
     check: {kind: eth_concern_projects, concern: verkle-not-pq, group: l2}
     link: "site:ethereum?tab=concerns&concern=verkle-not-pq"
 literals:
   - {text: "L2", why: "name of the post topic (cross-L2 reads), not a count"}
+  - {text: "M0", why: "project name (M0), not a count"}
