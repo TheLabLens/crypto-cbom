@@ -4,8 +4,8 @@ title:
   zh: 储备证明：便宜的一半，和难的一半
   en: "Proofs of reserves: the cheap half and the hard half"
 summary:
-  zh: 六家交易所里有四家公开了储备证明代码，选的假设几乎相反：普通 SHA-256 树、需要可信设置的 Groth16、Plonky2 求和树。负债一侧迁移起来便宜，掌管资产的密钥却不是。
-  en: "Four of six exchanges publish proof-of-reserves code with opposite assumptions: SHA-256 trees, a Groth16 SNARK with a trusted setup, a Plonky2 sum tree. Liabilities migrate cheaply; asset keys do not."
+  zh: 我们数据里的六家交易所中，有四家公开了储备证明代码，选的假设几乎相反：普通 SHA-256 树、需要可信设置的 Groth16、Plonky2 求和树。负债一侧迁移起来便宜，掌管资产的密钥却不是。
+  en: "Four of the six exchanges in our data publish proof-of-reserves code with opposite assumptions: SHA-256 trees, a Groth16 SNARK with a trusted setup, a Plonky2 sum tree. Liabilities migrate cheaply; asset keys do not."
 sections: [cex, ethereum]
 facts:
   - id: cex

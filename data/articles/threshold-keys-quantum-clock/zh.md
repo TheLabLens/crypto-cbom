@@ -21,7 +21,7 @@ Vitalik Buterin 解释过交易所为什么要这么麻烦（[原文](https://vi
 他并没有说门限方案永远不可能抗量子。他说的是，那些安全目标需要改变交易的验证方式，而这是协议层面的决定。
 
 ## 链先动
-我们的数据已经显示出先后顺序。今天已有 [7 条链](site:cex?tab=quantum)的节点客户端里带着抗量子签名代码；在十家交易所和托管机构的代码里，这个数字是 [0](site:cex?tab=quantum)。只看参数最小的那一档 ML-DSA，它出现在 [7 条链](site:cex?tab=keys)的节点代码里，在机构这边是 [0 家](site:cex?tab=keys)。其中一条链是 OKX 构建的 X Layer，而 OKX 自己的代码里一个也没有；X Layer 的 ML-DSA 来自 libcrux-ml-dsa，一个经过形式化验证的库，[之前的文章](site:articles/post-quantum-code-is-not-migration)讨论过它。
+我们的数据已经显示出先后顺序。今天已有 [7 条链](site:cex?tab=quantum)的节点客户端里带着抗量子签名代码；在十家交易所和托管机构的代码里，我们的原语目录认出的是 [0](site:cex?tab=quantum)。只看参数最小的那一档 ML-DSA，它出现在 [7 条链](site:cex?tab=keys)的节点代码里，在机构这边是 [0 家](site:cex?tab=keys)。其中一条链是 OKX 构建的 X Layer，而 OKX 自己被扫描到的代码里一个也没有；X Layer 的 ML-DSA 来自 libcrux-ml-dsa，它属于 Cryspen 的形式化验证密码库，过去的一个缺陷出在没有完成证明的底层代码里，[之前的文章](site:articles/post-quantum-code-is-not-migration)讨论过它。
 
 节点代码不等于账户规则：一条链带着 ML-DSA，未必已经允许账户用它签名。但一旦某条链真的切换，所有在这条链上保管资产的托管系统，都需要这个新方案的门限版本，要实现、要审计、要在分片持有者之间跑起来。托管机构通常同时支持很多条链，每多一条链切换，这份工作就多一份。
 

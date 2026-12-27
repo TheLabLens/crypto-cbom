@@ -4,8 +4,8 @@ title:
   zh: 密钥拆开了，量子风险没有拆开
   en: Splitting a key does not split the quantum risk
 summary:
-  zh: 托管把私钥拆成分片，但我们数据里的每条门限签名声明，产出的仍是普通的 ECDSA 或 EdDSA 签名。已有七条链的节点代码带着抗量子签名，十家机构的代码里一个也没有；扫描几乎看不见门限协议本身。
-  en: Custody splits keys into shares, yet every threshold claim in our data still outputs an ordinary ECDSA or EdDSA signature. Seven chains ship post-quantum signature code; none of the ten institutions does.
+  zh: 托管把私钥拆成分片，但我们数据里的每条门限签名声明，产出的仍是普通的 ECDSA 或 EdDSA 签名。已有七条链的节点代码带着抗量子签名，而在十家机构扫描到的代码里，我们的原语目录一个也没认出来；扫描几乎看不见门限协议本身。
+  en: Custody splits keys into shares, yet every threshold claim in our data still yields a plain ECDSA or EdDSA signature. Seven chains ship post-quantum signatures; our catalogue finds none in the ten institutions' code.
 sections: [cex]
 facts:
   - id: members
@@ -29,7 +29,7 @@ facts:
     check: {kind: cex_count, key: pq_sig_chains}
     link: "site:cex?tab=quantum"
   - id: pq-stacks
-    label: {zh: "代码里有抗量子签名的机构", en: "institutions with post-quantum signature code"}
+    label: {zh: "目录认出抗量子签名的机构", en: "institutions with catalogued PQ signature code"}
     value: "0"
     check: {kind: cex_count, key: pq_sig_stacks}
     link: "site:cex?tab=quantum"
