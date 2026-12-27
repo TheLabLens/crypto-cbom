@@ -233,7 +233,12 @@ function StarView({ atlas, idx, compact, unavailable }: { atlas: Atlas; idx: Ind
   const [inside, setInside] = useState(false)
   const [progress, setProgress] = useState(0)
   const ringLabels = [t('layer.family'), t('layer.primitive'), t('layer.library'), t('layer.project')]
-  const graph = useMemo(() => atlasGraph(atlas, palette(theme), ringLabels, family),
+  const graph = useMemo(() => {
+    const g = atlasGraph(atlas, palette(theme), ringLabels, family)
+    // 22k additive links wash the dark centre out under bloom; thin them so the rings stay readable.
+    if (theme === 'dark') g.links.forEach(edge => { edge.alpha *= 0.5 })
+    return g
+  },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [atlas, theme, lang])
   const counts = useMemo(() => NODE_TYPE.map((_, band) => graph.nodes.filter(n => n.band === band).length), [graph])

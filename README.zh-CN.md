@@ -136,7 +136,7 @@ cbom mcp              # 或者在 `make build-db` 之后运行 cbom mcp --db dis
 
 当前工作数据集（`2026-12-18`，含主网合约扩充）已覆盖 **280 个 Web3 项目**、**707 个代码仓库**、**888 个已映射加密库**、**135 种密码学原语**、**146 个链上部署目标**，以及 **266 个已评级项目**（A 14 / B 78 / C 64 / D 67 / E 43）。
 
-可从 [v3 Release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v3-2026-12-16) 下载 `crypto_cbom.duckdb`、`crypto_cbom.sqlite`、每项目的 CycloneDX 1.6 CBOM（`crypto-cbom-cyclonedx-1.6.zip`）与 `SHA256SUMS`，或直接运行 `cbom db download`（[v2 Release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v2-2026-12-08) 仍保留下载）。[线上汇总](https://thelablens.github.io/crypto-cbom/data/summary.json)随每次部署实时更新。
+可从 [v3.1 Release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v3.1-2026-12-28) 下载 `crypto_cbom.duckdb`、`crypto_cbom.sqlite`、每项目的 CycloneDX 1.6 CBOM（`crypto-cbom-cyclonedx-1.6.zip`）与 `SHA256SUMS`，或直接运行 `cbom db download`（[v2 Release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v2-2026-12-08) 仍保留下载）。[线上汇总](https://thelablens.github.io/crypto-cbom/data/summary.json)随每次部署实时更新。
 
 <details>
 <summary>查看详细数据集统计、主网扩充记录与基准集评测</summary>

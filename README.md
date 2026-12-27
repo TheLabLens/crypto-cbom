@@ -136,7 +136,7 @@ If `cbom` lives in a virtual environment, pass its absolute path as `command` (e
 
 The working dataset (`2026-12-18`, mainnet expansion) covers **280 Web3 projects**, **707 repositories**, **888 mapped cryptographic libraries**, **135 primitives**, **146 on-chain targets**, and **266 graded projects** (14 A / 78 B / 64 C / 67 D / 43 E).
 
-Download `crypto_cbom.duckdb`, `crypto_cbom.sqlite`, per-project CycloneDX 1.6 CBOMs (`crypto-cbom-cyclonedx-1.6.zip`), and `SHA256SUMS` from the [v3 release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v3-2026-12-16), or run `cbom db download` (the [v2 release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v2-2026-12-08) remains available). [Published counts](https://thelablens.github.io/crypto-cbom/data/summary.json) update on every deployment.
+Download `crypto_cbom.duckdb`, `crypto_cbom.sqlite`, per-project CycloneDX 1.6 CBOMs (`crypto-cbom-cyclonedx-1.6.zip`), and `SHA256SUMS` from the [v3.1 release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v3.1-2026-12-28), or run `cbom db download` (the [v2 release](https://github.com/TheLabLens/crypto-cbom/releases/tag/cbom-v2-2026-12-08) remains available). [Published counts](https://thelablens.github.io/crypto-cbom/data/summary.json) update on every deployment.
 
 <details>
 <summary>Detailed dataset counts, mainnet expansion log, and benchmark metrics</summary>
