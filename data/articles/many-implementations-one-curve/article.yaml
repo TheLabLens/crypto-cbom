@@ -4,8 +4,8 @@ title:
   zh: 同一条曲线，每个项目中位数 9 个包
   en: One curve, a median of 9 packages per project
 summary:
-  zh: 依赖风险常被理解成“所有人都靠同一个库”。对最常用的 secp256k1 签名，数据显示的是另一面：通过库使用它的项目，中位数带着 9 个相关的包、4 份实现，新旧主版本并排。每一份都要维护，迁移时都要换掉。
-  en: "Dependency risk is usually pictured as one library everyone relies on. For secp256k1 the data shows the reverse: a median of 9 packages and 4 implementations per project, old and new majors side by side."
+  zh: 依赖风险常被理解成“所有人都靠同一个库”。对最常用的 secp256k1 签名，数据显示的是另一面：通过库使用它的项目，中位数带着 9 个相关的包、按我们的计数 4 份实现，新旧主版本并排。每一份都要维护，迁移时都要换掉。
+  en: "Dependency risk is usually pictured as one library everyone relies on. For secp256k1 the data shows the reverse: a median of 9 packages and, by our count, 4 implementations per project, old and new majors side by side."
 sections: [builders, ethereum]
 facts:
   - id: users

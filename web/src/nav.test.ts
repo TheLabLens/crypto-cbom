@@ -11,7 +11,7 @@ test('sidebar and search destinations are registered and translated', () => {
     for (const dict of [zh, en]) assert.ok(dict[group.key], group.key)
   }
   assert.deepEqual(GROUPS.map((g) => g.pages.map((p) => p.page)), [
-    ['', 'board', 'articles'], ['builders', 'ethereum', 'for'], ['chains', 'wallets', 'bridges', 'defi', 'zk'],
+    ['', 'board', 'articles'], ['builders', 'ethereum', 'cex', 'for'], ['chains', 'wallets', 'bridges', 'defi', 'zk'],
     ['libraries', 'primitives'], ['atlas', 'compare', 'matrix', 'applications', 'flow'], ['data', 'method', 'contribute'],
   ])
   assert.deepEqual(SHORTCUTS.map(p => p.page), GROUPS.flatMap(g => g.pages.map(p => p.page)))
@@ -70,6 +70,19 @@ test('the Ethereum section and the articles page are found by topic words', asyn
     for (const [w, key] of words) {
       const best = values.map(v => [v.key, paletteScore(v.value, w)] as const).sort((a, b) => b[1] - a[1])[0]
       assert.equal(best[0], key, `${w}: ${best[0]}`)
+    }
+  }
+})
+
+test('the exchanges & custody section is found by topic words', async () => {
+  const { paletteScore, paletteValues } = await import('./lib/paletteScore.ts')
+  const cases = [[zh, ['交易所', '托管', 'MPC', '门限签名', '储备证明']], [en, ['custody', 'MPC', 'threshold', 'reserves']]] as const
+  for (const [dict, words] of cases) {
+    const values = paletteValues(dict as Record<string, string>, ALL_PAGES)
+    for (const w of words) {
+      // The Custody category page ("托管机构") may rank first for 托管; the section must be in the first two.
+      const top = values.map(v => [v.key, paletteScore(v.value, w)] as const).sort((a, b) => b[1] - a[1]).slice(0, 2)
+      assert.ok(top.some(([k, score]) => k === 'cex' && score >= 0.8), `${w}: ${top.map(x => x[0])}`)
     }
   }
 })

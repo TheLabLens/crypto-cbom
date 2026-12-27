@@ -1,0 +1,105 @@
+# Exchanges & custody section (v6 design-4 §5): members, the role of each member claim, protocol labels,
+# known blind spots and the Vitalik passages the section quotes. Checked by `make validate`
+# (pipelines/validate.py check_cex_kb); quotes are checked live by pipelines/verify_vitalik.py (owner cex:<id>).
+# Posts are referenced by id from data/kb/ethereum.yaml `posts`.
+checked: "2026-12-28"
+scope: {categories: [CEX, Custody]}
+include:
+  - id: hyperliquid
+    why:
+      zh: 链上订单簿交易所；SDK 与订单簿服务开源。项目类别记为 DeFi，这里按交易所纳入。
+      en: Exchange with an on-chain order book; its SDKs and order-book server are open source. Its category is DeFi; this section counts it as an exchange.
+    evidence_url: https://github.com/hyperliquid-dex
+# Every claim of every member, exactly once. Roles: api_auth, threshold, reserves, chain_signing, other.
+# The threshold `protocol` labels are copied from the claim's usage_context, never written from memory.
+claim_roles:
+  binance/api-key-ed25519: api_auth
+  binance/api-key-rsa: api_auth
+  binance/api-request-hmac: api_auth
+  binance/por-groth16: reserves
+  binance/por-poseidon: reserves
+  bitget/api-hmac: api_auth
+  bitget/api-key-rsa: api_auth
+  bitget/por-sha256: reserves
+  bitgo/dkls-secp256k1:
+    role: threshold
+    protocol: {zh: DKLs 门限 ECDSA（secp256k1 密钥分片）, en: DKLs threshold ECDSA (secp256k1 key shares)}
+  bitgo/multisig-ecrecover: chain_signing
+  bybit/api-rsa: api_auth
+  bybit/api-rsa-sha256: api_auth
+  bybit/por-sha256: reserves
+  coinbase/mpc-ecdsa:
+    role: threshold
+    protocol: {zh: 多方 ECDSA 密钥生成与签名, en: multi-party ECDSA key generation and signing}
+  coinbase/mpc-eddsa:
+    role: threshold
+    protocol: {zh: 两方 EdDSA 签名, en: two-party EdDSA signing}
+  fireblocks/frost-ed25519:
+    role: threshold
+    protocol: {zh: FROST 门限 EdDSA（Ed25519）, en: FROST threshold EdDSA (Ed25519)}
+  fireblocks/mpc-ecdsa:
+    role: threshold
+    protocol: {zh: CMP 门限 ECDSA, en: CMP threshold ECDSA}
+  hyperliquid/action-keccak: api_auth
+  hyperliquid/action-signature: api_auth
+  kraken/api-hmac-sha512: api_auth
+  kraken/api-sha256: api_auth
+  okx/por-v2-poseidon: reserves
+  okx/threshold-ecdsa:
+    role: threshold
+    protocol: {zh: "{2,n} 门限 ECDSA（Lindell 17 两方协议）", en: "{2,n}-threshold ECDSA (Lindell 17 two-party)"}
+  okx/threshold-ed25519:
+    role: threshold
+    protocol: {zh: 两方 Ed25519 签名, en: two-party Ed25519 signing}
+  okx/wallet-secp256k1: chain_signing
+# Crypto library -> the repository row it comes from (upstream-activity column of the threshold tab).
+lib_repos:
+  pkg:golang/github.com/coinbase/kryptology: coinbase/coinbase/kryptology
+blind_spots:
+  - id: sqisign
+    repo: anchorage-digital/anchorageoss/sqisign-rs
+    url: https://github.com/anchorageoss/sqisign-rs
+    text:
+      zh: 仓库简介写着“Short Quaternion Isogeny Signatures”（2026-12-28 查看）。我们的原语目录里没有 SQIsign，所以扫描只报告了它周围的哈希、对称加密、BIP-32 和 secp256k1 代码，Anchorage 因此显示为“暴露、无抗量子代码”。这里不手工修正状态。
+      en: The repository description reads "Short Quaternion Isogeny Signatures" (checked 2026-12-28). Our catalogue has no SQIsign entry, so the scan reports only the hash, cipher, BIP-32 and secp256k1 code around it, and Anchorage shows as "exposed, no post-quantum code". We do not correct the state by hand.
+quotes:
+  - id: exchanges-mpc
+    post: solvency
+    topic: threshold
+    text: "Because of the high values at stake, the security protocols used by exchanges are crazier still, and often involve using multi-party computation between several devices to further reduce the chance of a hack against a single device compromising a key."
+    gloss: {zh: 由于涉及的金额很高，交易所使用的安全协议更加复杂，常常在多台设备之间做多方计算，进一步降低单台设备被攻破就泄露密钥的可能。}
+  - id: prove-control
+    post: solvency
+    topic: threshold
+    text: "Given this kind of setup, making even a single extra message to prove control of an address is an expensive operation!"
+    gloss: {zh: 在这种设置下，哪怕只是多签一条消息来证明自己控制某个地址，代价也很高。}
+  - id: snark-liabilities
+    post: solvency
+    topic: reserves
+    text: "The simplest thing that we can do is put all users' deposits into a Merkle tree (or, even simpler, a KZG commitment), and use a ZK-SNARK to prove that all balances in the tree are non-negative and add up to some claimed value."
+    gloss: {zh: 最简单的做法是把所有用户的存款放进一棵 Merkle 树（或者更简单，一个 KZG 承诺），再用 ZK-SNARK 证明树中所有余额都非负，并且加起来等于声明的总额。}
+  - id: negative-balances
+    post: solvency
+    topic: reserves
+    text: "One important subtlety of the scheme is the possibility of negative balances"
+    gloss: {zh: 这个方案有一个重要的细节：余额可能是负数。}
+  - id: sum-tree
+    post: solvency
+    topic: reserves
+    text: "this is the reason why we specifically need a Merkle sum tree and not a regular Merkle tree."
+    gloss: {zh: 这正是我们需要 Merkle 求和树、而不是普通 Merkle 树的原因。}
+  - id: mpc-convenience
+    post: futures6
+    topic: quantum
+    text: "while some challenges (especially the \"convenience\" challenges) can be solved with incremental techniques such as multi-party computation or EIP-7702, the bulk of the security goals that motivated the original account abstraction proposal can only be solved by going back and solving the original problem: allowing smart contract code to control transaction verification."
+    gloss: {zh: 有些难题（尤其是“便利性”方面的）可以用多方计算或 EIP-7702 这类渐进手段解决，但当初推动账户抽象提案的大部分安全目标，只能回到最初的问题来解决：让智能合约代码控制交易的验证。}
+  - id: ecdsa-only
+    post: futures6
+    topic: quantum
+    text: "Today, a transaction can only be verified in one way: ECDSA signatures. Originally, account abstraction was meant to expand beyond this, and allow an account's verification logic to be arbitrary EVM code."
+    gloss: {zh: 今天，一笔交易只能用一种方式验证：ECDSA 签名。账户抽象原本就是要突破这一点，让账户的验证逻辑可以是任意 EVM 代码。}
+  - id: mpc-recovery
+    post: three-transitions
+    topic: threshold
+    text: "This kind of social recovery via MPC is not a sufficient solution for wallets, because it means that not only current guardians but also previous guardians could collude to steal your assets, which is an unacceptably high risk."
+    gloss: {zh: 这种基于 MPC 的社交恢复对钱包来说并不够，因为不仅现任监护人，连以前的监护人也可能合谋盗走你的资产，这个风险高得无法接受。}

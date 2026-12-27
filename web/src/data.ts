@@ -147,6 +147,8 @@ export const loadLibVersions = () => load<LibVersions>('lib-versions.json')
 export const loadDeps = () => load<import('./lib/deps').Deps>('deps.json')
 /** Ethereum section (lib/ethereum.ts); loaded only by that page. */
 export const loadEthereum = () => load<import('./lib/ethereum').Ethereum>('ethereum.json')
+/** Exchanges & custody section (lib/cex.ts); loaded only by that page. */
+export const loadCex = () => load<import('./lib/cex').Cex>('cex.json')
 export interface ArticleMeta {
   slug: string; date: string; title: { zh: string; en: string }; summary: { zh: string; en: string }
   sections: string[]; facts: { id: string; label: { zh: string; en: string }; value: string; link: string }[]

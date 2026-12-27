@@ -105,7 +105,7 @@ export function Overview({ m }: { m: Model }) {
             <li>{t('eth.ov.limit.clients')}</li>
             <li>{t('eth.ov.limit.touch')}</li>
             <li>{t('eth.ov.limit.rules', { n: num(facts.outsideStack) })}</li>
-            <li>{t('eth.ov.limit.cex', { n: num(eth.concerns.filter(c => !inSection(eth, c)).length) })}</li>
+            <li><a href={href(lang, 'cex', '', { tab: 'reserves' })}>{t('eth.ov.limit.cex', { n: num(eth.concerns.filter(c => !inSection(eth, c)).length) })}</a></li>
             <li><a href={href(lang, 'ethereum', '', { tab: 'concerns' })}>{t('eth.ov.limit.open', { n: num(facts.open) })}</a></li>
           </ul>
         </Row>

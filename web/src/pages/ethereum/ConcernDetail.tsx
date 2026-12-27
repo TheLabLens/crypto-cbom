@@ -14,6 +14,8 @@ import { MatchBadge } from './Concerns'
 import type { Model } from './model'
 import { Quote } from './Quote'
 import { AlgoLinks, EthTable, LibLink, ProjectCell, TouchNote } from './table'
+/** Concerns the exchange section reuses, and the tab that shows the matching data (design-4 §8.4). */
+const CEX_TAB: Record<string, string> = { 'proof-of-solvency': 'reserves', 'mpc-recovery': 'threshold' }
 
 interface Row { pid: string; name: string; group: string; grade: string; algos: string[]; libs: string[] }
 
@@ -46,6 +48,8 @@ export function ConcernDetail({ m, id }: { m: Model; id: string }) {
       <a className="bld-back" href={back}>← {t('eth.allConcerns')}</a>
       <Panel kicker={t('eth.concern')} title={c.title[lang]} actions={<MatchBadge match={c.match} />}>
         {!inSection(m.eth, c) && <Notice>{t('eth.cexNote')}</Notice>}
+        {CEX_TAB[c.id] && <a className="path-section" href={href(lang, 'cex', '', { tab: CEX_TAB[c.id] })} data-testid="eth-cex-link">
+          <span>{t('eth.cexSection')}</span><span className="arrow" aria-hidden="true">→</span></a>}
         <p className="eth-summary"><span className="tag">{t('eth.says')}</span> {c.summary[lang]}</p>
         <h4 className="eth-h4">{t('eth.quotes', { n: num(c.quotes.length) })}</h4>
         <div className="eth-quotes">{c.quotes.map((q, i) => <Quote key={i} m={m} q={q} />)}</div>

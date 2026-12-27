@@ -8,7 +8,7 @@
 
 这些包里有不少只是封装。`@ethersproject/signing-key` 自己不做曲线运算，它把这件事交给 `elliptic`。我们的规则是：如果某个已扫描的锁文件显示一个包为同一原语引入了另一个加密包，它就算这个原语的封装包。去掉封装包，剩下的才算实现。这条规则只认得锁文件暴露出来的封装，所以口径偏宽。OpenZeppelin 的 `ECDSA`、solady 这类 Solidity 库通过以太坊的 `ecrecover` 预编译恢复签名者，自己同样不做曲线运算，却都算作实现；`coincurve` 这样的绑定包，以及 `@cosmjs/amino` 这类没有记录到锁文件关系、把工作交给别的库的包，也算作实现。所以下面的实现数，更准确的读法是“项目里处理 secp256k1 签名的地方有几处”，它是独立曲线代码数量的上限。
 
-按这个口径，每个项目的实现数中位数是 [4 份](site:primitive/ecdsa-secp256k1)。[174 个项目](site:primitive/ecdsa-secp256k1)有 3 份或更多，只有 [23 个项目](site:primitive/ecdsa-secp256k1)恰好只有一份。作为对照，ed25519 的中位数是 [4 个包、2 份实现](site:primitive/ed25519)。SHA-256 更高，是 [10 个包、6 份实现](site:primitive/sha-256)，不过哈希函数本来就到处都有，这在意料之中。签名曲线也到这个程度，才让人意外。
+按这个口径，每个项目的实现数中位数是 [4 份](site:primitive/ecdsa-secp256k1)。[174 个项目](site:primitive/ecdsa-secp256k1)有 3 份或更多，只有 [23 个项目](site:primitive/ecdsa-secp256k1)恰好只有一份。作为对照，ed25519 的中位数是 [4 个包、2 份实现](site:primitive/ed25519)。SHA-256 更高，是 [10 个包、6 份实现](site:primitive/sha-256)，不过哈希函数本来就到处都有，这在意料之中。一条签名曲线按我们的计数也接近这个程度，就少见得多了。这个计数对 secp256k1 尤其偏高，因为它把 Solidity 里包装 ecrecover 的库也算作实现，所以它和 SHA-256 的真实差距比这两个中位数显示的更大；即使打了这个折扣，一条签名曲线背着这么多份代码仍然不寻常。
 
 具体到一个项目。Near 有 [9 个包、5 份实现](site:primitive/ecdsa-secp256k1)：Rust 这边是 `k256`、`libsecp256k1-core`、`parity-secp256k1` 和 `secp256k1-sys`，JavaScript 这边是 `@noble/curves`。包最多的是 Pyth Network，[38 个包，其中 12 份算实现](site:primitive/ecdsa-secp256k1)。实现最多的是跨链桥 Portal，有 [13 份](site:primitive/ecdsa-secp256k1)，里面包括同一个 Go 模块的两个主版本 `dcrec/secp256k1/v2` 和 `dcrec/secp256k1/v4`。
 

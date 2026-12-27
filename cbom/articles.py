@@ -47,7 +47,11 @@ _ARGS = {
     "project_count": (set(), {"category", "grade", "ready", "qstate", "q_min"}),
     "quantum_state": ({"state"}, {"category"}),
     "score_value": ({"project", "dim"}, set()),
+    "cex_count": ({"key"}, set()),
+    "cex_scheme": ({"algo", "col"}, set()),
+    "cex_repo": ({"repo", "stat"}, set()),
 }
+CEX_REPO_STATS = ("algos", "shor", "trusted", "unknown")
 
 
 def load(root: Path):
@@ -298,6 +302,8 @@ def fact_value(check, data: Export):
         if shard.get("score") is None:
             raise ValueError(f"score is null for {check['project']!r}")
         return f"{shard['score'][check['dim']]:.1f}"
+    if kind.startswith("cex_"):
+        return _cex(check, data)
     eth = data["ethereum.json"]
     if kind == "eth_group_size":
         return len(next(g for g in eth["groups"] if g["id"] == check["group"])["members"])
@@ -310,6 +316,37 @@ def fact_value(check, data: Export):
     if kind == "eth_concern_outside":
         return concern["outside"]
     raise ValueError(f"unknown fact kind {kind!r}")
+
+
+def cex_repo_stats(repo_algos, algorithms):
+    """{algos, shor, trusted, unknown} primitive ids of one cex.json `repos` entry: all of them, the Shor-breakable
+    ones, those with the trusted_setup risk tag, and those rated unknown (web/src/lib/cex.ts repoStats)."""
+    meta = {a["id"]: a for a in algorithms}
+    ids = sorted(a for a, _ in repo_algos)
+    return dict(algos=ids, shor=[a for a in ids if meta.get(a, {}).get("quantum") == "vulnerable_shor"],
+                trusted=[a for a in ids if "trusted_setup" in meta.get(a, {}).get("risk", [])],
+                unknown=[a for a in ids if meta.get(a, {}).get("quantum") == "unknown"])
+
+
+def _cex(check, data):
+    cex = data["cex.json"]
+    kind = check["kind"]
+    if kind == "cex_count":
+        if check["key"] not in cex["counts"]:
+            raise KeyError(f"unknown cex.json count {check['key']!r}")
+        return cex["counts"][check["key"]]
+    if kind == "cex_scheme":
+        if check["col"] not in ("chains", "stacks"):
+            raise ValueError("col must be chains or stacks")
+        row = next((r for r in cex["schemes"] if r[0] == check["algo"]), None)
+        if row is None:
+            raise KeyError(f"no scheme row for {check['algo']!r}")
+        return row[1] if check["col"] == "chains" else len(row[2])
+    if check["stat"] not in CEX_REPO_STATS:
+        raise ValueError(f"stat must be one of {', '.join(CEX_REPO_STATS)}")
+    if check["repo"] not in cex["repos"]:
+        raise KeyError(f"no cex.json repository {check['repo']!r}")
+    return len(cex_repo_stats(cex["repos"][check["repo"]], data["summary.json"]["algorithms"])[check["stat"]])
 
 
 def _algo_impls(check, data):
@@ -387,14 +424,17 @@ def normalise(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def kb_quotes(kb):
-    """({post url: [verified quote texts]}, {post id: url}) from data/kb/ethereum.yaml."""
+def kb_quotes(kb, cex_kb=None):
+    """({post url: [verified quote texts]}, {post id: url}) from data/kb/ethereum.yaml and, when given, the
+    quotes of data/kb/cex.yaml (which cite the same posts by id)."""
     posts = {p["id"]: p["url"] for p in kb.get("posts", [])}
     quotes = defaultdict(list)
     for c in kb.get("concerns", []):
         for q in c.get("quotes", []):
             quotes[posts[q["post"]]].append(q["text"])
     for q in kb.get("open_questions", []):
+        quotes[posts[q["post"]]].append(q["text"])
+    for q in (cex_kb or {}).get("quotes", []):
         quotes[posts[q["post"]]].append(q["text"])
     return dict(quotes), posts
 

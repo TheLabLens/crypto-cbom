@@ -105,11 +105,11 @@ groups:
         why: {zh: 以太坊智能合约开发环境，含 EDR 执行引擎, en: "Ethereum smart contract development environment, including the EDR execution engine"}
         evidence_url: https://github.com/nomicfoundation/hardhat
   - id: cex
-    title: {zh: 交易所与托管（下一轮）, en: Exchanges and custody (next cycle)}
+    title: {zh: 交易所与托管, en: Exchanges and custody}
     short: {zh: CEX, en: CEX}
     criterion:
-      zh: 类别为中心化交易所或托管机构。它们不在以太坊专区里，只作为交易所专区（下一轮）的参照组。
-      en: Category CEX or Custody. They are not part of the Ethereum section and serve as the reference group for the exchange section (next cycle).
+      zh: 类别为中心化交易所或托管机构。它们不在以太坊专区里，只作为交易所与托管专区的参照组。
+      en: Category CEX or Custody. They are not part of the Ethereum section and serve as the reference group for the exchanges and custody section.
     rule: {categories: [CEX, Custody], signal: none}
     section: false
 
@@ -409,8 +409,8 @@ concerns:
       zh: 文章说，用秘密分享把密钥分给多个守护人做社交恢复，对钱包来说不够，因为不仅现在的、连过去的守护人也可能合谋盗取资产，这个风险高得无法接受。
       en: The post says social recovery through MPC, splitting a key between guardians by secret sharing, is not sufficient for wallets, because current and also previous guardians could collude to steal the assets, an unacceptably high risk.
     mapping:
-      zh: 对应到门限签名 GG20 和 FROST，范围是钱包和基础设施。有这些原语不等于用它做社交恢复。交易所专区（下一轮）会复用这一条。
-      en: Mapped to the GG20 and FROST threshold signatures, for wallets and infrastructure. Shipping them does not mean using them for social recovery. The exchange section (next cycle) reuses this concern.
+      zh: 对应到门限签名 GG20 和 FROST，范围是钱包和基础设施。有这些原语不等于用它做社交恢复。交易所与托管专区复用这一条。
+      en: Mapped to the GG20 and FROST threshold signatures, for wallets and infrastructure. Shipping them does not mean using them for social recovery. The exchanges and custody section reuses this concern.
     match: primitives
     algos: [gg20, frost]
     groups: [wallets, infra]
@@ -565,8 +565,8 @@ concerns:
       zh: 文章说，负债证明方案的一个微妙之处是可能出现负余额，这正是需要 Merkle 求和树而不是普通 Merkle 树的原因；也可以用 ZK-SNARK 证明 Merkle 树或 KZG 承诺里的余额都非负。
       en: The post says one subtlety of proof of liabilities is the possibility of negative balances, which is why a Merkle sum tree rather than a regular Merkle tree is needed. A ZK-SNARK over a Merkle tree or a KZG commitment can also prove that all balances are non-negative.
     mapping:
-      zh: 按我们的“储备证明”标签匹配交易所与托管参照组。它不在以太坊专区里，交易所专区（下一轮）会使用它。
-      en: Matched by our proof-of-reserves tag within the exchange and custody reference group. It sits outside the Ethereum section; the exchange section (next cycle) uses it.
+      zh: 按我们的“储备证明”标签匹配交易所与托管参照组。它不在以太坊专区里，交易所与托管专区使用它。
+      en: Matched by our proof-of-reserves tag within the exchange and custody reference group. It sits outside the Ethereum section; the exchanges and custody section uses it.
     match: tags
     tags: [proof_of_reserves]
     groups: [cex]

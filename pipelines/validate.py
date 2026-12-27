@@ -289,6 +289,63 @@ def check_ethereum_kb(db, path, checker):
     return kb
 
 
+CEX_ROLES = ("api_auth", "threshold", "reserves", "chain_signing", "other")
+
+
+def check_cex_kb(db, path, checker, eth_kb):
+    """Referential checks of data/kb/cex.yaml (v6 design-4 §5); needs projects, repositories, claims, libraries
+    and the posts of data/kb/ethereum.yaml (eth_kb, None when that file is absent)."""
+    from cbom.site import TAXONOMY
+
+    kb, marks = read_yaml(path)
+    check(checker, kb, marks, path)
+    link = dict(path=path, marks=marks)
+
+    def known(table, column, value):
+        return db.execute(f"SELECT 1 FROM {table} WHERE {column} = ?", (value,)).fetchone() is not None
+
+    for cat in kb["scope"]["categories"]:
+        if cat not in TAXONOMY["categories"]:
+            fail(link, ("scope",), "categories", f"unknown category {cat!r}")
+    cats = kb["scope"]["categories"]
+    members = {p for (p,) in db.execute(
+        f"SELECT project_id FROM projects WHERE category IN ({','.join('?' * len(cats))})", cats)}
+    for i, row in enumerate(kb["include"]):
+        if not known("projects", "project_id", row["id"]):
+            fail(link, ("include", i), "id", f"unknown project {row['id']!r}")
+        members.add(row["id"])
+    claims = dict(db.execute(
+        f"SELECT claim_id, project_id FROM project_algo_claims WHERE project_id IN ({','.join('?' * len(members))})",
+        sorted(members))) if members else {}
+    for claim, value in kb["claim_roles"].items():
+        if claim not in claims:
+            fail(link, ("claim_roles",), claim, f"claim {claim!r} is not a claim of a section member")
+        if isinstance(value, dict) and "protocol" in value and value["role"] != "threshold":
+            fail(link, ("claim_roles", claim), "protocol", "protocol is only allowed for role threshold")
+    for claim in sorted(set(claims) - set(kb["claim_roles"])):
+        fail(link, (), "claim_roles", f"claim {claim!r} of {claims[claim]!r} has no role")
+    for lib, repo in kb["lib_repos"].items():
+        if not known("crypto_libs", "lib_id", lib):
+            fail(link, ("lib_repos",), lib, f"unknown library {lib!r}")
+        if not known("repositories", "repo_id", repo):
+            fail(link, ("lib_repos",), lib, f"unknown repository {repo!r}")
+    for i, b in enumerate(kb["blind_spots"]):
+        owner = db.execute("SELECT project_id FROM repositories WHERE repo_id = ?", (b["repo"],)).fetchone()
+        if not owner:
+            fail(link, ("blind_spots", i), "repo", f"unknown repository {b['repo']!r}")
+        if owner[0] not in members:
+            fail(link, ("blind_spots", i), "repo", f"repository {b['repo']!r} is not a member's")
+    posts = {p["id"] for p in (eth_kb or {}).get("posts", [])}
+    seen = set()
+    for i, q in enumerate(kb["quotes"]):
+        if q["id"] in seen:
+            fail(link, ("quotes", i), "id", f"duplicate quote {q['id']!r}")
+        seen.add(q["id"])
+        if q["post"] not in posts:
+            fail(link, ("quotes", i), "post", f"unknown post {q['post']!r}")
+    return kb
+
+
 def check_articles(root, checker):
     """data/articles/<slug>/: metadata against the schema, slug equal to the directory, zh.md and en.md present
     and without a leading `# ` title line (the title comes from article.yaml). Facts are checked by pytest after export."""
@@ -314,7 +371,8 @@ def compile_catalogue(db, data_dir=DATA):
     db.executescript((SCHEMA / "schema.sql").read_text())
     checks = {}
     for kind in ("algorithms", "libs", "project", "scan", "bench", "kb_paths", "code_finding", "onchain_finding", "reach_finding",
-                 "native_packages", "code_scan", "scoring", "explain", "glossary", "security_lead", "ethereum", "article"):
+                 "native_packages", "code_scan", "scoring", "explain", "glossary", "security_lead", "ethereum", "article",
+                 "cex"):
         schema = json.loads((SCHEMA / f"{kind}.schema.json").read_text())
         Draft202012Validator.check_schema(schema)
         checks[kind] = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -574,8 +632,10 @@ def compile_catalogue(db, data_dir=DATA):
         if invalid:
             raise ValueError(f"{edges}: edge lacks matching pinned evidence: {invalid}")
     path = data_dir / "kb" / "ethereum.yaml"
+    eth_kb = check_ethereum_kb(db, path, checks["ethereum"]) if path.exists() else None
+    path = data_dir / "kb" / "cex.yaml"
     if path.exists():
-        check_ethereum_kb(db, path, checks["ethereum"])
+        check_cex_kb(db, path, checks["cex"], eth_kb)
     check_articles(data_dir / "articles", checks["article"])
     db.commit()
     return config

@@ -36,7 +36,7 @@ export function Groups({ m, group }: { m: Model; group: string | null }) {
         <span className="cell-strong">{g.title[lang]}</span><span className="num muted">{num(g.members.length)}</span>
       </a> }))} />
     <p className="muted small">{t('eth.groups.cex', { n: num(m.eth.groups.filter(g => !g.section).reduce((n, g) => n + g.members.length, 0)) })}
-      {' '}<a href={href(lang, 'type', 'CEX')}>{t('nav.CEX')} →</a></p>
+      {' '}<a href={href(lang, 'cex')}>{t('page.cex')} →</a></p>
   </>
 }
 

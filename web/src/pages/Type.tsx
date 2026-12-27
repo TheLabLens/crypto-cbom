@@ -1,3 +1,4 @@
+import { SectionLink } from '../components/SectionLink'
 import { ProjectName } from '../components/ProjectLogo'
 import { useEffect, useMemo, useState } from 'react'
 import { CompareBar, CompareCheck, useCompareSelection } from '../components/CompareBar'
@@ -115,6 +116,7 @@ export default function TypePage({ id }: { id: string }) {
           <a className="btn" href={href(lang, 'directory')}>{t('page.directory')}</a>
         </div>
       </PageHead>
+      {(id === 'CEX' || id === 'Custody') && <SectionLink page="cex" />}
       {!wideHead && !phone && summary}
       <Section first title={t('type.cards')}
         lede={t('type.cards.d')}

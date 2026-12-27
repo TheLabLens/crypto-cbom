@@ -1,0 +1,43 @@
+/* v6 exchanges & custody section (design-4 §8.3): reuses the builders report rows and the Ethereum quote styles. */
+.cex .panel + .panel { margin-top: var(--space-section, 24px); }
+.cex-pad { padding: 12px 16px; margin: 0; }
+.cex .panel-body.flush > .cex-pad + .cex-pad { padding-top: 0; }
+.cex-limit { padding: 0 16px 12px; margin: 0; line-height: 1.6; }
+.cex-limit:first-of-type { padding-top: 12px; }
+.cex .eth-note { padding: 0 16px 12px; margin: 8px 0 0; }
+.cex-note { line-height: 1.6; }
+.cex-name { display: inline-flex; align-items: center; gap: 8px; }
+.cex-listed { --c: var(--ev-claim); height: 20px; padding: 0 6px; font-size: 11.5px; cursor: help; }
+.cex-tip { display: grid; gap: 3px; max-width: 380px; font-size: 12.5px; }
+.cex-algo { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cex-repo { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.cex-repo a, .cex-repo .mono { overflow-wrap: anywhere; }
+.cex-off { --c: var(--q-shor); height: 20px; padding: 0 6px; font-size: 11.5px; }
+.cex-stacks { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; min-width: 0; }
+.cex-stacks a { white-space: nowrap; }
+/* Wrapping table cells: context and code quotes may run long; never push the page sideways. */
+.bld-mini.cex-wrap td { white-space: normal; vertical-align: top; }
+.cex-context { min-width: 200px; max-width: 320px; line-height: 1.5; }
+.cex-claim { display: grid; gap: 4px; }
+.cex-claim + .cex-claim { margin-top: 8px; }
+.cex-code { display: grid; gap: 2px; min-width: 220px; max-width: 360px; }
+.cex-code code { font-size: 12px; line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; white-space: pre-wrap;
+  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cex-code code.open { display: block; -webkit-line-clamp: unset; line-clamp: unset; }
+.cex-code-actions { display: inline-flex; gap: 10px; align-items: baseline; }
+.linklike { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font: inherit; }
+.linklike:hover { text-decoration: underline; }
+.cex-lines { list-style: none; margin: 0; padding: 0 16px; display: grid; border-top: 1px solid var(--line); }
+.cex-lines li { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; line-height: 1.6; }
+.cex-lines li:last-child { border-bottom: 0; }
+.cex-kinds { display: grid; gap: 4px; min-width: 200px; }
+.cex-quotes .sub-h { margin: 0 0 10px; }
+@media (max-width: 859px) {
+  .cex-context { min-width: 160px; }
+  .cex-code { min-width: 180px; }
+}
+.cex-counted { display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.cex-lines li { min-width: 0; }
+.cex-lines .cat-algos { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.cex-stack { display: flex; width: 120px; height: 8px; border-radius: 2px; overflow: hidden; background: var(--line); }
+.cex-stack i { display: block; height: 100%; }

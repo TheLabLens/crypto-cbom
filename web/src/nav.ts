@@ -14,7 +14,7 @@ export const intakeUrl = (kind: IntakeKind, projectId?: string) => intakeUrlWith
 /** Open intake Issues, for following submitted leads. */
 export const LEADS_URL = `${REPO}/issues?q=is%3Aissue+label%3Aintake`
 export interface PageDef { key: string; page: PageId | ''; id?: string; query?: Record<string, string>; title: Key; desc: Key; keywords?: Key }
-const KEYWORDS = new Set(['board', 'data', 'projects', 'compare', 'quantum', 'contribute', 'for', 'builders', 'ethereum', 'articles'])
+const KEYWORDS = new Set(['board', 'data', 'projects', 'compare', 'quantum', 'contribute', 'for', 'builders', 'ethereum', 'cex', 'articles'])
 const p = (key: PageId | 'home'): PageDef =>
   ({ key, page: key === 'home' ? '' : key, title: `page.${key}` as Key, desc: `page.${key}.d` as Key, keywords: KEYWORDS.has(key) ? `kw.${key}` as Key : undefined })
 

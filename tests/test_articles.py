@@ -13,7 +13,8 @@ from cbom.paths import DATA, ROOT, SQLITE_DB
 
 PAGE_IDS = re.findall(r"'([a-z-]+)'", (ROOT / "web" / "src" / "routes.ts").read_text().split("] as const")[0])
 ARTICLES = articles.load(DATA / "articles")
-QUOTES, POSTS = articles.kb_quotes(yaml.safe_load((DATA / "kb" / "ethereum.yaml").read_text(encoding="utf-8")))
+QUOTES, POSTS = articles.kb_quotes(yaml.safe_load((DATA / "kb" / "ethereum.yaml").read_text(encoding="utf-8")),
+                                   yaml.safe_load((DATA / "kb" / "cex.yaml").read_text(encoding="utf-8")))
 
 
 def test_there_is_at_least_one_article():
@@ -269,3 +270,59 @@ def test_web_constants_match():
     assert bits == articles.WEB_PROD
     pq = re.search(r"PQ_IDS: ReadonlySet<string> = new Set\(\[([^\]]*)\]", (web / "lib" / "pq.ts").read_text()).group(1)
     assert set(re.findall(r"'([^']+)'", pq)) == articles.PQ_IDS
+
+
+# ---- design-4 §7: exchange-section kinds and the cex.yaml quote source ---------------------------------------
+CEX_SMALL = json.loads((ROOT / "tests" / "fixtures" / "cex-small.json").read_text())
+
+
+@pytest.fixture
+def cex_export(tmp_path):
+    (tmp_path / "cex.json").write_text(json.dumps(CEX_SMALL["cex"]))
+    (tmp_path / "summary.json").write_text(json.dumps(dict(counts={}, algorithms=CEX_SMALL["algorithms"], projects=[])))
+    return articles.Export(tmp_path)
+
+
+def test_cex_repo_rule_matches_the_shared_fixture():
+    for repo, want in CEX_SMALL["expected"].items():
+        assert articles.cex_repo_stats(CEX_SMALL["cex"]["repos"][repo], CEX_SMALL["algorithms"]) == want
+
+
+@pytest.mark.parametrize("check, expected", [
+    (dict(kind="cex_count", key="members"), "2"),
+    (dict(kind="cex_scheme", algo="ecdsa-secp256k1", col="chains"), "103"),
+    (dict(kind="cex_scheme", algo="ecdsa-secp256k1", col="stacks"), "2"),
+    (dict(kind="cex_scheme", algo="ml-dsa-44", col="stacks"), "0"),
+    (dict(kind="cex_repo", repo="a/zk", stat="algos"), "4"),
+    (dict(kind="cex_repo", repo="a/zk", stat="shor"), "2"),
+    (dict(kind="cex_repo", repo="a/zk", stat="trusted"), "1"),
+    (dict(kind="cex_repo", repo="a/zk", stat="unknown"), "1"),
+    (dict(kind="cex_repo", repo="b/none", stat="shor"), "0"),
+])
+def test_cex_fact_kinds(cex_export, check, expected):
+    assert value(cex_export, **check) == expected
+
+
+@pytest.mark.parametrize("check, message", [
+    (dict(kind="cex_count", key="nosuch"), "unknown cex.json count"),
+    (dict(kind="cex_scheme", algo="rsa", col="chains"), "no scheme row"),
+    (dict(kind="cex_scheme", algo="ecdsa-secp256k1", col="rows"), "col must be chains or stacks"),
+    (dict(kind="cex_repo", repo="zz/zz", stat="shor"), "no cex.json repository"),
+    (dict(kind="cex_repo", repo="a/zk", stat="median"), "stat must be one of"),
+    (dict(kind="cex_repo", repo="a/zk"), "cex_repo needs stat"),
+])
+def test_cex_fact_argument_errors_are_problems(cex_export, check, message):
+    assert message in value(cex_export, **check)
+
+
+def test_blockquotes_from_the_cex_kb():
+    url = "https://vitalik.eth.limo/general/2022/11/19/proof_of_solvency.html"
+    kb = dict(posts=[dict(id="solvency", url=url)], concerns=[], open_questions=[])
+    cex_kb = dict(quotes=[dict(post="solvency", text="Given this kind of setup, making even a single extra message to "
+                                                     "prove control of an address is an expensive operation!")])
+    quotes, posts = articles.kb_quotes(kb, cex_kb)
+    ok = f"See [post]({url}).\n\n> making even a single extra message to prove control of an address is an expensive operation!\n"
+    bad = ok.replace("expensive", "cheap")
+    check = lambda t: articles.problems(_meta(), dict(zh=t, en=t), None, set(), lambda k, i: True, quotes=quotes, posts=posts)
+    assert check(ok) == []
+    assert check(bad) == ["zh.md:3: blockquote not in a verified quote", "en.md:3: blockquote not in a verified quote"]

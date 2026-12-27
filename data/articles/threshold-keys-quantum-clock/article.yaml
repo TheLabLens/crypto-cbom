@@ -1,0 +1,108 @@
+slug: threshold-keys-quantum-clock
+date: "2026-12-28"
+title:
+  zh: 密钥拆开了，量子风险没有拆开
+  en: Splitting a key does not split the quantum risk
+summary:
+  zh: 托管把私钥拆成分片，但我们数据里的每条门限签名声明，产出的仍是普通的 ECDSA 或 EdDSA 签名。已有七条链的节点代码带着抗量子签名，十家机构的代码里一个也没有；扫描几乎看不见门限协议本身。
+  en: Custody splits keys into shares, yet every threshold claim in our data still outputs an ordinary ECDSA or EdDSA signature. Seven chains ship post-quantum signature code; none of the ten institutions does.
+sections: [cex]
+facts:
+  - id: members
+    label: {zh: "专区机构数（量子标签页）", en: "institutions in the section (quantum tab)"}
+    value: "10"
+    check: {kind: cex_count, key: members}
+    link: "site:cex?tab=quantum"
+  - id: threshold-projects
+    label: {zh: "公开门限签名代码的机构（门限标签页）", en: "institutions publishing threshold code (threshold tab)"}
+    value: "4"
+    check: {kind: cex_count, key: threshold_projects}
+    link: "site:cex?tab=threshold"
+  - id: threshold-claims
+    label: {zh: "门限签名声明（门限标签页）", en: "threshold claims (threshold tab)"}
+    value: "7"
+    check: {kind: cex_count, key: threshold_claims}
+    link: "site:cex?tab=threshold"
+  - id: pq-chains
+    label: {zh: "节点代码里有抗量子签名的链", en: "chains with post-quantum signature code in node clients"}
+    value: "7"
+    check: {kind: cex_count, key: pq_sig_chains}
+    link: "site:cex?tab=quantum"
+  - id: pq-stacks
+    label: {zh: "代码里有抗量子签名的机构", en: "institutions with post-quantum signature code"}
+    value: "0"
+    check: {kind: cex_count, key: pq_sig_stacks}
+    link: "site:cex?tab=quantum"
+  - id: mldsa-chains
+    label: {zh: "ML-DSA-44：链（签名方案表）", en: "ML-DSA-44: chains (schemes table)"}
+    value: "7"
+    check: {kind: cex_scheme, algo: ml-dsa-44, col: chains}
+    link: "site:cex?tab=keys"
+  - id: mldsa-stacks
+    label: {zh: "ML-DSA-44：机构（签名方案表）", en: "ML-DSA-44: institutions (schemes table)"}
+    value: "0"
+    check: {kind: cex_scheme, algo: ml-dsa-44, col: stacks}
+    link: "site:cex?tab=keys"
+  - id: catalog
+    label: {zh: "目录里的门限原语（门限标签页）", en: "threshold primitives in the catalogue (threshold tab)"}
+    value: "2"
+    check: {kind: cex_count, key: threshold_catalog}
+    link: "site:cex?tab=threshold"
+  - id: inactive
+    label: {zh: "不活跃、未扫描的仓库（概览覆盖行）", en: "inactive, unscanned repositories (overview coverage)"}
+    value: "2"
+    check: {kind: cex_count, key: inactive}
+    link: "site:cex"
+  - id: kryptology-users
+    label: {zh: "kryptology：生产依赖它的项目", en: "kryptology: projects with it in production"}
+    value: "9"
+    check: {kind: lib_projects, lib: "pkg:golang/github.com/coinbase/kryptology"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fcoinbase%2Fkryptology"
+  - id: kryptology-direct
+    label: {zh: "kryptology：直接声明它的项目", en: "kryptology: projects declaring it directly"}
+    value: "0"
+    check: {kind: lib_direct_projects, lib: "pkg:golang/github.com/coinbase/kryptology"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fcoinbase%2Fkryptology"
+  - id: gg20-projects
+    label: {zh: "GG20：生产中使用的项目", en: "GG20: projects using it in production"}
+    value: "9"
+    check: {kind: algo_projects, algo: gg20}
+    link: "site:primitive/gg20"
+  - id: cbmpc-algos
+    label: {zh: "cb-mpc：扫描到的原语（门限标签页）", en: "cb-mpc: primitives found (threshold tab)"}
+    value: "25"
+    check: {kind: cex_repo, repo: coinbase/coinbase/cb-mpc, stat: algos}
+    link: "site:cex?tab=threshold"
+  - id: cbmpc-shor
+    label: {zh: "cb-mpc：其中 Shor 可破", en: "cb-mpc: of them Shor-breakable"}
+    value: "12"
+    check: {kind: cex_repo, repo: coinbase/coinbase/cb-mpc, stat: shor}
+    link: "site:cex?tab=threshold"
+  - id: mpclib-algos
+    label: {zh: "mpc-lib：扫描到的原语（门限标签页）", en: "mpc-lib: primitives found (threshold tab)"}
+    value: "15"
+    check: {kind: cex_repo, repo: fireblocks/fireblocks/mpc-lib, stat: algos}
+    link: "site:cex?tab=threshold"
+  - id: mpclib-shor
+    label: {zh: "mpc-lib：其中 Shor 可破", en: "mpc-lib: of them Shor-breakable"}
+    value: "9"
+    check: {kind: cex_repo, repo: fireblocks/fireblocks/mpc-lib, stat: shor}
+    link: "site:cex?tab=threshold"
+  - id: with-pq
+    label: {zh: "有抗量子代码的机构（量子标签页）", en: "institutions with post-quantum code (quantum tab)"}
+    value: "1"
+    check: {kind: cex_count, key: with_pq}
+    link: "site:cex?tab=quantum"
+  - id: coinbase-q
+    label: {zh: "Coinbase：量子 Q", en: "Coinbase: quantum Q"}
+    value: "30.0"
+    check: {kind: score_value, project: coinbase, dim: q}
+    link: "site:project/coinbase"
+quotes: []
+literals:
+  - {text: "Ed25519", why: "signature scheme name"}
+  - {text: "secp256k1", why: "curve name"}
+  - {text: "EIP-7702", why: "Ethereum improvement proposal number inside the quoted futures6 passage"}
+  - {text: "Lindell 17", why: "protocol name, as in the OKX claim"}
+  - {text: "GG20", why: "protocol name"}
+  - {text: "BIP-32", why: "key-derivation standard name"}

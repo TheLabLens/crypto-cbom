@@ -27,7 +27,7 @@ export const AUDIENCES: Audience[] = [
     examples: projects('binance', 'coinbase', 'ethereum', 'solana', 'metamask', 'uniswap-v3'),
   },
   {
-    id: 'exchange', icon: '⇄',
+    id: 'exchange', icon: '⇄', section: 'cex',
     steps: [
       { key: 'cex', to: { page: 'type', id: 'CEX' }, testid: 'step-compare-cex' },
       { key: 'custody', to: { page: 'type', id: 'Custody' } },

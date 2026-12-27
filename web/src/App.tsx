@@ -46,6 +46,7 @@ const pages = {
   for: lazy(() => import('./pages/Paths')),
   builders: lazy(() => import('./pages/Builders')),
   ethereum: lazy(() => import('./pages/Ethereum')),
+  cex: lazy(() => import('./pages/Cex')),
   articles: lazy(() => import('./pages/Articles')),
   compare: lazy(() => import('./pages/Compare')),
 } satisfies Record<PageId, React.LazyExoticComponent<(p: { id: string }) => React.ReactNode>> as Partial<Record<string, React.LazyExoticComponent<(p: { id: string }) => React.ReactNode>>>

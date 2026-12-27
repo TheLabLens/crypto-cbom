@@ -1,0 +1,25 @@
+{
+  "_doc": "Shared fixture of the cex_repo rule (cbom/articles.py cex_repo_stats and web/src/lib/cex.ts repoStats).",
+  "algorithms": [
+    {"id": "groth16", "quantum": "vulnerable_shor", "risk": ["trusted_setup"]},
+    {"id": "bn254-pairing", "quantum": "vulnerable_shor", "risk": []},
+    {"id": "poseidon", "quantum": "unknown", "risk": []},
+    {"id": "sha-256", "quantum": "vulnerable_grover", "risk": []},
+    {"id": "kzg", "quantum": "vulnerable_shor", "risk": ["trusted_setup"]}
+  ],
+  "cex": {
+    "version": 1,
+    "counts": {"members": 2, "reserves_repos": 2},
+    "schemes": [["ecdsa-secp256k1", 103, ["a", "b"]], ["ml-dsa-44", 7, []]],
+    "repos": {
+      "a/zk": [["bn254-pairing", 2], ["groth16", 16], ["poseidon", 2], ["sha-256", 8]],
+      "b/tree": [["sha-256", 16]],
+      "b/none": []
+    }
+  },
+  "expected": {
+    "a/zk": {"algos": ["bn254-pairing", "groth16", "poseidon", "sha-256"], "shor": ["bn254-pairing", "groth16"], "trusted": ["groth16"], "unknown": ["poseidon"]},
+    "b/tree": {"algos": ["sha-256"], "shor": [], "trusted": [], "unknown": []},
+    "b/none": {"algos": [], "shor": [], "trusted": [], "unknown": []}
+  }
+}

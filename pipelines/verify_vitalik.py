@@ -3,7 +3,7 @@
 usage: python pipelines/verify_vitalik.py [--refresh]
 
 For every cited post: the <title> equals posts[].title, the URL date equals posts[].date, every concern,
-open-question and article (data/articles/*/article.yaml quotes) quote is a substring of the post text
+open-question, exchange-section (data/kb/cex.yaml) and article (data/articles/*/article.yaml quotes) quote is a substring of the post text
 (whitespace collapsed on both sides), and every named[].as alias occurs in its post.
 Writes dist/vitalik-verify.json; the last line printed is the summary.
 Exit 0 when everything matches, 1 on any mismatch (fix the YAML, never loosen the check), 2 when a post could
@@ -61,6 +61,14 @@ def main():
                 print(f"article:{meta['slug']}: unknown post {q['post']!r}")
                 return 1
             quotes.setdefault(q["post"], []).append((f"article:{meta['slug']}", q["text"]))
+    # Exchange-section quotes (v6 design-4 §5), checked under the owner id cex:<id>.
+    cex = ROOT / "data" / "kb" / "cex.yaml"
+    if cex.exists():
+        for q in yaml.safe_load(cex.read_text(encoding="utf-8"))["quotes"]:
+            if q["post"] not in post_ids:
+                print(f"cex:{q['id']}: unknown post {q['post']!r}")
+                return 1
+            quotes.setdefault(q["post"], []).append((f"cex:{q['id']}", q["text"]))
     aliases = {}
     for c in kb["concerns"]:
         for n in c.get("named", []):

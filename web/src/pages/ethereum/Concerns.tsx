@@ -48,7 +48,7 @@ function ByConcern({ m }: { m: Model }) {
           {concernPosts(eth, c).map(p => p.date.slice(0, 7)).join(' · ')}</span> },
       { key: 'algos', header: t('tbl.primitives'), width: 'minmax(190px, 1.2fr)', sort: c => c.algos.length, render: c => <AlgoLinks m={m} algos={c.algos} n={2} /> },
       { key: 'groups', header: t('eth.col.groups'), width: '150px', sort: c => concernScope(eth, c).length,
-        render: c => <span className="muted ellipsis">{!inSection(eth, c) ? t('eth.cexNext')
+        render: c => <span className="muted ellipsis">{!inSection(eth, c) ? t('eth.cexSection')
           : c.groups.length ? c.groups.map(short).join(' · ') : t('eth.allGroups')}</span> },
       { key: 'match', header: t('eth.col.match'), width: '110px', sort: c => c.match, render: c => <MatchBadge match={c.match} /> },
       touch<EthConcern>(c => c.projects.length, c => scopeSize(eth, c)),

@@ -38,6 +38,15 @@
     en: Hashes link blocks into a chain, derive addresses and check data integrity. A good hash makes it very hard to find two inputs with the same fingerprint (collision resistance). SHA-1 and MD5 have lost that property.
   algo_ids: [sha-256, keccak-256]
   see_also: [legacy-algorithm, grover]
+- id: hmac
+  topic: basics
+  term: {zh: "HMAC", en: "HMAC"}
+  short: {zh: "用共享密钥给消息做的校验码；双方持有同一把密钥，不是公钥签名。", en: "A check value made with a shared secret; both sides hold the same key."}
+  long:
+    zh: 交易所 API 常用 HMAC-SHA256 或 HMAC-SHA512 给请求做认证：用户和交易所各持一份同样的 API 密钥。它只依赖哈希函数，量子计算机用 Grover 算法最多把强度减半，不会像 Shor 算法那样直接攻破。代价是密钥本身是秘密，必须两边都保管好。
+    en: Exchange APIs often authenticate requests with HMAC-SHA256 or HMAC-SHA512, where the customer and the exchange hold the same API secret. It relies only on a hash function, so a quantum computer running Grover's algorithm at most halves its strength, and Shor's algorithm does not apply. The cost is that the key itself is secret and both sides must protect it.
+  algo_ids: [hmac]
+  see_also: [hash, signature, grover]
 - id: public-key
   topic: basics
   term: {zh: "公钥", en: "Public key"}
@@ -257,6 +266,15 @@
     en: Custodians and exchanges often protect large balances with threshold signatures (MPC-TSS). These still rely on quantum-vulnerable signatures such as ECDSA and EdDSA and are very sensitive to how nonces are used.
   algo_ids: [frost]
   see_also: [custody, nonce, signature]
+- id: threshold-signature
+  topic: structure
+  term: {zh: "门限签名", en: "Threshold signature"}
+  short: {zh: "n 份密钥分片中至少 t 份合作才能签名；链上看到的仍是一个普通签名。", en: "t of n key shares sign together; the chain sees one ordinary signature."}
+  long:
+    zh: 门限签名（TSS，常与 MPC 并称）把一把私钥拆成分片，签名时由足够多的分片持有者共同计算，任何一方都拿不到完整私钥。它防的是单台设备或单个人被攻破。签出来的结果是标准的 ECDSA 或 EdDSA 签名，所以链上验证方式不变，量子风险也和普通签名一样。常见协议有 GG20、CMP、DKLs、Lindell 17 和 FROST；本站的原语目录只单列 GG20 和 FROST，其余协议按 ECDSA 计。
+    en: A threshold signature (TSS, often called MPC) splits one private key into shares; enough share holders compute a signature together and no single party ever holds the whole key. It protects against one compromised device or person. The output is a standard ECDSA or EdDSA signature, so the chain verifies it as usual and its quantum risk is that of an ordinary signature. Common protocols are GG20, CMP, DKLs, Lindell 17 and FROST; our catalogue lists only GG20 and FROST, the others count as ECDSA.
+  algo_ids: [gg20, frost]
+  see_also: [mpc, signature, custody]
 - id: custody
   topic: structure
   term: {zh: "托管", en: "Custody"}

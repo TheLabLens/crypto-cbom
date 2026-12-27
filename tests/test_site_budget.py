@@ -12,6 +12,7 @@ SUMMARY_MAX = 150 * 1024
 SHARD_MEDIAN_MAX = 60 * 1024
 LIB_VERSIONS_MAX = 80 * 1024
 DEPS_MAX = 160 * 1024
+CEX_MAX = 16 * 1024
 
 
 @pytest.mark.skipif(not SQLITE_DB.exists(), reason="needs dist/crypto_cbom.sqlite from make build-db")
@@ -78,6 +79,7 @@ def test_exported_data_fits_the_budget(tmp_path):
     assert summary["counts"]["alone_libraries"] == len(users)
     assert summary["counts"]["alone_projects"] == len({pid for _, pid in pairs})
     assert sizes["deps"] <= DEPS_MAX, sizes
+    assert sizes["cex"] <= CEX_MAX, sizes
     deps = json.loads((tmp_path / "deps.json").read_text())
     assert deps["version"] == 1
     pkgs, projects, repos = deps["pkgs"], deps["projects"], deps["repos"]

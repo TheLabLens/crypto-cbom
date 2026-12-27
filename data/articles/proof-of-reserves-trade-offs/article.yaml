@@ -1,0 +1,83 @@
+slug: proof-of-reserves-trade-offs
+date: "2026-12-28"
+title:
+  zh: 储备证明：便宜的一半，和难的一半
+  en: "Proofs of reserves: the cheap half and the hard half"
+summary:
+  zh: 六家交易所里有四家公开了储备证明代码，选的假设几乎相反：普通 SHA-256 树、需要可信设置的 Groth16、Plonky2 求和树。负债一侧迁移起来便宜，掌管资产的密钥却不是。
+  en: "Four of six exchanges publish proof-of-reserves code with opposite assumptions: SHA-256 trees, a Groth16 SNARK with a trusted setup, a Plonky2 sum tree. Liabilities migrate cheaply; asset keys do not."
+sections: [cex, ethereum]
+facts:
+  - id: cex
+    label: {zh: "专区里的中心化交易所（概览）", en: "centralised exchanges in the section (overview)"}
+    value: "6"
+    check: {kind: cex_count, key: cex}
+    link: "site:cex"
+  - id: reserves-projects
+    label: {zh: "公开储备证明代码的交易所（概览）", en: "exchanges publishing proof-of-reserves code (overview)"}
+    value: "4"
+    check: {kind: cex_count, key: reserves_projects}
+    link: "site:cex"
+  - id: reserves-repos
+    label: {zh: "储备证明仓库（概览）", en: "proof-of-reserves repositories (overview)"}
+    value: "5"
+    check: {kind: cex_count, key: reserves_repos}
+    link: "site:cex"
+  - id: bybit-shor
+    label: {zh: "Bybit merkle-proof：Shor 可破列", en: "Bybit merkle-proof: Shor-breakable column"}
+    value: "0"
+    check: {kind: cex_repo, repo: bybit/bybit-exchange/merkle-proof, stat: shor}
+    link: "site:cex?tab=reserves"
+  - id: bitget-shor
+    label: {zh: "Bitget proof-of-reserves：Shor 可破列", en: "Bitget proof-of-reserves: Shor-breakable column"}
+    value: "0"
+    check: {kind: cex_repo, repo: bitget/bitgetlimited/proof-of-reserves, stat: shor}
+    link: "site:cex?tab=reserves"
+  - id: binance-shor
+    label: {zh: "Binance zkmerkle：Shor 可破列", en: "Binance zkmerkle: Shor-breakable column"}
+    value: "4"
+    check: {kind: cex_repo, repo: binance/binance/zkmerkle-proof-of-solvency, stat: shor}
+    link: "site:cex?tab=reserves"
+  - id: binance-trusted
+    label: {zh: "Binance zkmerkle：需要可信设置列", en: "Binance zkmerkle: trusted-setup column"}
+    value: "1"
+    check: {kind: cex_repo, repo: binance/binance/zkmerkle-proof-of-solvency, stat: trusted}
+    link: "site:cex?tab=reserves"
+  - id: binance-unknown
+    label: {zh: "Binance zkmerkle：未评估列", en: "Binance zkmerkle: rated-unknown column"}
+    value: "2"
+    check: {kind: cex_repo, repo: binance/binance/zkmerkle-proof-of-solvency, stat: unknown}
+    link: "site:cex?tab=reserves"
+  - id: okx2-shor
+    label: {zh: "OKX v2：Shor 可破列", en: "OKX v2: Shor-breakable column"}
+    value: "0"
+    check: {kind: cex_repo, repo: okx/okx/proof-of-reserves-v2, stat: shor}
+    link: "site:cex?tab=reserves"
+  - id: okx2-trusted
+    label: {zh: "OKX v2：需要可信设置列", en: "OKX v2: trusted-setup column"}
+    value: "0"
+    check: {kind: cex_repo, repo: okx/okx/proof-of-reserves-v2, stat: trusted}
+    link: "site:cex?tab=reserves"
+  - id: okx2-unknown
+    label: {zh: "OKX v2：未评估列", en: "OKX v2: rated-unknown column"}
+    value: "3"
+    check: {kind: cex_repo, repo: okx/okx/proof-of-reserves-v2, stat: unknown}
+    link: "site:cex?tab=reserves"
+  - id: okx1-shor
+    label: {zh: "OKX proof-of-reserves：Shor 可破列", en: "OKX proof-of-reserves: Shor-breakable column"}
+    value: "11"
+    check: {kind: cex_repo, repo: okx/okx/proof-of-reserves, stat: shor}
+    link: "site:cex?tab=reserves"
+quotes: []
+literals:
+  - {text: "SHA-256", why: "hash function name"}
+  - {text: "Groth16", why: "proof system name"}
+  - {text: "BN254", why: "curve name"}
+  - {text: "Plonky2", why: "proof system name"}
+  - {text: "v2", why: "OKX's repository name proof-of-reserves-v2"}
+  - {text: "16 hexadecimal characters", why: "verbatim quote of the Bitget claim, `.substring(0, 16)`, shown on the reserves tab"}
+  - {text: "16 个十六进制字符", why: "verbatim quote of the Bitget claim, `.substring(0, 16)`, shown on the reserves tab"}
+  - {text: "64 bits", why: "arithmetic on the quoted length: 16 hex characters x 4 bits"}
+  - {text: "64-bit", why: "arithmetic on the quoted length: 16 hex characters x 4 bits"}
+  - {text: "64 位", why: "arithmetic on the quoted length: 16 hex characters x 4 bits"}
+  - {text: "2^32", why: "birthday bound of a 64-bit value: square root of 2^64"}
