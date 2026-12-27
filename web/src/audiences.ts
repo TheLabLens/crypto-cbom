@@ -7,7 +7,8 @@ export interface Target { page: PageId | 'external'; id?: string; query?: Record
 /** Texts: aud.<audience>.step.<key> and aud.<audience>.step.<key>.d */
 export interface Step { key: string; to: Target; testid?: string }
 export interface Example { kind: 'project' | 'library' | 'primitive'; id: string }
-export interface Audience { id: AudienceId; icon: string; steps: Step[]; examples: Example[] }
+/** `section`: the audience section page that answers this audience in full (v6), linked above the steps. */
+export interface Audience { id: AudienceId; icon: string; steps: Step[]; examples: Example[]; section?: PageId }
 
 const REPO = 'https://github.com/TheLabLens/crypto-cbom'
 const projects = (...ids: string[]): Example[] => ids.map((id) => ({ kind: 'project', id }))
@@ -47,9 +48,9 @@ export const AUDIENCES: Audience[] = [
     examples: projects('ethereum', 'arbitrum', 'base', 'solana'),
   },
   {
-    id: 'researcher', icon: '⌕',
+    id: 'researcher', icon: '⌕', section: 'builders',
     steps: [
-      { key: 'single', to: { page: 'single-points' } },
+      { key: 'single', to: { page: 'builders', query: { tab: 'single' } } },
       { key: 'libs', to: { page: 'libraries' } },
       { key: 'gaps', to: { page: 'lens', id: 'claim_vs_code_gap' } },
       { key: 'onchain', to: { page: 'onchain' } },
@@ -59,7 +60,7 @@ export const AUDIENCES: Audience[] = [
       'pkg:golang/github.com/supranational/blst'),
   },
   {
-    id: 'engineer', icon: '⚙',
+    id: 'engineer', icon: '⚙', section: 'builders',
     steps: [
       { key: 'families', to: { page: 'primitives' } },
       { key: 'pairing', to: { page: 'primitive', id: 'bn254-pairing' } },

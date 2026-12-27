@@ -139,6 +139,8 @@ export const SINGLE_POINTS = 50
 /** lib id -> project id -> versions seen in that project's manifests (as in its shard, up to 6) and the single-point flag. */
 export type LibVersions = Record<string, Record<string, { v: string[]; alone?: true }>>
 export const loadLibVersions = () => load<LibVersions>('lib-versions.json')
+/** Dependency structure for the builders section (lib/deps.ts); loaded only by that page. */
+export const loadDeps = () => load<import('./lib/deps').Deps>('deps.json')
 /** Drop a cached file and fetch it again (retry after a failed load). */
 export function reload<T>(path: string): Promise<T> {
   cache.delete(path)

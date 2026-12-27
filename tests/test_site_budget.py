@@ -11,6 +11,7 @@ from cbom.paths import SQLITE_DB
 SUMMARY_MAX = 150 * 1024
 SHARD_MEDIAN_MAX = 60 * 1024
 LIB_VERSIONS_MAX = 80 * 1024
+DEPS_MAX = 160 * 1024
 
 
 @pytest.mark.skipif(not SQLITE_DB.exists(), reason="needs dist/crypto_cbom.sqlite from make build-db")
@@ -70,6 +71,43 @@ def test_exported_data_fits_the_budget(tmp_path):
         users[lib].add(pid)
     top = sorted(users.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:site.SINGLE_POINTS]
     assert summary["single_points"] == [dict(lib=lib, n=len(ps), projects=sorted(ps)) for lib, ps in top]
+
+    # deps.json (v6 design-1 §3.4): structure, pairs and kinds against libs.json and the database.
+    assert summary["counts"]["alone_libraries"] == len(users)
+    assert summary["counts"]["alone_projects"] == len({pid for _, pid in pairs})
+    assert sizes["deps"] <= DEPS_MAX, sizes
+    deps = json.loads((tmp_path / "deps.json").read_text())
+    assert deps["version"] == 1
+    pkgs, projects, repos = deps["pkgs"], deps["projects"], deps["repos"]
+    assert pkgs == sorted(set(pkgs)) and projects == sorted(set(projects)) and repos == sorted(set(repos))
+    assert len(deps["repo_project"]) == len(repos) and all(0 <= p < len(projects) for p in deps["repo_project"])
+    for l, p, kind in deps["uses"]:
+        assert 0 <= l < len(pkgs) and 0 <= p < len(projects) and kind in (0, 1, 2, 3)
+    for a, b, rs in deps["edges"]:
+        assert 0 <= a < len(pkgs) and 0 <= b < len(pkgs) and rs and all(0 <= r < len(repos) for r in rs)
+    for row in deps["alone"]:
+        assert 0 <= row[0] < len(pkgs) and 0 <= row[1] < len(projects) and len(row) == 6
+    prod_pairs = {(lib["id"], pid) for lib in libs.values() for pid in lib["projects"]}
+    assert {(pkgs[l], projects[p]) for l, p, _ in deps["uses"]} == prod_pairs
+    assert {(pkgs[row[0]], projects[row[1]]) for row in deps["alone"]} == pairs
+    rank = {"direct": 0, "submodule": 1, "vendored": 1, "transitive": 2, "unresolved": 3}
+    with closing(sqlite3.connect(SQLITE_DB)) as db:
+        expected = {}
+        for lib, pid, dep_type in db.execute("""SELECT d.package_purl, r.project_id, d.dep_type FROM repo_lib_deps d
+                                               JOIN repositories r USING (repo_id) WHERE d.scope = 'production'"""):
+            expected[(lib, pid)] = min(rank[dep_type], expected.get((lib, pid), 9))
+        assert {(pkgs[l], projects[p]): k for l, p, k in deps["uses"]} == expected
+        repo_project = dict(db.execute("SELECT repo_id, project_id FROM repositories"))
+        assert all(projects[deps["repo_project"][i]] == repo_project[r] for i, r in enumerate(repos))
+        import random
+        sample = random.Random(6).sample(deps["edges"], min(200, len(deps["edges"])))
+        for a, b, rs in sample:
+            for r in rs:
+                assert db.execute("""SELECT 1 FROM dep_chain_edges e JOIN repo_lib_deps d ON d.repo_id = e.repo_id
+                                     AND d.package_purl = e.child_purl AND d.manifest_path = e.manifest_path
+                                     AND d.scanned_commit_sha = e.scanned_commit_sha AND d.scope = 'production'
+                                     WHERE e.repo_id = ? AND e.parent_purl = ? AND e.child_purl = ?""",
+                                  (repos[r], pkgs[a], pkgs[b])).fetchone(), (repos[r], pkgs[a], pkgs[b])
 
 
 def test_single_points_constant_matches_web():

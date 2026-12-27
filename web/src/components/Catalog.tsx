@@ -59,10 +59,11 @@ function CheckAtlas({ kind, id }: Target) {
 }
 
 export function DetailActions({ kind, id, hasUsers }: Target & { hasUsers: boolean }) {
-  const { t } = useT()
+  const { t, lang } = useT()
   return <div className="head-actions">
     {hasUsers ? <AtlasLink kind={kind} id={id} /> : <CheckAtlas kind={kind} id={id} />}
     <a className="btn" href={intakeUrlWith('mapping', { target_id: id })} target="_blank" rel="noopener noreferrer">{t('cat.fix')} <Icon name="external" /></a>
+    {kind === 'library' && hasUsers && <a className="btn" href={href(lang, 'builders', '', { tab: 'impact', lib: id })}><Icon name="builders" />{t('bld.blastBtn')}</a>}
     {kind === 'library' && <a className="btn" href={intakeUrlWith('security', { affected: id })} target="_blank" rel="noopener noreferrer">{t('lib.security')} <Icon name="external" /></a>}
   </div>
 }

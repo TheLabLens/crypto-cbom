@@ -1,7 +1,9 @@
 // URL filter validation (design §8.1). The URL is the trust boundary of a static site.
 export type Allowed = Record<string, ReadonlySet<string>>
 
-const MAX = 64
+/** Longest accepted value (library ids reach 124 characters); dropped values are shown up to SHOWN characters. */
+const MAX_VALUE = 128
+const SHOWN = 64
 
 /** Checks every key named in `allowed`; other keys pass through. `all` is removed silently, unknown values are reported. */
 export function sanitize(query: URLSearchParams, allowed: Allowed): { clean: URLSearchParams; dropped: [string, string][] } {
@@ -11,8 +13,8 @@ export function sanitize(query: URLSearchParams, allowed: Allowed): { clean: URL
     const set = allowed[k]
     if (!set) { clean.append(k, v); continue }
     if (v === 'all') continue
-    if (v.length <= MAX && set.has(v)) { clean.append(k, v); continue }
-    dropped.push([k, v.length > MAX ? `${v.slice(0, MAX)}…` : v])
+    if (v.length <= MAX_VALUE && set.has(v)) { clean.append(k, v); continue }
+    dropped.push([k, v.length > SHOWN ? `${v.slice(0, SHOWN)}…` : v])
   }
   return { clean, dropped }
 }

@@ -1,0 +1,15 @@
+// Audience sections (v6 design-1 §4.2): one entry per live section drives the sidebar group "By role" and the
+// home entry strip. Texts: sec.<id>.title, sec.<id>.q (key question), sec.<id>.fact (template over fact()).
+import type { IconName } from './components/Icons'
+import type { Summary } from './data'
+import type { PageId } from './routes'
+export interface AudienceSection {
+  id: 'builders'
+  page: PageId & IconName
+  /** Values for the sec.<id>.fact template; null when the export predates the counts. */
+  fact: (s: Summary) => Record<string, number> | null
+}
+export const SECTIONS: AudienceSection[] = [
+  { id: 'builders', page: 'builders', fact: s => s.counts.alone_libraries == null ? null
+      : { libs: s.counts.alone_libraries, projects: s.counts.alone_projects } },
+]

@@ -8,6 +8,8 @@ Layout under the output directory (default web/public/data):
   glossary.json         bilingual glossary (data/kb/glossary.yaml)
   lib-versions.json     per library and production dependent: versions seen in manifests (as in the shard)
                         and `alone: true` for every pair that relies on the library alone (all S rows)
+  deps.json             production dependency structure for the builders section: use kind per (library, project),
+                        lockfile parent->child edges per repository, and every S row that relies on one library
 
 Evidence masks are bit sets per (project, primitive):
   1 official claim, 2 production dependency, 4 non-production dependency only,
@@ -147,6 +149,58 @@ def _alone_pairs(db):
                                   WHERE dimension = 'S' AND code IN ('s.single_lib', 's.single_lib_sole')"""):
         users[lib].add(pid)
     return users
+
+
+# Rank of repo_lib_deps.dep_type in deps.json `uses`: the most direct production use of a pair wins.
+DEP_KIND = dict(direct=0, submodule=1, vendored=1, transitive=2, unresolved=3)
+
+
+def _deps(db):
+    """deps.json: production dependency structure of every (crypto library, project) pair.
+
+    uses  [pkg, project, kind]: kind 0 direct, 1 bundled (submodule/vendored), 2 transitive, 3 depth unknown
+          (unresolved), the minimum over all of the project's production rows.
+    edges [parent, child, [repo, ...]]: lockfile parent->child edges whose child is a production dependency
+          in the same manifest and commit; kept per repository so chains are never stitched across repos.
+    alone [pkg, project, algo, function class, function zone, risk points]: S rows that rely on one library.
+    Indices point into the sorted `pkgs`, `projects` and `repos` lists; repo_project maps repos to projects.
+    """
+    uses = {}
+    for lib, pid, dep_type in db.execute("""SELECT d.package_purl, r.project_id, d.dep_type FROM repo_lib_deps d
+                                          JOIN repositories r USING (repo_id) WHERE d.scope = 'production'"""):
+        kind = DEP_KIND.get(dep_type, 3)
+        uses[(lib, pid)] = min(kind, uses.get((lib, pid), kind))
+    edge_repos = defaultdict(set)
+    for parent, child, repo in db.execute("""
+            SELECT e.parent_purl, e.child_purl, e.repo_id FROM dep_chain_edges e
+            WHERE EXISTS (SELECT 1 FROM repo_lib_deps d WHERE d.repo_id = e.repo_id AND d.package_purl = e.child_purl
+                          AND d.manifest_path = e.manifest_path AND d.scanned_commit_sha = e.scanned_commit_sha
+                          AND d.scope = 'production')"""):
+        edge_repos[(parent, child)].add(repo)
+    alone = []
+    for row in _rows(db, """SELECT lib_id, project_id, algo_id, functions, contribution FROM score_factors
+                             WHERE dimension = 'S' AND code IN ('s.single_lib', 's.single_lib_sole')
+                             ORDER BY lib_id, project_id, rank"""):
+        try:
+            fn = json.loads(row["functions"])[0]
+        except (ValueError, TypeError, IndexError, KeyError):
+            fn = {}
+        fn = fn if isinstance(fn, dict) else {}
+        alone.append((row["lib_id"], row["project_id"], row["algo_id"], fn.get("class"), fn.get("zone"),
+                      round(row["contribution"], 1)))
+    repo_of = dict(db.execute("SELECT repo_id, project_id FROM repositories"))
+    repos = sorted({r for rs in edge_repos.values() for r in rs})
+    projects = sorted({p for _, p in uses} | {a[1] for a in alone} | {repo_of[r] for r in repos})
+    pkgs = sorted({l for l, _ in uses} | {a[0] for a in alone} | {x for pair in edge_repos for x in pair})
+    pi, ji, ri = ({v: i for i, v in enumerate(xs)} for xs in (pkgs, projects, repos))
+    return dict(
+        version=1, projects=projects, repos=repos, repo_project=[ji[repo_of[r]] for r in repos], pkgs=pkgs,
+        uses=[[pi[l], ji[p], k] for (l, p), k in sorted(uses.items())],
+        edges=[[pi[a], pi[b], sorted(ri[r] for r in rs)] for (a, b), rs in sorted(edge_repos.items())],
+        alone=[[pi[l], ji[p], algo, cls, zone, delta] for l, p, algo, cls, zone, delta in alone],
+    )
+
+
 def _single_points(users):
     """Libraries that most projects depend on alone, top SINGLE_POINTS."""
     top = sorted(users.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:SINGLE_POINTS]
@@ -176,7 +230,8 @@ def gzip_sizes(out: Path):
     size = lambda path: len(gzip.compress(path.read_bytes(), mtime=0))
     shards = sorted(size(p) for p in (out / "project").glob("*.json"))
     return dict(summary=size(out / "summary.json"), shard_median=statistics.median(shards), shard_max=shards[-1],
-                lib_versions=size(out / "lib-versions.json") if (out / "lib-versions.json").exists() else 0)
+                lib_versions=size(out / "lib-versions.json") if (out / "lib-versions.json").exists() else 0,
+                deps=size(out / "deps.json") if (out / "deps.json").exists() else 0)
 
 
 def export(out: Path, db_path: Path = SQLITE_DB):
@@ -358,6 +413,8 @@ def export(out: Path, db_path: Path = SQLITE_DB):
             onchain_findings=db.execute("SELECT COUNT(*) FROM onchain_findings").fetchone()[0],
             claims=db.execute("SELECT COUNT(*) FROM project_algo_claims").fetchone()[0],
             code_scanned_projects=len(code_scanned),
+            alone_libraries=len(alone),
+            alone_projects=len({p for ps in alone.values() for p in ps}),
         )
         algo_index = {a["algo_id"]: i for i, a in enumerate(algos)}
         summary = dict(
@@ -394,6 +451,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
                                         projects=sorted(lib_projects[l["lib_id"]][0]),
                                         nonprod=sorted(lib_projects[l["lib_id"]][1]))
                                    for l in libs])
+        _write(out / "deps.json", _deps(db))
         _write(out / "atlas.json", _atlas(algos, projects, libs, lib_algos, lib_use, masks))
         _write(out / "onchain.json", _rows(db, """
             SELECT t.target_id, t.project_id, t.chain, t.address, t.role, t.source_url,
@@ -416,7 +474,7 @@ def export(out: Path, db_path: Path = SQLITE_DB):
     sizes = gzip_sizes(out)
     print(f"export site: gzip summary.json {sizes['summary'] / 1024:.1f} KB, project shards median "
           f"{sizes['shard_median'] / 1024:.1f} KB, max {sizes['shard_max'] / 1024:.1f} KB, "
-          f"lib-versions.json {sizes['lib_versions'] / 1024:.1f} KB")
+          f"lib-versions.json {sizes['lib_versions'] / 1024:.1f} KB, deps.json {sizes['deps'] / 1024:.1f} KB")
     return 0
 
 

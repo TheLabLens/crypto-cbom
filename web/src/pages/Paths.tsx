@@ -106,6 +106,11 @@ function PathView({ a }: { a: Audience }) {
       <PageHead kicker={t('paths.kicker')} title={t(`aud.${a.id}.title`)} lede={t(`aud.${a.id}.lede`)}>
         <p className="path-q">{t(`aud.${a.id}.q`)}</p>
       </PageHead>
+      {a.section && (
+        <a className="path-section" href={href(lang, a.section)} data-testid="path-section">
+          <span>{t('paths.section', { title: t(`page.${a.section}`) })}</span><span className="arrow" aria-hidden="true">→</span>
+        </a>
+      )}
       <section className="section first">
         <h2 className="sub-h">{t('paths.steps')}</h2>
         <ol className="path-steps">

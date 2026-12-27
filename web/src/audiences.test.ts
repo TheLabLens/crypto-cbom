@@ -30,6 +30,10 @@ test('every internal target is a known page and external targets carry a URL', (
   }
 })
 
+test('audience sections are known pages', () => {
+  for (const a of AUDIENCES) if (a.section) assert.ok((PAGE_IDS as readonly string[]).includes(a.section), a.id)
+  assert.deepEqual(AUDIENCES.filter((a) => a.section).map((a) => a.id), ['researcher', 'engineer'])
+})
 test('examples and entity step targets exist in the fixtures', () => {
   for (const a of AUDIENCES) {
     for (const e of a.examples) assert.ok(have[e.kind].has(e.id), `${a.id}: ${e.kind} ${e.id}`)

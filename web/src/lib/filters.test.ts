@@ -24,8 +24,15 @@ test('removes all without reporting it', () => {
 })
 
 test('drops over-long values and truncates the report', () => {
-  const long = 'C'.repeat(100)
+  const long = 'C'.repeat(200)
   const { clean, dropped } = sanitize(new URLSearchParams({ type: long }), { type: new Set([long]) })
   assert.equal(clean.toString(), '')
   assert.equal(dropped[0][1], `${'C'.repeat(64)}…`)
+})
+test('accepts long members such as library ids', () => {
+  const id = `pkg:golang/${'x'.repeat(56)}`
+  assert.equal(id.length, 67)
+  const { clean, dropped } = sanitize(new URLSearchParams({ lib: id }), { lib: new Set([id]) })
+  assert.equal(clean.get('lib'), id)
+  assert.deepEqual(dropped, [])
 })

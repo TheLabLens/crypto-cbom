@@ -7,6 +7,7 @@ import { loadIndexed, type Algorithm, type Indexed } from '../data'
 import { useT } from '../i18n'
 import { homeModel, type HomeModel } from '../lib/home'
 import { href } from '../router'
+import { SECTIONS } from '../sections'
 import './home.css'
 
 const HeroAtlas = lazy(() => import('./HeroAtlas'))
@@ -19,7 +20,7 @@ function Overview({ idx }: { idx?: Indexed }) {
     [zh ? '项目数' : 'Projects', c?.projects, href(lang, 'board')],
     [zh ? '密码学原语' : 'Primitives', c?.primitives, href(lang, 'primitives')],
     [zh ? '开源加密库' : 'Open-source libraries', c?.libraries, href(lang, 'libraries')],
-    [zh ? '高危单点库（精选）' : 'Top single-point libraries', c?.single_points ?? idx?.summary.single_points.length, href(lang, 'libraries', '', { single: 'true' })],
+    [zh ? '被单独依赖的库' : 'Libraries relied on alone', c?.alone_libraries ?? idx?.summary.single_points.length, href(lang, 'builders', '', { tab: 'single' })],
   ] as const
   return <header className="home-overview">
     <div>
@@ -29,13 +30,36 @@ function Overview({ idx }: { idx?: Indexed }) {
     </div>
     <div className="home-stats">
       {stats.map(([label, value, url], i) => <a key={url} href={url}
-        title={i === 3 ? (zh ? '按单点依赖项目数选取，点击查看全部单点库' : 'Ranked by sole-dependency project count. View all single-point libraries.') : undefined}>
+        title={i === 3 ? (zh ? '至少有一个项目的某项关键功能只由这个库实现。点击查看全部' : 'At least one project relies on the library alone for a critical function. View all') : undefined}>
         <strong className="num">{num(value)}</strong><span>{label}</span>
       </a>)}
     </div>
   </header>
 }
 
+/** One row per audience section (v6 design-1 §4.4), then the role-guide hub. */
+function AudienceBar({ idx }: { idx?: Indexed }) {
+  const { t, lang, num } = useT()
+  return <nav className="home-audiences" aria-label={t('nav.audiences')}>
+    <ol>
+      {SECTIONS.map(s => {
+        const fact = idx && s.fact(idx.summary)
+        return <li key={s.id}>
+          <a href={href(lang, s.page)} data-testid={`home-sec-${s.id}`}>
+            <span className="home-aud-title"><Icon name={s.page} />{t(`sec.${s.id}.title`)}</span>
+            <span className="home-aud-q">{t(`sec.${s.id}.q`)}</span>
+            {fact && <span className="home-aud-fact num">{t(`sec.${s.id}.fact`, Object.fromEntries(Object.entries(fact).map(([k, v]) => [k, num(v)])))}</span>}
+            <span className="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      })}
+      <li className="home-aud-hub">
+        <a href={href(lang, 'for')}><span className="home-aud-title"><Icon name="for" />{t('nav.for')}</span>
+          <span className="home-aud-q">{t('sec.hub.q')}</span><span className="arrow" aria-hidden="true">→</span></a>
+      </li>
+    </ol>
+  </nav>
+}
 export function PrimitiveLinks({ items }: { items: Algorithm[] }) {
   const { lang } = useT()
   return <div className="home-primitives">
@@ -126,6 +150,7 @@ export function Home() {
   const loading = <div className="home-skeleton" role="status" aria-label={t('common.loading')} />
   return <div className="page wide home">
     <Overview idx={data} />
+    <AudienceBar idx={data} />
     {error ? <Notice>{t('common.error')} · {error.message}</Notice> :
       <section className="home-map" aria-label={t('page.atlas')}>
         <Suspense fallback={loading}>{data ? <HeroAtlas idx={data} fallback={loading} /> : loading}</Suspense>

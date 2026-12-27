@@ -6,12 +6,12 @@ import { activePage, ALL_PAGES, GROUPS, SHORTCUTS, TRACKS } from './nav.ts'
 import { PAGE_IDS } from './routes.ts'
 
 test('sidebar and search destinations are registered and translated', () => {
-  assert.deepEqual(GROUPS.map(g => g.key), ['nav.overview', 'nav.tracks', 'nav.crypto', 'nav.tools', 'nav.docs'])
+  assert.deepEqual(GROUPS.map(g => g.key), ['nav.overview', 'nav.audiences', 'nav.tracks', 'nav.crypto', 'nav.tools', 'nav.docs'])
   for (const group of GROUPS) {
     for (const dict of [zh, en]) assert.ok(dict[group.key], group.key)
   }
   assert.deepEqual(GROUPS.map((g) => g.pages.map((p) => p.page)), [
-    ['', 'board'], ['chains', 'wallets', 'bridges', 'defi', 'zk'],
+    ['', 'board'], ['builders', 'for'], ['chains', 'wallets', 'bridges', 'defi', 'zk'],
     ['libraries', 'primitives'], ['atlas', 'compare', 'matrix', 'applications', 'flow'], ['data', 'method', 'contribute'],
   ])
   assert.deepEqual(SHORTCUTS.map(p => p.page), GROUPS.flatMap(g => g.pages.map(p => p.page)))
@@ -50,4 +50,14 @@ test('legacy pages and unlisted categories remain searchable', () => {
     assert.ok(keys.has(key), key)
   }
   for (const id of ['Infra', 'CEX', 'Custody']) assert.ok(ALL_PAGES.some((p) => p.page === 'type' && p.id === id))
+})
+test('the builders section is found by role and topic words', async () => {
+  const { paletteScore, paletteValues } = await import('./lib/paletteScore.ts')
+  for (const [dict, words] of [[zh, ['研究者', '依赖链', 'blast radius']], [en, ['researcher', 'blast radius', 'dependency chain']]] as const) {
+    const values = paletteValues(dict as Record<string, string>, ALL_PAGES)
+    for (const w of words) {
+      const best = values.map(v => [v.key, paletteScore(v.value, w)] as const).sort((a, b) => b[1] - a[1])[0]
+      assert.equal(best[0], 'builders', `${w}: ${best[0]}`)
+    }
+  }
 })

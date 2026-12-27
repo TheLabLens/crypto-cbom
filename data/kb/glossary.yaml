@@ -88,6 +88,30 @@
     zh: 直接依赖是项目自己声明的包；传递依赖是这些包又引用的包。直接依赖更能说明项目的选择，所以评分对两者的信任程度不同。
     en: Direct dependencies are the packages a project declares itself; transitive dependencies are the packages those pull in. Direct ones say more about the project's own choices, so the scores trust them more.
   see_also: [manifest, crypto-library, production-scope]
+- id: transitive-dependency
+  topic: basics
+  term: {zh: "间接依赖", en: "Transitive dependency"}
+  short: {zh: "项目没有自己写进清单、而是被它用的某个包顺带引入的依赖。", en: "A dependency the project does not list itself; a package it uses pulls it in."}
+  long:
+    zh: 锁文件会记下每个包又引入了哪些包，所以能从项目自己的包一路追到某个加密库。多数加密库是这样进入项目的。依赖链是“入口包 → … → 加密库”这条路径；Go 的 go.sum 和部分 yarn / pnpm 条目不记录这层关系，这时只知道项目用了它，不知道经由谁。
+    en: Lockfiles record which packages each package pulls in, so a chain can be followed from the project's own package down to a crypto library. Most crypto libraries reach projects this way. A dependency chain is the path entry package → … → crypto library; Go go.sum files and some yarn / pnpm entries do not record this, so only the use is known, not the route.
+  see_also: [dependency, carrier-package, manifest]
+- id: carrier-package
+  topic: basics
+  term: {zh: "载体包", en: "Carrier package"}
+  short: {zh: "在锁文件里直接引入某个加密库的上一级包。", en: "The package that directly pulls a crypto library in, according to a lockfile."}
+  long:
+    zh: 载体包本身可能不是加密库，例如网络或随机数相关的通用包。一个载体包被很多项目使用时，它选用的加密库也随之进入这些项目；换掉或升级加密库往往要从载体包着手。
+    en: A carrier is often not a crypto library itself, for example a networking or randomness package. When many projects use one carrier, the crypto libraries it chooses enter all of them; replacing or upgrading such a library often starts at the carrier.
+  see_also: [transitive-dependency, dependency, blast-radius]
+- id: blast-radius
+  topic: basics
+  term: {zh: "影响范围", en: "Blast radius"}
+  short: {zh: "一个库出现缺陷时，会在生产中受到影响的项目集合。", en: "The set of projects affected in production if a library has a flaw."}
+  long:
+    zh: 这里的影响范围按生产依赖统计：直接引用、内置（子模块或拷贝）、间接引入和深度未知的都算。单独依赖这个库的项目受影响最大，因为同一功能没有别的实现可以替代。
+    en: Here the blast radius counts production dependencies of every kind, direct, bundled (submodule or vendored copy), transitive and depth unknown. Projects that rely on the library alone are hit hardest, because no other implementation covers the same function.
+  see_also: [single-point, dependency, transitive-dependency]
 - id: open-source
   topic: basics
   term: {zh: "开源", en: "Open source"}

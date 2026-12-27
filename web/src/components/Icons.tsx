@@ -33,6 +33,8 @@ const paths = {
   search: 'M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M15 15l6 6',
   sun: 'M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
   moon: 'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+  builders: 'M12 3v5M5 16v-3h14v3M12 8v5M3 16h4v5H3zM10 16h4v5h-4zM17 16h4v5h-4zM9 3h6v5H9z',
+  for: 'M8 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0M4 21v-2a5 5 0 0 1 9-3M15 18h6m-3-3 3 3-3 3',
 }
 export type IconName = keyof typeof paths
 
