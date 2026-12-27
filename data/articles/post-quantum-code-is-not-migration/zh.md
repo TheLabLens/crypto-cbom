@@ -28,7 +28,7 @@ Tezos 的风险分 R 是 [63.5](site:project/tezos)，评级 E。其中量子 Q 
 
 专门实现 ML-DSA 签名的包，版本都还在 1.0 之前：fips204 最高 [0.5.0](site:library/pkg%3Acargo%2Ffips204)，libcrux-ml-dsa 最高 [0.0.12](site:library/pkg%3Acargo%2Flibcrux-ml-dsa)，ml-dsa 最高 [0.1.2](site:library/pkg%3Acargo%2Fml-dsa)，@noble/post-quantum 最高 [0.7.1](site:library/pkg%3Anpm%2F%2540noble%2Fpost-quantum)。版本号低是成熟度的信号，不是缺陷。
 
-libcrux-ml-dsa 很能说明问题。它属于 Cryspen 的形式化验证密码库，在我们的数据里有 [2 个项目](site:library/pkg%3Acargo%2Flibcrux-ml-dsa)使用：Tezos 用 0.0.5，X Layer 用 [0.0.12](site:library/pkg%3Acargo%2Flibcrux-ml-dsa)。Vitalik 在讨论形式化验证的文章里引用了 Nadim Kobeissi 的报告：libcrux-ml-dsa 的 v0.0.3 曾“在不同平台上、给定相同的确定性输入，生成不同的公钥和签名”，问题出在一段没有完成证明的底层代码里（[原文](https://vitalik.eth.limo/general/2026/05/18/fv.html)）。这两个项目用的都是更新的版本，不受那个问题影响。Vitalik 从这类事件里归纳出的第一类情况是：
+libcrux-ml-dsa 很能说明问题。它属于 Cryspen 的形式化验证密码库，在我们的数据里有 [2 个项目](site:library/pkg%3Acargo%2Flibcrux-ml-dsa)使用：Tezos 用 0.0.5，X Layer 用 [0.0.12](site:library/pkg%3Acargo%2Flibcrux-ml-dsa)。Vitalik 在讨论形式化验证的文章里引用了 Nadim Kobeissi 对 Filippo Valsorda 所报告缺陷的描述：libcrux-ml-dsa 的 v0.0.3 曾“在不同平台上、给定相同的确定性输入，生成不同的公钥和签名”，问题出在一段没有完成证明的底层代码里（[原文](https://vitalik.eth.limo/general/2026/05/18/fv.html)）。这两个项目用的都是更新的版本，不受那个问题影响。Vitalik 从这类事件里归纳出的第一类情况是：
 
 > Situations where only part of the code is being verified (because verifying the rest is too hard), and it turns out that the non-verified code is more buggy (and in more critical ways) than the author imagined
 

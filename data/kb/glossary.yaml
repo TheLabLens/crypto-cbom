@@ -109,8 +109,8 @@
   term: {zh: "包装包", en: "Wrapper package"}
   short: {zh: "自己不实现某个原语、而是引入另一个包来完成它的包。", en: "A package that hands a primitive to another package instead of implementing it."}
   long:
-    zh: 例如 @ethersproject/signing-key 自己不做 secp256k1 运算，而是引入 elliptic。我们在某个已扫描的锁文件里看到一个包为同一原语引入了另一个加密包，就把它记作这个原语的包装包；在“每个项目用几份实现”里，包装包算作包，不算作实现。Go 清单不记录父子关系，所以 Go 的包装包识别不到。
-    en: For example, @ethersproject/signing-key does not do secp256k1 arithmetic itself; it pulls in elliptic. When a scanned lockfile shows a package pulling in another crypto package for the same primitive, we count it as a wrapper of that primitive. On primitive pages a wrapper counts as a package but not as an implementation. Go manifests record no parent links, so Go wrappers are not detected.
+    zh: 例如 @ethersproject/signing-key 自己不做 secp256k1 运算，而是引入 elliptic。我们在某个已扫描的锁文件里看到一个包为同一原语引入了另一个加密包，就把它记作这个原语的包装包；在“每个项目用几份实现”里，包装包算作包，不算作实现。没有这种锁文件关系的包都算作实现，比如通过 ecrecover 预编译验签的 Solidity ECDSA 库，所以实现数是上限。Go 清单不记录父子关系，所以 Go 的包装包识别不到。
+    en: For example, @ethersproject/signing-key does not do secp256k1 arithmetic itself; it pulls in elliptic. When a scanned lockfile shows a package pulling in another crypto package for the same primitive, we count it as a wrapper of that primitive. On primitive pages a wrapper counts as a package but not as an implementation. A package with no such lockfile edge counts as an implementation, for example a Solidity ECDSA library over the ecrecover precompile, so implementation counts are an upper bound. Go manifests record no parent links, so Go wrappers are not detected.
   see_also: [dependency, carrier-package]
 - id: blast-radius
   topic: basics

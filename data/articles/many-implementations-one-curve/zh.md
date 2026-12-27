@@ -6,7 +6,7 @@
 
 ## 包不等于实现
 
-这些包里有不少只是封装。`@ethersproject/signing-key` 自己不做曲线运算，它把这件事交给 `elliptic`。我们的规则是：如果某个已扫描的锁文件显示一个包为同一原语引入了另一个加密包，它就算这个原语的封装包。去掉封装包，剩下的才算实现。
+这些包里有不少只是封装。`@ethersproject/signing-key` 自己不做曲线运算，它把这件事交给 `elliptic`。我们的规则是：如果某个已扫描的锁文件显示一个包为同一原语引入了另一个加密包，它就算这个原语的封装包。去掉封装包，剩下的才算实现。这条规则只认得锁文件暴露出来的封装，所以口径偏宽。OpenZeppelin 的 `ECDSA`、solady 这类 Solidity 库通过以太坊的 `ecrecover` 预编译恢复签名者，自己同样不做曲线运算，却都算作实现；`coincurve` 这样的绑定包，以及 `@cosmjs/amino` 这类没有记录到锁文件关系、把工作交给别的库的包，也算作实现。所以下面的实现数，更准确的读法是“项目里处理 secp256k1 签名的地方有几处”，它是独立曲线代码数量的上限。
 
 按这个口径，每个项目的实现数中位数是 [4 份](site:primitive/ecdsa-secp256k1)。[174 个项目](site:primitive/ecdsa-secp256k1)有 3 份或更多，只有 [23 个项目](site:primitive/ecdsa-secp256k1)恰好只有一份。作为对照，ed25519 的中位数是 [4 个包、2 份实现](site:primitive/ed25519)。SHA-256 更高，是 [10 个包、6 份实现](site:primitive/sha-256)，不过哈希函数本来就到处都有，这在意料之中。签名曲线也到这个程度，才让人意外。
 
@@ -28,7 +28,7 @@ ethers 在 [131 个项目](site:library/pkg%3Anpm%2Fethers)的生产依赖里。
 
 > Today, a transaction can only be verified in one way: ECDSA signatures.
 
-他认为抗量子是账户验证必须放宽的理由之一（[原文](https://vitalik.eth.limo/general/2024/10/29/futures6.html)）。在我们的以太坊专区里，这条关注点涉及 [19 个项目](site:ethereum?tab=concerns&concern=pq-account-signatures)。真到了换签名方案的时候，要改的不只是协议，还有每个项目里的每一份 secp256k1 代码：[中位数 4 份](site:primitive/ecdsa-secp256k1)，旧主版本带进来的那几份也在内。
+他认为抗量子是账户验证必须放宽的理由之一（[原文](https://vitalik.eth.limo/general/2024/10/29/futures6.html)）。在我们的以太坊专区里，这条关注点涉及 [19 个项目](site:ethereum?tab=concerns&concern=pq-account-signatures)。真到了换签名方案的时候，要改的不只是协议，还有每个项目里每一处签署或验证 secp256k1 签名的代码：按我们的口径[中位数 4 份](site:primitive/ecdsa-secp256k1)，旧主版本带进来的那几份、通过预编译验证 ECDSA 的合约也在内。
 
 所以值得长期投入的，是少数被大家共用的核心实现，以及把旧主版本从依赖树里清出去的工作，而不是再多一层封装。每清掉一个旧主版本，就少一份将来要迁移的代码。
 
@@ -36,6 +36,7 @@ ethers 在 [131 个项目](site:library/pkg%3Anpm%2Fethers)的生产依赖里。
 
 - 清单里出现一个包，不等于它的代码在运行。我们统计的是生产范围的依赖声明，不是调用。
 - 封装包的规则是全局的：只要某个锁文件显示它为同一原语引入了别的包，它在所有项目里都算封装包。
+- 没有锁文件关系指向其他加密包的包都算作实现。这包括基于 `ecrecover` 预编译的 Solidity ECDSA 库（如 OpenZeppelin 的，在这些项目里很常见），也包括 `coincurve`、`@cosmjs/amino` 这样的绑定或适配包。因此实现数是独立曲线代码数量的上限。
 - Go 清单不记录父子关系，Go 的封装包识别不到，所以 Go 项目的实现数偏高。包数也不等于独立代码库：有的绑定包内嵌同一份 C 库，我们的数据没有记录这种关系。
 - 版本号里混着清单里的版本范围和锁文件解析出的版本。
 - 我们没有维护状态、审计或安全通告数据。本文不认为 `elliptic` 或任何一个包不安全，只说明它们有多少份、从哪里来。各页的完整列表见 [ECDSA secp256k1](site:primitive/ecdsa-secp256k1) 的实现表。

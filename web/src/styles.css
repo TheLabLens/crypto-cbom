@@ -1168,6 +1168,7 @@ a.bar-row:hover .label { color: var(--accent); }
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; }
 .related-articles svg { width: 15px; height: 15px; color: var(--text-3); }
 .related-articles a { overflow-wrap: anywhere; }
+.related-articles .ra-item { min-width: 0; }
 /* design-3 §7.3.4: quantum ranking state filter, same-function line and column. */
 .q-state-bar { margin: 0 0 10px; overflow-x: auto; }
 .q-ready-line { margin: 0 0 12px; color: var(--text-2); font-size: 14px; line-height: 1.6; max-width: 90ch; }

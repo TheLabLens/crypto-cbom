@@ -1219,7 +1219,7 @@ export const zh = {
   'prim.impl.sentence.pk': '{n} 个项目通过库使用它；每个项目中位数 {mp} 个包；包最多的是 {top}（{tp} 个包）。',
   'prim.impl.per': '每个项目', 'prim.impl.packages': '包', 'prim.impl.impl': '实现', 'prim.impl.median': '中位数', 'prim.impl.max': '最多',
   'prim.impl.tip': '去掉会引入同一原语其他包的封装包后剩下的包',
-  'prim.impl.note': '“包”是 libs.json 里列出该原语、且该项目在生产依赖中使用的库；“实现”去掉了封装包：某个已扫描的锁文件显示它为同一原语引入了另一个包。Go 清单没有父子关系，Go 封装包识别不到，所以 Go 项目的实现数偏高。清单里出现一个包，不等于它的代码一定被执行。',
+  'prim.impl.note': '“包”是 libs.json 里列出该原语、且该项目在生产依赖中使用的库；“实现”去掉了封装包：某个已扫描的锁文件显示它为同一原语引入了另一个包。没有这种锁文件关系的包都算作实现，包括基于 ecrecover 预编译的 Solidity ECDSA 库（如 OpenZeppelin 的）和 coincurve 这样的绑定包，所以实现数是独立曲线代码数量的上限。Go 清单没有父子关系，Go 封装包识别不到，所以 Go 项目的实现数偏高。清单里出现一个包，不等于它的代码一定被执行。',
   'lib.majors': '主版本', 'lib.majors.stat': '跨 2 个以上主版本的项目',
   'bld.single.summary': '{pairs} 对“单独依赖”里，{d} 对是项目在某个仓库里直接声明的；{half} 个库被至少一半使用者单独依赖。下面的条形按项目使用这个库的方式拆分这些配对。',
   'q.state': '量子状态',

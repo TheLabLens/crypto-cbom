@@ -6,7 +6,7 @@ When people talk about risk in cryptographic dependencies, the first picture is 
 
 ## A package is not an implementation
 
-Many of those packages are wrappers. `@ethersproject/signing-key` does no curve arithmetic of its own; it hands the work to `elliptic`. Our rule: when a scanned lockfile shows a package pulling in another crypto package for the same primitive, it counts as a wrapper for that primitive. What is left after removing wrappers counts as an implementation.
+Many of those packages are wrappers. `@ethersproject/signing-key` does no curve arithmetic of its own; it hands the work to `elliptic`. Our rule: when a scanned lockfile shows a package pulling in another crypto package for the same primitive, it counts as a wrapper for that primitive. What is left after removing wrappers counts as an implementation. The rule only catches wrappers that a lockfile exposes, so it is generous. Solidity libraries such as OpenZeppelin's `ECDSA` and solady recover signers through Ethereum's `ecrecover` precompile and do no curve arithmetic either, yet they count as implementations, as do bindings like `coincurve` and packages like `@cosmjs/amino` that delegate without a recorded lockfile edge. Read the implementation figures below as "places in a project that handle secp256k1 signatures", an upper bound on independent curve code.
 
 By that rule the median project has [4 implementations](site:primitive/ecdsa-secp256k1). [174 projects](site:primitive/ecdsa-secp256k1) have 3 or more, and only [23](site:primitive/ecdsa-secp256k1) have exactly one. For comparison, ed25519 sits at a median of [4 packages and 2 implementations](site:primitive/ed25519). SHA-256 is higher, at [10 packages and 6 implementations](site:primitive/sha-256), which is no surprise for a hash function that turns up everywhere. Seeing a signature curve at nearly the same level is the surprise.
 
@@ -28,7 +28,7 @@ That matters most for long migrations. Writing about account abstraction, Vitali
 
 > Today, a transaction can only be verified in one way: ECDSA signatures.
 
-He names quantum resistance as one reason account verification has to become more flexible ([post](https://vitalik.eth.limo/general/2024/10/29/futures6.html)). In our Ethereum section that concern touches [19 projects](site:ethereum?tab=concerns&concern=pq-account-signatures). When the signature scheme does change, the protocol is only part of the work. Every copy of secp256k1 code in every project has to move too: [a median of 4 per project](site:primitive/ecdsa-secp256k1), including the ones an old major brought along.
+He names quantum resistance as one reason account verification has to become more flexible ([post](https://vitalik.eth.limo/general/2024/10/29/futures6.html)). In our Ethereum section that concern touches [19 projects](site:ethereum?tab=concerns&concern=pq-account-signatures). When the signature scheme does change, the protocol is only part of the work. Every place in every project that signs or verifies secp256k1 has to move too: [a median of 4 per project](site:primitive/ecdsa-secp256k1) by our count, including the ones an old major brought along and the contracts that check ECDSA through the precompile.
 
 The work that deserves sustained support is therefore the few core implementations everyone shares, and the unglamorous job of getting old majors out of dependency trees, rather than one more wrapper. Each old major removed is one less copy to migrate later.
 
@@ -36,6 +36,7 @@ The work that deserves sustained support is therefore the few core implementatio
 
 - A package in a manifest does not prove its code runs. We count production-scope declarations, not calls.
 - The wrapper rule is global: if any lockfile shows a package pulling in another package for the same primitive, it counts as a wrapper in every project.
+- A package with no lockfile edge to another crypto package counts as an implementation. That includes Solidity ECDSA libraries over the `ecrecover` precompile, such as OpenZeppelin's, which are common in these projects, and bindings or adapters such as `coincurve` and `@cosmjs/amino`. Implementation counts are therefore an upper bound on independent curve code.
 - Go manifests record no parent links, so Go wrappers are not detected and Go counts run high. A package count is also not a count of independent codebases: some binding crates embed the same C library, and our data does not record that.
 - Version strings mix manifest ranges with versions resolved in lockfiles.
 - We have no maintenance, audit or advisory data. This article does not say `elliptic` or any other package is unsafe. It says how many copies there are and where they come from. The full table is on the [ECDSA secp256k1](site:primitive/ecdsa-secp256k1) page.

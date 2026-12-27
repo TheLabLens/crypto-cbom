@@ -48,7 +48,7 @@ export default function PrimitivePage({ id }: { id: string }) {
     { key: 'ev', header: t('tbl.evidence'), width: 'minmax(185px, 1.3fr)', render: r => <EvidenceTicks mask={r.m} scope={r.score?.scope} />, sort: r => evidenceLevel(r.m) },
     ...(implView ? [{ key: 'pk', header: t('prim.impl.packages'), width: '92px', align: 'right' as const,
       render: (r: (typeof users)[number]) => cell(counts.get(r.p.id)?.packages), sort: (r: (typeof users)[number]) => counts.get(r.p.id)?.packages ?? -1 }] : []),
-    ...(implView && withWraps ? [{ key: 'im', header: <span title={t('prim.impl.tip')}>{t('prim.impl.impl')}</span>, width: '150px', align: 'right' as const,
+    ...(implView && withWraps ? [{ key: 'im', header: <span title={t('prim.impl.tip')}>{t('prim.impl.impl')}</span>, width: '176px', align: 'right' as const,
       render: (r: (typeof users)[number]) => cell(counts.get(r.p.id)?.impl), sort: (r: (typeof users)[number]) => counts.get(r.p.id)?.impl ?? -1 }] : []),
   ]
   const libCols: Column<Library>[] = [
@@ -100,7 +100,7 @@ export default function PrimitivePage({ id }: { id: string }) {
           })}
         </div>
         {rows.length ? <DataTable testid="users-table" rows={rows} columns={userCols} rowKey={r => r.p.id} onRow={r => navigate(href(lang, 'project', r.p.id))}
-          initialSort={{ key: 'ev', desc: true }} maxHeight={480} minWidth={implView ? 823 : 581} /> : <p className="muted">{t('a.none')}</p>}
+          initialSort={{ key: 'ev', desc: true }} maxHeight={480} minWidth={implView ? 849 : 581} /> : <p className="muted">{t('a.none')}</p>}
       </Section>
       {implView && <Section title={t('prim.impl.title')} testid="impl-section">
         <p data-testid="impl-sentence">{t(withWraps ? 'prim.impl.sentence' : 'prim.impl.sentence.pk', {
