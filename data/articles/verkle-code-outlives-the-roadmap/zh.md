@@ -2,11 +2,11 @@
 
 以太坊的状态树原计划从 Merkle Patricia 树换成 Verkle 树。Vitalik Buterin 在 2023-06-20 讨论跨二层读取时，仍把 Verkle 树当作下一步，只补了一句：等量子计算机成了问题，或者证明 Merkle 分支变得足够便宜，Verkle 树可以再原地换成二叉哈希树（[原文](https://vitalik.eth.limo/general/2023/06/20/deeperdive.html)）。
 
-到 2024-05-09，他写 Verkle 树“不抗量子，对新一代 STARK 证明系统也不是最优”（[原文](https://vitalik.eth.limo/general/2024/05/09/multidim.html)）。2024-10-23 的 *The Verge* 把账算清楚了：
+到 2024-05-09，他写 Verkle 树“不抗量子，对新一代 STARK 证明系统也不是最优”（[原文](https://vitalik.eth.limo/general/2024/05/09/multidim.html)）。2024-10-23 的 [*The Verge*](https://vitalik.eth.limo/general/2024/10/23/futures4.html) 把账算清楚了：
 
 > Verkle trees are vulnerable to quantum computers, and so if we replace the current KECCAK Merkle Patricia tree with Verkle trees, we will later have to replace the trees again.
 
-（[The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html)）先换成 Verkle 树，以后还得再换一次，所以更合理的做法可能是跳过它。这是研究层面的判断，没有说已经定案。
+先换成 Verkle 树，以后还得再换一次，所以更合理的做法可能是跳过它。这是研究层面的判断，没有说已经定案。
 
 ## 代码先走了一步
 
