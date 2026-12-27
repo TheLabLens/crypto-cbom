@@ -29,15 +29,32 @@
             "type": "object", "required": ["kind"],
             "properties": {
               "kind": {"enum": ["count", "lib_projects", "alone_projects", "algo_projects", "eth_group_size",
-                                "eth_concern_projects", "eth_concern_outside"]},
+                                "eth_concern_projects", "eth_concern_outside", "lib_direct_projects",
+                                "carrier_projects", "alone_pairs", "alone_libs_half", "top_libs_alone_pairs",
+                                "algo_impls", "lib_majors", "lib_max_version", "project_count", "quantum_state",
+                                "score_value"]},
               "key": {"type": "string"}, "lib": {"type": "string"}, "algo": {"type": "string"},
-              "category": {"type": "string"}, "group": {"type": "string"}, "concern": {"type": "string"}
+              "category": {"type": "string"}, "group": {"type": "string"}, "concern": {"type": "string"},
+              "use": {"enum": ["direct", "bundled", "transitive", "unknown"]},
+              "n": {"type": "integer"}, "parent": {"type": "string"}, "child": {"type": "string"},
+              "count": {"enum": ["packages", "implementations"]},
+              "stat": {"enum": ["projects", "median", "max", "at_least", "exactly", "project"]},
+              "at_least": {"type": "integer"}, "project": {"type": "string"},
+              "dim": {"enum": ["r", "q", "s", "f", "c"]}, "state": {"enum": ["exposed_nopq", "exposed_pq", "clear"]},
+              "grade": {"enum": ["A", "B", "C", "D", "E"]}, "ready": {"type": "boolean"},
+              "q_min": {"type": "integer"}, "qstate": {"enum": ["exposed_nopq", "exposed_pq", "clear"]}
             },
             "additionalProperties": false
           },
           "link": {"type": "string", "pattern": "^site:[a-z-]+"}
         }
       }
+    },
+    "quotes": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["post", "text"],
+                "properties": {"post": {"type": "string", "minLength": 1},
+                               "text": {"type": "string", "minLength": 20, "maxLength": 800}}}
     },
     "literals": {
       "type": "array",

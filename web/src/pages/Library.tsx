@@ -8,10 +8,12 @@ import { Icon } from '../components/Icons'
 import { Select, Switch } from '../components/kit'
 import { GradeBadge, RiskTag } from '../components/Metrics'
 import { Panel } from '../components/Panel'
+import { RelatedArticles } from '../components/RelatedArticles'
 import { Loading, Notice, Section } from '../components/ui'
 import { GRADES, libName, type Algorithm } from '../data'
 import { useT } from '../i18n'
 import { slug } from '../lib/csv'
+import { majors } from '../lib/versions'
 import { href, navigate } from '../router'
 
 export default function LibraryPage({ id }: { id: string }) {
@@ -29,9 +31,13 @@ export default function LibraryPage({ id }: { id: string }) {
   const prod = new Set(l.projects)
   const deps = [...new Set([...l.projects, ...l.nonprod])].map(pid => {
     const project = data.projectById.get(pid)
+    const v = versions.data?.[id]?.[pid]?.v ?? []
     return { id: pid, name: project?.name ?? pid, category: project?.category ?? 'Other', score: data.scores.get(pid),
-      production: prod.has(pid), alone: !!alone?.has(pid), versions: versions.data?.[id]?.[pid]?.v.join(', ') }
+      production: prod.has(pid), alone: !!alone?.has(pid), versions: versions.data?.[id]?.[pid]?.v.join(', '), majors: majors(v) }
   })
+  // Major versions per production project (design-3 §7.3.2); hidden when versions failed or nobody has 2+.
+  const multi = (k: number) => deps.filter(r => r.production && r.majors.length >= k).length
+  const multi2 = versions.data ? multi(2) : 0, multi3 = versions.data ? multi(3) : 0
   const rows = deps.filter(r => (!onlyAlone || r.alone) && (track === 'all' || track === r.category))
   const tracks = [...new Set(deps.map(r => r.category))]
   const algoCols: Column<Algorithm>[] = [
@@ -47,6 +53,9 @@ export default function LibraryPage({ id }: { id: string }) {
       sort: r => r.score?.grade ? GRADES.indexOf(r.score.grade) : 9 },
     { key: 'v', header: t('cat.version'), width: 'minmax(180px, 2fr)', render: r => <span className="mono small ellipsis" title={r.versions}>
       {r.versions || (versions.data || versions.error || !r.production ? '—' : '…')}</span> },
+    ...(versions.data ? [{ key: 'majors', header: t('lib.majors'), width: '110px',
+      render: (r: (typeof deps)[number]) => <span className="mono small">{r.majors.length ? r.majors.join(' · ') : '—'}</span>,
+      sort: (r: (typeof deps)[number]) => r.majors.length * 1000 + Math.max(0, ...r.majors.map(Number)) }] : []),
     { key: 'alone', header: t('cat.singleCol'), width: '140px', render: r => r.alone ? <RiskTag kind="single_point" label={t('cat.flag')} /> : <span className="faint">—</span>, sort: r => Number(r.alone) },
     { key: 'prod', header: t('cat.usage'), width: '145px', render: r => <span className={r.production ? 'muted' : 'faint'}>{t(r.production ? 'lib.col.production' : 'cat.nonprod')}</span>, sort: r => Number(r.production) },
   ]
@@ -70,9 +79,12 @@ export default function LibraryPage({ id }: { id: string }) {
             <div><dt>{t('cat.prodStat')}</dt><dd>{num(prod.size)}</dd></div>
             <div><dt>{t('cat.aloneStat')}</dt><dd>{num(alone?.size ?? (versions.data ? 0 : null))}</dd></div>
             <div><dt>{t('cat.algoStat')}</dt><dd>{num(algorithms.length)}</dd></div>
+            {multi2 > 0 && <div data-testid="majors-stat"><dt>{t('lib.majors.stat')}</dt><dd>{num(multi2)}
+              {multi3 > 0 && <span className="cat-stat-sub"> · 3+: {num(multi3)}</span>}</dd></div>}
           </dl>
         </div>
       </Panel>
+      <RelatedArticles refs={['library:' + id]} />
       {versions.error && <Notice>{t('cat.partial')}</Notice>}
       <Section title={<><span className="cat-index">01</span>{t('cat.implements')}</>}>
         <DataTable testid="implemented-table" rows={algorithms} columns={algoCols} rowKey={a => a.id}
@@ -83,11 +95,11 @@ export default function LibraryPage({ id }: { id: string }) {
           <Select label={t('cat.track')} value={track} onChange={setTrack} options={[{ value: 'all', label: t('filter.all') }, ...tracks.map(value => ({ value, label: category(value) }))]} />
           <Switch checked={onlyAlone} onChange={setOnlyAlone} label={t('cat.onlyAlone')} />
           <ExportButton view={`library-${slug(l.eco)}-${slug(l.name)}`} releaseDate={data.summary.generated_at.slice(0, 10)} count={rows.length}
-            head={['projectId', 'project', 'type', 'grade', 'alone', 'versions', 'production'].map(k => t(`csv.${k}`))}
-            rows={() => rows.map(r => [r.id, r.name, category(r.category), r.score?.grade, r.alone ? t('csv.yes') : versions.data ? t('csv.no') : null, r.versions, t(r.production ? 'csv.yes' : 'csv.no')])} />
+            head={[...['projectId', 'project', 'type', 'grade', 'alone', 'versions', 'production'].map(k => t(`csv.${k}`)), 'majors']}
+            rows={() => rows.map(r => [r.id, r.name, category(r.category), r.score?.grade, r.alone ? t('csv.yes') : versions.data ? t('csv.no') : null, r.versions, t(r.production ? 'csv.yes' : 'csv.no'), r.majors.join(' ')])} />
         </div>
         <DataTable testid="dependents-table" rows={rows} columns={cols} rowKey={r => r.id} onRow={r => navigate(href(lang, 'project', r.id))}
-          initialSort={{ key: 'alone', desc: true }} maxHeight={520} minWidth={872} />
+          initialSort={{ key: 'alone', desc: true }} maxHeight={520} minWidth={versions.data ? 982 : 872} />
         {!rows.length && <p className="muted">{t('common.noResults')}</p>}
       </Section>
     </div>

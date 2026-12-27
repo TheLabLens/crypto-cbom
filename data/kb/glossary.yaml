@@ -104,6 +104,14 @@
     zh: 载体包本身可能不是加密库，例如网络或随机数相关的通用包。一个载体包被很多项目使用时，它选用的加密库也随之进入这些项目；换掉或升级加密库往往要从载体包着手。锁文件不区分开发依赖，测试或基准工具包（如 proptest）也可能显示为载体包。
     en: A carrier is often not a crypto library itself, for example a networking or randomness package. When many projects use one carrier, the crypto libraries it chooses enter all of them; replacing or upgrading such a library often starts at the carrier. Lockfiles do not mark dev-only parents, so test or benchmark crates such as proptest can also show up as carriers.
   see_also: [transitive-dependency, dependency, blast-radius]
+- id: wrapper-package
+  topic: basics
+  term: {zh: "包装包", en: "Wrapper package"}
+  short: {zh: "自己不实现某个原语、而是引入另一个包来完成它的包。", en: "A package that hands a primitive to another package instead of implementing it."}
+  long:
+    zh: 例如 @ethersproject/signing-key 自己不做 secp256k1 运算，而是引入 elliptic。我们在某个已扫描的锁文件里看到一个包为同一原语引入了另一个加密包，就把它记作这个原语的包装包；在“每个项目用几份实现”里，包装包算作包，不算作实现。Go 清单不记录父子关系，所以 Go 的包装包识别不到。
+    en: For example, @ethersproject/signing-key does not do secp256k1 arithmetic itself; it pulls in elliptic. When a scanned lockfile shows a package pulling in another crypto package for the same primitive, we count it as a wrapper of that primitive. On primitive pages a wrapper counts as a package but not as an implementation. Go manifests record no parent links, so Go wrappers are not detected.
+  see_also: [dependency, carrier-package]
 - id: blast-radius
   topic: basics
   term: {zh: "影响范围", en: "Blast radius"}

@@ -2,9 +2,10 @@
 
 usage: python pipelines/verify_vitalik.py [--refresh]
 
-For every cited post: the <title> equals posts[].title, the URL date equals posts[].date, every concern and
-open-question quote is a substring of the post text (whitespace collapsed on both sides), and every named[].as
-alias occurs in its post. Writes dist/vitalik-verify.json; the last line printed is the summary.
+For every cited post: the <title> equals posts[].title, the URL date equals posts[].date, every concern,
+open-question and article (data/articles/*/article.yaml quotes) quote is a substring of the post text
+(whitespace collapsed on both sides), and every named[].as alias occurs in its post.
+Writes dist/vitalik-verify.json; the last line printed is the summary.
 Exit 0 when everything matches, 1 on any mismatch (fix the YAML, never loosen the check), 2 when a post could
 not be fetched (rerun later; do not claim verification).
 """
@@ -51,6 +52,15 @@ def main():
             quotes.setdefault(q["post"], []).append((c["id"], q["text"]))
     for q in kb["open_questions"]:
         quotes.setdefault(q["post"], []).append((q["id"], q["text"]))
+    # Article quotes not already in the KB (v6 design-3 §5.4), checked under the owner id article:<slug>.
+    post_ids = {p["id"] for p in kb["posts"]}
+    for path in sorted((ROOT / "data" / "articles").glob("*/article.yaml")):
+        meta = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for q in meta.get("quotes", []):
+            if q["post"] not in post_ids:
+                print(f"article:{meta['slug']}: unknown post {q['post']!r}")
+                return 1
+            quotes.setdefault(q["post"], []).append((f"article:{meta['slug']}", q["text"]))
     aliases = {}
     for c in kb["concerns"]:
         for n in c.get("named", []):

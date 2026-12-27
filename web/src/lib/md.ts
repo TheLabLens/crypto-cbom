@@ -135,3 +135,13 @@ export function parseMarkdown(src: string): Block[] {
   flush()
   return out
 }
+
+/** Plain text of inline nodes. */
+export function inlineText(items: Inline[]): string {
+  return items.map(x => x.t === 'text' || x.t === 'code' || x.t === 'entity' ? x.text : inlineText(x.children)).join('')
+}
+
+/** The h2 headings of an article with their block index, for the contents list (v6 design-3 §7.1). */
+export function outline(blocks: Block[]): { index: number; text: string }[] {
+  return blocks.flatMap((b, index) => b.type === 'h2' ? [{ index, text: inlineText(b.children) }] : [])
+}

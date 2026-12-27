@@ -181,3 +181,18 @@ export function coverage(ix: DepIndex) {
   }
   return { pairs, withParent, byEco: [...eco.values()].sort((a, b) => b.pairs - a.pairs || a.eco.localeCompare(b.eco)) }
 }
+
+/** Summary line of the single-points tab (v6 design-3 §7.3.3): distinct (library, project) pairs relied on alone,
+ * split by how the project uses the library, and the libraries relied on alone by at least half their users. */
+export function aloneSummary(ix: DepIndex) {
+  const byKind: [number, number, number, number] = [0, 0, 0, 0]
+  let pairs = 0, half = 0
+  for (const [lib, rows] of ix.alone) {
+    const projects = new Set(rows.map(r => r.project))
+    pairs += projects.size
+    const users = ix.users.get(lib)
+    for (const p of projects) { const k = users?.get(p); if (k != null) byKind[k]++ }
+    if (users?.size && projects.size / users.size >= 0.5) half++
+  }
+  return { pairs, byKind, libs: ix.alone.size, projects: ix.aloneByProject.size, half }
+}

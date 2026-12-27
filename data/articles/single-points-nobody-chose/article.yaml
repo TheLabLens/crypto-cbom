@@ -1,0 +1,125 @@
+slug: single-points-nobody-chose
+date: "2026-12-28"
+title:
+  zh: 没人挑选的单点：单独依赖藏在窄库里，而不在热门库里
+  en: "Single points nobody chose: sole reliance hides in narrow libraries"
+summary:
+  zh: 用户最多的 10 个加密库，只占全部 291 对“单独依赖”里的 7 对。真正被单独依赖的多是窄用途的库，而且常常不是项目自己声明的，比如钱包连接 SDK 带进来的 X25519。
+  en: The 10 crypto libraries with the most users account for 7 of the 291 cases where a project relies on one library alone. Sole reliance sits in narrow libraries, often ones the project never declared.
+sections: [builders]
+facts:
+  - id: alone-libs
+    label: {zh: "被至少一个项目单独依赖的库", en: "libraries some project relies on alone"}
+    value: "75"
+    check: {kind: count, key: alone_libraries}
+    link: "site:builders?tab=single"
+  - id: alone-projects
+    label: {zh: "至少单独依赖一个库的项目", en: "projects relying on at least one library alone"}
+    value: "162"
+    check: {kind: count, key: alone_projects}
+    link: "site:builders?tab=single"
+  - id: pairs
+    label: {zh: "单独依赖的（库，项目）对数（摘要行）", en: "(library, project) pairs relied on alone (summary)"}
+    value: "291"
+    check: {kind: alone_pairs}
+    link: "site:builders?tab=single"
+  - id: pairs-direct
+    label: {zh: "其中项目直接声明该库的对数（摘要行）", en: "pairs the project declares directly (summary)"}
+    value: "114"
+    check: {kind: alone_pairs, use: direct}
+    link: "site:builders?tab=single"
+  - id: pairs-bundled
+    label: {zh: "其中内置（子模块或拷贝）的对数", en: "pairs bundled as submodule or copy"}
+    value: "10"
+    check: {kind: alone_pairs, use: bundled}
+    link: "site:builders?tab=single"
+  - id: pairs-transitive
+    label: {zh: "其中间接引入的对数", en: "pairs pulled in transitively"}
+    value: "77"
+    check: {kind: alone_pairs, use: transitive}
+    link: "site:builders?tab=single"
+  - id: pairs-unknown
+    label: {zh: "其中深度未知的对数", en: "pairs of unknown depth"}
+    value: "90"
+    check: {kind: alone_pairs, use: unknown}
+    link: "site:builders?tab=single"
+  - id: half
+    label: {zh: "被至少一半使用者单独依赖的库（摘要行）", en: "libraries relied on alone by half their users (summary)"}
+    value: "26"
+    check: {kind: alone_libs_half}
+    link: "site:builders?tab=single"
+  - id: top10
+    label: {zh: "用户最多的 10 个库的单独依赖数之和", en: "sole-reliance count summed over the top 10 libraries"}
+    value: "7"
+    check: {kind: top_libs_alone_pairs, n: 10}
+    link: "site:builders?tab=impact"
+  - id: noble-hashes-users
+    label: {zh: "@noble/hashes：生产依赖它的项目", en: "@noble/hashes: projects with it in production"}
+    value: "155"
+    check: {kind: lib_projects, lib: "pkg:npm/%40noble/hashes"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2F%2540noble%2Fhashes"
+  - id: noble-hashes-alone
+    label: {zh: "@noble/hashes：只靠它的项目", en: "@noble/hashes: projects relying on it alone"}
+    value: "0"
+    check: {kind: alone_projects, lib: "pkg:npm/%40noble/hashes"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2F%2540noble%2Fhashes"
+  - id: x25519-users
+    label: {zh: "@stablelib/x25519：生产依赖它的项目", en: "@stablelib/x25519: projects with it in production"}
+    value: "21"
+    check: {kind: lib_projects, lib: "pkg:npm/%40stablelib/x25519"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2F%2540stablelib%2Fx25519"
+  - id: x25519-alone
+    label: {zh: "@stablelib/x25519：只靠它做密钥交换的项目", en: "@stablelib/x25519: projects relying on it alone"}
+    value: "17"
+    check: {kind: alone_projects, lib: "pkg:npm/%40stablelib/x25519"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2F%2540stablelib%2Fx25519"
+  - id: x25519-direct
+    label: {zh: "@stablelib/x25519：直接声明它的项目", en: "@stablelib/x25519: projects declaring it directly"}
+    value: "0"
+    check: {kind: lib_direct_projects, lib: "pkg:npm/%40stablelib/x25519"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2F%2540stablelib%2Fx25519"
+  - id: x25519-walletconnect
+    label: {zh: "经由 @walletconnect/utils 引入它的项目", en: "projects where @walletconnect/utils pulls it in"}
+    value: "10"
+    check: {kind: carrier_projects, parent: "pkg:npm/%40walletconnect/utils", child: "pkg:npm/%40stablelib/x25519"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2F%2540stablelib%2Fx25519"
+  - id: schnorrkel-users
+    label: {zh: "go-schnorrkel：生产依赖它的项目", en: "go-schnorrkel: projects with it in production"}
+    value: "20"
+    check: {kind: lib_projects, lib: "pkg:golang/github.com/ChainSafe/go-schnorrkel"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2FChainSafe%2Fgo-schnorrkel"
+  - id: schnorrkel-alone
+    label: {zh: "go-schnorrkel：只靠它签名的项目", en: "go-schnorrkel: projects relying on it alone"}
+    value: "18"
+    check: {kind: alone_projects, lib: "pkg:golang/github.com/ChainSafe/go-schnorrkel"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2FChainSafe%2Fgo-schnorrkel"
+  - id: schnorrkel-direct
+    label: {zh: "go-schnorrkel：直接声明它的项目", en: "go-schnorrkel: projects declaring it directly"}
+    value: "1"
+    check: {kind: lib_direct_projects, lib: "pkg:golang/github.com/ChainSafe/go-schnorrkel"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2FChainSafe%2Fgo-schnorrkel"
+  - id: edc-users
+    label: {zh: "ed25519consensus：生产依赖它的项目", en: "ed25519consensus: projects with it in production"}
+    value: "51"
+    check: {kind: lib_projects, lib: "pkg:golang/github.com/hdevalence/ed25519consensus"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fhdevalence%2Fed25519consensus"
+  - id: edc-alone
+    label: {zh: "ed25519consensus：只靠它的项目", en: "ed25519consensus: projects relying on it alone"}
+    value: "11"
+    check: {kind: alone_projects, lib: "pkg:golang/github.com/hdevalence/ed25519consensus"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fhdevalence%2Fed25519consensus"
+  - id: edc-direct
+    label: {zh: "ed25519consensus：直接声明它的项目", en: "ed25519consensus: projects declaring it directly"}
+    value: "7"
+    check: {kind: lib_direct_projects, lib: "pkg:golang/github.com/hdevalence/ed25519consensus"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fhdevalence%2Fed25519consensus"
+literals:
+  - {text: "用户最多的 10 个", why: "n of the top-libraries fact (the 10 libraries with most production users)"}
+  - {text: "10 crypto libraries with the most", why: "n of the top-libraries fact (the 10 libraries with most production users)"}
+  - {text: "X25519", why: "key-exchange function name"}
+  - {text: "x25519", why: "package name @stablelib/x25519"}
+  - {text: "sr25519", why: "signature scheme name"}
+  - {text: "L1", why: "project category name (layer-1 chains), not a count"}
+  - {text: "SHA-256", why: "hash function name"}
+  - {text: "secp256k1", why: "curve name"}
+  - {text: "ed25519", why: "signature scheme name, part of ed25519consensus"}

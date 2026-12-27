@@ -1,5 +1,6 @@
 // Ethereum ecosystem × Vitalik's concerns (v6 design-2 §5): overview, project groups, concerns with quotes.
 import * as Tabs from '@radix-ui/react-tabs'
+import { RelatedArticles } from '../components/RelatedArticles'
 import { useEffect, useMemo, useState } from 'react'
 import { Icon } from '../components/Icons'
 import { droppedText, useValidatedQuery } from '../components/useFilters'
@@ -61,6 +62,7 @@ export default function EthereumPage() {
   return (
     <div className="page wide builders ethereum">
       {head}
+      <RelatedArticles refs={['ethereum']} />
       {dropped.length > 0 && <Notice>{t('filter.ignored', { list: droppedText(dropped, lang === 'zh' ? '、' : ', ') })}</Notice>}
       <Tabs.Root value={tab} onValueChange={go}>
         <Tabs.List className="k-tab-list bld-tabs" aria-label={t('page.ethereum')}>

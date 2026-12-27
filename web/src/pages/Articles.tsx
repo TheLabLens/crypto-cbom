@@ -1,11 +1,11 @@
 // Articles (v6 design-2 §6.4): index and reader. The text is Markdown from data/articles, rendered by lib/md.ts.
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, useMemo, type ReactNode } from 'react'
 import { Icon } from '../components/Icons'
 import { Term } from '../components/Term'
 import { Loading, Notice, PageHead, useAsync } from '../components/ui'
 import { loadArticles, loadArticleText, type ArticleMeta } from '../data'
 import { useT } from '../i18n'
-import { parseMarkdown, type Block, type Inline } from '../lib/md'
+import { outline, parseMarkdown, type Block, type Inline } from '../lib/md'
 import { href } from '../router'
 import './articles.css'
 
@@ -31,7 +31,7 @@ function Inlines({ items }: { items: Inline[] }) {
 function Body({ blocks }: { blocks: Block[] }) {
   return <>{blocks.map((b, i) => {
     switch (b.type) {
-      case 'h2': return <h2 key={i}><Inlines items={b.children} /></h2>
+      case 'h2': return <h2 key={i} id={`art-s-${i}`} tabIndex={-1}><Inlines items={b.children} /></h2>
       case 'h3': return <h3 key={i}><Inlines items={b.children} /></h3>
       case 'p': return <p key={i}><Inlines items={b.children} /></p>
       case 'ul': return <ul key={i}>{b.items.map((it, j) => <li key={j}><Inlines items={it} /></li>)}</ul>
@@ -66,17 +66,46 @@ function Index({ list }: { list: ArticleMeta[] }) {
   </ol>
 }
 
-function Reader({ a }: { a: ArticleMeta }) {
+/** Contents list: buttons that scroll to a section without touching the URL hash, which the router owns. */
+function Toc({ items }: { items: { index: number; text: string }[] }) {
+  const { t } = useT()
+  const go = (index: number) => {
+    const el = document.getElementById(`art-s-${index}`)
+    el?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    el?.focus({ preventScroll: true })
+  }
+  const list = <ol>{items.map(x => <li key={x.index}><button type="button" onClick={() => go(x.index)}>{x.text}</button></li>)}</ol>
+  return <nav className="art-toc" aria-label={t('art.toc')} data-testid="art-toc">
+    <div className="art-toc-wide"><h2>{t('art.toc')}</h2>{list}</div>
+    <details className="art-toc-narrow"><summary>{t('art.toc')}</summary>{list}</details>
+  </nav>
+}
+
+function More({ list, current }: { list: ArticleMeta[]; current: string }) {
+  const { t, lang } = useT()
+  const others = list.filter(x => x.slug !== current).slice(0, 5)
+  if (!others.length) return null
+  return <section className="art-more" data-testid="art-more">
+    <h2>{t('art.more')}</h2>
+    <ol>{others.map(x => <li key={x.slug}><time className="mono muted" dateTime={x.date}>{x.date}</time>
+      <a href={href(lang, 'articles', x.slug)}>{x.title[lang]}</a></li>)}</ol>
+  </section>
+}
+
+function Reader({ a, list }: { a: ArticleMeta; list: ArticleMeta[] }) {
   const { t, lang } = useT()
   const text = useAsync(() => loadArticleText(a.slug, lang), [a.slug, lang])
+  const blocks = useMemo(() => text.data == null ? null : parseMarkdown(text.data), [text.data])
+  const toc = blocks ? outline(blocks) : []
   return <article className="art" data-testid="art-reader" lang={lang === 'zh' ? 'zh-CN' : 'en'}>
     <a className="bld-back" href={href(lang, 'articles')}>← {t('art.all')}</a>
     <header className="art-head">
       <h1>{a.title[lang]}</h1>
       <p className="muted"><time className="mono" dateTime={a.date}>{a.date}</time>{a.sections.length > 0 && <> · {t('art.related')}: </>}<Sections a={a} /></p>
     </header>
+    {toc.length >= 3 && <Toc items={toc} />}
     {text.error ? <Notice>{t('common.error')} · {text.error.message}</Notice>
-      : text.data == null ? <Loading /> : <div className="art-body"><Body blocks={parseMarkdown(text.data)} /></div>}
+      : blocks == null ? <Loading /> : <div className="art-body"><Body blocks={blocks} /></div>}
     {a.facts.length > 0 && <footer className="art-facts">
       <h2>{t('art.sources')}</h2>
       <ul>{a.facts.map(f => {
@@ -86,6 +115,7 @@ function Reader({ a }: { a: ArticleMeta }) {
           {t(`page.${page}`)}{rest.length ? ` / ${decodeURIComponent(rest.join('/'))}` : ''}</a></li>
       })}</ul>
     </footer>}
+    <More list={list} current={a.slug} />
   </article>
 }
 
@@ -95,9 +125,10 @@ export default function ArticlesPage({ id }: { id: string }) {
   if (list.error) return <div className="page articles"><Notice>{t('common.error')} · {list.error.message}</Notice></div>
   if (!list.data) return <Loading />
   const article = id ? list.data.find(a => a.slug === id) : undefined
-  if (article) return <div className="page articles"><Reader a={article} /></div>
+  if (article) return <div className="page articles"><Reader a={article} list={list.data} /></div>
   return <div className="page articles">
     <PageHead kicker={t('nav.overview')} title={<><Icon name="articles" />{t('page.articles')}</>} lede={t('art.lede')} />
+    <p className="muted small art-checked" data-testid="art-checked">{t('art.checked')}</p>
     {id && <Notice>{t('art.unknown', { id })}</Notice>}
     <Index list={list.data} />
   </div>

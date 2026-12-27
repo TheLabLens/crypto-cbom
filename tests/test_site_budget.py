@@ -22,7 +22,7 @@ def test_exported_data_fits_the_budget(tmp_path):
     assert sizes["shard_median"] <= SHARD_MEDIAN_MAX, sizes
     summary = json.loads((tmp_path / "summary.json").read_text())
     assert summary["grading"]["cuts"] and len(summary["single_points"]) <= site.SINGLE_POINTS
-    assert all(len(p["score"]) == 9 for p in summary["projects"])
+    assert all(len(p["score"]) == 10 for p in summary["projects"] if p["score"])
     methodology = json.loads((tmp_path / "methodology.json").read_text())
     onchain = json.loads((tmp_path / "onchain.json").read_text())
     assert len({row["target_id"] for row in onchain}) == summary["counts"]["onchain_targets"]
@@ -33,6 +33,8 @@ def test_exported_data_fits_the_budget(tmp_path):
             return db.execute(sql).fetchone()[0]
 
         assert summary["counts"]["confirmed_code_findings"] == count("SELECT COUNT(*) FROM code_findings WHERE tier='T3'")
+        assert sum(p["score"][9] for p in summary["projects"] if p["score"]) == count(
+            "SELECT COUNT(*) FROM project_scores WHERE readiness = 1")
         assert methodology["onchain_projects"] == count("SELECT COUNT(DISTINCT project_id) FROM onchain_targets")
         assert methodology["source_repos"] == count(
             "SELECT COUNT(DISTINCT repo_id) FROM code_scan_coverage WHERE ',' || tiers || ',' LIKE '%,T2,%'"
@@ -87,6 +89,14 @@ def test_exported_data_fits_the_budget(tmp_path):
         assert 0 <= a < len(pkgs) and 0 <= b < len(pkgs) and rs and all(0 <= r < len(repos) for r in rs)
     for row in deps["alone"]:
         assert 0 <= row[0] < len(pkgs) and 0 <= row[1] < len(projects) and len(row) == 6
+    # wraps (v6 design-3 §6.2): recomputed from deps.json edges and libs.json algos.
+    from collections import defaultdict as _dd
+    wraps = _dd(set)
+    for a, b, _ in deps["edges"]:
+        parent, child = pkgs[a], pkgs[b]
+        if parent in libs and child in libs:
+            wraps[parent] |= set(libs[parent]["algos"]) & set(libs[child]["algos"])
+    assert {lid: l["wraps"] for lid, l in libs.items()} == {lid: sorted(wraps.get(lid, ())) for lid in libs}
     prod_pairs = {(lib["id"], pid) for lib in libs.values() for pid in lib["projects"]}
     assert {(pkgs[l], projects[p]) for l, p, _ in deps["uses"]} == prod_pairs
     assert {(pkgs[row[0]], projects[row[1]]) for row in deps["alone"]} == pairs

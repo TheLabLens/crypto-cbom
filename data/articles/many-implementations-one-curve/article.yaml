@@ -1,0 +1,177 @@
+slug: many-implementations-one-curve
+date: "2026-12-28"
+title:
+  zh: 同一条曲线，每个项目中位数 9 个包
+  en: One curve, a median of 9 packages per project
+summary:
+  zh: 依赖风险常被理解成“所有人都靠同一个库”。对最常用的 secp256k1 签名，数据显示的是另一面：通过库使用它的项目，中位数带着 9 个相关的包、4 份实现，新旧主版本并排。每一份都要维护，迁移时都要换掉。
+  en: "Dependency risk is usually pictured as one library everyone relies on. For secp256k1 the data shows the reverse: a median of 9 packages and 4 implementations per project, old and new majors side by side."
+sections: [builders, ethereum]
+facts:
+  - id: users
+    label: {zh: "ECDSA secp256k1：生产中使用的项目", en: "ECDSA secp256k1: projects using it in production"}
+    value: "260"
+    check: {kind: algo_projects, algo: ecdsa-secp256k1}
+    link: "site:primitive/ecdsa-secp256k1"
+  - id: pkg-projects
+    label: {zh: "通过库使用它的项目（实现表）", en: "projects using it through packages (table)"}
+    value: "248"
+    check: {kind: algo_impls, algo: ecdsa-secp256k1, count: packages, stat: projects}
+    link: "site:primitive/ecdsa-secp256k1"
+  - id: median-pkg
+    label: {zh: "每个项目的包数，中位数（实现表）", en: "packages per project, median (table)"}
+    value: "9"
+    check: {kind: algo_impls, algo: ecdsa-secp256k1, count: packages, stat: median}
+    link: "site:primitive/ecdsa-secp256k1"
+  - id: pkg-10
+    label: {zh: "包数 ≥10 的项目（实现表）", en: "projects with ≥10 packages (table)"}
+    value: "115"
+    check: {kind: algo_impls, algo: ecdsa-secp256k1, count: packages, stat: at_least, n: 10}
+    link: "site:primitive/ecdsa-secp256k1"
+  - id: median-impl
+    label: {zh: "每个项目的实现数，中位数（实现表）", en: "implementations per project, median (table)"}
+    value: "4"
+    check: {kind: algo_impls, algo: ecdsa-secp256k1, count: implementations, stat: median}
+    link: "site:primitive/ecdsa-secp256k1"
+  - id: impl-3
+    label: {zh: "实现数 ≥3 的项目（实现表）", en: "projects with ≥3 implementations (table)"}
+    value: "174"
+    check: {kind: algo_impls, algo: ecdsa-secp256k1, count: implementations, stat: at_least, n: 3}
+    link: "site:primitive/ecdsa-secp256k1"
+  - id: impl-1
+    label: {zh: "只有 1 份实现的项目（实现表）", en: "projects with exactly 1 implementation (table)"}
+    value: "23"
+    check: {kind: algo_impls, algo: ecdsa-secp256k1, count: implementations, stat: exactly, n: 1}
+    link: "site:primitive/ecdsa-secp256k1"
+  - id: near-pkg
+    label: {zh: "Near：包数（用户表 Near 一行）", en: "Near: packages (Near row of the users table)"}
+    value: "9"
+    check: {kind: algo_impls, algo: ecdsa-secp256k1, count: packages, stat: project, project: near}
+    link: "site:primitive/ecdsa-secp256k1"
+  - id: near-impl
+    label: {zh: "Near：实现数（用户表 Near 一行）", en: "Near: implementations (Near row of the users table)"}
+    value: "5"
+    check: {kind: algo_impls, algo: ecdsa-secp256k1, count: implementations, stat: project, project: near}
+    link: "site:primitive/ecdsa-secp256k1"
+  - id: max-pkg
+    label: {zh: "包最多的项目的包数（Pyth Network）", en: "most packages in one project (Pyth Network)"}
+    value: "38"
+    check: {kind: algo_impls, algo: ecdsa-secp256k1, count: packages, stat: max}
+    link: "site:primitive/ecdsa-secp256k1"
+  - id: pyth-impl
+    label: {zh: "Pyth Network：实现数", en: "Pyth Network: implementations"}
+    value: "12"
+    check: {kind: algo_impls, algo: ecdsa-secp256k1, count: implementations, stat: project, project: pyth-network}
+    link: "site:primitive/ecdsa-secp256k1"
+  - id: max-impl
+    label: {zh: "实现最多的项目的实现数（Portal）", en: "most implementations in one project (Portal)"}
+    value: "13"
+    check: {kind: algo_impls, algo: ecdsa-secp256k1, count: implementations, stat: max}
+    link: "site:primitive/ecdsa-secp256k1"
+  - id: ed-pkg
+    label: {zh: "ed25519：每个项目的包数，中位数", en: "ed25519: packages per project, median"}
+    value: "4"
+    check: {kind: algo_impls, algo: ed25519, count: packages, stat: median}
+    link: "site:primitive/ed25519"
+  - id: ed-impl
+    label: {zh: "ed25519：每个项目的实现数，中位数", en: "ed25519: implementations per project, median"}
+    value: "2"
+    check: {kind: algo_impls, algo: ed25519, count: implementations, stat: median}
+    link: "site:primitive/ed25519"
+  - id: sha-pkg
+    label: {zh: "SHA-256：每个项目的包数，中位数", en: "SHA-256: packages per project, median"}
+    value: "10"
+    check: {kind: algo_impls, algo: sha-256, count: packages, stat: median}
+    link: "site:primitive/sha-256"
+  - id: sha-impl
+    label: {zh: "SHA-256：每个项目的实现数，中位数", en: "SHA-256: implementations per project, median"}
+    value: "6"
+    check: {kind: algo_impls, algo: sha-256, count: implementations, stat: median}
+    link: "site:primitive/sha-256"
+  - id: hashjs-projects
+    label: {zh: "hash.js：生产依赖它的项目", en: "hash.js: projects with it in production"}
+    value: "138"
+    check: {kind: lib_projects, lib: "pkg:npm/hash.js"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2Fhash.js"
+  - id: hashjs-direct
+    label: {zh: "hash.js：直接声明它的项目", en: "hash.js: projects declaring it directly"}
+    value: "1"
+    check: {kind: lib_direct_projects, lib: "pkg:npm/hash.js"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2Fhash.js"
+  - id: elliptic-projects
+    label: {zh: "elliptic：生产依赖它的项目", en: "elliptic: projects with it in production"}
+    value: "137"
+    check: {kind: lib_projects, lib: "pkg:npm/elliptic"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2Felliptic"
+  - id: elliptic-direct
+    label: {zh: "elliptic：直接声明它的项目", en: "elliptic: projects declaring it directly"}
+    value: "7"
+    check: {kind: lib_direct_projects, lib: "pkg:npm/elliptic"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2Felliptic"
+  - id: via-signing-key
+    label: {zh: "经由 @ethersproject/signing-key 引入 elliptic", en: "elliptic pulled in by @ethersproject/signing-key"}
+    value: "66"
+    check: {kind: carrier_projects, parent: "pkg:npm/%40ethersproject/signing-key", child: "pkg:npm/elliptic"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2Felliptic"
+  - id: via-secp256k1
+    label: {zh: "经由 npm 包 secp256k1 引入 elliptic", en: "elliptic pulled in by the npm package secp256k1"}
+    value: "53"
+    check: {kind: carrier_projects, parent: "pkg:npm/secp256k1", child: "pkg:npm/elliptic"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2Felliptic"
+  - id: ethers-elliptic
+    label: {zh: "经由 ethers 引入 elliptic", en: "elliptic pulled in by ethers"}
+    value: "18"
+    check: {kind: carrier_projects, parent: "pkg:npm/ethers", child: "pkg:npm/elliptic"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2Felliptic"
+  - id: noble-projects
+    label: {zh: "@noble/curves：生产依赖它的项目", en: "@noble/curves: projects with it in production"}
+    value: "139"
+    check: {kind: lib_projects, lib: "pkg:npm/%40noble/curves"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2F%2540noble%2Fcurves"
+  - id: noble-direct
+    label: {zh: "@noble/curves：直接声明它的项目", en: "@noble/curves: projects declaring it directly"}
+    value: "30"
+    check: {kind: lib_direct_projects, lib: "pkg:npm/%40noble/curves"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2F%2540noble%2Fcurves"
+  - id: ethers-noble
+    label: {zh: "经由 ethers 引入 @noble/curves", en: "@noble/curves pulled in by ethers"}
+    value: "48"
+    check: {kind: carrier_projects, parent: "pkg:npm/ethers", child: "pkg:npm/%40noble/curves"}
+    link: "site:builders?tab=impact&lib=pkg%3Anpm%2F%2540noble%2Fcurves"
+  - id: ethers-projects
+    label: {zh: "ethers：生产依赖它的项目", en: "ethers: projects with it in production"}
+    value: "131"
+    check: {kind: lib_projects, lib: "pkg:npm/ethers"}
+    link: "site:library/pkg%3Anpm%2Fethers"
+  - id: ethers-2-majors
+    label: {zh: "ethers：跨 2 个以上主版本的项目", en: "ethers: projects on 2+ majors"}
+    value: "84"
+    check: {kind: lib_majors, lib: "pkg:npm/ethers", at_least: 2}
+    link: "site:library/pkg%3Anpm%2Fethers"
+  - id: ethers-3-majors
+    label: {zh: "ethers：同时有 3 个主版本的项目", en: "ethers: projects on 3 majors"}
+    value: "23"
+    check: {kind: lib_majors, lib: "pkg:npm/ethers", at_least: 3}
+    link: "site:library/pkg%3Anpm%2Fethers"
+  - id: signing-key-projects
+    label: {zh: "@ethersproject/signing-key：生产依赖它的项目", en: "@ethersproject/signing-key: projects in production"}
+    value: "118"
+    check: {kind: lib_projects, lib: "pkg:npm/%40ethersproject/signing-key"}
+    link: "site:library/pkg%3Anpm%2F%2540ethersproject%2Fsigning-key"
+  - id: pq-accounts
+    label: {zh: "账户签名抗量子关注点：涉及的专区项目", en: "PQ account signatures concern: section projects"}
+    value: "19"
+    check: {kind: eth_concern_projects, concern: pq-account-signatures}
+    link: "site:ethereum?tab=concerns&concern=pq-account-signatures"
+literals:
+  - {text: "secp256k1", why: "curve name, part of package names too (libsecp256k1-core, parity-secp256k1)"}
+  - {text: "ed25519", why: "signature scheme name"}
+  - {text: "SHA-256", why: "hash function name"}
+  - {text: "k256", why: "Rust crate name (RustCrypto k256)"}
+  - {text: "v4", why: "ethers major version 4, visible in the Majors column"}
+  - {text: "v5", why: "ethers major version 5, visible in the Majors column"}
+  - {text: "v6", why: "ethers major version 6, visible in the Majors column"}
+  - {text: "10 个或更多", why: "bucket threshold of the implementations table (≥10)"}
+  - {text: "10 or more", why: "bucket threshold of the implementations table (≥10)"}
+  - {text: "3 份或更多", why: "bucket threshold of the implementations table (≥3)"}
+  - {text: "3 or more", why: "bucket threshold of the implementations table (≥3)"}

@@ -11,6 +11,7 @@ import { UseData } from '../components/UseData'
 import { Dimensions, Explanations, GradeBadge, PurposePrimitives, SinglePointSankey } from '../components/report'
 import { EvidenceLegend, Loading, useAsync } from '../components/ui'
 import { Panel } from '../components/Panel'
+import { RelatedArticles } from '../components/RelatedArticles'
 import { loadIndexed, loadProject, type Component, type Indexed, type ProjectDetail } from '../data'
 import { GraphCanvas, type GraphHandle } from '../graph/GraphCanvas'
 import { projectGraph } from '../graph/atlas'
@@ -168,6 +169,7 @@ function ProjectView({ idx, d }: ReportProps) {
     <div className="page report">
       <a className="report-back" href={back}>← {t('report.back', { track: track === 'board' ? t('nav.board') : category(p.category) })}</a>
       <ProjectHero idx={idx} d={d} />
+      <RelatedArticles refs={['project:' + p.project_id]} />
       <div className="report-layout">
         <SectionNav items={sections} />
         <article aria-label={p.name}>

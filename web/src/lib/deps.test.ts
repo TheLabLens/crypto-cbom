@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { test } from 'node:test'
-import { blast, carriers, chainsTo, coverage, hasParent, indexDeps, pkgEco, pkgLabels, pkgName, type Deps } from './deps.ts'
+import { aloneSummary, blast, carriers, chainsTo, coverage, hasParent, indexDeps, pkgEco, pkgLabels, pkgName, type Deps } from './deps.ts'
 
 const d = JSON.parse(fs.readFileSync(new URL('./__fixtures__/deps-small.json', import.meta.url), 'utf8')) as Deps
 const ix = indexDeps(d)
@@ -80,4 +80,8 @@ test('coverage counts pairs with a known parent per ecosystem', () => {
   assert.equal(hasParent(ix, P('c-crypto'), 1), false)
   assert.deepEqual(coverage(ix), { pairs: 7, withParent: 5, byEco: [
     { eco: 'cargo', pairs: 5, withParent: 4 }, { eco: 'golang', pairs: 1, withParent: 0 }, { eco: 'npm', pairs: 1, withParent: 1 }] })
+})
+
+test('alone summary: pairs by use kind and libraries relied on alone by half their users', () => {
+  assert.deepEqual(aloneSummary(ix), { pairs: 3, byKind: [1, 0, 2, 0], libs: 2, projects: 3, half: 2 })
 })

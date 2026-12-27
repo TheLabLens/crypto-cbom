@@ -1,5 +1,6 @@
 // Researchers and engineers section (v6 design-1 §4.5): blast radius, single points and dependency chains.
 import * as Tabs from '@radix-ui/react-tabs'
+import { RelatedArticles } from '../components/RelatedArticles'
 import { useEffect, useMemo, useState } from 'react'
 import { Icon } from '../components/Icons'
 import { droppedText, useValidatedQuery } from '../components/useFilters'
@@ -61,6 +62,7 @@ export default function BuildersPage() {
   return (
     <div className="page wide builders">
       {head}
+      <RelatedArticles refs={['builders']} />
       {dropped.length > 0 && <Notice>{t('filter.ignored', { list: droppedText(dropped, lang === 'zh' ? '、' : ', ') })}</Notice>}
       <Tabs.Root value={tab} onValueChange={go}>
         <Tabs.List className="k-tab-list bld-tabs" aria-label={t('page.builders')}>

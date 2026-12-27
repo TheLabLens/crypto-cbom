@@ -30,3 +30,28 @@
   .art-head h1 { font-size: 24px; }
   .art-body { font-size: 16px; }
 }
+/* v6 design-3 §7.1: contents list (ruled list on wide screens, closed <details> below 860 px), more articles. */
+.art-checked { max-width: 920px; margin: -8px 0 18px; }
+.art-toc { margin: 0 0 28px; font-size: 14px; }
+.art-toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); font-weight: 500; margin: 0 0 6px; }
+.art-toc ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); counter-reset: toc; }
+.art-toc li { border-bottom: 1px solid var(--line); counter-increment: toc; }
+.art-toc button { display: flex; gap: 10px; width: 100%; padding: 7px 0; border: 0; background: none; color: var(--text-2);
+  font: inherit; text-align: left; cursor: pointer; }
+.art-toc button::before { content: counter(toc, decimal-leading-zero); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.art-toc button:hover, .art-toc button:focus-visible { color: var(--accent); }
+.art-toc-narrow { display: none; }
+.art-toc summary { cursor: pointer; padding: 8px 0; color: var(--text-2); font-weight: 500; }
+.art-body h2:focus { outline: none; }
+.art-body h2 { scroll-margin-top: 72px; }
+.art-more { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.5px; }
+.art-more h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); font-weight: 500; margin: 0 0 8px; }
+.art-more ol { list-style: none; margin: 0; padding: 0; }
+.art-more li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.art-more a { overflow-wrap: anywhere; }
+@media (max-width: 859px) {
+  .art-toc-wide { display: none; }
+  .art-toc-narrow { display: block; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .art-toc-narrow ol { border-top: 0; }
+  .art-more li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

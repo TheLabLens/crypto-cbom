@@ -1,0 +1,152 @@
+slug: post-quantum-code-is-not-migration
+date: "2026-12-28"
+title:
+  zh: 有了抗量子代码，不等于完成了迁移
+  en: Shipping post-quantum code is not a migration
+summary:
+  zh: 39 个依赖 Shor 可破原语的项目已经带着抗量子代码，其中 13 个把它和经典算法用在同一功能里。在我们的模型里，它们的量子风险几乎没动：38 个的 Q 仍在上限附近。
+  en: 39 projects that depend on Shor-breakable primitives already ship post-quantum code, 13 of them in the same function as classical code. In our model their quantum risk has barely moved; 38 still sit near the Q ceiling.
+sections: [ethereum]
+facts:
+  - id: exposed-pq
+    label: {zh: "Shor 可破且已有抗量子代码的项目", en: "Shor-exposed projects that ship PQ code"}
+    value: "39"
+    check: {kind: quantum_state, state: exposed_pq}
+    link: "site:quantum?state=exposed_pq"
+  - id: exposed-nopq
+    label: {zh: "Shor 可破、暂无抗量子代码的项目（顶部条形）", en: "Shor-exposed projects without PQ code (top bar)"}
+    value: "226"
+    check: {kind: quantum_state, state: exposed_nopq}
+    link: "site:quantum?state=exposed_pq"
+  - id: clear
+    label: {zh: "没有 Shor 可破原语的项目（顶部条形）", en: "projects with no Shor-breakable primitive (top bar)"}
+    value: "15"
+    check: {kind: quantum_state, state: clear}
+    link: "site:quantum?state=exposed_pq"
+  - id: ready
+    label: {zh: "抗量子与经典算法在同一功能的项目", en: "projects with PQ and classical code in one function"}
+    value: "13"
+    check: {kind: project_count, ready: true}
+    link: "site:quantum?state=exposed_pq"
+  - id: q-high
+    label: {zh: "这 39 个中 Q 为 29 或 30 的项目（Q 列）", en: "of the 39, projects with Q of 29 or 30 (Q column)"}
+    value: "38"
+    check: {kind: project_count, qstate: exposed_pq, q_min: 29}
+    link: "site:quantum?state=exposed_pq"
+  - id: pq-d
+    label: {zh: "这 39 个中评级为 D 的项目", en: "of the 39, projects graded D"}
+    value: "14"
+    check: {kind: project_count, qstate: exposed_pq, grade: D}
+    link: "site:quantum?state=exposed_pq"
+  - id: pq-e
+    label: {zh: "这 39 个中评级为 E 的项目", en: "of the 39, projects graded E"}
+    value: "7"
+    check: {kind: project_count, qstate: exposed_pq, grade: E}
+    link: "site:quantum?state=exposed_pq"
+  - id: ready-d
+    label: {zh: "同一功能的 13 个中评级为 D 的项目", en: "of the 13 same-function projects, graded D"}
+    value: "5"
+    check: {kind: project_count, ready: true, grade: D}
+    link: "site:quantum?state=exposed_pq"
+  - id: ready-e
+    label: {zh: "同一功能的 13 个中评级为 E 的项目", en: "of the 13 same-function projects, graded E"}
+    value: "4"
+    check: {kind: project_count, ready: true, grade: E}
+    link: "site:quantum?state=exposed_pq"
+  - id: ledger-r
+    label: {zh: "Ledger：风险分 R", en: "Ledger: risk score R"}
+    value: "29.6"
+    check: {kind: score_value, project: ledger, dim: r}
+    link: "site:project/ledger"
+  - id: ledger-q
+    label: {zh: "Ledger：量子 Q", en: "Ledger: quantum Q"}
+    value: "29.6"
+    check: {kind: score_value, project: ledger, dim: q}
+    link: "site:project/ledger"
+  - id: ledger-s
+    label: {zh: "Ledger：单库 S", en: "Ledger: single library S"}
+    value: "0.0"
+    check: {kind: score_value, project: ledger, dim: s}
+    link: "site:project/ledger"
+  - id: ledger-f
+    label: {zh: "Ledger：脆弱性 F", en: "Ledger: fragility F"}
+    value: "0.0"
+    check: {kind: score_value, project: ledger, dim: f}
+    link: "site:project/ledger"
+  - id: tezos-r
+    label: {zh: "Tezos：风险分 R", en: "Tezos: risk score R"}
+    value: "63.5"
+    check: {kind: score_value, project: tezos, dim: r}
+    link: "site:project/tezos"
+  - id: tezos-q
+    label: {zh: "Tezos：量子 Q", en: "Tezos: quantum Q"}
+    value: "29.7"
+    check: {kind: score_value, project: tezos, dim: q}
+    link: "site:project/tezos"
+  - id: tezos-s
+    label: {zh: "Tezos：单库 S", en: "Tezos: single library S"}
+    value: "17.9"
+    check: {kind: score_value, project: tezos, dim: s}
+    link: "site:project/tezos"
+  - id: tezos-f
+    label: {zh: "Tezos：脆弱性 F", en: "Tezos: fragility F"}
+    value: "36.8"
+    check: {kind: score_value, project: tezos, dim: f}
+    link: "site:project/tezos"
+  - id: mlkem
+    label: {zh: "ML-KEM：生产中使用的项目", en: "ML-KEM: projects using it in production"}
+    value: "30"
+    check: {kind: algo_projects, algo: ml-kem}
+    link: "site:primitive/ml-kem"
+  - id: circl-users
+    label: {zh: "circl：生产依赖它的项目", en: "circl: projects with it in production"}
+    value: "19"
+    check: {kind: lib_projects, lib: "pkg:golang/github.com/cloudflare/circl"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fcloudflare%2Fcircl"
+  - id: circl-direct
+    label: {zh: "circl：直接声明它的项目", en: "circl: projects declaring it directly"}
+    value: "0"
+    check: {kind: lib_direct_projects, lib: "pkg:golang/github.com/cloudflare/circl"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fcloudflare%2Fcircl"
+  - id: fips204-max
+    label: {zh: "fips204：数据中最高版本", en: "fips204: highest version seen"}
+    value: "0.5.0"
+    check: {kind: lib_max_version, lib: "pkg:cargo/fips204"}
+    link: "site:library/pkg%3Acargo%2Ffips204"
+  - id: libcrux-max
+    label: {zh: "libcrux-ml-dsa：数据中最高版本", en: "libcrux-ml-dsa: highest version seen"}
+    value: "0.0.12"
+    check: {kind: lib_max_version, lib: "pkg:cargo/libcrux-ml-dsa"}
+    link: "site:library/pkg%3Acargo%2Flibcrux-ml-dsa"
+  - id: libcrux-users
+    label: {zh: "libcrux-ml-dsa：生产依赖它的项目", en: "libcrux-ml-dsa: projects with it in production"}
+    value: "2"
+    check: {kind: lib_projects, lib: "pkg:cargo/libcrux-ml-dsa"}
+    link: "site:library/pkg%3Acargo%2Flibcrux-ml-dsa"
+  - id: mldsa-max
+    label: {zh: "ml-dsa：数据中最高版本", en: "ml-dsa: highest version seen"}
+    value: "0.1.2"
+    check: {kind: lib_max_version, lib: "pkg:cargo/ml-dsa"}
+    link: "site:library/pkg%3Acargo%2Fml-dsa"
+  - id: noble-pq-max
+    label: {zh: "@noble/post-quantum：数据中最高版本", en: "@noble/post-quantum: highest version seen"}
+    value: "0.7.1"
+    check: {kind: lib_max_version, lib: "pkg:npm/%40noble/post-quantum"}
+    link: "site:library/pkg%3Anpm%2F%2540noble%2Fpost-quantum"
+  - id: pq-accounts
+    label: {zh: "账户签名抗量子关注点：涉及的专区项目", en: "PQ account signatures concern: section projects"}
+    value: "19"
+    check: {kind: eth_concern_projects, concern: pq-account-signatures}
+    link: "site:ethereum?tab=concerns&concern=pq-account-signatures"
+literals:
+  - {text: "上限是 30", why: "model ceiling of Q: lambda_quantum 0.30 x a damage share of at most 1 (Method page)"}
+  - {text: "ceiling of 30", why: "model ceiling of Q: lambda_quantum 0.30 x a damage share of at most 1 (Method page)"}
+  - {text: "Q ceiling", why: "name of the model ceiling, no number"}
+  - {text: "29 或 30", why: "the Q values the q-high fact counts (q_min 29, ceiling 30)"}
+  - {text: "29 or 30", why: "the Q values the q-high fact counts (q_min 29, ceiling 30)"}
+  - {text: "1.0", why: "semantic-versioning threshold of a stable release"}
+  - {text: "v0.0.3", why: "version named in the quoted fv post"}
+  - {text: "0.0.5", why: "libcrux-ml-dsa version used by tezos, shown in the versions column of the library page"}
+  - {text: "fips204", why: "Rust crate name"}
+  - {text: "secp256k1", why: "curve name"}
+  - {text: "L1", why: "project category name (layer-1 chains), not a count"}

@@ -18,7 +18,7 @@ export type Scope = 'full' | 'sdk_only'
 export type ScoreStatus = 'scored' | 'provisional' | 'unconfirmed' | 'unscored'
 export type Confidence = 'high' | 'medium' | 'low'
 /** [R, Q, S, F, C, gradeIndex, scopeIndex, statusIndex, q_surface]; indices point into summary.grading. */
-export type ScoreTuple = [number, number, number, number, number, number | null, number, number, number]
+export type ScoreTuple = [number, number, number, number, number, number | null, number, number, number, (0 | 1)?]
 export interface ProjectSummary {
   id: string; name: string; category: string; repos: number; onchain: number; code: boolean
   tags: number[] // indices into summary.taxonomy.tags
@@ -35,7 +35,9 @@ export interface Grading {
 }
 export interface SinglePoint { lib: string; n: number; projects: string[] }
 /** Decoded summary score of one project. */
-export interface ScoreView { r: number; q: number; s: number; f: number; c: number; grade: Grade | null; scope: Scope; status: ScoreStatus; qSurface: number }
+export interface ScoreView { r: number; q: number; s: number; f: number; c: number; grade: Grade | null; scope: Scope; status: ScoreStatus; qSurface: number
+  /** Post-quantum and classical code in the same function (score row index 9; false for older caches). */
+  ready: boolean }
 export interface Lens {
   id: string; theme: string
   title: { zh: string; en: string }; description: { zh: string; en: string }
@@ -54,6 +56,8 @@ export interface Summary {
 export interface Library {
   id: string; name: string; eco: string; repo: string | null
   algos: string[]; projects: string[]; nonprod: string[]
+  /** Primitives this package wraps: it pulls in another crypto package for them (absent in older caches). */
+  wraps?: string[]
 }
 export interface CodeExample { scope?: string; repo: string; path: string; line: number | null; tier: string; url: string; snippet: string }
 export type Component =
@@ -146,6 +150,8 @@ export const loadEthereum = () => load<import('./lib/ethereum').Ethereum>('ether
 export interface ArticleMeta {
   slug: string; date: string; title: { zh: string; en: string }; summary: { zh: string; en: string }
   sections: string[]; facts: { id: string; label: { zh: string; en: string }; value: string; link: string }[]
+  /** Data pages the article links to: `<page>` or `<kind>:<id>` (absent in older caches). */
+  refs?: string[]
 }
 /** Article index, newest first (about 1 KB); Home reads the latest title. */
 export const loadArticles = () => load<ArticleMeta[]>('articles.json')
@@ -204,8 +210,8 @@ export function loadIndexed(): Promise<Indexed> {
     const scores = new Map<string, ScoreView>()
     for (const p of summary.projects) {
       if (!p.score) continue
-      const [r, q, s, f, c, gi, si, st, qSurface] = p.score
-      scores.set(p.id, { r, q, s, f, c, grade: gi == null ? null : g.grades[gi], scope: g.scopes[si], status: g.statuses[st], qSurface })
+      const [r, q, s, f, c, gi, si, st, qSurface, ready] = p.score
+      scores.set(p.id, { r, q, s, f, c, grade: gi == null ? null : g.grades[gi], scope: g.scopes[si], status: g.statuses[st], qSurface, ready: ready === 1 })
     }
     const families = [...new Set(summary.algorithms.map((a) => a.family))]
     const present = new Set(summary.projects.map((p) => p.category))

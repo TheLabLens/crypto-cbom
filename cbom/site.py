@@ -138,12 +138,13 @@ def _shard_score(row, factors, texts):
 
 
 def _summary_score(row):
-    """[R, Q, S, F, C, gradeIndex, scopeIndex, statusIndex, q_surface]; R keeps the one decimal the grade uses."""
+    """[R, Q, S, F, C, gradeIndex, scopeIndex, statusIndex, q_surface, readiness 0/1]; R keeps the one decimal the
+    grade uses. readiness is 1 when the scorer found post-quantum and classical code in the same function."""
     if row is None:
         return None
     return [row["r"], round(row["q"]), round(row["s"]), round(row["f"]), round(row["c"]),
             GRADES.index(row["grade"]) if row["grade"] else None, SCOPES.index(row["scope"]),
-            STATUSES.index(row["status"]), row["q_surface"]]
+            STATUSES.index(row["status"]), row["q_surface"], int(row["readiness"])]
 
 
 def _alone_pairs(db):
@@ -205,6 +206,17 @@ def _deps(db):
     )
 
 
+def _wraps(deps, lib_algos):
+    """lib id -> primitives the library wraps: those it shares with a crypto library it pulls in through a
+    production lockfile edge in deps.json (v6 design-3 §6.2). Such a package is a wrapper, not an implementation,
+    of that primitive."""
+    pkgs, out = deps["pkgs"], defaultdict(set)
+    for a, b, _ in deps["edges"]:
+        parent, child = pkgs[a], pkgs[b]
+        out[parent] |= set(lib_algos.get(parent, ())) & set(lib_algos.get(child, ()))
+    return {lib: sorted(algos) for lib, algos in out.items() if algos}
+
+
 def _single_points(users):
     """Libraries that most projects depend on alone, top SINGLE_POINTS."""
     top = sorted(users.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:SINGLE_POINTS]
@@ -236,7 +248,8 @@ def gzip_sizes(out: Path):
     return dict(summary=size(out / "summary.json"), shard_median=statistics.median(shards), shard_max=shards[-1],
                 lib_versions=size(out / "lib-versions.json") if (out / "lib-versions.json").exists() else 0,
                 deps=size(out / "deps.json") if (out / "deps.json").exists() else 0,
-                ethereum=size(out / "ethereum.json") if (out / "ethereum.json").exists() else 0)
+                ethereum=size(out / "ethereum.json") if (out / "ethereum.json").exists() else 0,
+                articles=size(out / "articles.json") if (out / "articles.json").exists() else 0)
 
 
 def export(out: Path, db_path: Path = SQLITE_DB):
@@ -460,12 +473,15 @@ def export(out: Path, db_path: Path = SQLITE_DB):
         _write(out / "summary.json", summary)
         _write(out / "lib-versions.json", {lib: {pid: lib_versions[lib][pid] for pid in sorted(lib_versions[lib])}
                                            for lib in sorted(lib_versions)})
+        deps = _deps(db)
+        wraps = _wraps(deps, lib_algos)
         _write(out / "libs.json", [dict(id=l["lib_id"], name=l["name"], eco=l["pkg_ecosystem"], repo=l["repo_url"],
                                         algos=sorted(set(lib_algos.get(l["lib_id"], []))),
                                         projects=sorted(lib_projects[l["lib_id"]][0]),
-                                        nonprod=sorted(lib_projects[l["lib_id"]][1]))
+                                        nonprod=sorted(lib_projects[l["lib_id"]][1]),
+                                        wraps=wraps.get(l["lib_id"], []))
                                    for l in libs])
-        _write(out / "deps.json", _deps(db))
+        _write(out / "deps.json", deps)
         (out / "ethereum.json").unlink(missing_ok=True)
         if eth is not None:
             _write(out / "ethereum.json", eth)

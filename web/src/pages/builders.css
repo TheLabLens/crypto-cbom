@@ -47,3 +47,6 @@
   .bld-lib-head h2 { font-size: 19px; }
 }
 .builders .dt-td .cat-name { min-width: 0; overflow: hidden; }
+/* design-3 §7.3.3: summary line of the single-points tab. */
+.bld-single-summary { max-width: 760px; margin: 12px 0 16px; }
+.bld-single-summary p { margin: 0 0 8px; line-height: 1.6; }

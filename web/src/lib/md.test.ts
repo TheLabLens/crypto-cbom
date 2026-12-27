@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { parseHref, parseInline, parseMarkdown } from './md.ts'
+import { outline, parseHref, parseInline, parseMarkdown } from './md.ts'
 
 test('block types: headings, paragraphs, lists, quotes and tables', () => {
   const blocks = parseMarkdown([
@@ -55,4 +55,10 @@ test('raw HTML stays text and escaped pipes stay in their cell', () => {
   const [table] = parseMarkdown('| a | b |\n|---|---|\n| x \\| y | z |')
   assert.ok(table.type === 'table')
   assert.deepEqual(table.type === 'table' && table.rows[0].map(c => c[0]), [{ t: 'text', text: 'x | y' }, { t: 'text', text: 'z' }])
+})
+
+test('outline lists h2 headings with their block index and plain text', () => {
+  const blocks = parseMarkdown('## One\n\ntext\n\n### Sub\n\n## Two *em* `code`\n\n## [Three](site:board)\n')
+  assert.deepEqual(outline(blocks), [{ index: 0, text: 'One' }, { index: 3, text: 'Two em code' }, { index: 4, text: 'Three' }])
+  assert.deepEqual(outline(parseMarkdown('just text')), [])
 })

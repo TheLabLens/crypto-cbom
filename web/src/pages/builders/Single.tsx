@@ -7,12 +7,12 @@ import { ProjectName } from '../../components/ProjectLogo'
 import { GradeBadge } from '../../components/report'
 import { Term } from '../../components/Term'
 import { qColor } from '../../components/ui'
-import { MiniBar } from '../../components/viz'
+import { MiniBar, ShareBar } from '../../components/viz'
 import { useT } from '../../i18n'
-import { hasParent, pkgEco, pkgName, type AloneRow } from '../../lib/deps'
+import { aloneSummary, hasParent, pkgEco, pkgName, type AloneRow, type Kind } from '../../lib/deps'
 import { href, navigate } from '../../router'
 import { useStore } from '../../store'
-import { uniq, type Model } from './model'
+import { KIND_COLOR, kindKey, uniq, type Model } from './model'
 
 interface LibRow { i: number; id: string; n: number; users: number; fns: string[]; algos: string[]; points: number; known: number }
 interface ProjRow { pid: string; name: string; category: string; grade: string; libs: number[]; top: AloneRow }
@@ -36,6 +36,7 @@ export function Single({ m }: { m: Model }) {
     return { pid, name: s?.name ?? pid, category: s?.category ?? 'Other', grade: m.idx.scores.get(pid)?.grade ?? '?',
       libs: uniq(rows.map(r => r.lib)), top: rows.reduce((a, r) => (r.delta > a.delta ? r : a)) }
   }), [ix, m.idx])
+  const summary = useMemo(() => aloneSummary(ix), [ix])
   const algoName = (id: string) => m.idx.algoById.get(id)?.name ?? id
   const maxN = Math.max(1, ...libRows.map(r => r.n))
   const libCols: Column<LibRow>[] = [
@@ -73,6 +74,10 @@ export function Single({ m }: { m: Model }) {
   const release = m.idx.summary.generated_at.slice(0, 10)
   return <>
     <p className="bld-lede">{t('bld.single.lede')} <Term id="single-point" /> · <Term id="risk-points" /></p>
+    <div className="bld-single-summary" data-testid="bld-single-summary">
+      <p>{t('bld.single.summary', { pairs: num(summary.pairs), d: num(summary.byKind[0]), half: num(summary.half) })}</p>
+      <ShareBar segments={summary.byKind.map((v, k) => ({ key: String(k), label: t(kindKey(k as Kind)), value: v, color: KIND_COLOR[k] }))} />
+    </div>
     <div className="toolbar-row">
       <Segmented label={t('bld.single.view')} value={view} onChange={setView}
         options={[{ value: 'lib', label: t('bld.single.byLib', { n: num(libRows.length) }) }, { value: 'project', label: t('bld.single.byProject', { n: num(projRows.length) }) }]} />

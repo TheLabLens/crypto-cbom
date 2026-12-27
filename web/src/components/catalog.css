@@ -72,6 +72,10 @@
 .cat-stats dt { font-size: 12px; line-height: 1.4; color: var(--text-2); }
 .cat-stats dd { margin: 0 0 7px; font: 500 28px/1.2 var(--font-mono); }
 .cat-stats div:nth-child(2) dd { color: var(--grade-E); }
+/* design-3 §7.3.2: a fourth stat (major versions) on library pages. */
+.cat-stats:has(> div:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cat-stat-sub { font-size: 15px; color: var(--text-2); }
+.impl-table { max-width: 640px; }
 .cat-summary .kv-grid { border-top: 1px solid var(--line); font-size: 14px; overflow-wrap: anywhere; }
 .cat-summary .kv-row dt { color: var(--text-2); }
 .cat-migration { margin-top: 10px; padding: 14px 18px; background: var(--row-hover); border-left: 3px solid var(--accent); font-size: 14px; }
@@ -101,5 +105,6 @@
   .cat-head { margin-bottom: 12px; }
   .cat-stats div { padding: 10px 7px; }
   .cat-stats dd { font-size: 22px; }
+  .cat-stats:has(> div:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catalog .dt-td.dt-sticky, .catalog .dt-head .dt-sticky { position: static; box-shadow: none; }
 }

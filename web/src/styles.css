@@ -1162,3 +1162,16 @@ a.bar-row:hover .label { color: var(--accent); }
   .guide-stage .grade-metric dt { flex-wrap: wrap; }
   .method-page .k-tab { flex: 1; padding-inline: 2px; font-size: 13px; }
 }
+
+/* v6 design-3 §7.2: one ruled "Related articles" line under a data page's summary. */
+.related-articles { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 18px; padding: 8px 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; }
+.related-articles svg { width: 15px; height: 15px; color: var(--text-3); }
+.related-articles a { overflow-wrap: anywhere; }
+/* design-3 §7.3.4: quantum ranking state filter, same-function line and column. */
+.q-state-bar { margin: 0 0 10px; overflow-x: auto; }
+.q-ready-line { margin: 0 0 12px; color: var(--text-2); font-size: 14px; line-height: 1.6; max-width: 90ch; }
+.q-ready { color: var(--q-safe); font-weight: 600; }
+@media (max-width: 700px) {
+  .q-state-bar .k-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+}
