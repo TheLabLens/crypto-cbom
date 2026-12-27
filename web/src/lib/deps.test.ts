@@ -53,17 +53,22 @@ test('chains exist edge for edge in one repository', () => {
 
 test('cycles are cut and depth and budget truncate', () => {
   assert.deepEqual(names(chainsTo(ix, P('d-crypto'), 2).paths), ['a-app>c-crypto>d-crypto'])
+  // gamma/r1 reaches n8 through a depth-8 chain (listed first) and through a-app directly.
   const deep = chainsTo(ix, P('n8'), 2)
-  assert.deepEqual(deep, { paths: [], total: 0, truncated: true })
-  assert.equal(chainsTo(ix, P('n8'), 2, { maxDepth: 8 }).paths[0].length, 9)
-  assert.equal(chainsTo(ix, P('n8'), 2, { maxDepth: 20, budget: 3 }).truncated, true)
+  assert.deepEqual(names(deep.paths), ['a-app>n8'])
+  assert.deepEqual([deep.total, deep.truncated], [1, true])
+  const full = chainsTo(ix, P('n8'), 2, { maxDepth: 8 })
+  assert.deepEqual(full.paths.map(p => p.length), [2, 9])
+  assert.equal(full.truncated, false)
+  const tight = chainsTo(ix, P('n8'), 2, { maxDepth: 20, budget: 3 })
+  assert.deepEqual([names(tight.paths), tight.truncated], [['a-app>n8'], true])
   assert.deepEqual(chainsTo(ix, P('go-lib'), 0), { paths: [], total: 0, truncated: false })
 })
 
 test('carriers rank parents by projects reached', () => {
   const c = carriers(ix, isCrypto)
   assert.deepEqual(c.slice(0, 4).map(x => [pkgName(d.pkgs[x.pkg]), x.projects]), [['a-app', 2], ['b-mid', 2], ['c-crypto', 1], ['d-crypto', 1]])
-  assert.deepEqual(c[0].libs.map(l => pkgName(d.pkgs[l.pkg])), ['c-crypto'])
+  assert.deepEqual(c[0].libs.map(l => pkgName(d.pkgs[l.pkg])), ['c-crypto', 'n8'])
   assert.equal(c.find(x => x.pkg === P('c-crypto'))?.crypto, true)
 })
 

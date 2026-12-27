@@ -37,6 +37,7 @@
 .chain-node.current { color: var(--text); font-weight: 600; }
 .chain-arrow { color: var(--text-3); }
 .chain-cell { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.chain-also { flex: none; color: var(--text-3); font-size: 11.5px; }
 .chain-more { flex: none; border: 1px solid var(--line-strong); background: transparent; color: var(--text-2); border-radius: 4px; font-size: 11.5px; padding: 0 5px; line-height: 18px; cursor: pointer; }
 .chain-more:hover { color: var(--text); border-color: var(--accent); }
 .chain-tip { display: grid; gap: 4px; font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; max-width: 420px; overflow-wrap: anywhere; }

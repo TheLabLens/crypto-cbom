@@ -66,11 +66,12 @@ export function Overview({ m }: { m: Model }) {
         {gTop && <Row q={t('bld.ov.q3')} more={href(lang, 'builders', '', { tab: 'chains' })}>
           <p>{t('bld.ov.a3', { pkg: name(gTop.pkg), n: num(gTop.projects), libs: num(gTop.libs.length) })} <Term id="carrier-package" /></p>
           <div className="table-scroll"><table className="table bld-mini">
-            <thead><tr><th>{t('bld.col.carrier')}</th><th className="r">{t('bld.col.projects')}</th><th>{t('bld.col.pulls')}</th></tr></thead>
+            <thead><tr><th>{t('bld.col.carrier')}</th><th className="r">{t('bld.col.reached')}</th><th>{t('bld.col.pulls')}</th></tr></thead>
             <tbody>{general.slice(0, 5).map(c => <tr key={c.pkg}><td><span className="mono" title={ix.d.pkgs[c.pkg]}>{name(c.pkg)}</span> <span className="cat-eco">{pkgEco(ix.d.pkgs[c.pkg])}</span></td>
               <td className="r num">{num(c.projects)}</td>
               <td className="bld-libs">{c.libs.slice(0, 3).map(l => <span key={l.pkg}>{libLink(l.pkg)}</span>)}{c.libs.length > 3 && <span className="faint">+{c.libs.length - 3}</span>}</td></tr>)}</tbody>
           </table></div>
+          <p className="muted small">{t('bld.reached.note')}</p>
         </Row>}
         <Row q={t('bld.ov.q4')}>
           <p>{t('bld.ov.a4', { with: num(cov.withParent), pairs: num(cov.pairs), pct: pct(cov.pairs ? cov.withParent / cov.pairs : 0) })}</p>
@@ -79,7 +80,7 @@ export function Overview({ m }: { m: Model }) {
             <tbody>{cov.byEco.map(e => <tr key={e.eco}><td className="mono">{e.eco}</td><td className="r num">{num(e.pairs)}</td><td className="r num">{num(e.withParent)}</td>
               <td><MiniBar value={e.withParent} max={e.pairs} color="var(--ev-dep)" width={80} format={v => pct(e.pairs ? v / e.pairs : 0)} /></td></tr>)}</tbody>
           </table></div>
-          <p className="muted small">{t('bld.ov.note')}</p>
+          <p className="muted small">{t('bld.ov.note', { ecos: cov.byEco.filter(e => e.pairs && !e.withParent).map(e => e.eco).join(', ') || '—' })}</p>
         </Row>
         <Row q={t('bld.ov.q5')}>
           <ul className="bld-related">

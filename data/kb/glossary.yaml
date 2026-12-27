@@ -101,8 +101,8 @@
   term: {zh: "载体包", en: "Carrier package"}
   short: {zh: "在锁文件里直接引入某个加密库的上一级包。", en: "The package that directly pulls a crypto library in, according to a lockfile."}
   long:
-    zh: 载体包本身可能不是加密库，例如网络或随机数相关的通用包。一个载体包被很多项目使用时，它选用的加密库也随之进入这些项目；换掉或升级加密库往往要从载体包着手。
-    en: A carrier is often not a crypto library itself, for example a networking or randomness package. When many projects use one carrier, the crypto libraries it chooses enter all of them; replacing or upgrading such a library often starts at the carrier.
+    zh: 载体包本身可能不是加密库，例如网络或随机数相关的通用包。一个载体包被很多项目使用时，它选用的加密库也随之进入这些项目；换掉或升级加密库往往要从载体包着手。锁文件不区分开发依赖，测试或基准工具包（如 proptest）也可能显示为载体包。
+    en: A carrier is often not a crypto library itself, for example a networking or randomness package. When many projects use one carrier, the crypto libraries it chooses enter all of them; replacing or upgrading such a library often starts at the carrier. Lockfiles do not mark dev-only parents, so test or benchmark crates such as proptest can also show up as carriers.
   see_also: [transitive-dependency, dependency, blast-radius]
 - id: blast-radius
   topic: basics

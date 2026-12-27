@@ -25,14 +25,16 @@ export function ChainPath({ m, path, current, inline }: { m: Model; path: number
   )
 }
 
-/** Table cell: the shortest chain, a "+k" tip with the others, or a dash when the lockfile records no parent. */
-export function ChainCell({ m, chains, current }: { m: Model; chains: ReturnType<typeof chainsTo>; current?: string }) {
+/** Table cell: the shortest chain, a "+k" tip with the others, or a dash when the lockfile records no parent.
+ * `alsoVia` marks a chain shown next to a direct use (another repo or manifest of the project declares it directly). */
+export function ChainCell({ m, chains, current, alsoVia }: { m: Model; chains: ReturnType<typeof chainsTo>; current?: string; alsoVia?: boolean }) {
   const { t } = useT()
   const [first, ...rest] = chains.paths
   if (!first) return <span className="faint" title={chains.truncated ? t('bld.truncated') : t('bld.noChain')}>—{chains.truncated && ` ${t('bld.truncatedShort')}`}</span>
   const more = chains.total - 1
   return (
     <span className="chain-cell">
+      {alsoVia && <span className="chain-also">{t('bld.alsoVia')}</span>}
       <ChainPath m={m} path={first} current={current} inline />
       {(more > 0 || chains.truncated) && (
         <Tip content={<span className="chain-tip">

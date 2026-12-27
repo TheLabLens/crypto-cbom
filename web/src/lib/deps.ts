@@ -109,39 +109,36 @@ export function blast(ix: DepIndex, lib: number, isCrypto: (id: string) => boole
   return { users, byKind, via, upstream }
 }
 
-/** Chains entry package → … → lib inside single repositories of `project` (never stitched across repos). */
+/** Chains entry package → … → lib inside single repositories of `project` (never stitched across repos).
+ * Breadth first by chain length, so the first path is a shortest one. A branch that reaches `maxDepth` is
+ * dropped on its own (its siblings keep going); only the visit budget stops the whole search. Either cap
+ * sets `truncated`, meaning longer chains may exist beyond the ones returned. */
 export function chainsTo(ix: DepIndex, lib: number, project: number, opt: { maxDepth?: number; maxPaths?: number; budget?: number } = {}) {
   const { maxDepth = 6, maxPaths = 5, budget = 2000 } = opt
   const found = new Map<string, number[]>()
   let visits = 0, truncated = false
   const repos = new Set<number>()
   for (const { repos: rs } of ix.parents.get(lib) ?? []) for (const r of rs) if (ix.d.repo_project[r] === project) repos.add(r)
-  for (const repo of [...repos].sort((a, b) => a - b)) {
-    const path = [lib]
-    const walk = (node: number): void => {
-      if (truncated) return
-      if (++visits > budget) { truncated = true; return }
-      const up = (ix.parents.get(node) ?? []).filter(p => p.repos.includes(repo) && !path.includes(p.pkg))
+  // level k holds partial chains of k edges, stored lib first
+  let level = [...repos].sort((a, b) => a - b).map(repo => ({ repo, path: [lib] }))
+  search: for (let depth = 0; level.length; depth++) {
+    const next: typeof level = []
+    for (const { repo, path } of level) {
+      if (++visits > budget) { truncated = true; break search }
+      const up = (ix.parents.get(path[path.length - 1]) ?? []).filter(p => p.repos.includes(repo) && !path.includes(p.pkg))
       if (!up.length) {
-        if (path.length > 1) { const p = [...path].reverse(); found.set(p.join(','), p) }
-        return
+        if (path.length > 1) { const c = [...path].reverse(); found.set(c.join(','), c) }
+        continue
       }
-      if (path.length - 1 >= maxDepth) { truncated = true; return }
-      for (const { pkg } of up) {
-        path.push(pkg)
-        walk(pkg)
-        path.pop()
-        if (truncated) return
-      }
+      if (depth >= maxDepth) { truncated = true; continue }
+      for (const { pkg } of up) next.push({ repo, path: [...path, pkg] })
     }
-    walk(lib)
-    if (truncated) break
+    level = next
   }
   const names = (p: number[]) => p.map(i => pkgName(ix.d.pkgs[i])).join(' ')
   const paths = [...found.values()].sort((a, b) => a.length - b.length || names(a).localeCompare(names(b)))
   return { paths: paths.slice(0, maxPaths), total: paths.length, truncated }
 }
-
 /** Immediate parents of crypto libraries, ranked by the projects they reach. */
 export function carriers(ix: DepIndex, isCrypto: (id: string) => boolean) {
   const out: { pkg: number; crypto: boolean; projects: number; libs: { pkg: number; projects: number }[] }[] = []

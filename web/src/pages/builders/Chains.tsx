@@ -29,7 +29,7 @@ export function Chains({ m, project }: { m: Model; project: string | null }) {
   const cols: Column<Carrier>[] = [
     { key: 'pkg', header: t('bld.col.carrier'), width: 'minmax(220px, 1.2fr)', sort: c => pkgName(m.ix.d.pkgs[c.pkg]), render: c => <PkgCell m={m} i={c.pkg} /> },
     { key: 'type', header: t('bld.col.type'), width: '150px', sort: c => Number(c.crypto), render: c => <span className="muted">{t(c.crypto ? 'kind.library' : 'bld.general')}</span> },
-    { key: 'n', header: t('bld.col.projects'), width: '150px', align: 'right', sort: c => c.projects, render: c => <MiniBar value={c.projects} max={max} color="var(--ev-path)" width={60} /> },
+    { key: 'n', header: t('bld.col.reached'), width: '150px', align: 'right', sort: c => c.projects, render: c => <MiniBar value={c.projects} max={max} color="var(--ev-path)" width={60} /> },
     { key: 'libs', header: t('bld.col.pulls'), width: 'minmax(260px, 1.4fr)', sort: c => c.libs.length,
       render: c => <span className="bld-libs"><span className="num cell-strong">{num(c.libs.length)}</span>
         {c.libs.slice(0, 3).map(l => <span key={l.pkg} className="mono muted">{pkgName(m.ix.d.pkgs[l.pkg])}</span>)}
@@ -38,10 +38,10 @@ export function Chains({ m, project }: { m: Model; project: string | null }) {
   const sel = selected == null ? undefined : all.find(c => c.pkg === selected)
   const childCols: Column<Carrier['libs'][number]>[] = [
     { key: 'pkg', header: t('kind.library'), width: 'minmax(220px, 1fr)', sort: l => pkgName(m.ix.d.pkgs[l.pkg]), render: l => <PkgCell m={m} i={l.pkg} /> },
-    { key: 'n', header: t('bld.col.projects'), width: '120px', align: 'right', sort: l => l.projects, render: l => <span className="num">{num(l.projects)}</span> },
+    { key: 'n', header: t('bld.col.reached'), width: '120px', align: 'right', sort: l => l.projects, render: l => <span className="num">{num(l.projects)}</span> },
   ]
   return <>
-    <Panel title={t('bld.carriers')} count={num(rows.length)} lede={<>{t('bld.carriers.lede')} <Term id="carrier-package" /></>}
+    <Panel title={t('bld.carriers')} count={num(rows.length)} lede={<>{t('bld.carriers.lede')} <Term id="carrier-package" /> {t('bld.reached.note')}</>}
       actions={<Segmented label={t('bld.col.type')} value={filter} onChange={v => { setFilter(v); setSelected(null) }}
         options={[{ value: 'general', label: t('bld.general') }, { value: 'crypto', label: t('kind.library') }, { value: 'all', label: t('filter.all') }]} />}>
       <DataTable testid="bld-carriers" rows={rows} columns={cols} rowKey={c => String(c.pkg)} initialSort={{ key: 'n', desc: true }}
@@ -90,7 +90,7 @@ function ProjectChains({ m, project }: { m: Model; project: string | null }) {
       render: r => <span className="bld-kind"><i style={{ background: KIND_COLOR[r.kind] }} />{t(kindKey(r.kind))}{mode === 'expert' && ` · ${KIND_RAW[r.kind]}`}</span> },
     { key: 'alone', header: t('bld.col.alone'), width: '120px', sort: r => Number(r.alone),
       render: r => r.alone ? <RiskTag kind="single_point" label={t('bld.aloneTag')} /> : <span className="faint">—</span> },
-    { key: 'chain', header: t('bld.col.chain'), width: 'minmax(320px, 2fr)', render: r => <ChainCell m={m} chains={chains(r.lib)} current={r.id} /> },
+    { key: 'chain', header: t('bld.col.chain'), width: 'minmax(320px, 2fr)', render: r => <ChainCell m={m} chains={chains(r.lib)} current={r.id} alsoVia={r.kind === 0} /> },
     { key: 'algos', header: t('tbl.primitives'), width: 'minmax(160px, 0.8fr)', sort: r => r.algos.length,
       render: r => <span className="muted small ellipsis" title={r.algos.join(', ')}>{r.algos.slice(0, 3).map(a => m.idx.algoById.get(a)?.name ?? a).join(' · ')}</span> },
   ]

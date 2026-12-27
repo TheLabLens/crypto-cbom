@@ -144,7 +144,7 @@ function LibraryImpact({ m, id }: { m: Model; id: string }) {
     { key: 'alone', header: t('bld.col.alone'), width: '220px', sort: r => r.alone.length ? 1 : 0,
       render: r => r.alone.length ? <span className="bld-alone" title={aloneText(r.alone)}><RiskTag kind="single_point" label={t('bld.aloneTag')} /><span className="muted small ellipsis">{aloneText(r.alone)}</span></span>
         : <span className="faint">—</span> },
-    { key: 'chain', header: t('bld.col.chain'), width: 'minmax(300px, 2fr)', render: r => <ChainCell m={m} chains={chains(r.p)} current={id} /> },
+    { key: 'chain', header: t('bld.col.chain'), width: 'minmax(300px, 2fr)', render: r => <ChainCell m={m} chains={chains(r.p)} current={id} alsoVia={r.kind === 0} /> },
     { key: 'versions', header: t('cat.version'), width: '120px', sort: r => r.versions,
       render: r => <span className="mono small muted ellipsis" title={r.versions}>{m.versionsFailed ? '—' : r.versions || '—'}</span> },
   ]
@@ -152,11 +152,11 @@ function LibraryImpact({ m, id }: { m: Model; id: string }) {
     { key: 'pkg', header: t('bld.col.carrier'), width: 'minmax(220px, 1fr)', sort: v => pkgName(m.ix.d.pkgs[v.pkg]),
       render: v => <PkgCell m={m} i={v.pkg} /> },
     { key: 'type', header: t('bld.col.type'), width: '150px', sort: v => Number(v.crypto), render: v => <span className="muted">{t(v.crypto ? 'kind.library' : 'bld.general')}</span> },
-    { key: 'n', header: t('bld.col.projects'), width: '110px', align: 'right', sort: v => v.projects, render: v => <span className="num">{num(v.projects)}</span> },
+    { key: 'n', header: t('bld.col.reached'), width: '110px', align: 'right', sort: v => v.projects, render: v => <span className="num">{num(v.projects)}</span> },
   ]
   const upCols: Column<(typeof b.upstream)[number]>[] = [
     { key: 'pkg', header: t('kind.library'), width: 'minmax(200px, 1fr)', sort: v => pkgName(m.ix.d.pkgs[v.pkg]), render: v => <PkgCell m={m} i={v.pkg} /> },
-    { key: 'n', header: t('bld.col.projects'), width: '110px', align: 'right', sort: v => v.projects, render: v => <span className="num">{num(v.projects)}</span> },
+    { key: 'n', header: t('bld.col.reached'), width: '110px', align: 'right', sort: v => v.projects, render: v => <span className="num">{num(v.projects)}</span> },
   ]
   return <>
     {back}
