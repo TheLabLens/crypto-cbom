@@ -16,14 +16,11 @@ main:has(.home) .gcc-watermark { opacity: .015; }
 .home-stats span { color: var(--text-2); font-size: 12px; line-height: 1.35; text-wrap: balance; }
 .home-stats a:last-child strong { color: color-mix(in srgb, var(--ev-dep) 55%, var(--text)); }
 .home-stats a:hover, .home-row:hover { background: var(--row-hover); }
-.home-audiences, .home-audiences ol, .home-aud-title { display: flex; align-items: center; }
+.home-audiences, .home-audiences ol, .home-audiences a { display: flex; align-items: center; }
 .home-audiences, .home-audiences ol { gap: 4px clamp(14px, 2vw, 32px); flex-wrap: wrap; }
 .home-audiences { margin-block: -9px; font-size: 13px; color: var(--text-2); }
 .home-audiences ol { margin: 0; padding: 0; list-style: none; }
-.home-aud-title { gap: 6px; min-height: 34px; font-weight: 500; }
-.home-audiences a, .home-aud-fact, .home-aud-q { display: block; }
-.home-aud-fact { font-size: 12px; color: var(--text-3); }
-.home-aud-articles { min-width: 0; }
+.home-audiences a { gap: 6px; min-height: 34px; font-weight: 500; }
 .home-audiences a:hover, .home-track-head:hover, .home-picks a:hover, .home-risk header a:hover, .home-primitives a:hover {
   color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
 }
@@ -244,7 +241,7 @@ main:has(.home) .gcc-watermark { opacity: .015; }
   .home-audiences { display: grid; grid-template-columns: auto 1fr; }
   .home-audiences ol { grid-column: 1/-1; grid-row: 2; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .home-aud-articles { grid-column: 2; grid-row: 1; justify-self: end; }
-  .home-aud-title { min-height: 40px; }
+  .home-audiences a { min-height: 40px; }
 }
 @container content (max-width: 700px) {
   .page.home { padding: 15px 12px 36px; gap: 12px; }

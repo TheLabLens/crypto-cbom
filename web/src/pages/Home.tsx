@@ -3,7 +3,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type
 import { Icon } from '../components/Icons'
 import { GradeBadge } from '../components/Metrics'
 import { Notice, useAsync, useMedia } from '../components/ui'
-import { loadArticles, loadIndexed, type Algorithm, type Indexed } from '../data'
+import { loadIndexed, type Algorithm, type Indexed } from '../data'
 import { useT } from '../i18n'
 import { homeModel, type HomeModel } from '../lib/home'
 import { href } from '../router'
@@ -42,40 +42,31 @@ function Overview({ idx }: { idx?: Indexed }) {
   </header>
 }
 
-/** Keep the latest article accessible even when the role list is collapsed. */
-function AudienceBar({ idx }: { idx?: Indexed }) {
-  const { t, lang, num } = useT()
+/** Keep the article index accessible when the role list is collapsed. */
+function AudienceBar() {
+  const { t, lang } = useT()
   const compact = useMedia('(max-width: 959px)')
   const [open, setOpen] = useState(false)
-  const articles = useAsync(loadArticles, [])
-  const latest = articles.data?.[0]
   return <nav className="home-audiences" aria-label={t('nav.audiences')}>
     {compact && <button type="button" aria-expanded={open} aria-controls="home-roles" onClick={() => setOpen(!open)}>
       {t('nav.audiences')} <span aria-hidden="true">{open ? '−' : '+'}</span>
     </button>}
     <ol id="home-roles" hidden={compact && !open}>
-      {SECTIONS.map(s => {
-        const fact = idx && s.fact(idx.summary)
-        return <li key={s.id}>
-          <a href={href(lang, s.page)} data-testid={`home-sec-${s.id}`}>
-            <span className="home-aud-title"><Icon name={s.page} />{t(`sec.${s.id}.title`)}</span>
-            {fact && <span className="home-aud-fact num">{t(`sec.${s.id}.fact`, Object.fromEntries(Object.entries(fact).map(([k, v]) => [k, num(v)])))}</span>}
-          </a>
-        </li>
-      })}
+      {SECTIONS.map(s => <li key={s.id}>
+        <a href={href(lang, s.page)} data-testid={`home-sec-${s.id}`}>
+          <Icon name={s.page} />{t(`sec.${s.id}.title`)}
+        </a>
+      </li>)}
       <li className="home-aud-hub">
-        <a href={href(lang, 'for')}><span className="home-aud-title"><Icon name="for" />{t('nav.for')}</span></a>
+        <a href={href(lang, 'for')}><Icon name="for" />{t('nav.for')}</a>
       </li>
     </ol>
-    <div className="home-aud-articles">
-      <a href={latest ? href(lang, 'articles', latest.slug) : href(lang, 'articles')} data-testid="home-articles">
-        <span className="home-aud-title"><Icon name="articles" />{t('page.articles')}</span>
-        {latest && <span className="home-aud-q">{latest.title[lang]}</span>}
-        {latest && <span className="home-aud-fact">{t('sec.articles.latest', { date: latest.date })}</span>}
-      </a>
-    </div>
+    <a className="home-aud-articles" href={href(lang, 'articles')} data-testid="home-articles">
+      <Icon name="articles" />{t('page.articles')}
+    </a>
   </nav>
 }
+
 export function PrimitiveLinks({ items, onHover }: { items: Algorithm[]; onHover?: (id: string | null) => void }) {
   const { lang } = useT()
   // A responsive layout change can unmount the links before mouseleave or blur.
@@ -225,7 +216,7 @@ export function Home() {
   const loading = <div className="home-map home-skeleton" role="status" aria-label={t('common.loading')} />
   return <div className="page wide home">
     <Overview idx={data} />
-    <AudienceBar idx={data} />
+    <AudienceBar />
     {error ? <Notice>{t('common.error')} · {error.message}</Notice> :
       <section ref={heroRef} className="home-hero" aria-label={t('page.atlas')}>
         {narrow && risks}
