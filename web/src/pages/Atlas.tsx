@@ -14,6 +14,30 @@ import { palette } from '../theme'
 
 const KINDS: EvidenceKey[] = ['source', 'onchain', 'search', 'dep', 'path', 'claim']
 
+// These lenses list primitives only. Rank visible evidence by the weight of the other endpoint.
+function riskLinks(graph: AtlasGraph, primitives: Set<number>, visible: (li: number) => boolean) {
+  const expandedNodes = new Set(primitives)
+  const contextLinks = new Set<number>()
+  const candidates: { li: number; weight: number }[] = []
+  for (const i of primitives) {
+    if (graph.meta[i].type !== 'primitive') continue
+    for (const li of graph.linkIndex[i]) {
+      if (!visible(li)) continue
+      contextLinks.add(li)
+      const { s, t } = graph.links[li]
+      const other = graph.meta[s === i ? t : s]
+      if (other.type === 'library' || other.type === 'project') candidates.push({ li, weight: other.weight })
+    }
+  }
+  const fatLinks = candidates.sort((a, b) => b.weight - a.weight || a.li - b.li).slice(0, 60).map(c => c.li)
+  for (const li of fatLinks) {
+    const { s, t } = graph.links[li]
+    expandedNodes.add(s); expandedNodes.add(t)
+    contextLinks.delete(li)
+  }
+  return { expandedNodes, fatLinks, contextLinks }
+}
+
 export default function AtlasPage() {
   const atlas = useAsync(loadAtlas, [])
   const idx = useAsync(loadIndexed, [])
@@ -42,12 +66,15 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
   }, [requestedLens, idx])
   const [selected, setSelected] = useState<number | null>(null)
   const [hover, setHover] = useState<Hit | null>(null)
-  const [progress, setProgress] = useState(0)
+  const [layout, setLayout] = useState<{ graph: AtlasGraph; progress: number }>()
+  const focusedLens = useRef<string | null>(null)
 
   const ringLabels = [t('layer.family'), t('layer.primitive'), t('layer.library'), t('layer.project')]
   const graph: AtlasGraph = useMemo(() => atlasGraph(atlas, palette(theme), ringLabels, family),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [atlas, theme, lang])
+  const progress = layout?.graph === graph ? layout.progress : 0
+  const ready = progress >= 1
   const byKey = useMemo(() => new Map(atlas.nodes.map(([type, id], i) => [`${NODE_TYPE[type]}:${id}`, i])), [atlas])
 
   const visible = useCallback((li: number) => {
@@ -81,6 +108,8 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
   useEffect(() => {
     const r = canvas.current?.renderer
     if (!r) return
+    const riskLens = lens === 'quantum_shor' || lens === 'ai_math_watch'
+    if (!riskLens || !ready) focusedLens.current = null
     if (legendNodes) {
       r.highlightLayer(legendNodes)
       return
@@ -104,6 +133,18 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
       graph.meta.forEach((m, i) => { if (m.type === 'project' && m.group === cat) set!.add(i) })
     }
     if (!set) { r.highlight(null); return }
+    if (riskLens) {
+      const { expandedNodes, fatLinks, contextLinks } = riskLinks(graph, set, visible)
+      const pal = palette(theme)
+      const color = lens === 'quantum_shor' ? pal.q.vulnerable_shor : pal.ev.search
+      r.highlight(expandedNodes, fatLinks, { linewidth: 2.2, opacity: 0.9, color, dim: 0.10, contextLinks })
+      // Preserve manual pan and zoom when evidence filters change or a legend is dismissed.
+      if (ready && focusedLens.current !== lens) {
+        canvas.current?.focusNodes([...set], { maxZoomFactor: 1.3 })
+        focusedLens.current = lens
+      }
+      return
+    }
     const links: number[] = []
     for (const i of set) for (const li of graph.linkIndex[i]) {
       const l = graph.links[li]
@@ -113,7 +154,7 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
       for (const i of [...set]) for (const li of graph.linkIndex[i]) if (visible(li) && graph.linkKind[li] >= 3) { set.add(graph.links[li].s === i ? graph.links[li].t : graph.links[li].s); links.push(li) }
     }
     r.highlight(set, links)
-  }, [legendNodes, selected, lens, cat, graph, visible, idx, byKey, progress >= 1])
+  }, [legendNodes, selected, lens, cat, graph, visible, idx, byKey, ready, theme])
 
   // Deep link: #/zh/atlas?focus=project:ethereum
   const focusParam = route.query.get('focus')
@@ -123,8 +164,8 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
     if (i !== undefined) { setLegend(null); setSelected(i) }
   }, [focusParam, byKey])
   useEffect(() => {
-    if (progress >= 1 && selected !== null && selected === byKey.get(focusParam ?? '')) canvas.current?.flyTo(selected, 0.65)
-  }, [focusParam, progress >= 1, selected, byKey])
+    if (ready && selected !== null && selected === byKey.get(focusParam ?? '')) canvas.current?.flyTo(selected, 0.65)
+  }, [focusParam, ready, selected, byKey])
 
   const onClick = (i: number | null) => {
     setLegend(null)
@@ -158,7 +199,7 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
   const counts = idx.summary.counts
   return (
     <div className="atlas">
-      <GraphCanvas ref={canvas} graph={graph} onHover={setHover} onClick={onClick} onProgress={setProgress} />
+      <GraphCanvas ref={canvas} graph={graph} onHover={setHover} onClick={onClick} onProgress={progress => setLayout({ graph, progress })} />
       <motion.div className="atlas-progress" initial={false} animate={{ scaleX: progress, opacity: progress >= 1 ? 0 : 1 }} transition={{ duration: 0.3 }} />
 
       <div className="atlas-top">

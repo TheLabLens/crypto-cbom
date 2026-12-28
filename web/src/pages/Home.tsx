@@ -1,5 +1,5 @@
 import { ProjectName } from '../components/ProjectLogo'
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { Icon } from '../components/Icons'
 import { GradeBadge } from '../components/Metrics'
 import { Notice, useAsync, useMedia } from '../components/ui'
@@ -8,9 +8,12 @@ import { useT } from '../i18n'
 import { homeModel, type HomeModel } from '../lib/home'
 import { href } from '../router'
 import { SECTIONS } from '../sections'
+import { HeroBridge, type AnchorQuery } from './HeroBridge'
 import './home.css'
 
 const HeroAtlas = lazy(() => import('./HeroAtlas'))
+export type HeroLens = 'all' | 'quantum' | 'ai-math' | 'single-points'
+type RiskLens = Extract<HeroLens, 'quantum' | 'ai-math'>
 
 function Overview({ idx }: { idx?: Indexed }) {
   const { lang, num } = useT()
@@ -73,14 +76,22 @@ function AudienceBar({ idx }: { idx?: Indexed }) {
     </div>
   </nav>
 }
-export function PrimitiveLinks({ items }: { items: Algorithm[] }) {
+export function PrimitiveLinks({ items, onHover }: { items: Algorithm[]; onHover?: (id: string | null) => void }) {
   const { lang } = useT()
+  // A responsive layout change can unmount the links before mouseleave or blur.
+  useEffect(() => () => onHover?.(null), [onHover])
   return <div className="home-primitives">
-    {items.map(a => <a key={a.id} href={href(lang, 'primitive', a.id)} title={a.name}>{a.id}</a>)}
+    {items.map(a => <a key={a.id} href={href(lang, 'primitive', a.id)} title={a.name}
+      onClick={e => e.stopPropagation()}
+      onMouseEnter={() => onHover?.(a.id)} onMouseLeave={() => onHover?.(null)}
+      onFocus={() => onHover?.(a.id)} onBlur={() => onHover?.(null)}>{a.id}</a>)}
   </div>
 }
 
-function RiskSummary({ model, math = false }: { model: HomeModel; math?: boolean }) {
+function RiskSummary({ model, math = false, active, dimmed, onToggle, onHoverPrimitive, cardRef }: {
+  model: HomeModel; math?: boolean; active: boolean; dimmed: boolean; onToggle: () => void
+  onHoverPrimitive?: (id: string | null) => void; cardRef?: RefObject<HTMLElement | null>
+}) {
   const { lang, num, pct } = useT()
   const compact = useMedia('(max-width: 700px)')
   const zh = lang === 'zh'
@@ -91,10 +102,13 @@ function RiskSummary({ model, math = false }: { model: HomeModel; math?: boolean
   const title = math ? (zh ? 'AI 数学风险（前沿关注）' : 'AI math risk (research watch)')
     : (zh ? '量子风险（Shor 威胁）' : 'Quantum risk (Shor’s algorithm)')
   const label = math ? (zh ? '涉及项目' : 'Projects in scope') : (zh ? '受影响的开源项目' : 'Exposed open-source projects')
-  return <article className={`home-risk home-${page}`}>
+  const action = active ? (zh ? '已聚焦 · 取消' : 'Focused · Clear') : (zh ? '聚焦星图' : 'Focus atlas')
+  return <article ref={cardRef} className={`home-risk home-${page}`} data-active={active} data-dimmed={dimmed} onClick={onToggle}>
     <header>
       <h2><Icon name={page} />{title}</h2>
-      <a href={href(lang, page)}>{zh ? '查看分析' : 'Analysis'} →</a>
+      <button type="button" aria-pressed={active} aria-label={`${action} · ${title}`}
+        onClick={e => { e.stopPropagation(); onToggle() }}>{action}</button>
+      <a href={href(lang, page)} onClick={e => e.stopPropagation()}>{zh ? '查看分析' : 'Analysis'} →</a>
     </header>
     <div className="home-measure">
       <strong className="num">{num(count)}</strong><span className="num">/ {num(total)}</span>
@@ -109,7 +123,7 @@ function RiskSummary({ model, math = false }: { model: HomeModel; math?: boolean
         : `${model.watched.length} watched primitives · ${model.sensitive} parameter-sensitive · ${model.exploratory} exploratory`)
       : (zh ? '统计不含交易所和托管机构。'
         : 'Excludes exchanges and custodians.')}</p>
-    {!compact && <PrimitiveLinks items={math ? model.watched.slice(0, 4) : model.shor} />}
+    {!compact && <PrimitiveLinks items={math ? model.watched.slice(0, 4) : model.shor} onHover={onHoverPrimitive} />}
   </article>
 }
 
@@ -175,19 +189,55 @@ export function Home() {
   const { t } = useT()
   const narrow = useMedia('(max-width: 959px)')
   const model = useMemo(() => data && homeModel(data), [data])
+  const [lens, setLens] = useState<HeroLens>('all')
+  const [preview, setPreview] = useState<{ id: string; source: RiskLens } | null>(null)
+  const hoverPrim = preview?.id ?? null
+  const previewQuantum = useCallback((id: string | null) => setPreview(id ? { id, source: 'quantum' } : null), [])
+  const previewMath = useCallback((id: string | null) => setPreview(id ? { id, source: 'ai-math' } : null), [])
+  const [hasSelectedNode, setHasSelectedNode] = useState(false)
+  const heroRef = useRef<HTMLElement>(null)
+  const quantumCardRef = useRef<HTMLElement>(null)
+  const mathCardRef = useRef<HTMLElement>(null)
+  const anchorQueryRef = useRef<AnchorQuery | null>(null)
+  const bridgeUpdaterRef = useRef<(() => void) | null>(null)
+  const updateBridge = useCallback(() => bridgeUpdaterRef.current?.(), [])
+  const toggleLens = (target: HeroLens) => {
+    setPreview(null)
+    setLens(cur => cur === target ? 'all' : target)
+  }
+  const changeLens = useCallback((next: HeroLens) => {
+    setPreview(null)
+    setLens(next)
+  }, [])
+  const quantumAnchors = useMemo(() => model?.shor.map(a => a.id) ?? [], [model])
+  const mathAnchors = useMemo(() => model?.watched.slice(0, 4).map(a => a.id) ?? [], [model])
+  const source = preview?.source ?? (lens === 'quantum' || lens === 'ai-math' ? lens : null)
+  const bridgeAnchors = useMemo(() => {
+    if (narrow || hasSelectedNode || !source) return []
+    return hoverPrim ? [hoverPrim] : source === 'quantum' ? quantumAnchors : mathAnchors
+  }, [narrow, hasSelectedNode, source, hoverPrim, quantumAnchors, mathAnchors])
   const risks = model && <div className="home-risks">
-    <RiskSummary model={model} />
-    <RiskSummary model={model} math />
+    <RiskSummary model={model} active={lens === 'quantum'} dimmed={lens === 'ai-math'}
+      cardRef={quantumCardRef} onToggle={() => toggleLens('quantum')} onHoverPrimitive={previewQuantum} />
+    <RiskSummary model={model} math active={lens === 'ai-math'} dimmed={lens === 'quantum'}
+      cardRef={mathCardRef} onToggle={() => toggleLens('ai-math')} onHoverPrimitive={previewMath} />
   </div>
   const loading = <div className="home-map home-skeleton" role="status" aria-label={t('common.loading')} />
   return <div className="page wide home">
     <Overview idx={data} />
     <AudienceBar idx={data} />
     {error ? <Notice>{t('common.error')} · {error.message}</Notice> :
-      <section className="home-hero" aria-label={t('page.atlas')}>
+      <section ref={heroRef} className="home-hero" aria-label={t('page.atlas')}>
         {narrow && risks}
-        <Suspense fallback={loading}>{data ? <HeroAtlas idx={data} fallback={loading} /> : loading}</Suspense>
+        <Suspense fallback={loading}>{data ? <HeroAtlas idx={data} fallback={loading}
+          lens={lens} onLensChange={changeLens} hoverPrim={hoverPrim}
+          onSelectionChange={setHasSelectedNode} bridgeAnchors={bridgeAnchors}
+          anchorQueryRef={anchorQueryRef} onFrame={updateBridge}
+          quantumAnchors={quantumAnchors} mathAnchors={mathAnchors} /> : loading}</Suspense>
         {!narrow && risks}
+        {source && bridgeAnchors.length > 0 && <HeroBridge source={source} anchors={bridgeAnchors}
+          heroRef={heroRef} cardRef={source === 'quantum' ? quantumCardRef : mathCardRef}
+          queryRef={anchorQueryRef} updaterRef={bridgeUpdaterRef} />}
       </section>}
     {model && <>
       <section className="home-rankings">

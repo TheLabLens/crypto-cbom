@@ -15,6 +15,7 @@ export interface GraphHandle {
   fit: () => void
   zoomBy: (f: number) => void
   flyTo: (i: number, zoom?: number) => void
+  focusNodes: GraphRenderer['focusNodes']
 }
 
 /** Lays out a ring graph in a worker and renders it with GraphRenderer. */
@@ -23,6 +24,7 @@ export const GraphCanvas = forwardRef<GraphHandle, {
   onHover?: (hit: Hit | null) => void
   onClick?: (index: number | null) => void
   onProgress?: (p: number) => void
+  onFrame?: () => void
   onUnavailable?: () => void
   className?: string
   ticks?: number
@@ -31,12 +33,12 @@ export const GraphCanvas = forwardRef<GraphHandle, {
   quality?: 'full' | 'hero'
   /** false: plain wheel scrolls the page; Ctrl/⌘ + wheel zooms. */
   scrollZoom?: boolean
-}>(function GraphCanvas({ graph, onHover, onClick, onProgress, onUnavailable, className, ticks, ambient, quality = 'full', scrollZoom = true }, ref) {
+}>(function GraphCanvas({ graph, onHover, onClick, onProgress, onFrame, onUnavailable, className, ticks, ambient, quality = 'full', scrollZoom = true }, ref) {
   const host = useRef<HTMLDivElement>(null)
   const [r, setR] = useState<GraphRenderer | null>(null)
   const theme = useStore((s) => s.theme)
-  const handlers = useRef({ onHover, onClick, onProgress })
-  handlers.current = { onHover, onClick, onProgress }
+  const handlers = useRef({ onHover, onClick, onProgress, onFrame })
+  handlers.current = { onHover, onClick, onProgress, onFrame }
 
   useEffect(() => {
     const options = graph.positions ? { fixed: true }
@@ -51,6 +53,7 @@ export const GraphCanvas = forwardRef<GraphHandle, {
     }
     renderer.onHover = (h) => handlers.current.onHover?.(h)
     renderer.onClick = (i) => handlers.current.onClick?.(i)
+    renderer.onFrame = () => handlers.current.onFrame?.()
     setR(renderer)
     return () => renderer.dispose()
     // The renderer is created once per mount; quality and the first graph's size pick its options.
@@ -113,6 +116,7 @@ export const GraphCanvas = forwardRef<GraphHandle, {
     fit: () => r?.fit(0.92),
     zoomBy: (f) => r?.zoomBy(f),
     flyTo: (i, z) => r?.flyTo(i, z),
+    focusNodes: (indices, opts) => r?.focusNodes(indices, opts),
   }), [r])
 
   return <div ref={host} className={`gl-host ${className ?? ''}`} />

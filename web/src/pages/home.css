@@ -32,7 +32,7 @@ main:has(.home) .gcc-watermark { opacity: .015; }
 }
 
 /* The inspector shares the summary column so a selection never covers the graph. */
-.home-hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(348px, 32%, 420px); border-block: 1px solid var(--line); background: var(--bg-raised); }
+.home-hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) clamp(348px, 32%, 420px); border-block: 1px solid var(--line); background: var(--bg-raised); }
 .home-map { display: flex; flex-direction: column; min-width: 0; min-height: clamp(500px, 66vh, 610px); position: relative; isolation: isolate; }
 .home-map-tools, .home-legend, .home-switch, .home-detail-line, .home-detail header, .home-risk header,
 .home-risk h2, .home-measure, .home-ranking-head, .home-track-head { display: flex; align-items: center; }
@@ -73,7 +73,6 @@ main:has(.home) .gcc-watermark { opacity: .015; }
   .home-stage.home-stars { margin-top: -16px; }
   .home-map-hint { z-index: 1; }
   .home-risk:lang(en) h2 { font-size: 15px; }
-  .home-risk:lang(en) header { flex-wrap: nowrap; }
 }
 @container content (960px <= width < 1180px) {
   .home-stage.home-stars { margin-left: clamp(28px, 1150px - 100cqw, 112px); }
@@ -122,13 +121,62 @@ main:has(.home) .gcc-watermark { opacity: .015; }
 .home-risks { display: grid; grid-template-rows: repeat(2,1fr); }
 .home-quantum { --tone: var(--q-shor); }
 .home-ai-math { --tone: var(--ev-search); }
+/* Let the bridge cross the canvas underneath its labels and controls. */
+.home-hero:has(.home-bridge) .home-map { isolation: auto; }
+.home-hero:has(.home-bridge) :is(.gl-labels, .home-node) { z-index: 3; }
+.home-hero:has(.home-bridge) :is(.home-map-tools, .home-legend, .home-map-hint, .home-map .home-tip) { z-index: 4; }
+.home-bridge {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  z-index: 2; overflow: visible; color: var(--tone);
+}
+.home-bridge-glow { opacity: .16; filter: blur(3px); }
+.home-bridge-port { stroke: var(--bg-raised); }
+.home-bridge-core { fill: color-mix(in srgb, var(--bg-raised) 55%, transparent); }
+.home-bridge-beam {
+  stroke: color-mix(in srgb, var(--tone) 25%, white);
+  animation: home-bridge-flow .85s linear infinite;
+}
+.home-bridge-pulse { animation: home-bridge-pulse 1.8s ease-out infinite; }
+.home-bridge-fan { animation: home-bridge-reveal .16s ease-out; }
+@keyframes home-bridge-flow { to { stroke-dashoffset: -26; } }
+@keyframes home-bridge-pulse {
+  from { r: 7px; opacity: .85; }
+  to { r: 18px; opacity: 0; }
+}
+@keyframes home-bridge-reveal { from { opacity: 0; } to { opacity: 1; } }
+[data-theme="light"] .home-bridge-glow { opacity: .12; }
+[data-theme="light"] .home-bridge-core { fill: color-mix(in srgb, var(--bg-raised) 72%, transparent); }
+[data-theme="light"] .home-bridge-beam { stroke: color-mix(in srgb, var(--tone) 42%, white); }
 .home-risk, .home-rank { --tone-text: color-mix(in srgb, var(--tone) 82%, var(--text)); }
-.home-risk { min-width: 0; padding: 16px 19px; display: flex; flex-direction: column; justify-content: center; }
+.home-risk {
+  min-width: 0; padding: 16px 19px; display: flex; flex-direction: column; justify-content: center;
+  cursor: pointer; position: relative; transition: background .18s, opacity .18s;
+}
+.home-risk::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: transparent; }
+.home-risk:hover::before { background: color-mix(in srgb, var(--tone) 45%, transparent); }
+.home-risk[data-active="true"]::before { background: var(--tone); }
+.home-risk[data-active="true"] { background: color-mix(in srgb, var(--tone) 8%, var(--bg-raised)); }
+.home-risk[data-dimmed="true"] { opacity: .76; }
+.home-risk:is(:hover, :focus-within) { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .home-risk { transition: none; }
+  .home-bridge-fan { animation: none; }
+  .home-bridge-beam, .home-bridge-pulse { animation: none; display: none; }
+}
 .home-risk + .home-risk { border-top: 1px solid var(--line); }
-.home-risk h2 { gap: 6px; font-size: 16px; }
+.home-risk h2 { gap: 6px; font-size: 16px; flex-basis: 100%; }
 .home-risk h2 svg { color: var(--tone); width: 19px; height: 19px; flex: none; }
+.home-risk header button {
+  font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; color: var(--tone-text);
+  background: transparent; border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--line));
+  border-radius: 4px; min-height: 28px; padding: 3px 8px;
+}
+.home-risk header button:is(:hover, [aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--tone) 12%, transparent); border-color: var(--tone);
+}
+[data-theme="light"] .home-risk header button { color: color-mix(in srgb, var(--tone) 68%, var(--text)); }
 .home-risk header a { font-size: 13px; color: var(--accent); white-space: nowrap; }
-.home-measure { gap: 2px 7px; flex-wrap: wrap; align-items: baseline; margin: 14px 0 9px; color: var(--text-2); font-size: 13px; }
+.home-measure { gap: 2px 7px; flex-wrap: wrap; align-items: baseline; margin: 8px 0 9px; color: var(--text-2); font-size: 13px; }
 .home-measure:lang(en) > span:last-of-type { order: 2; flex-basis: 100%; }
 .home-measure strong { font-size: 31px; line-height: 1.1; font-weight: 500; color: var(--text); }
 .home-measure b { margin-left: auto; font-size: 20px; font-weight: 500; color: var(--tone-text); }
@@ -173,19 +221,26 @@ main:has(.home) .gcc-watermark { opacity: .015; }
   .home-picks { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @container content (max-width: 959px) {
-  .home-hero, .home-rankings { grid-template-columns: minmax(0,1fr); }
+  .home-rankings { grid-template-columns: minmax(0,1fr); }
   .home-map { min-height: 455px; }
   .home-legend { justify-content: flex-start; padding-left: 16px; }
-  .home-hero .home-risks { grid-row: 1; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto; border: none; border-bottom: 1px solid var(--line); }
-  .home-hero:has(.home-detail) .home-risks { display: grid; }
-  .home-risk + .home-risk { border: none; border-left: 1px solid var(--line); }
-  .home-detail { border: none; border-top: 1px solid var(--line); }
-  .home-risk { justify-content: start; padding: 14px; }
+  .home-risk { padding: 14px; }
   .home-measure > span:last-of-type { order: 2; flex-basis: 100%; }
   .home-risk h2 { font-size: 15px; }
   .home-audiences { gap: 4px 14px; }
 }
+/* Keep card placement and bridge visibility on the same viewport breakpoint. */
 @media (max-width: 959px) {
+  .home-hero { grid-template-columns: minmax(0,1fr); }
+  .home-bridge { display: none; }
+  .home-risk[data-active="true"]::after {
+    content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--tone);
+  }
+  .home-hero .home-risks { grid-row: 1; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto; border: none; border-bottom: 1px solid var(--line); }
+  .home-hero:has(.home-detail) .home-risks { display: grid; }
+  .home-risk + .home-risk { border: none; border-left: 1px solid var(--line); }
+  .home-detail { border: none; border-top: 1px solid var(--line); }
+  .home-risk { justify-content: start; }
   .home-audiences { display: grid; grid-template-columns: auto 1fr; }
   .home-audiences ol { grid-column: 1/-1; grid-row: 2; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .home-aud-articles { grid-column: 2; grid-row: 1; justify-self: end; }
@@ -208,12 +263,13 @@ main:has(.home) .gcc-watermark { opacity: .015; }
   .home-node span { font-size: 10px; }
   .home-detail { padding: 14px; gap: 10px; }
   .home-risk { padding: 10px; }
-  .home-risk h2 { display: block; font-size: 13px; line-height: 1.35; }
+  .home-risk h2 { display: block; flex-basis: auto; font-size: 13px; line-height: 1.35; }
   .home-risk h2 svg { display: none; }
   .home-risk:lang(en) h2 { min-height: 2.7em; }
   .home-risk:lang(en) .home-measure > span:last-of-type { min-height: 3.2em; }
   .home-risk:lang(en) { padding-block: 8px; }
   .home-risk header { display: contents; }
+  .home-risk header button { align-self: flex-start; margin-top: 6px; }
   .home-risk header a { order: 1; margin-top: auto; padding-top: 7px; font-size: 12px; }
   .home-rank .home-primitives { margin: 4px 0; gap: 2px 12px; }
   .home-rank .home-primitives a { padding-block: 6px; }

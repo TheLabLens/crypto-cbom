@@ -17,6 +17,13 @@ export interface RNode { label: string; size: number; fill: string; rim: string;
 export interface RLink { s: number; t: number; color: string; alpha: number }
 export interface RRing { radius: number; label: string }
 export interface Hit { index: number; sx: number; sy: number }
+export interface HighlightStyle {
+  linewidth?: number
+  opacity?: number
+  color?: string
+  dim?: number
+  contextLinks?: Set<number>
+}
 /** maxDpr caps the pixel ratio; bloom: false never runs the post-processing passes (home hero). */
 /** scrollZoom: false leaves plain wheel events to the page and zooms only with Ctrl/⌘ (embedded hero). */
 export interface RendererOptions { overview?: boolean; maxDpr?: number; bloom?: boolean; fixed?: boolean; scrollZoom?: boolean }
@@ -121,12 +128,14 @@ export class GraphRenderer {
   private fade = { value: 1 }
   private focus = new Set<number>()
   private highlightLinks: number[] = []
+  private highlightStyle?: HighlightStyle
   private ro: ResizeObserver
   private visible = true
   private io: IntersectionObserver
   private ambient = false
   onHover?: (hit: Hit | null) => void
   onClick?: (index: number | null) => void
+  onFrame?: () => void
 
   constructor(el: HTMLElement, opts: RendererOptions = {}) {
     this.el = el
@@ -164,10 +173,11 @@ export class GraphRenderer {
     const interactive = !!this.drag || this.flying || this.inertia() || this.wheelUntil > now
     const animating = interactive || this.fade.value < 1
     if (this.lastInteractive && !interactive) this.dirty = true // settled frame: every link, bloom
-    const ambient = this.ambient && !reducedMotion()
-    const pulsing = !this.opts.fixed && (this.focus.size > 0 || this.hover >= 0) && !reducedMotion()
+    const reduce = reducedMotion()
+    const ambient = this.ambient && !reduce
+    const pulsing = !this.opts.fixed && (this.focus.size > 0 || this.hover >= 0) && !reduce
     const throttled = (ambient || pulsing) && !animating
-    if (this.dirty || animating || (throttled && now - this.lastDraw >= 33)) this.draw(now, interactive)
+    if (this.dirty || animating || (throttled && now - this.lastDraw >= 33)) this.draw(now, interactive, reduce)
     if (animating || ambient || pulsing || this.wheelUntil > now) this.schedule()
   }
 
@@ -240,7 +250,7 @@ export class GraphRenderer {
     this.scene.add(this.lines, this.points)
     this.buildRings()
     this.layerActive = false; this.fade.value = 1
-    this.focus = new Set(); this.hover = -1; this.highlightLinks = []
+    this.focus = new Set(); this.hover = -1; this.highlightLinks = []; this.highlightStyle = undefined
     this.applyHighlight()
     this.invalidate()
   }
@@ -262,11 +272,14 @@ export class GraphRenderer {
 
   private updateLinkAlpha() {
     const col = this.lines!.geometry.attributes.aColor as THREE.BufferAttribute
+    const context = this.highlightStyle?.contextLinks
     this.links.forEach((l, i) => {
       let alpha = l.alpha
       if (this.layerActive && (!this.opts.fixed || alpha > 0)) {
         const incident = this.focus.has(l.s) || this.focus.has(l.t)
         alpha = incident ? Math.min(0.52, alpha * 2 + (this.opts.overview ? 0.02 : 0.08)) : alpha * 0.16
+      } else if (context) {
+        alpha = context.has(i) ? Math.min(0.28, l.alpha * 1.8 + 0.06) : l.alpha * 0.12
       }
       if (!this.linkVisible[i]) alpha = 0
       const slot = this.slotOf[i]
@@ -290,7 +303,7 @@ export class GraphRenderer {
       aPrevious.setX(i, THREE.MathUtils.lerp(aPrevious.getX(i), aColor.getW(i), this.fade.value))
     }
     aPrevious.needsUpdate = true
-    this.fade.value = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0
+    this.fade.value = reducedMotion() ? 1 : 0
   }
 
   highlightLayer(nodes: Set<number>) {
@@ -298,20 +311,21 @@ export class GraphRenderer {
     this.layerActive = true
     this.focus = nodes
     this.highlightLinks = []
+    this.highlightStyle = undefined
     this.updateLinkAlpha()
     this.applyHighlight()
     this.invalidate()
   }
 
   /** Highlight a set of nodes and the links between them; others dim. Null clears. */
-  highlight(nodes: Set<number> | null, links: number[] = []) {
-    if (this.layerActive) {
-      this.beginLayerFade()
-      this.layerActive = false
-      this.updateLinkAlpha()
-    }
+  highlight(nodes: Set<number> | null, links: number[] = [], style?: HighlightStyle) {
+    const restoreAlpha = this.layerActive || !!this.highlightStyle?.contextLinks
+    if (this.layerActive) this.beginLayerFade()
+    this.layerActive = false
     this.focus = nodes ?? new Set()
-    this.highlightLinks = links
+    this.highlightLinks = this.focus.size ? links : []
+    this.highlightStyle = this.focus.size ? style : undefined
+    if (this.lines && (restoreAlpha || this.highlightStyle?.contextLinks)) this.updateLinkAlpha()
     this.applyHighlight()
     this.invalidate()
   }
@@ -321,18 +335,37 @@ export class GraphRenderer {
     this.tx = x; this.ty = y
     if (zoom) this.tz = zoom
     this.vx = this.vy = 0
-    this.flying = true
-    this.invalidate()
+    this.startFlight()
   }
-  fit(padding = 0.9) {
+  private fullRadius() {
     let r = 1
     for (let i = 0; i < this.nodes.length; i++) r = Math.max(r, Math.hypot(this.pos[i * 3], this.pos[i * 3 + 1]) + this.nodes[i].size)
-    if (this.opts.overview && this.h < 400) padding = Math.min(padding, 0.865)
-    this.tx = 0; this.ty = 0; this.tz = (Math.min(this.w, this.h) / 2 / r) * padding
-    this.flying = true
-    this.invalidate()
+    return r
   }
-  zoomBy(f: number) { this.tz = clamp(this.tz * f, 0.02, 8); this.tx = this.cx; this.ty = this.cy; this.flying = true; this.invalidate() }
+  fit(padding = 0.9) {
+    if (this.opts.overview && this.h < 400) padding = Math.min(padding, 0.865)
+    this.tx = 0; this.ty = 0; this.tz = (Math.min(this.w, this.h) / 2 / this.fullRadius()) * padding
+    this.startFlight()
+  }
+  focusNodes(indices: number[], opts?: { maxZoomFactor?: number; minZoomFactor?: number; padding?: number }) {
+    if (!indices.length) return
+    const fitZoom = (Math.min(this.w, this.h) / 2 / this.fullRadius()) * 0.9
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
+    for (const i of indices) {
+      if (!this.nodes[i]) continue
+      const { x, y } = this.rotate(this.pos[i * 3], this.pos[i * 3 + 1], 1)
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x)
+      minY = Math.min(minY, y); maxY = Math.max(maxY, y)
+    }
+    if (minX === Infinity) return
+    this.tx = (minX + maxX) / 2
+    this.ty = (minY + maxY) / 2
+    const rawZoom = Math.min(this.w / Math.max(1, maxX - minX), this.h / Math.max(1, maxY - minY)) * (opts?.padding ?? 0.9)
+    this.tz = clamp(rawZoom, fitZoom * (opts?.minZoomFactor ?? 1.15), fitZoom * (opts?.maxZoomFactor ?? 1.4))
+    this.vx = this.vy = 0
+    this.startFlight('nodes')
+  }
+  zoomBy(f: number) { this.tz = clamp(this.tz * f, 0.02, 8); this.tx = this.cx; this.ty = this.cy; this.startFlight() }
   position(i: number) { return { x: this.pos[i * 3], y: this.pos[i * 3 + 1] } }
   screenOf(i: number) { return this.toScreen(this.pos[i * 3], this.pos[i * 3 + 1]) }
 
@@ -346,12 +379,28 @@ export class GraphRenderer {
 
   // ---------- internals ----------
   private flying = false
+  private flightMode: 'default' | 'nodes' = 'default'
+  private startFlight(mode: 'default' | 'nodes' = 'default') {
+    this.flightMode = mode
+    this.flying = true
+    this.invalidate()
+  }
+
   private applyHighlight() {
     const any = this.layerActive || this.focus.size > 0
     for (let i = 0; i < this.state.length; i++) this.state[i] = any ? (this.focus.has(i) ? 1 : -1) : 0
     if (this.hover >= 0 && !any) this.state[this.hover] = 1
-    if (this.points) this.points.geometry.attributes.aState.needsUpdate = true
-    if (this.lines) (this.lines.material as THREE.ShaderMaterial).uniforms.uAlpha.value = any && !this.layerActive ? 0.25 : 1
+    if (this.points) {
+      this.points.geometry.attributes.aState.needsUpdate = true
+      const uniforms = (this.points.material as THREE.ShaderMaterial).uniforms
+      uniforms.uDim.value = this.highlightStyle?.dim ?? 0.16
+    }
+    if (this.lines) {
+      // Context links already carry their final alpha in aColor.
+      const dimLinks = any && !this.layerActive && !this.highlightStyle?.contextLinks
+      const uniforms = (this.lines.material as THREE.ShaderMaterial).uniforms
+      uniforms.uAlpha.value = dimLinks ? 0.25 : 1
+    }
     this.buildHighlightLines()
   }
   private buildHighlightLines() {
@@ -363,21 +412,25 @@ export class GraphRenderer {
     this.hiLines = undefined
     if (!this.highlightLinks.length) return
     const pos: number[] = [], col: number[] = []
-    const c = new THREE.Color()
+    const style = this.highlightStyle
+    const c = new THREE.Color(style?.color)
     for (const li of this.highlightLinks) {
       const l = this.links[li]
       if (!this.linkVisible[li]) continue
       pos.push(this.pos[l.s * 3], this.pos[l.s * 3 + 1], 0, this.pos[l.t * 3], this.pos[l.t * 3 + 1], 0)
-      c.set(l.color); col.push(c.r, c.g, c.b, c.r, c.g, c.b)
+      if (style?.color === undefined) c.set(l.color)
+      col.push(c.r, c.g, c.b, c.r, c.g, c.b)
     }
     const g = new LineSegmentsGeometry()
     g.setPositions(pos); g.setColors(col)
     const denseOverview = this.opts.overview && this.highlightLinks.length > 80
-    const m = new LineMaterial(denseOverview
-      ? { linewidth: 1, vertexColors: true, transparent: true, opacity: 0.28 }
+    const m = new LineMaterial(style?.linewidth !== undefined
+      ? { linewidth: style.linewidth, vertexColors: true, dashed: true, dashSize: 12, gapSize: 8, transparent: true, opacity: style.opacity ?? 0.92, worldUnits: false }
+      : denseOverview
+      ? { linewidth: 1, vertexColors: true, transparent: true, opacity: style?.opacity ?? 0.28 }
       : this.opts.fixed
-      ? { linewidth: 1.2, vertexColors: true, transparent: true, opacity: 0.72 }
-      : { linewidth: 1.8, vertexColors: true, dashed: true, dashSize: 14, gapSize: 9, transparent: true, opacity: 0.95, worldUnits: false })
+      ? { linewidth: 1.2, vertexColors: true, transparent: true, opacity: style?.opacity ?? 0.72 }
+      : { linewidth: 1.8, vertexColors: true, dashed: true, dashSize: 14, gapSize: 9, transparent: true, opacity: style?.opacity ?? 0.95, worldUnits: false })
     m.resolution.set(this.w, this.h)
     this.hiLines = new LineSegments2(g, m)
     this.hiLines.computeLineDistances()
@@ -518,15 +571,18 @@ export class GraphRenderer {
     this.invalidate()
   }
 
-  private draw(now: number, interactive: boolean) {
+  private draw(now: number, interactive: boolean, reduce: boolean) {
     const dt = Math.min(0.05, Math.max(0, now - this.lastDraw) / 1000)
     this.fade.value = Math.min(1, this.fade.value + dt / 0.18)
-    this.lastDraw = now; this.time += dt
+    this.lastDraw = now
+    if (!reduce) this.time += dt
     if (this.flying) {
       const k = 1 - Math.pow(0.0015, dt)
       this.cx += (this.tx - this.cx) * k; this.cy += (this.ty - this.cy) * k
       this.zoom *= Math.pow(this.tz / this.zoom, k)
-      if (Math.abs(this.tx - this.cx) < 0.5 && Math.abs(this.tz / this.zoom - 1) < 0.002) this.flying = false
+      // Two node sets may have the same zoom and horizontal centre but different heights.
+      const settledY = this.flightMode !== 'nodes' || Math.abs(this.ty - this.cy) < 0.5
+      if (settledY && Math.abs(this.tx - this.cx) < 0.5 && Math.abs(this.tz / this.zoom - 1) < 0.002) this.flying = false
     } else if (!this.drag && (this.vx || this.vy)) {
       this.cx += this.vx; this.cy += this.vy
       this.vx *= 0.9; this.vy *= 0.9
@@ -539,8 +595,8 @@ export class GraphRenderer {
       const u = (this.points.material as THREE.ShaderMaterial).uniforms
       u.uZoom.value = this.zoom; u.uPixelRatio.value = this.dpr; u.uTime.value = this.time
     }
-    if (this.hiLines) (this.hiLines.material as LineMaterial).dashOffset -= dt * 40
-    if (this.ambient && !reducedMotion()) this.scene.rotation.z += dt * 0.025
+    if (this.hiLines && !reduce) (this.hiLines.material as LineMaterial).dashOffset -= dt * 40
+    if (this.ambient && !reduce) this.scene.rotation.z += dt * 0.025
     // While moving: no bloom and only the strongest links; the settled frame after motion draws everything.
     const limited = interactive && this.links.length > MOTION_LINK_LIMIT
     this.lines?.geometry.setDrawRange(0, limited ? 2 * MOTION_LINK_LIMIT : Infinity)
@@ -557,6 +613,7 @@ export class GraphRenderer {
     ds.bloom = useComposer ? 'on' : 'off'
     ds.dpr = String(this.dpr)
     ds.linkLimit = limited ? String(MOTION_LINK_LIMIT) : 'all'
+    this.onFrame?.()
   }
 
   private drawLabels() {
