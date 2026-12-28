@@ -36,6 +36,7 @@ const paths = {
   builders: 'M12 3v5M5 16v-3h14v3M12 8v5M3 16h4v5H3zM10 16h4v5h-4zM17 16h4v5h-4zM9 3h6v5H9z',
   ethereum: 'M12 2 5 12l7 10 7-10zM5 12l7 3 7-3M12 2v13',
   cex: 'M4 5h16v14H4zM4 9h16M9 13a3 3 0 1 0 6 0 3 3 0 1 0-6 0M12 13h.01M7 19v2M17 19v2',
+  funders: 'M12 21v-8M12 13c0-4 3-7 7-7 0 4-3 7-7 7zM12 13c0-3-2-6-6-6 0 3 2 6 6 6zM6 21h12',
   articles: 'M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4',
   for: 'M8 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0M4 21v-2a5 5 0 0 1 9-3M15 18h6m-3-3 3 3-3 3',
 }

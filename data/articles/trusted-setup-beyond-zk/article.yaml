@@ -1,0 +1,78 @@
+slug: trusted-setup-beyond-zk
+date: "2026-12-28"
+title:
+  zh: 可信设置不只是零知识项目的事
+  en: Trusted setups are a base-layer matter, not just a ZK one
+summary:
+  zh: 有可信设置事件的 100 个项目里，L1 占 39 个、L2 占 25 个，ZK 项目只有 11 个。它的替代方案在协议研究者那里仍是开放问题，候选的哈希型证明在我们的目录里评为"未知"。
+  en: Of the 100 projects with a trusted-setup event, 39 are L1s and 25 L2s; ZK projects account for 11. Its replacement is still an open research question, and the likely successors are rated "unknown" in our catalogue.
+sections: [funders, ethereum]
+facts:
+  - id: ts-events
+    label: {zh: "有可信设置事件的项目（方向详情）", en: "projects with a trusted-setup event (direction detail)"}
+    value: "100"
+    check: {kind: fund_direction, direction: transparent-setup, col: events}
+    link: "site:funders?tab=research&direction=transparent-setup"
+  - id: ts-l1
+    label: {zh: "其中 L1", en: "of them L1"}
+    value: "39"
+    check: {kind: fund_direction, direction: transparent-setup, col: cat, category: L1}
+    link: "site:funders?tab=research&direction=transparent-setup"
+  - id: ts-l2
+    label: {zh: "其中 L2", en: "of them L2"}
+    value: "25"
+    check: {kind: fund_direction, direction: transparent-setup, col: cat, category: L2}
+    link: "site:funders?tab=research&direction=transparent-setup"
+  - id: ts-zk
+    label: {zh: "其中 ZK", en: "of them ZK"}
+    value: "11"
+    check: {kind: fund_direction, direction: transparent-setup, col: cat, category: ZK}
+    link: "site:funders?tab=research&direction=transparent-setup"
+  - id: ts-kzg
+    label: {zh: "KZG 设置事件的项目", en: "projects with the KZG setup event"}
+    value: "74"
+    check: {kind: fund_direction, direction: transparent-setup, col: event_projects, event: "setup:kzg"}
+    link: "site:funders?tab=research&direction=transparent-setup"
+  - id: ts-groth16
+    label: {zh: "Groth16 设置事件的项目", en: "projects with the Groth16 setup event"}
+    value: "34"
+    check: {kind: fund_direction, direction: transparent-setup, col: event_projects, event: "setup:groth16"}
+    link: "site:funders?tab=research&direction=transparent-setup"
+  - id: ts-prod
+    label: {zh: "生产中使用 KZG 或 Groth16 的项目", en: "projects with KZG or Groth16 in production"}
+    value: "148"
+    check: {kind: fund_direction, direction: transparent-setup, col: prod}
+    link: "site:funders?tab=research&direction=transparent-setup"
+  - id: ts-points
+    label: {zh: "可信设置方向的建模风险点", en: "modelled risk points of the direction"}
+    value: "336.0"
+    check: {kind: fund_direction, direction: transparent-setup, col: points}
+    link: "site:funders?tab=research&direction=transparent-setup"
+    qualifier: {zh: 建模风险点, en: modelled risk points}
+  - id: pairing-events
+    label: {zh: "有配对曲线原因事件的项目", en: "projects with the pairing-curve cause event"}
+    value: "125"
+    check: {kind: fund_direction, direction: pairing-security, col: events}
+    link: "site:funders?tab=research&direction=pairing-security"
+  - id: pairing-l1
+    label: {zh: "其中 L1", en: "of them L1"}
+    value: "52"
+    check: {kind: fund_direction, direction: pairing-security, col: cat, category: L1}
+    link: "site:funders?tab=research&direction=pairing-security"
+  - id: proofs-prod
+    label: {zh: "生产中使用 STARK、FRI、Basefold 或 WHIR 的项目", en: "projects using STARK, FRI, Basefold or WHIR in production"}
+    value: "34"
+    check: {kind: fund_direction, direction: proof-soundness, col: prod}
+    link: "site:funders?tab=research&direction=proof-soundness"
+quotes: []
+literals:
+  - {text: "L1", why: "project category name (layer-1 chains), not a count"}
+  - {text: "L2", why: "project category name (layer-2 rollups), not a count"}
+  - {text: "Groth16", why: "proof system name"}
+  - {text: "1-of-N", why: "trust model named in the quoted trustedsetup post"}
+  - {text: "BN254", why: "curve name"}
+  - {text: "BLS12-381", why: "curve name"}
+  - {text: "SHA-1", why: "hash function name"}
+  - {text: "MD5", why: "hash function name"}
+  - {text: "Basefold", why: "commitment scheme name"}
+  - {text: "WHIR", why: "commitment scheme name"}

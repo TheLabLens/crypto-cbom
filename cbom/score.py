@@ -463,10 +463,15 @@ def score_all(db, config):
     out = ScoreRows(meta=dict(scoring_version=config["scoring_version"],
                               grade_anchors=points, grade_cuts={g: v / 10 for g, v in cat.cuts.items()}))
     templates = config.get("explain")
+    # Events beyond max_event_rows per project and dimension are not stored as factor rows (v6 design-5 R3).
+    dropped = dict(Q=0, S=0, F=0)
     for pid in cat.projects:
         score_row, factor_rows, ctx = _score_project(cat, pid)
         out.scores.append(score_row)
         out.factors.extend(factor_rows)
+        for dim in dropped:
+            dropped[dim] += max(0, sum(1 for e in ctx["events"] if e["dim"] == dim) - config["max_event_rows"])
         if templates:
             out.explanations.extend(explain.generate(templates, ctx))
+    out.meta["dropped_events"] = dropped
     return out

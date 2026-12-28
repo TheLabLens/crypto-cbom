@@ -50,7 +50,16 @@ _ARGS = {
     "cex_count": ({"key"}, set()),
     "cex_scheme": ({"algo", "col"}, set()),
     "cex_repo": ({"repo", "stat"}, set()),
+    "fund_count": ({"key"}, set()),
+    "fund_lib": ({"lib", "col"}, set()),
+    "fund_direction": ({"direction", "col"}, {"category", "event"}),
+    "fund_grade": ({"grade", "col"}, {"category"}),
 }
+FUND_LIB_COLS = ("points", "rank", "alone", "users", "direct")
+FUND_DIRECTION_COLS = ("prod", "events", "points", "cat", "event_projects", "event_points")
+FUND_GRADE_COLS = ("projects", "prims", "libs", "repos", "cat")
+# Values that are model risk points or shares of them carry a qualifier (design-5 R4, §7.2).
+FUND_QUALIFIED_COUNTS = frozenset({"s_points", "s_points_shor", "s_share_shor", "top10_points", "top10_share"})
 CEX_REPO_STATS = ("algos", "shor", "trusted", "unknown")
 
 
@@ -304,6 +313,8 @@ def fact_value(check, data: Export):
         return f"{shard['score'][check['dim']]:.1f}"
     if kind.startswith("cex_"):
         return _cex(check, data)
+    if kind.startswith("fund_"):
+        return _fund(check, data)
     eth = data["ethereum.json"]
     if kind == "eth_group_size":
         return len(next(g for g in eth["groups"] if g["id"] == check["group"])["members"])
@@ -349,6 +360,91 @@ def _cex(check, data):
     return len(cex_repo_stats(cex["repos"][check["repo"]], data["summary.json"]["algorithms"])[check["stat"]])
 
 
+def _fund(check, data):
+    """Fact kinds over funders.json; each mirrors a table of the funders section (design-5 §7.1)."""
+    fund = data["funders.json"]
+    kind = check["kind"]
+    if kind == "fund_count":
+        if check["key"] not in fund["counts"]:
+            raise KeyError(f"unknown funders.json count {check['key']!r}")
+        return fund["counts"][check["key"]]
+    if kind == "fund_lib":
+        if check["col"] not in FUND_LIB_COLS:
+            raise ValueError(f"col must be one of {', '.join(FUND_LIB_COLS)}")
+        rank = next((i for i, r in enumerate(fund["libs"], 1) if r[0] == check["lib"]), None)
+        if rank is None:
+            raise KeyError(f"no funders.json library {check['lib']!r}")
+        row = fund["libs"][rank - 1]
+        return dict(points=row[1], rank=rank, alone=row[2], users=row[3], direct=row[4])[check["col"]]
+    if kind == "fund_direction":
+        col = check["col"]
+        if col not in FUND_DIRECTION_COLS:
+            raise ValueError(f"col must be one of {', '.join(FUND_DIRECTION_COLS)}")
+        d = next((x for x in fund["directions"] if x["id"] == check["direction"]), None)
+        if d is None:
+            raise KeyError(f"no funders.json direction {check['direction']!r}")
+        if col == "cat":
+            if "category" not in check:
+                raise ValueError("col cat needs category")
+            return next((n for c, n in d["cats"] if c == check["category"]), 0)
+        if col.startswith("event_"):
+            if "event" not in check:
+                raise ValueError(f"col {col} needs event")
+            row = next((r for r in d["by_event"] if r[0] == check["event"]), None)
+            if row is None:
+                raise KeyError(f"direction {d['id']!r} has no event {check['event']!r}")
+            return row[1] if col == "event_projects" else row[2]
+        if col in ("events", "points") and d[col] is None:
+            return _Problem("direction has no model events")
+        return d[col]
+    col = check["col"]
+    if col not in FUND_GRADE_COLS:
+        raise ValueError(f"col must be one of {', '.join(FUND_GRADE_COLS)}")
+    if check["grade"] not in GRADES:
+        raise ValueError(f"grade must be one of {', '.join(GRADES)}")
+    gi = GRADES.index(check["grade"])
+    if col == "cat":
+        if "category" not in check:
+            raise ValueError("col cat needs category")
+        if check["category"] not in fund["grade_cats"]:
+            raise KeyError(f"no graded projects in category {check['category']!r}")
+        return fund["grade_cats"][check["category"]][gi]
+    row = fund["grades"][gi]
+    return row[1 + FUND_GRADE_COLS.index(col)]
+
+
+def qualified(check):
+    """Whether a fact's value is model risk points or a share of them, which needs a qualifier (design-5 §7.2)."""
+    kind = check.get("kind")
+    return ((kind == "fund_count" and check.get("key") in FUND_QUALIFIED_COUNTS)
+            or (kind == "fund_lib" and check.get("col") == "points")
+            or (kind == "fund_direction" and check.get("col") in ("points", "event_points")))
+
+
+def _qualifier_problems(meta, texts):
+    out = []
+    for f in meta["facts"]:
+        if not qualified(f.get("check", {})):
+            continue
+        q = f.get("qualifier")
+        if not q:
+            out.append(f"fact {f['id']}: model-point values need a qualifier")
+            continue
+        # Any occurrence counts: in a link to the fact's page, in a link elsewhere, or as plain text.
+        prints = re.compile(rf"(?<![\d.,]){re.escape(f['value'])}(?![\d])").search
+        for lang, text in texts.items():
+            for para in _paragraphs(text):
+                if prints(para) and q[lang] not in para:
+                    out.append(f"fact {f['id']}: {lang}.md: a paragraph prints {f['value']} without {q[lang]!r}")
+                    break
+        for field in ("title", "summary"):
+            for lang in LANGS:
+                text = (meta.get(field) or {}).get(lang, "")
+                if prints(text) and q[lang] not in text:
+                    out.append(f"fact {f['id']}: {field}.{lang} prints {f['value']} without {q[lang]!r}")
+    return out
+
+
 def _algo_impls(check, data):
     count, stat = check["count"], check["stat"]
     if count not in ("packages", "implementations"):
@@ -386,7 +482,8 @@ class _Problem(str):
 
 
 def _format(value):
-    return f"{value:,}" if isinstance(value, int) and not isinstance(value, bool) else str(value)
+    """Integers and floats with thousands separators (1,891.6); strings as they are."""
+    return f"{value:,}" if isinstance(value, (int, float)) and not isinstance(value, bool) else str(value)
 
 
 def fact_problem(f, data):
@@ -578,6 +675,7 @@ def problems(meta, texts, data: Export, page_ids, known, quotes=None, posts=None
         for target in re.findall(r"\]\(([^)\s]+)\)", text):
             if not (target.startswith("site:") or target.startswith("https://")):
                 out.append(f"{lang}.md: link {target}: only site: and https:// links are allowed")
+    out += _qualifier_problems(meta, texts)
     if quotes is not None:
         out += _quote_problems(meta, texts, quotes, posts or {})
     for page in meta["sections"]:

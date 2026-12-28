@@ -1,0 +1,33 @@
+/* v6 funders section (design-5 §8.3): reuses the builders report rows, the Ethereum quote styles and the cex pads. */
+.funders .panel + .panel { margin-top: var(--space-section, 24px); }
+.funders .cex-pad { padding: 12px 16px; margin: 0; }
+.funders .panel-body.flush > .cex-pad + .cex-pad { padding-top: 0; }
+.funders .toolbar-row.cex-pad { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.fund-summary { line-height: 1.65; max-width: 96ch; }
+.fund-kind { height: 20px; padding: 0 7px; font-size: 11.5px; white-space: nowrap; }
+.fund-dir { display: grid; gap: 2px; min-width: 0; }
+.fund-cats { display: flex; height: 8px; width: 100%; max-width: 200px; border-radius: 2px; overflow: hidden; background: var(--line); }
+.fund-cats i { display: block; height: 100%; }
+.fund-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--text-2); }
+.fund-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.fund-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.fund-version { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.fund-pre { --c: var(--q-shor); height: 18px; padding: 0 5px; font-size: 11px; cursor: help; }
+.fund-gaps { margin: 0; padding-left: 18px; display: grid; gap: 6px; line-height: 1.6; }
+.fund-rules { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px; line-height: 1.65; max-width: 96ch; }
+.fund-roles { white-space: normal; line-height: 1.6; }
+.fund-cap { margin: 12px 0 0; line-height: 1.6; }
+.fund-advice { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--text-2); line-height: 1.6; }
+.fund-oq-title { min-width: 160px; max-width: 220px; white-space: normal; vertical-align: top; }
+.funders .bld-mini.cex-wrap td { white-space: normal; vertical-align: top; }
+.funders .bld-mini.cex-wrap .eth-quote { margin: 0; }
+.fund-links { margin-top: 12px; }
+.fund-links li { grid-template-columns: minmax(0, 1fr); }
+.fund-direction { margin-bottom: 24px; }
+.fund-direction > .bld-back { margin-bottom: -16px; }
+@media (max-width: 859px) {
+  .fund-oq-title { min-width: 120px; }
+}
+.fund-lib { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+.fund-lib a { min-width: 0; }
+.fund-lib .cat-eco { flex: none; }

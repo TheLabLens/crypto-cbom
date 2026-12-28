@@ -12,6 +12,7 @@ Layout under the output directory (default web/public/data):
                         lockfile parent->child edges per repository, and every S row that relies on one library
   ethereum.json         Ethereum section: project groups and Vitalik's concerns mapped to projects (cbom/ethereum.py)
   cex.json              Exchanges & custody section: members, claim roles, schemes, threshold and reserves code (cbom/cex.py)
+  funders.json          Funders section: libraries and research directions ranked by model risk points (cbom/funders.py)
   articles.json         article index; articles/<slug>.<lang>.md the article texts (cbom/articles.py)
 
 Evidence masks are bit sets per (project, primitive):
@@ -251,6 +252,7 @@ def gzip_sizes(out: Path):
                 deps=size(out / "deps.json") if (out / "deps.json").exists() else 0,
                 ethereum=size(out / "ethereum.json") if (out / "ethereum.json").exists() else 0,
                 cex=size(out / "cex.json") if (out / "cex.json").exists() else 0,
+                funders=size(out / "funders.json") if (out / "funders.json").exists() else 0,
                 articles=size(out / "articles.json") if (out / "articles.json").exists() else 0)
 
 
@@ -473,8 +475,9 @@ def export(out: Path, db_path: Path = SQLITE_DB):
         for lib, pids in alone.items():
             for pid in pids:
                 lib_versions[lib].setdefault(pid, dict(v=[]))["alone"] = True
-        _write(out / "lib-versions.json", {lib: {pid: lib_versions[lib][pid] for pid in sorted(lib_versions[lib])}
-                                           for lib in sorted(lib_versions)})
+        lib_versions_doc = {lib: {pid: lib_versions[lib][pid] for pid in sorted(lib_versions[lib])}
+                            for lib in sorted(lib_versions)}
+        _write(out / "lib-versions.json", lib_versions_doc)
         deps = _deps(db)
         wraps = _wraps(deps, lib_algos)
         cex_kb = DATA / "kb" / "cex.yaml"
@@ -484,12 +487,22 @@ def export(out: Path, db_path: Path = SQLITE_DB):
             cex_doc = cex.build(db, yaml.safe_load(cex_kb.read_text(encoding="utf-8")), (eth_doc or {}).get("posts", []),
                                 masks, {lib: ps[0] for lib, ps in lib_projects.items()}, lib_algos, deps, evidence)
             summary["counts"].update(cex_projects=cex_doc["counts"]["members"], cex_repos=cex_doc["counts"]["repos"])
-        _write(out / "libs.json", [dict(id=l["lib_id"], name=l["name"], eco=l["pkg_ecosystem"], repo=l["repo_url"],
-                                        algos=sorted(set(lib_algos.get(l["lib_id"], []))),
-                                        projects=sorted(lib_projects[l["lib_id"]][0]),
-                                        nonprod=sorted(lib_projects[l["lib_id"]][1]),
-                                        wraps=wraps.get(l["lib_id"], []))
-                                   for l in libs])
+        libs_doc = [dict(id=l["lib_id"], name=l["name"], eco=l["pkg_ecosystem"], repo=l["repo_url"],
+                         algos=sorted(set(lib_algos.get(l["lib_id"], []))),
+                         projects=sorted(lib_projects[l["lib_id"]][0]),
+                         nonprod=sorted(lib_projects[l["lib_id"]][1]),
+                         wraps=wraps.get(l["lib_id"], []))
+                    for l in libs]
+        _write(out / "libs.json", libs_doc)
+        fund_kb = DATA / "kb" / "funders.yaml"
+        fund_doc = None
+        if fund_kb.exists():
+            from cbom import funders
+            fund_doc = funders.build(db, yaml.safe_load(fund_kb.read_text(encoding="utf-8")), eth_doc or {},
+                                     yaml.safe_load(cex_kb.read_text(encoding="utf-8")) if cex_kb.exists() else {},
+                                     summary, libs_doc, deps, lib_versions_doc, meta)
+            summary["counts"].update(fund_directions=fund_doc["counts"]["directions"],
+                                     fund_top10_share=fund_doc["counts"]["top10_share"])
         _write(out / "summary.json", summary)
         _write(out / "deps.json", deps)
         (out / "ethereum.json").unlink(missing_ok=True)
@@ -498,6 +511,9 @@ def export(out: Path, db_path: Path = SQLITE_DB):
         (out / "cex.json").unlink(missing_ok=True)
         if cex_doc is not None:
             _write(out / "cex.json", cex_doc)
+        (out / "funders.json").unlink(missing_ok=True)
+        if fund_doc is not None:
+            _write(out / "funders.json", fund_doc)
         _write(out / "atlas.json", _atlas(algos, projects, libs, lib_algos, lib_use, masks))
         _write(out / "onchain.json", _rows(db, """
             SELECT t.target_id, t.project_id, t.chain, t.address, t.role, t.source_url,
@@ -523,7 +539,8 @@ def export(out: Path, db_path: Path = SQLITE_DB):
     print(f"export site: gzip summary.json {sizes['summary'] / 1024:.1f} KB, project shards median "
           f"{sizes['shard_median'] / 1024:.1f} KB, max {sizes['shard_max'] / 1024:.1f} KB, "
           f"lib-versions.json {sizes['lib_versions'] / 1024:.1f} KB, deps.json {sizes['deps'] / 1024:.1f} KB, "
-          f"ethereum.json {sizes['ethereum'] / 1024:.1f} KB, cex.json {sizes['cex'] / 1024:.1f} KB")
+          f"ethereum.json {sizes['ethereum'] / 1024:.1f} KB, cex.json {sizes['cex'] / 1024:.1f} KB, "
+          f"funders.json {sizes['funders'] / 1024:.1f} KB")
     return 0
 
 

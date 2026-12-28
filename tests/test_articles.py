@@ -71,7 +71,8 @@ def test_checker_catches_a_wrong_number_inside_a_fact_link(tmp_path):
 
 def test_articles_index_fits_the_budget(site_export):
     import gzip
-    assert len(gzip.compress((site_export / "articles.json").read_bytes(), mtime=0)) <= 8 * 1024
+    # 8 KB held six articles; nine articles with their fact footers need about 8.6 KB (v6 design-5).
+    assert len(gzip.compress((site_export / "articles.json").read_bytes(), mtime=0)) <= 12 * 1024
 
 
 # ---- design-3 §5: fact kinds on a hand-written export -------------------------------------------------------
@@ -326,3 +327,82 @@ def test_blockquotes_from_the_cex_kb():
     check = lambda t: articles.problems(_meta(), dict(zh=t, en=t), None, set(), lambda k, i: True, quotes=quotes, posts=posts)
     assert check(ok) == []
     assert check(bad) == ["zh.md:3: blockquote not in a verified quote", "en.md:3: blockquote not in a verified quote"]
+# ---- design-5 §7: funders kinds, the qualifier rule and the float format -----------------------------------
+FUND_SMALL = json.loads((ROOT / "tests" / "fixtures" / "funders-small.json").read_text())
+@pytest.fixture
+def fund_export(tmp_path):
+    (tmp_path / "funders.json").write_text(json.dumps(FUND_SMALL["funders"]))
+    return articles.Export(tmp_path)
+@pytest.mark.parametrize("check, expected", [
+    (dict(kind="fund_count", key="s_points"), "1,891.6"),
+    (dict(kind="fund_count", key="s_share_shor"), "91.4"),
+    (dict(kind="fund_count", key="spearman"), "0.56"),
+    (dict(kind="fund_count", key="dropped_f"), "11"),
+    (dict(kind="fund_lib", lib="pkg:golang/a", col="points"), "139.5"),
+    (dict(kind="fund_lib", lib="pkg:npm/b", col="rank"), "2"),
+    (dict(kind="fund_lib", lib="pkg:npm/b", col="users"), "9"),
+    (dict(kind="fund_lib", lib="pkg:golang/a", col="direct"), "1"),
+    (dict(kind="fund_lib", lib="pkg:golang/a", col="alone"), "3"),
+    (dict(kind="fund_direction", direction="setup", col="points"), "336.0"),
+    (dict(kind="fund_direction", direction="setup", col="events"), "2"),
+    (dict(kind="fund_direction", direction="proofs", col="prod"), "34"),
+    (dict(kind="fund_direction", direction="pq", col="cat", category="L2"), "1"),
+    (dict(kind="fund_direction", direction="pq", col="cat", category="ZK"), "0"),
+    (dict(kind="fund_direction", direction="setup", col="event_projects", event="setup:kzg"), "2"),
+    (dict(kind="fund_direction", direction="setup", col="event_points", event="setup:groth16"), "129.7"),
+    (dict(kind="fund_grade", grade="B", col="libs"), "34.5"),
+    (dict(kind="fund_grade", grade="E", col="prims"), "48"),
+    (dict(kind="fund_grade", grade="A", col="projects"), "1"),
+    (dict(kind="fund_grade", grade="D", col="cat", category="L1"), "1"),
+])
+def test_fund_fact_kinds(fund_export, check, expected):
+    assert value(fund_export, **check) == expected
+@pytest.mark.parametrize("check, message", [
+    (dict(kind="fund_count", key="nosuch"), "unknown funders.json count"),
+    (dict(kind="fund_lib", lib="pkg:npm/zz", col="points"), "no funders.json library"),
+    (dict(kind="fund_lib", lib="pkg:npm/b", col="share"), "col must be one of"),
+    (dict(kind="fund_direction", direction="nosuch", col="prod"), "no funders.json direction"),
+    (dict(kind="fund_direction", direction="proofs", col="points"), "direction has no model events"),
+    (dict(kind="fund_direction", direction="setup", col="event_points"), "needs event"),
+    (dict(kind="fund_direction", direction="setup", col="event_points", event="setup:x"), "has no event"),
+    (dict(kind="fund_grade", grade="F", col="projects"), "grade must be one of"),
+    (dict(kind="fund_grade", grade="A", col="cat", category="ZK"), "no graded projects in category"),
+    (dict(kind="fund_grade", grade="A"), "fund_grade needs col"),
+])
+def test_fund_fact_argument_errors_are_problems(fund_export, check, message):
+    assert message in value(fund_export, **check)
+def test_floats_get_thousands_separators():
+    assert articles._format(1891.6) == "1,891.6"
+    assert articles._format(29.6) == "29.6"
+    assert articles._format(1234) == "1,234"
+    assert articles._format("34.5") == "34.5"
+QUAL = dict(zh="建模风险点", en="modelled risk points")
+def _qual_meta(summary_en="Single libraries carry most of the points.", qualifier=QUAL):
+    fact = dict(id="share", label=dict(zh="s", en="s"), value="91.4",
+                check=dict(kind="fund_count", key="s_share_shor"), link="site:funders?tab=libraries")
+    if qualifier:
+        fact["qualifier"] = qualifier
+    meta = _meta([fact], [dict(text="%", why="sign")])
+    meta["summary"] = dict(zh="摘要", en=summary_en)
+    return meta
+QUAL_OK = dict(zh="Shor 可破的配对承担了 [91.4%](site:funders?tab=libraries) 的单库建模风险点。",
+               en="Shor-breakable pairs carry [91.4%](site:funders?tab=libraries) of the single-library modelled risk points.")
+def test_qualifier_rule_passes(fund_export):
+    assert articles.problems(_qual_meta(), QUAL_OK, fund_export, {"funders"}, lambda k, i: True) == []
+def test_qualifier_missing_in_the_summary(fund_export):
+    found = articles.problems(_qual_meta("Shor-breakable pairs carry 91.4% of the points."), QUAL_OK, fund_export,
+                              {"funders"}, lambda k, i: True)
+    assert found == ["fact share: summary.en prints 91.4 without 'modelled risk points'"]
+def test_qualifier_missing_in_a_paragraph(fund_export):
+    texts = dict(QUAL_OK, en=QUAL_OK["en"] + "\n\nAgain, [91.4%](site:funders?tab=libraries) of the points.")
+    found = articles.problems(_qual_meta(), texts, fund_export, {"funders"}, lambda k, i: True)
+    assert found == ["fact share: en.md: a paragraph prints 91.4 without 'modelled risk points'"]
+@pytest.mark.parametrize("extra", ["Again, 91.4% of the points.", "Again, [91.4%](site:funders?tab=method) of the points."])
+def test_qualifier_missing_where_the_value_is_unlinked_or_linked_elsewhere(fund_export, extra):
+    texts = dict(QUAL_OK, en=QUAL_OK["en"] + "\n\n" + extra)
+    found = articles.problems(_qual_meta(), texts, fund_export, {"funders"}, lambda k, i: True)
+    # The number rule may also flag the repetition; the qualifier rule must flag it on its own.
+    assert "fact share: en.md: a paragraph prints 91.4 without 'modelled risk points'" in found
+def test_qualified_fact_without_a_qualifier(fund_export):
+    found = articles.problems(_qual_meta(qualifier=None), QUAL_OK, fund_export, {"funders"}, lambda k, i: True)
+    assert found == ["fact share: model-point values need a qualifier"]

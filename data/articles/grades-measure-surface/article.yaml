@@ -1,0 +1,123 @@
+slug: grades-measure-surface
+date: "2026-12-28"
+title:
+  zh: 评级量的是密码学面，不是做得好坏
+  en: "Grades measure cryptographic surface, not care"
+summary:
+  zh: A 级项目的原语数中位数是 24，E 级是 48；评级与原语数量的相关系数是 0.56。低评级常常标出做密码学最多的项目，比如 L1 节点，而不是做得最差的项目。
+  en: A-grade projects have a median of 24 primitives, E-grade ones 48; R correlates with primitive count at 0.56. A low grade often marks the most cryptography, as in an L1 node, not the worst.
+sections: [funders, scores]
+facts:
+  - id: a-projects
+    label: {zh: "A 级项目数（方法·评级表）", en: "A-grade projects (method · grade table)"}
+    value: "14"
+    check: {kind: fund_grade, grade: A, col: projects}
+    link: "site:funders?tab=method"
+  - id: a-prims
+    label: {zh: "A 级：原语数中位数", en: "A: median primitives"}
+    value: "24"
+    check: {kind: fund_grade, grade: A, col: prims}
+    link: "site:funders?tab=method"
+  - id: a-libs
+    label: {zh: "A 级：生产密码库数中位数", en: "A: median production crypto libraries"}
+    value: "11"
+    check: {kind: fund_grade, grade: A, col: libs}
+    link: "site:funders?tab=method"
+  - id: a-repos
+    label: {zh: "A 级：仓库数中位数", en: "A: median repositories"}
+    value: "1"
+    check: {kind: fund_grade, grade: A, col: repos}
+    link: "site:funders?tab=method"
+  - id: e-projects
+    label: {zh: "E 级项目数", en: "E-grade projects"}
+    value: "43"
+    check: {kind: fund_grade, grade: E, col: projects}
+    link: "site:funders?tab=method"
+  - id: e-prims
+    label: {zh: "E 级：原语数中位数", en: "E: median primitives"}
+    value: "48"
+    check: {kind: fund_grade, grade: E, col: prims}
+    link: "site:funders?tab=method"
+  - id: e-libs
+    label: {zh: "E 级：生产密码库数中位数", en: "E: median production crypto libraries"}
+    value: "78"
+    check: {kind: fund_grade, grade: E, col: libs}
+    link: "site:funders?tab=method"
+  - id: e-repos
+    label: {zh: "E 级：仓库数中位数", en: "E: median repositories"}
+    value: "3"
+    check: {kind: fund_grade, grade: E, col: repos}
+    link: "site:funders?tab=method"
+  - id: spearman
+    label: {zh: "R 与原语数量的 Spearman 相关系数", en: "Spearman correlation of R with primitive count"}
+    value: "0.56"
+    check: {kind: fund_count, key: spearman}
+    link: "site:funders?tab=method"
+  - id: graded
+    label: {zh: "有评级的项目", en: "graded projects"}
+    value: "266"
+    check: {kind: fund_count, key: graded}
+    link: "site:funders?tab=method"
+  - id: q-ceiling
+    label: {zh: "Q 到达上限的项目", en: "projects with Q at its ceiling"}
+    value: "214"
+    check: {kind: fund_count, key: q_ceiling}
+    link: "site:funders?tab=method"
+  - id: l1-a
+    label: {zh: "L1：A 级", en: "L1: grade A"}
+    value: "1"
+    check: {kind: fund_grade, grade: A, col: cat, category: L1}
+    link: "site:funders?tab=method"
+  - id: l1-d
+    label: {zh: "L1：D 级", en: "L1: grade D"}
+    value: "29"
+    check: {kind: fund_grade, grade: D, col: cat, category: L1}
+    link: "site:funders?tab=method"
+  - id: l1-e
+    label: {zh: "L1：E 级", en: "L1: grade E"}
+    value: "22"
+    check: {kind: fund_grade, grade: E, col: cat, category: L1}
+    link: "site:funders?tab=method"
+  - id: defi-a
+    label: {zh: "DeFi：A 级", en: "DeFi: grade A"}
+    value: "6"
+    check: {kind: fund_grade, grade: A, col: cat, category: DeFi}
+    link: "site:funders?tab=method"
+  - id: defi-d
+    label: {zh: "DeFi：D 级", en: "DeFi: grade D"}
+    value: "2"
+    check: {kind: fund_grade, grade: D, col: cat, category: DeFi}
+    link: "site:funders?tab=method"
+  - id: defi-e
+    label: {zh: "DeFi：E 级", en: "DeFi: grade E"}
+    value: "0"
+    check: {kind: fund_grade, grade: E, col: cat, category: DeFi}
+    link: "site:funders?tab=method"
+  - id: uni-r
+    label: {zh: "Uniswap v4：R", en: "Uniswap v4: R"}
+    value: "12.4"
+    check: {kind: score_value, project: uniswap-v4, dim: r}
+    link: "site:project/uniswap-v4"
+  - id: uni-q
+    label: {zh: "Uniswap v4：Q", en: "Uniswap v4: Q"}
+    value: "3.1"
+    check: {kind: score_value, project: uniswap-v4, dim: q}
+    link: "site:project/uniswap-v4"
+  - id: sui-r
+    label: {zh: "Sui：R", en: "Sui: R"}
+    value: "66.7"
+    check: {kind: score_value, project: sui, dim: r}
+    link: "site:project/sui"
+  - id: sui-q
+    label: {zh: "Sui：Q", en: "Sui: Q"}
+    value: "30.0"
+    check: {kind: score_value, project: sui, dim: q}
+    link: "site:project/sui"
+quotes: []
+literals:
+  - {text: "上限 30", why: "model ceiling of Q: lambda_quantum 0.30 x a damage share of at most 1 (Method page)"}
+  - {text: "ceiling of 30", why: "model ceiling of Q: lambda_quantum 0.30 x a damage share of at most 1 (Method page)"}
+  - {text: "L1", why: "project category name (layer-1 chains), not a count"}
+  - {text: "L2", why: "project category name (layer-2 rollups), not a count"}
+  - {text: "v4", why: "Uniswap version in the project name"}
+  - {text: "0–100", why: "range of the risk score R (Method page)"}

@@ -12,3 +12,11 @@ for (const [lang, dict] of [['zh', zh], ['en', en]] as const) {
     assert.deepEqual(empty, [])
   })
 }
+test('the funders section never speaks of investment, except in its not-advice line', () => {
+  const funders = (k: string) => k.startsWith('fund.') || k.startsWith('sec.funders.') || k === 'kw.funders' || k.startsWith('page.funders')
+  for (const [dict, word] of [[zh, /投资/], [en, /invest/i]] as const) {
+    const bad = Object.entries(dict).filter(([k, v]) => funders(k) && k !== 'fund.notAdvice' && word.test(v)).map(([k]) => k)
+    assert.deepEqual(bad, [])
+    assert.ok(word.test((dict as Record<string, string>)['fund.notAdvice']))
+  }
+})
