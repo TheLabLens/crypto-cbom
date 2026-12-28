@@ -2,7 +2,7 @@
 
 A trusted setup sounds like a detail of zero-knowledge projects. Some proof systems and commitment schemes need public parameters generated once, by a ceremony, and their security rests on that ceremony having been done honestly. If you wanted to know who depends on such ceremonies, you would look at the ZK provers and privacy protocols first.
 
-The data says to look elsewhere. This article is part of the [funders section](site:funders), where "worth funding" means support for shared code and research, not investment; it looks at one open research question, replacing trusted setups, whose answer the protocol's own researchers say they do not yet have.
+The data says to look elsewhere. This article is part of the [funders section](site:funders), where "worth funding" means support for shared code and research, not investment; it looks at one open research question: replacing KZG with something quantum-resistant and free of a trusted setup that also suits distributed block building. The protocol's own researchers say they know of no such candidate yet.
 
 ## Who carries the trusted-setup events
 

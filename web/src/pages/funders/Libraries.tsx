@@ -30,7 +30,7 @@ export function Libraries({ m }: { m: Model }) {
   const maxPts = Math.max(1, ...m.rows.map(r => r.points))
   const cols = useMemo<Column<LibRow>[]>(() => [
     { key: 'rank', header: '#', width: '40px', align: 'right', sort: r => r.rank, render: r => <span className="num muted">{r.rank}</span> },
-    { key: 'name', header: t('kind.library'), width: 'minmax(140px, 1.3fr)', sort: r => r.name,
+    { key: 'name', header: t('kind.library'), width: 'minmax(176px, 1.7fr)', sort: r => r.name,
       render: r => <div title={r.id}><LibLink m={m} id={r.id} />{mode === 'expert' && <span className="cat-sub mono ellipsis">{r.id}</span>}</div> },
     { key: 'points', header: <Term id="modelled-risk-points">{t('fund.col.points')}</Term>, width: '120px', align: 'right', sort: r => r.points,
       render: r => <MiniBar value={r.points} max={maxPts} color="var(--grade-E)" width={40} format={v => pts(v)} /> },
@@ -38,8 +38,8 @@ export function Libraries({ m }: { m: Model }) {
     { key: 'users', header: t('fund.col.users'), width: '130px', align: 'right', sort: r => r.users, render: r => <span className="num">{num(r.users)}</span> },
     { key: 'direct', header: <Tip content={t('fund.col.direct.d')}><span tabIndex={0}>{t('fund.col.direct')}</span></Tip>, width: '76px', align: 'right',
       sort: r => r.direct, render: r => <span className="num muted">{num(r.direct)}</span> },
-    { key: 'algos', header: t('tbl.primitives'), width: 'minmax(100px, 1fr)', sort: r => r.algos.join(), render: r => <AlgoLinks m={m} algos={r.algos} n={2} /> },
-    { key: 'fns', header: t('bld.col.functions'), width: '110px', sort: r => r.fns.join(), render: r => <span className="muted ellipsis">{r.fns.map(f => t(`fn.${f}`)).join(' · ')}</span> },
+    { key: 'algos', header: t('tbl.primitives'), width: 'minmax(110px, 0.8fr)', sort: r => r.algos.join(), render: r => <AlgoLinks m={m} algos={r.algos} n={2} /> },
+    { key: 'fns', header: t('bld.col.functions'), width: '104px', sort: r => r.fns.join(), render: r => <span className="muted ellipsis">{r.fns.map(f => t(`fn.${f}`)).join(' · ')}</span> },
     { key: 'version', header: t('fund.col.version'), width: '112px', sort: r => r.version ?? '', render: r => <Version v={r.version} /> },
     { key: 'repo', header: t('fund.col.repo'), width: '112px', sort: r => r.repo ? 1 : 0,
       render: r => r.repo ? <a href={r.repo} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>{t('fund.repo')} ↗</a> : <span className="faint">—</span> },
@@ -59,7 +59,7 @@ export function Libraries({ m }: { m: Model }) {
           rows={() => sortRows(m.rows, cols, sort).map(r => [r.id, r.name, r.eco, r.points, r.alone, r.users, r.direct, r.algos.join('; '), r.fns.join('; '), r.version ?? '', r.repo ?? ''])} />
       </div>
       <DataTable testid="fund-libs-table" rows={m.rows} columns={cols} rowKey={r => r.id} sort={sort} onSort={setSort}
-        onRow={r => navigate(href(lang, 'builders', '', { tab: 'impact', lib: r.id }))} rowHeight={mode === 'expert' ? 58 : 48} maxHeight={640} minWidth={1030} />
+        onRow={r => navigate(href(lang, 'builders', '', { tab: 'impact', lib: r.id }))} rowHeight={mode === 'expert' ? 58 : 48} maxHeight={640} minWidth={1040} />
       <p className="muted small cex-pad" data-testid="fund-libs-nodata">{t('fund.libs.nodata')}</p>
     </Panel>
     <Panel title={t('fund.pq.title')} count={num(m.d.pq_libs.length)} flush testid="fund-pq">
