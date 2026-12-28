@@ -1,5 +1,5 @@
 ## 同一件事，几乎相反的做法
-储备证明要回答两个问题：交易所欠用户多少，以及它手里是否至少有这么多。我们数据里的 [6 家中心化交易所中有 4 家](site:cex)公开了这部分代码，分布在 [5 个仓库](site:cex)里。把它们放在一起看，负债这一侧（也就是对用户余额做承诺的部分）的做法几乎是相反的。
+储备证明要回答两个问题：交易所欠用户多少，以及它手里是否至少有这么多。我们数据里的 [7 家中心化交易所中有 4 家](site:cex)公开了这部分代码，分布在 [5 个仓库](site:cex)里。把它们放在一起看，负债这一侧（也就是对用户余额做承诺的部分）的做法几乎是相反的。
 
 Bybit 和 Bitget 用 SHA-256 做普通的 Merkle 树，声明里直接引用了代码；仓库扫描在两家都只找到 [0 个 Shor 可破的原语](site:cex?tab=reserves)。Binance 用 zk-SNARK 证明它的树：BN254 曲线上的 Groth16，账户承诺用 Poseidon 哈希。这个仓库里有 [4 个 Shor 可破原语](site:cex?tab=reserves)、[1 个需要可信设置](site:cex?tab=reserves)（就是 Groth16 本身），还有 [2 个量子状态在我们目录里记为“未评估”](site:cex?tab=reserves)。OKX 的第二版在 Plonky2 证明里构造 Merkle 求和树，同样用 Poseidon；扫描在那里找到 [0 个 Shor 可破原语](site:cex?tab=reserves)、[0 个需要可信设置的原语](site:cex?tab=reserves)，以及 [3 个未评估的原语](site:cex?tab=reserves)。
 

@@ -15,7 +15,7 @@ from cbom.paths import DATA, SQLITE_DB
 
 CEX_MAX = 16 * 1024
 # Pinned at data 3d8d349 (design-4 AC 4); a data change updates this table and the articles together.
-PINNED = dict(members=10, cex=6, custody=3, included=1, repos=47, scanned=42, no_manifest=3, inactive=2,
+PINNED = dict(members=10, cex=7, custody=3, included=0, repos=47, scanned=42, no_manifest=3, inactive=2,
               exposed=10, with_pq=1, same_function=1, alone_pairs=4, alone_projects=2, claims=25,
               api_projects=5, api_symmetric=3, api_asymmetric=4, threshold_projects=4, threshold_claims=7,
               threshold_catalog=2, reserves_projects=4, reserves_repos=5, chains=120, chains_node=112,

@@ -160,6 +160,17 @@ def test_build_fails_on_an_unmatched_event():
         funders.build(db, KB, {}, {}, SUMMARY, LIBS, DEPS, {}, {})
 
 
+def test_build_fails_on_an_event_in_two_directions():
+    kb = dict(KB, directions=[*KB["directions"], dict(id="dup", kind="research", title={}, question={}, gap={},
+                                                       events=["setup:kzg"], algos=["kzg"])])
+    with pytest.raises(ValueError, match="event setup:kzg matches setup and dup"):
+        funders.build(tiny_db(), kb, {}, {}, SUMMARY, LIBS, DEPS, {}, {})
+def test_build_fails_on_an_unknown_open_question():
+    kb = dict(KB, open_questions=["no-such-question"])
+    meta = dict(scoring_constants=json.dumps(dict(lambda_quantum=0.3, max_event_rows=5)),
+                dropped_events=json.dumps(dict(Q=0, S=1, F=0)))
+    with pytest.raises(ValueError, match="unknown open question no-such-question"):
+        funders.build(tiny_db(), kb, {}, {}, SUMMARY, LIBS, DEPS, {}, meta)
 def test_spearman_uses_average_ranks():
     assert funders.spearman([1, 2, 3], [1, 2, 3]) == pytest.approx(1.0)
     assert funders.spearman([1, 2, 3], [3, 2, 1]) == pytest.approx(-1.0)

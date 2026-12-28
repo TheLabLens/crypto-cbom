@@ -24,7 +24,7 @@ export function Overview({ m }: { m: Model }) {
     <Panel flush className="bld-overview cex-overview">
       <dl className="report-rows">
         <Row q={t('cex.ov.q1')}>
-          <p>{t('cex.ov.a1', { members: num(f.members), cex: num(f.cex), custody: num(f.custody), included: num(f.included) })}</p>
+          <p>{t('cex.ov.a1', { members: num(f.members), cex: num(f.cex), custody: num(f.custody) })}{f.included > 0 && t('cex.ov.a1Included', { included: num(f.included) })}</p>
           <p data-testid="cex-coverage">{t('cex.ov.coverage', { repos: num(f.repos), scanned: num(f.scanned), none: num(f.noManifest), off: num(f.inactive) })}</p>
           <div className="table-scroll"><table className="table bld-mini" data-testid="cex-members" style={{ minWidth: 820 }}>
             <thead><tr><th>{t('tbl.name')}</th><th>{t('cex.col.type')}</th><th className="r">{t('cex.col.repos')}</th>

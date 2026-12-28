@@ -4,12 +4,7 @@
 # Posts are referenced by id from data/kb/ethereum.yaml `posts`.
 checked: "2026-12-28"
 scope: {categories: [CEX, Custody]}
-include:
-  - id: hyperliquid
-    why:
-      zh: 链上订单簿交易所；SDK 与订单簿服务开源。项目类别记为 DeFi，这里按交易所纳入。
-      en: Exchange with an on-chain order book; its SDKs and order-book server are open source. Its category is DeFi; this section counts it as an exchange.
-    evidence_url: https://github.com/hyperliquid-dex
+include: []
 # Every claim of every member, exactly once. Roles: api_auth, threshold, reserves, chain_signing, other.
 # The threshold `protocol` labels are copied from the claim's usage_context, never written from memory.
 claim_roles:
