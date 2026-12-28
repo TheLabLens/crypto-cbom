@@ -2,7 +2,7 @@
 
 A trusted setup sounds like a detail of zero-knowledge projects. Some proof systems and commitment schemes need public parameters generated once, by a ceremony, and their security rests on that ceremony having been done honestly. If you wanted to know who depends on such ceremonies, you would look at the ZK provers and privacy protocols first.
 
-The data says to look elsewhere. This article is part of the [funders section](site:funders), where "worth funding" means support for shared code and research, not investment; it asks which open research question carries the widest exposure after the post-quantum signature migration itself.
+The data says to look elsewhere. This article is part of the [funders section](site:funders), where "worth funding" means support for shared code and research, not investment; it looks at one open research question, replacing trusted setups, whose answer the protocol's own researchers say they do not yet have.
 
 ## Who carries the trusted-setup events
 
@@ -22,7 +22,7 @@ Vitalik Buterin's [explainer on trusted setups](https://vitalik.eth.limo/general
 
 A 1-of-N ceremony is a good bargain: one honest participant out of many is enough. But the bargain is shared by every project that uses the ceremony's output. When the output is reused across many codebases, so is the assumption, and so is whatever would follow if it failed. None of this suggests that any ceremony was compromised; it says the assumption is common, and a common assumption is a common point of attention.
 
-The same post names a second, longer-term worry: that quantum computers could make anything based on elliptic curves non-viable, leaving trusted-setup-free hash-based protocols as the option. KZG and Groth16 both rest on pairing-friendly elliptic curves, so the two worries point the same way.
+Among several possibilities for how the field could move, the same post lists one that goes further: that quantum computers could make anything based on elliptic curves non-viable, leaving trusted-setup-free hash-based protocols as the option. KZG and Groth16 both rest on pairing-friendly elliptic curves, so that possibility and the shared-ceremony assumption point the same way.
 
 ## The replacement is still research
 
@@ -32,7 +32,7 @@ In [The Surge](https://vitalik.eth.limo/general/2024/10/17/futures2.html), Vital
 
 This is the difference from most of the other directions on the [research tab](site:funders?tab=research). Retiring SHA-1 or MD5 is engineering: the replacement exists, and the work is finding the uses and changing them. Replacing KZG with something quantum-resistant, setup-free and practical for distributed block building is a problem the protocol's own researchers say they cannot yet solve.
 
-The obvious candidates are hash-based proof systems: STARKs, FRI and the related constructions our catalogue lists. [56 projects](site:funders?tab=research&direction=proof-soundness) already use one of them in production. Our catalogue rates every one of those primitives "unknown" for quantum security, and the scoring model has no events for them, so they carry no points. That is not a verdict either way. It means that the security of the likely successors at the parameters actually deployed is something we cannot rate, and that rating it is itself research.
+The obvious candidates are hash-based proof systems: STARKs, the FRI commitment underneath them, and the newer FRI-style schemes Basefold and WHIR. [34 projects](site:funders?tab=research&direction=proof-soundness) already use at least one of these four in production. Our catalogue rates every one of those primitives "unknown" for quantum security, and the scoring model has no events for them, so they carry no points. That is not a verdict either way. It means that the security of the likely successors at the parameters actually deployed is something we cannot rate, and that rating it is itself research.
 
 ## What deserves sustained support
 
@@ -46,4 +46,4 @@ Neither is a short project, and neither shows up as a single library to sponsor,
 
 ## The long view
 
-Of the directions on the research tab, this one has the widest base-layer exposure after post-quantum signatures, and its fix is still research rather than engineering. Engineering work can be scheduled once the answer exists. Research has to be supported before anyone knows whether it will pay off, and it has to start before the code that needs it is written. The [article on single-point libraries](site:articles/maintaining-what-migration-replaces) makes the same argument one level down, for code; the [proof-of-reserves article](site:articles/proof-of-reserves-trade-offs) shows a Groth16 setup in an exchange's own code.
+On the research tab this direction comes third by modelled risk points, behind post-quantum signatures and pairing security, and its fix is still research rather than engineering. Engineering work can be scheduled once the answer exists. Research has to be supported before anyone knows whether it will pay off, and it has to start before the code that needs it is written. The [article on single-point libraries](site:articles/maintaining-what-migration-replaces) makes the same argument one level down, for code; the [proof-of-reserves article](site:articles/proof-of-reserves-trade-offs) shows a Groth16 setup in an exchange's own code.

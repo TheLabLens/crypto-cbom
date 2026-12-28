@@ -430,16 +430,17 @@ def _qualifier_problems(meta, texts):
         if not q:
             out.append(f"fact {f['id']}: model-point values need a qualifier")
             continue
+        # Any occurrence counts: in a link to the fact's page, in a link elsewhere, or as plain text.
+        prints = re.compile(rf"(?<![\d.,]){re.escape(f['value'])}(?![\d])").search
         for lang, text in texts.items():
             for para in _paragraphs(text):
-                prints = any(target == f["link"] and f["value"] in label for label, target in _LINK.findall(para))
-                if prints and q[lang] not in para:
+                if prints(para) and q[lang] not in para:
                     out.append(f"fact {f['id']}: {lang}.md: a paragraph prints {f['value']} without {q[lang]!r}")
                     break
         for field in ("title", "summary"):
             for lang in LANGS:
                 text = (meta.get(field) or {}).get(lang, "")
-                if re.search(rf"(?<![\d.,]){re.escape(f['value'])}(?![\d])", text) and q[lang] not in text:
+                if prints(text) and q[lang] not in text:
                     out.append(f"fact {f['id']}: {field}.{lang} prints {f['value']} without {q[lang]!r}")
     return out
 

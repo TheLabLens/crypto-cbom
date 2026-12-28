@@ -125,7 +125,9 @@ directions:
       zh: STARK、FRI 及其后继方案在实际参数下的可靠性有多高？它们能否成为 KZG 和配对证明的替代？
       en: How sound are STARK, FRI and their successors at the parameters actually used, and can they replace KZG and pairing-based proofs?
     events: []
-    algos: [basefold, fri, nova-folding, plonk, stark, sumcheck, whir]
+    # Only the transparent, hash-based constructions: PLONK as deployed is mostly KZG-based and Nova folding commits
+    # with elliptic-curve Pedersen commitments; sumcheck is an information-theoretic protocol used with any commitment.
+    algos: [basefold, fri, stark, whir]
     quotes:
       - post: futures2
         text: "The reason why rollups have not gone further is concern about bugs in the code. We need trustless rollups, and so we need to tackle this problem head on."
@@ -162,9 +164,6 @@ directions:
       en: Is there a usable post-quantum version of the threshold signatures that custody and multi-party computation rely on?
     events: []
     algos: [frost, gg20]
-    quotes:
-      - post: futures6
-        text: "while some challenges (especially the \"convenience\" challenges) can be solved with incremental techniques such as multi-party computation or EIP-7702, the bulk of the security goals that motivated the original account abstraction proposal can only be solved by going back and solving the original problem: allowing smart contract code to control transaction verification."
     links:
       - {page: cex, query: {tab: threshold}}
     gap:

@@ -345,7 +345,7 @@ def fund_export(tmp_path):
     (dict(kind="fund_lib", lib="pkg:golang/a", col="alone"), "3"),
     (dict(kind="fund_direction", direction="setup", col="points"), "336.0"),
     (dict(kind="fund_direction", direction="setup", col="events"), "2"),
-    (dict(kind="fund_direction", direction="proofs", col="prod"), "56"),
+    (dict(kind="fund_direction", direction="proofs", col="prod"), "34"),
     (dict(kind="fund_direction", direction="pq", col="cat", category="L2"), "1"),
     (dict(kind="fund_direction", direction="pq", col="cat", category="ZK"), "0"),
     (dict(kind="fund_direction", direction="setup", col="event_projects", event="setup:kzg"), "2"),
@@ -397,6 +397,12 @@ def test_qualifier_missing_in_a_paragraph(fund_export):
     texts = dict(QUAL_OK, en=QUAL_OK["en"] + "\n\nAgain, [91.4%](site:funders?tab=libraries) of the points.")
     found = articles.problems(_qual_meta(), texts, fund_export, {"funders"}, lambda k, i: True)
     assert found == ["fact share: en.md: a paragraph prints 91.4 without 'modelled risk points'"]
+@pytest.mark.parametrize("extra", ["Again, 91.4% of the points.", "Again, [91.4%](site:funders?tab=method) of the points."])
+def test_qualifier_missing_where_the_value_is_unlinked_or_linked_elsewhere(fund_export, extra):
+    texts = dict(QUAL_OK, en=QUAL_OK["en"] + "\n\n" + extra)
+    found = articles.problems(_qual_meta(), texts, fund_export, {"funders"}, lambda k, i: True)
+    # The number rule may also flag the repetition; the qualifier rule must flag it on its own.
+    assert "fact share: en.md: a paragraph prints 91.4 without 'modelled risk points'" in found
 def test_qualified_fact_without_a_qualifier(fund_export):
     found = articles.problems(_qual_meta(qualifier=None), QUAL_OK, fund_export, {"funders"}, lambda k, i: True)
     assert found == ["fact share: model-point values need a qualifier"]

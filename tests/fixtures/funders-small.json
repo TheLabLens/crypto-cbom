@@ -19,7 +19,7 @@
        "by_event": [["quantum", 4, 5831.4]], "cats": [["L1", 3], ["L2", 1]],
        "projects": [["p1", 30.0]], "quotes": [], "links": []},
       {"id": "proofs", "kind": "research", "title": {"zh": "证明", "en": "Proofs"}, "question": {"zh": "问", "en": "Q"},
-       "gap": {"zh": "缺", "en": "Gap"}, "algos": ["stark"], "prod": 56, "events": null, "points": null,
+       "gap": {"zh": "缺", "en": "Gap"}, "algos": ["stark"], "prod": 34, "events": null, "points": null,
        "by_event": [], "cats": [["L2", 1]], "projects": [["p3", null]], "quotes": [], "links": []}
     ],
     "open_questions": [],

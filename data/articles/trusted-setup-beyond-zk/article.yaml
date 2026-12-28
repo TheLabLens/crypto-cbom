@@ -60,8 +60,8 @@ facts:
     check: {kind: fund_direction, direction: pairing-security, col: cat, category: L1}
     link: "site:funders?tab=research&direction=pairing-security"
   - id: proofs-prod
-    label: {zh: "生产中使用哈希型证明原语的项目", en: "projects using the hash-based proof primitives in production"}
-    value: "56"
+    label: {zh: "生产中使用 STARK、FRI、Basefold 或 WHIR 的项目", en: "projects using STARK, FRI, Basefold or WHIR in production"}
+    value: "34"
     check: {kind: fund_direction, direction: proof-soundness, col: prod}
     link: "site:funders?tab=research&direction=proof-soundness"
 quotes: []
@@ -74,3 +74,5 @@ literals:
   - {text: "BLS12-381", why: "curve name"}
   - {text: "SHA-1", why: "hash function name"}
   - {text: "MD5", why: "hash function name"}
+  - {text: "Basefold", why: "commitment scheme name"}
+  - {text: "WHIR", why: "commitment scheme name"}
