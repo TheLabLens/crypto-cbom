@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icons'
 import { ProjectLogo, ProjectName } from '../components/ProjectLogo'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Panel } from '../components/Panel'
@@ -25,8 +26,16 @@ import './board.css'
 const QUICK_BENCHMARKS = ['ethereum', 'bitcoin', 'solana', 'aave-v3', 'aptos', 'binance', 'zksync-era']
 const RULER_SAMPLES = ['algorand', 'bitcoin', 'solana', 'ethereum', 'aave-v3', 'zksync-era', 'arbitrum']
 const filters: FilterId[] = ['all', 'high', 'low', 'pqc', 'math', 'sdk']
+const postureLabels: Record<string, string> = {
+  'bd.pq': 'dim.q', 'bd.shor': 'dim.q', 'bd.clear': 'dim.q',
+  'bd.core': 'dim.s', 'bd.local': 'dim.s', 'bd.safe': 'dim.s',
+  'bd.sensitive': 'dim.f', 'bd.watch': 'dim.f', 'bd.baseline': 'dim.f',
+  'bd.sdk': 'filter.scope', 'bd.reach': 'bd.graph', 'bd.chain': 'ev.onchain',
+}
+const evidenceLegend = [...EVIDENCE_LEVELS].reverse()
 const views = ['type', 'grade']
 const tabs = ['math', 'shor', 'pqc', 'gap'] as const
+const GAP_PREVIEW_COUNT = 15
 const tabLabels = { math: 'bd.tabMath', shor: 'bd.tabShor', pqc: 'bd.tabPq', gap: 'bd.tabGap' } as const
 
 function ShareBar({ count, total, color }: { count: number; total: number; color: string }) {
@@ -56,6 +65,7 @@ export default function BoardPage() {
     navigate(href(lang, 'board', '', { ...Object.fromEntries(query), ...params }), true)
   }
 
+  const [metricsExpanded, setMetricsExpanded] = useState(false)
   const [search, setSearch] = useState('')
   const [showAll, setShowAll] = useState(false)
   const [gapSearch, setGapSearch] = useState('')
@@ -89,7 +99,6 @@ export default function BoardPage() {
 
   const counts: Record<string, number> = { ...idx.summary.counts, projects: model.enriched.length }
   const snapDate = idx.summary.generated_at?.slice(0, 16).replace('T', ' ') ?? '—'
-  const version = idx.summary.grading?.scoring_version ?? '—'
   const bench = meth?.bench?.tracks?.['T2+T3 source (confirmed)']?.total
   const confirmed = Number.isFinite(counts.confirmed_code_findings)
   const precision = bench?.precision_reviewed
@@ -112,6 +121,7 @@ export default function BoardPage() {
   }))
   function selectProject(id: string, origin: 'below' | 'tile' | 'quick' = 'below') {
     update({ focus: id, ...(showClosed || closedIds.has(id) ? { closed: '1' } : {}) })
+    if (inspectorRef.current) inspectorRef.current.scrollTop = 0
     // A sticky inspector's visual offset changes during scrolling. Target its fixed grid origin on desktop.
     if (inspectorRef.current && getComputedStyle(inspectorRef.current).position === 'static') {
       if (origin !== 'quick') scroll(inspectorRef.current)
@@ -134,17 +144,20 @@ export default function BoardPage() {
     return { id, entry: model.byId.get(id), reason, primitive }
   }).filter(({ id, entry, reason }) =>
     [id, entry?.p.name, reason, category(entry?.p.category ?? '')].some(v => v?.toLowerCase().includes(gapQuery))) : []
-  const visibleGaps = gapQuery || showAll ? gapRows : gapRows.slice(0, 30)
-  const summaryLinks = (page: 'library' | 'primitive', items: [string, string, number | string][]) =>
+  const visibleGaps = gapQuery || showAll ? gapRows : gapRows.slice(0, GAP_PREVIEW_COUNT)
+  const summaryLinks = (items: [string, string, number | string][]) =>
     items.length ? items.map(([id, name, count], i) => (
-      <Fragment key={id}>{i > 0 && ' · '}<a href={href(lang, page, id)}>{name} ({count})</a></Fragment>
+      <Fragment key={id}>{i > 0 && ' · '}<a href={href(lang, 'primitive', id)}>{name} ({count})</a></Fragment>
     )) : '—'
-  const shorTop = summaryLinks('primitive', model.shorPrimitives.slice(0, 2).map(a => [a.id, a.name, a.projects]))
-  const nextLibs = summaryLinks('library', model.spRows.slice(1, 3).map(sp => [sp.lib, libName(sp.lib).split('/').pop()!, sp.n]))
-  const mathTop = summaryLinks('primitive', ['bn254-pairing', 'poseidon', 'kzg'].filter(id => idx.algoById.has(id)).map(id => {
-    const algo = idx.algoById.get(id)!
-    return [id, algo.name.replace('-PAIRING', ''), model.mathUse.get(id) ?? (algo.ai_math_status ? 0 : '—')]
-  }))
+  const shorTop = summaryLinks(model.shorPrimitives.slice(0, 2).map(a => [a.id, a.name, a.projects]))
+  const mathTop = summaryLinks(model.mathPrimitives
+    .filter(a => a.ai_math_status === 'parameter_sensitive')
+    .slice(0, 2)
+    .map(a => [a.id, a.name.replace('-PAIRING', ''), model.mathUse.get(a.id) ?? 0]))
+  const projectCount = (count: number) => <b>{num(count)}<span> {t('bd.users')}</span></b>
+  const libraryLink = (id: string) => (
+    <a href={href(lang, 'library', id)} title={libName(id)}>{libName(id).split('/').pop()}</a>
+  )
 
   const cuts = idx.summary.grading?.cuts ?? meth?.scoring?.grade_cuts
   const anchors = idx.summary.grading?.anchors ?? meth?.scoring?.grade_anchors
@@ -175,150 +188,154 @@ export default function BoardPage() {
 
   return (
     <div className="board-page" data-testid="risk-board">
-      {/* ==================== LAYER 1: COMPACT COCKPIT HEADER & PROVENANCE BAR ==================== */}
       <header className="bd-top">
         {dropped.length > 0 && <Notice>{t('filter.ignored', { list: droppedText(dropped, ', ') })}</Notice>}
         <div className="bd-title-row">
           <div className="bd-title-left">
             <h1>{t('bd.title')}</h1>
-            <span className="bd-pill ok">
-              {t('bd.snapshot', { n: snapDate, m: version })}
-            </span>
+            <span className="bd-updated">{t('bd.snapshot', { n: snapDate })}</span>
           </div>
           <div className="bd-top-actions">
-            <a className="bd-mini-link" href={href(lang, 'applications')}>
-              {t('bd.aave')} <span className="arrow">→</span>
-            </a>
-            <a className="bd-mini-link" href={href(lang, 'atlas')}>
-              {t('bd.atlas')} <span className="arrow">→</span>
-            </a>
-            <a className="bd-mini-link" href={href(lang, 'method')}>
-              {t('bd.method')} <span className="arrow">→</span>
-            </a>
+            <a href={href(lang, 'applications')}>{t('bd.aave')}</a>
+            <a href={href(lang, 'atlas')}>{t('bd.atlas')}</a>
+            <a href={href(lang, 'method')}>{t('bd.method')}</a>
           </div>
         </div>
-
-        <div className="bd-heartbeat">
-          <span className="bd-pulse" aria-hidden="true" />
-          <span>
-            <strong>{t('bd.evidence')}</strong>
-          </span>
-          <span className="bd-hb-sep">·</span>
+        <div className="bd-meta">
           <span>{t('bd.projects', { n: num(counts.projects), m: idx.categories.length })}</span>
-          <span className="bd-hb-sep">·</span>
-          <span>{t('bd.repos', { n: num(counts.repos) })}</span>
-          <span className="bd-hb-sep">·</span>
-          <span>
-            {t('bd.source', { n: num(counts.code_findings) })}
-            {confirmed && t('bd.sourceConfirmed', { n: num(counts.confirmed_code_findings) })}
-            {precision != null && t('bd.precision', { m: pct(precision) })}
-          </span>
-          <span className="bd-hb-sep">·</span>
-          <span>{t('bd.targets', { n: num(counts.onchain_targets) })}</span>
+          <details>
+            <summary>{t('bd.evidence')}</summary>
+            <div className="bd-sources">
+              <span>{t('bd.repos', { n: num(counts.repos) })}</span>
+              <span>
+                {t('bd.source', { n: num(counts.code_findings) })}
+                {confirmed && t('bd.sourceConfirmed', { n: num(counts.confirmed_code_findings) })}
+                {precision != null && t('bd.precision', { m: pct(precision) })}
+              </span>
+              <span>{t('bd.targets', { n: num(counts.onchain_targets) })}</span>
+            </div>
+          </details>
         </div>
       </header>
 
-      {/* ==================== LAYER 2: 4 ANSWER-FIRST EXECUTIVE KPI CARDS ==================== */}
-      <section className="bd-kpis" aria-label={t('bd.kpis')}>
-        {/* KPI 1: Overall Grade Health */}
+      <section className="bd-kpis" id="bd-kpis" aria-label={t('bd.kpis')} data-expanded={metricsExpanded}>
         <article className="bd-kpi">
-          <div className="bd-kpi-head">
-            <span className="bd-kpi-label">{t('bd.grades')}</span>
-            <span className="bd-pill">{t('bd.graded', { n: num(model.scoredCount), m: num(model.ungradedCount) })}</span>
+          <h2>{t('bd.high')}</h2>
+          <div className="bd-kpi-value" title={t('bd.highRiskScope')}>
+            <strong>{model.highRiskPct}%</strong>
+            <span>{t('bd.graded', { n: num(model.highRiskCount), m: num(model.scoredCount) })}</span>
           </div>
-          <div className="bd-kpi-main">
-            <span className="bd-kpi-val val-warn">{model.highRiskPct}% {t('bd.high')}</span>
-            <span className="bd-kpi-extra">{num(model.highRiskCount)}/{num(model.scoredCount)}</span>
-          </div>
-          <div className="bd-kpi-sub">{t('bd.highRiskScope')}</div>
-          <div className="bd-kpi-bar" title={GRADES.map((g) => `${g}: ${model.gradeCounts[g]}`).join(' · ')}>
-            {GRADES.map((g) => (
-              <span key={g} style={{ flexGrow: model.gradeCounts[g], background: `var(--grade-${g})` }} />
+          <div className="bd-kpi-bar" title={t('bd.grades')}>
+            {GRADES.map(g => (
+              <span key={g} style={{ flexGrow: model.gradeCounts[g], background: 'var(--grade-' + g + ')' }} />
             ))}
           </div>
-          <div className="bd-kpi-foot">
-            <span className="faint mono">A:{model.gradeCounts.A} B:{model.gradeCounts.B} C:{model.gradeCounts.C} D:{model.gradeCounts.D} E:{model.gradeCounts.E}</span>
-            <a href={href(lang, 'scores')}>{t('bd.scores')}</a>
-          </div>
+          <div className="bd-grade-counts">{GRADES.map(g => <span key={g}>{g} {model.gradeCounts[g]}</span>)}</div>
+          <div className="bd-kpi-detail">{t('bd.pendingCount', { n: num(model.ungradedCount) })}</div>
+          <a className="bd-kpi-link" href={href(lang, 'scores')}>{t('bd.scores')}</a>
         </article>
 
-        {/* KPI 2: Quantum Exposure & PQC Readiness */}
         <article className="bd-kpi">
-          <div className="bd-kpi-head">
-            <span className="bd-kpi-label">{t('bd.quantum')}</span>
-            <span className="bd-pill warn">{t('bd.exposed', { n: num(model.shorExposed.length), m: num(counts.projects) })}</span>
+          <h2>{t('bd.quantum')}</h2>
+          <div className="bd-kpi-value">
+            <strong>{num(model.shorExposed.length)}</strong>
+            <span>{t('bd.exposed', { m: num(counts.projects) })}</span>
           </div>
-          <div className="bd-kpi-main">
-            <span className="bd-kpi-val">{num(model.shorNoPq.length)} {t('bd.noPq')}</span>
-            <span className="bd-kpi-extra">
-              {t('bd.hasPq', { n: num(model.withPq.length) })}
-            </span>
+          <ShareBar count={model.shorExposed.length} total={counts.projects} color="var(--q-shor)" />
+          <div className="bd-pq-counts">
+            <span>{t('bd.noPq', { n: num(model.shorNoPq.length) })}</span>
+            <span>{t('bd.hasPq', { n: num(model.withPq.length) })}</span>
           </div>
-          <div className="bd-kpi-sub">{shorTop}</div>
-          <div className="bd-kpi-bar">
-            <span style={{ flexGrow: model.shorNoPq.length, background: 'var(--q-shor)' }} />
-            <span style={{ flexGrow: model.withPq.length, background: 'var(--q-grover)' }} />
-            <span style={{ flexGrow: counts.projects - model.shorNoPq.length - model.withPq.length, background: 'var(--q-safe)' }} />
-          </div>
-          <div className="bd-kpi-foot">
-            <span className="faint">{t('bd.fips')}</span>
-            <a href={href(lang, 'quantum')}>{t('bd.migration')}</a>
-          </div>
+          <div className="bd-kpi-detail">{shorTop}</div>
+          <a className="bd-kpi-link" href={href(lang, 'quantum')} title={t('bd.fips')}>{t('bd.migration')}</a>
         </article>
 
-        {/* KPI 3: Supply-Chain Single-Point Bottleneck */}
-        <article className="bd-kpi kpi-warn">
-          <div className="bd-kpi-head">
-            <span className="bd-kpi-label">{t('bd.bottleneck')}</span>
-            <span className="bd-pill info">SPOF · {num(model.spLensCount)} {t('bd.libs')}</span>
+        <article className="bd-kpi bd-kpi-libs">
+          <h2>{t('bd.bottleneck')}</h2>
+          <div className="bd-kpi-value">
+            <strong>{model.topSp ? libraryLink(model.topSp.lib) : '—'}</strong>
+            {model.topSp && <span>{t('bd.soleUsers', { n: num(model.topSp.n) })}</span>}
           </div>
-          <div className="bd-kpi-main">
-            <span className="bd-kpi-val">
-              {model.topSp ? <a href={href(lang, 'library', model.topSp.lib)}>{libName(model.topSp.lib).split('/').pop()}</a> : '—'} · {model.topSp?.n ?? 0}{t('bd.users')}
-            </span>
-          </div>
-          <div className="bd-kpi-sub">{nextLibs}</div>
-          <ShareBar count={model.topSp?.n ?? 0} total={counts.projects} color="var(--ev-dep)" />
-          <div className="bd-kpi-foot">
-            <span className="faint">{t('bd.shared')}</span>
-            <a href={href(lang, 'single-points')}>{t('bd.allLibs')}</a>
-          </div>
+          {model.topSp && <div className="bd-kpi-detail">{t('bd.shared')}</div>}
+          <ul className="bd-kpi-list">
+            {model.spRows.slice(1, 3).map(sp => (
+              <li key={sp.lib}>
+                {libraryLink(sp.lib)}
+                {projectCount(sp.n)}
+              </li>
+            ))}
+          </ul>
+          <a className="bd-kpi-link" href={href(lang, 'single-points')}>{t('bd.allLibs', { n: num(model.spLensCount) })}</a>
         </article>
 
-        {/* KPI 4: Alert-bordered Math Fragility & Claim-vs-Code Gap */}
-        <article className="bd-kpi kpi-alert">
-          <div className="bd-kpi-head">
-            <span className="bd-kpi-label">{t('bd.warning')}</span>
+        <article className="bd-kpi bd-kpi-math">
+          <h2>{t('bd.warning')}</h2>
+          <div className="bd-kpi-value">
+            <strong>{num(model.withSensitive.length)}</strong>
+            <span>{t('bd.params')}</span>
           </div>
-          <div className="bd-kpi-main">
-            <span className="bd-kpi-val val-danger">
-              {num(model.withSensitive.length)} {t('bd.params')}
-            </span>
-            <span className="bd-kpi-extra">{t('bd.diff', { n: num(model.gapLensCount) })}</span>
-          </div>
-          <div className="bd-kpi-sub">{mathTop}</div>
-          <ShareBar count={model.withSensitive.length} total={counts.projects} color="var(--grade-E)" />
-          <div className="bd-kpi-foot">
-            <span className="faint">{t('bd.sdkCount', { n: num(model.sdkCount) })}</span>
-            <a href={href(lang, 'ai-math')}>{t('bd.math')}</a>
-          </div>
+          <div className="bd-kpi-detail">{mathTop}</div>
+          <ul className="bd-kpi-list">
+            <li>{t('bd.diff')}{projectCount(model.gapLensCount)}</li>
+            <li>{t('bd.sdkCount')}{projectCount(model.sdkCount)}</li>
+          </ul>
+          <a className="bd-kpi-link" href={href(lang, 'ai-math')}>{t('bd.math')}</a>
         </article>
       </section>
+      <button className="bd-expand" aria-expanded={metricsExpanded} aria-controls="bd-kpis" onClick={() => setMetricsExpanded(!metricsExpanded)}>
+        {t(metricsExpanded ? 'bd.collapseMetrics' : 'bd.expandMetrics')}
+      </button>
 
-      {/* ==================== LAYER 3: ECOSYSTEM RISK TREEMAP + LIVE DIAGNOSTIC COCKPIT ==================== */}
-      <section className="bd-sec" ref={mapRef} aria-labelledby="bd-map-heading">
-        <div className="bd-sec-head">
+      {/* Project distribution and selected project */}
+      <section className="bd-sec" ref={mapRef} tabIndex={-1} aria-labelledby="bd-map-heading">
+        <div className="bd-sec-head bd-toolbar">
           <div className="bd-sec-title">
             <h2 id="bd-map-heading">{t('bd.mapTitle')}</h2>
             {(search.trim() || entity) && (
-              <span className="bd-pill ok">{t('bd.matched', { n: num(matches.size), m: num(visible.length) })}</span>
+              <span className="bd-match">{t('bd.matched', { n: num(matches.size), m: num(visible.length) })}</span>
             )}
           </div>
-          <div className="bd-grade-legend">
-            <span>{t('bd.scaleKey')}</span>
-            {EVIDENCE_LEVELS.map(kind => (
+          <div className="bd-tab-strip">
+            {views.map(v => <button key={v} className={`bd-tab${view === v ? ' on' : ''}`} aria-pressed={view === v}
+              onClick={() => update({ view: v })}>{t(`bd.view.${v}`)}</button>)}
+            <Switch checked={showClosed} label={t('bd.closed')} onChange={checked => update({
+              closed: checked ? '1' : '0',
+              ...(!checked && closedIds.has(selectedId) ? { focus: 'ethereum' } : {}),
+            })} />
+          </div>
+        </div>
+        <div className="bd-filter-row">
+          <div className="bd-filters" role="group" aria-label={t('bd.filters')}>
+            {filters.map(fid => (
+              <button
+                key={fid}
+                type="button"
+                className={`bd-fbtn${filter === fid ? ' on' : ''}`}
+                aria-pressed={filter === fid}
+                onClick={() => update({ filter: fid })}
+              >
+                <span>{t(`bd.filter.${fid}`)}</span>
+                <span className="num">{visible.filter(e => matchesBoardFilter(e, fid, search, entity)).length}</span>
+              </button>
+            ))}
+          </div>
+          <label className="bd-search">
+            <Icon name="search" size={15} />
+            <input type="search" aria-label={t('bd.search')} placeholder={t('bd.search')} value={search} onChange={e => setSearch(e.target.value)} />
+          </label>
+          {entity && <button className="bd-fbtn bd-active" onClick={() => setEntity(null)}>
+            {t('bd.active', { name: entity.id, n: entity.projects.size })} ×
+          </button>}
+        </div>
+
+        <div className="bd-grade-legend">
+          <div className="bd-legend-group">
+            <span title={t('track.evidence')}>{t('bd.scaleKey')}</span>
+            {evidenceLegend.map(kind => (
               <span key={kind} className="bd-gl-item"><EvidenceTicks compact mask={EV[kind]} />{t(`ev.${kind}`)}</span>
             ))}
+          </div>
+          <div className="bd-legend-group">
             {GRADES.map((g) => (
               <span key={g} className="bd-gl-item" title={t(`ref.${g}`)}>
                 <span className="bd-gl-swatch" style={{ background: `var(--grade-${g})` }} />
@@ -334,34 +351,6 @@ export default function BoardPage() {
               <span>{t('bd.dashed')}</span>
             </span>
           </div>
-        </div>
-        <div className="bd-toolbar">
-          <div className="bd-filters" role="group" aria-label={t('bd.filters')}>
-            {filters.map(fid => (
-              <button
-                key={fid}
-                type="button"
-                className={`bd-fbtn${filter === fid ? ' on' : ''}`}
-                aria-pressed={filter === fid}
-                onClick={() => update({ filter: fid })}
-              >
-                <span>{t(`bd.filter.${fid}`)}</span>
-                <span className="num">{visible.filter(e => matchesBoardFilter(e, fid, search, entity)).length}</span>
-              </button>
-            ))}
-            <input type="search" aria-label={t('bd.search')} placeholder={t('bd.search')} value={search} onChange={e => setSearch(e.target.value)} />
-          </div>
-          <div className="bd-tab-strip">
-            {views.map(v => <button key={v} className={`bd-tab${view === v ? ' on' : ''}`} aria-pressed={view === v}
-              onClick={() => update({ view: v })}>{t(`bd.view.${v}`)}</button>)}
-            <Switch checked={showClosed} label={t('bd.closed')} onChange={checked => update({
-              closed: checked ? '1' : '0',
-              ...(!checked && closedIds.has(selectedId) ? { focus: 'ethereum' } : {}),
-            })} />
-          </div>
-          {entity && <button className="bd-fbtn bd-active" onClick={() => setEntity(null)}>
-            {t('bd.active', { name: entity.id, n: entity.projects.size })} ×
-          </button>}
         </div>
 
         <div className="bd-cockpit-grid">
@@ -384,7 +373,7 @@ export default function BoardPage() {
                       <>
                         <a className="bd-cat-name" href={trackHref(g.cat)}>
                           <span className="dotc" style={{ ['--c' as string]: pal.category(g.cat) }} />
-                          <span>{category(g.cat)} ↗</span>
+                          <span>{category(g.cat)}</span>
                           <span className="faint mono">({g.items.length})</span>
                         </a>
                         <span className="bd-cat-meta">
@@ -424,21 +413,26 @@ export default function BoardPage() {
 
           {/* Right: Sticky Live Project Diagnostic Inspector */}
           <aside className="bd-inspector" ref={inspectorRef} aria-live="polite" data-testid="board-inspector">
-            <div className="bd-insp-quick">
-              <span>{t('bd.samples')}</span>
-              {quickList.map((qid) => (
-                <button
-                  key={qid}
-                  type="button"
-                  className={`bd-qchip${activeEntry.p.id === qid ? ' on' : ''}`}
-                  onClick={() => selectProject(qid, 'quick')}
-                >
-                  <ProjectName id={qid} name={idx.projectById.get(qid)?.name ?? qid} />
-                </button>
-              ))}
-            </div>
-
             <div className="bd-insp-body">
+              <div className="bd-insp-quick">
+                <span>{t('bd.samples')}</span>
+                {quickList.map((qid) => (
+                  <button
+                    key={qid}
+                    type="button"
+                    className={`bd-qchip${activeEntry.p.id === qid ? ' on' : ''}`}
+                    aria-pressed={activeEntry.p.id === qid}
+                    onClick={() => selectProject(qid, 'quick')}
+                  >
+                    <ProjectName id={qid} name={idx.projectById.get(qid)?.name ?? qid} />
+                  </button>
+                ))}
+              </div>
+
+              <button className="bd-back" onClick={() => {
+                mapRef.current?.focus({ preventScroll: true })
+                scroll(mapRef.current)
+              }}>↑ {t('bd.backToMap')}</button>
               <div className="bd-insp-head">
                 <div className="bd-insp-title">
                   <GradeBadge grade={activeEntry.grade} risk={activeEntry.s?.status !== 'unscored' ? activeEntry.s?.r : undefined} />
@@ -446,7 +440,7 @@ export default function BoardPage() {
                     <h3 className="project-heading"><ProjectLogo id={activeEntry.p.id} name={activeEntry.p.name} size={24} variant="ring" />{activeEntry.p.name}</h3>
                     <div className="bd-insp-meta">
                       {category(activeEntry.p.category)} · {num(activeEntry.p.repos)} {t('bd.repoUnit')}
-                      {activeScore ? ` · ${t('rc.confidence')}: ${t(`conf.${activeScore.confidence}`)}` : ''}
+                      {activeScore && <span> · {t('rc.confidence')}: {t(`conf.${activeScore.confidence}`)}</span>}
                     </div>
                   </div>
                 </div>
@@ -455,20 +449,22 @@ export default function BoardPage() {
                 </a>
               </div>
 
-              {/* Human-readable posture capsules */}
-              <div className="bd-posture-tags">
-                {postureTags.map((tg) => (
-                  <span key={tg.key} className={`bd-ptag ${tg.tone}`}>
-                    {t(tg.key, { value: tg.value ?? '' })}
-                    {mode === 'expert' && tg.score != null && ` · S=${tg.score.toFixed(1)}`}
-                  </span>
-                ))}
-              </div>
-
               <div className="bd-dims">
                 <RiskMicroBars score={activeEntry.s} values />
                 <span>{t('track.evidence')} <EvidenceTicks mask={activeEntry.mask} scope={activeEntry.s?.scope} /></span>
               </div>
+
+              <dl className="bd-posture">
+                {postureTags.map((tg) => (
+                  <div key={tg.key}>
+                    <dt>{t(postureLabels[tg.key])}</dt>
+                    <dd>
+                      {t(tg.key, { value: tg.value ?? '' })}
+                      {mode === 'expert' && tg.score != null && ` · S=${tg.score.toFixed(1)}`}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
 
               {/* 4 Plain-Language Core Explanations */}
               {detail?.id !== activeEntry.p.id ? (
@@ -513,7 +509,6 @@ export default function BoardPage() {
           </aside>
         </div>
 
-        {/* Q-Day style progressive disclosure drawer */}
         <details className="bd-note">
           <summary>{t('bd.help')}</summary>
           <div className="bd-note-body">
@@ -810,13 +805,13 @@ export default function BoardPage() {
                 <div className="bd-filters">
                   <input type="search" value={gapSearch} aria-label={t('bd.findGap')} placeholder={t('bd.findGap')}
                     onChange={e => setGapSearch(e.target.value)} />
-                  {!gapQuery && gapRows.length > 30 && <button className="bd-pmini" onClick={() => setShowAll(!showAll)}>
-                    {t(showAll ? 'bd.less' : 'bd.more')}
+                  {!gapQuery && gapRows.length > GAP_PREVIEW_COUNT && <button className="bd-pmini" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
+                    {showAll ? t('bd.less', { n: GAP_PREVIEW_COUNT }) : t('bd.more')}
                   </button>}
                   {highlight('gap', t('bd.gap'), model.gaps.map(([id]) => id))}
-                  <span>{t('bd.showing', { shown: visibleGaps.length, n: gapRows.length })}</span>
+                  <span aria-live="polite">{t('bd.showing', { shown: visibleGaps.length, n: gapRows.length })}</span>
                 </div>
-                <div className="table-scroll">
+                <div className="table-scroll" key={gapQuery}>
                   <table className="bd-compact-table">
                     <thead><tr>{['project', 'type', 'grade', 'reason', 'report'].map(k => <th key={k}>{t(`bd.col.${k}`)}</th>)}</tr></thead>
                     <tbody>{visibleGaps.map(({ id, entry, reason, primitive }) => (
