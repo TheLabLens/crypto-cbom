@@ -17,14 +17,14 @@ export default function Chains() {
     filters={[{ key: 'proof', label: t('chains.proof'), matches: ({ primitives }) => primitives.some(isProofPrimitive) }]}
     nameHeader={t('chains.name')} columns={[
       grade,
-      { key: 'dims', header: t('track.dims'), width: 'minmax(174px, 1.35fr)',
+      { key: 'dims', header: t('track.dims'), width: 'minmax(145px, 1.35fr)',
         sortParts: dimensions.map((key) => ({
           key, label: key.toUpperCase(), title: t(`dim.${key}`),
           sort: ({ s }) => s && s.status !== 'unscored' ? s[key] : -1,
         })),
         render: ({ s }) => <RiskMicroBars score={s} /> },
       primitives(t('track.core')), quantum,
-      { key: 'coverage', header: '', width: 'minmax(148px, 1.18fr)',
+      { key: 'coverage', header: '', width: 'minmax(134px, 1.23fr)',
         sortParts: [
           { key: 'alone', label: t('track.alone'), title: t('page.single-points'), sort: (row) => row.alone ?? -1 },
           { key: 'repos', label: t('tbl.repos'), sort: ({ p }) => p.repos },

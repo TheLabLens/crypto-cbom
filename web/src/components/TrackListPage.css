@@ -1,62 +1,89 @@
-.page.track-page { padding-top: 26px; }
+/* Sector summaries share the board's scale without changing shared table styles. */
+.page.track-page {
+  --shor-text: color-mix(in srgb, var(--q-shor) 82%, var(--text));
+  --math-text: color-mix(in srgb, var(--ev-search) 82%, var(--text));
+  --accent: #61c9b7; --text-3: #8998ae;
+  padding: 20px 24px 88px;
+}
+[data-theme="light"] .track-page { --accent: #066d61; --text-3: #58677c; }
+main:has(.track-page) .gcc-watermark { opacity: .015; }
 .track-title, .track-tools, .track-actions, .track-filters, .track-name, .track-pills, .track-quantum {
   display: flex; align-items: center; gap: 10px;
 }
-.track-title { margin-bottom: 14px; }
+.track-title { flex-wrap: wrap; gap: 6px 9px; }
 .track-title svg { color: var(--accent); }
-.track-title h1 { font-size: 30px; }
-.track-title .num { font-size: 13px; padding: 1px 9px; border: 1px solid var(--line-strong); color: var(--text-2); border-radius: 20px; background: var(--bg-raised); }
-.track-page .k-seg { border-radius: 30px; }
-.track-page .k-seg-item { height: 34px; padding: 0 24px; border-radius: 20px; font-size: 16px; font-weight: 600; color: var(--text-2); }
-.track-page .k-seg-item .num { font-size: 13px; font-weight: 500; }
-.track-page .k-seg-item[data-state='on'] { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
-.track-description { margin: 10px 0 14px; padding: 9px 14px; font-size: 14px; color: var(--text-2); background: var(--bg-raised); border-left: 3px solid var(--accent); }
-
-.track-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.track-title h1 { font-size: clamp(21px, 2vw, 26px); }
+.track-title .num { color: var(--text-2); font-size: 13px; }
+.track-page .k-seg { border: none; padding: 0; background: none; margin-left: 12px; gap: 3px; }
+.track-page .k-seg-item { height: auto; min-height: 32px; padding: 4px 12px; border-radius: 4px; font-weight: 500; color: var(--text-2); }
+.track-page .k-seg-item .num { color: inherit; font-size: 12px; white-space: nowrap; }
+.track-page .k-seg-item[data-state='on'], .track-filters button[aria-pressed=true] {
+  background: var(--row-selected); color: var(--accent); font-weight: 600; box-shadow: none;
+}
+.track-description { margin: 7px 0 15px; font-size: 13px; color: var(--text-2); }
+.track-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--bg-raised); border-block: 1px solid var(--line); }
 .track-metrics section {
-  display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: 122px;
-  padding: 13px 16px; gap: 4px; font-size: 12px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--bg-raised);
+  display: flex; flex-direction: column; min-width: 0;
+  padding: 13px 16px; gap: 5px; font-size: 12px; color: var(--text-2);
 }
-.track-metrics h2 { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--text-2); line-height: 1.4; }
-.track-figure { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 10px; color: var(--text-2); }
-.track-figure b { font-size: 27px; line-height: 1.2; font-weight: 500; letter-spacing: -.04em; color: var(--text); }
-.track-metrics .grade-strip.sm { max-width: none; height: 14px; margin-bottom: 4px; }
-.track-meter { height: 6px; background: var(--line); border-radius: 4px; margin-block: 8px; }
-.track-meter i { display: block; height: 100%; border-radius: inherit; background: var(--q-shor); }
+.track-metrics section + section { border-inline-start: 1px solid var(--line); }
+.track-metrics h2 { font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--text); line-height: 1.4; }
+.track-figure { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 9px; }
+.track-figure b { font-size: 27px; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; color: var(--text); }
+.track-shor h2, .track-shor .track-figure b, .track-quantum .num { color: var(--shor-text); }
+.track-math h2, .track-math .track-figure b, .track-page .track-ai .metric-tag { color: var(--math-text); }
+.track-breakdown, .track-context, .track-frequent { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 14px; }
+.track-breakdown { margin-top: auto; }
+.track-context { justify-content: space-between; color: var(--text-2); font-size: 12.5px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.track-context:empty { display: none; }
+.track-context b, .track-breakdown b { color: var(--text); font-weight: 500; }
+.track-frequent a { font: 12px/1.6 var(--font-mono); color: var(--accent); overflow-wrap: anywhere; }
+.track-frequent a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.track-frequent .num { color: var(--text-2); }
+.track-filters .track-watch[aria-pressed=true] { color: var(--math-text); background: color-mix(in srgb, var(--ev-search) 10%, transparent); }
+.track-metrics .grade-strip.sm, .track-meter { max-width: none; height: 5px; border-radius: 1px; }
+.track-metrics .grade-strip.sm > span { flex-basis: 0; min-width: 0; font-size: 0; }
+.track-grades { display: flex; justify-content: space-between; flex-wrap: wrap; font-variant-numeric: tabular-nums; gap: 1px 5px; }
+.track-meter { background: var(--line); }
+.track-meter i { display: block; height: 100%; background: var(--q-shor); }
 .track-library { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.track-library:hover .ellipsis { text-decoration: underline; text-underline-offset: 3px; }
-.track-library .num { font-weight: 500; color: var(--text-2); }
-.track-pills { gap: 5px; min-width: 0; color: var(--text-2); font: 11.5px var(--font-mono); }
+.track-library:first-of-type { color: color-mix(in srgb, var(--ev-dep) 55%, var(--text)); font-weight: 600; }
+.track-library:hover .ellipsis, .track-metrics a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.track-library .num { font-weight: 500; color: var(--text); }
+.track-pills { min-width: 0; flex-wrap: wrap; gap: 2px 5px; color: var(--text-2); font: 11.5px/16px var(--font-mono); }
 .track-pill {
-  padding: 3px 6px; border-radius: 5px; border: 1px solid var(--line); background: var(--bg-sunken);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(50% - 4px);
+  padding-inline: 4px; border-radius: 3px; background: color-mix(in srgb, var(--text-2) 10%, transparent);
 }
-.track-metrics .track-pills { flex-wrap: wrap; }
-.track-metrics .track-pill { color: var(--accent); background: var(--row-hover); }
-.track-metrics .track-pill:hover { border-color: var(--accent); }
-.track-tools { flex-wrap: wrap; margin: 18px 0 12px; gap: 10px 16px; }
-.track-search { position: relative; flex: 0 1 245px; }
+.track-pills .num { flex: none; }
+.track-expand { display: none; }
+.track-tools { flex-wrap: wrap; margin: 10px 0; gap: 8px 12px; }
+.track-search { position: relative; flex: 0 1 236px; }
 .track-search svg { position: absolute; top: 10px; left: 11px; color: var(--text-2); }
 .track-search .k-input { width: 100%; min-width: 0; padding-left: 34px; font-size: 13px; }
 .track-search input::placeholder { color: var(--text-2); }
-.track-filters { flex-wrap: wrap; gap: 6px; }
-.track-filters button { background: var(--bg-raised); padding: 5px 12px; font-size: 13px; color: var(--text-2); border-radius: 18px; border: 1px solid var(--line); cursor: pointer; }
-.track-filters button:hover { border-color: var(--line-strong); color: var(--text); }
-.track-filters button[aria-pressed=true] { color: var(--accent); background: var(--row-selected); border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.track-filters { flex-wrap: wrap; gap: 3px; }
+.track-filters button { background: transparent; padding: 7px 9px; font-size: 13px; color: var(--text-2); border-radius: 4px; border: none; cursor: pointer; }
+.track-filters button:hover, .track-page .k-seg-item:hover { background: var(--row-hover); }
 .track-actions { margin-left: auto; font-size: 13px; color: var(--text-2); gap: 14px; }
 .track-actions .btn, .track-empty .btn { height: 34px; padding-inline: 12px; font-size: 13px; color: var(--text); }
 .track-empty { text-align: center; color: var(--text-2); padding: 32px 0; }
 .track-empty .btn { margin-left: 12px; }
 
-.track-page .dt-th, .track-page .dt-td { padding-inline: 10px; }
+.track-page .dt-th, .track-page .dt-td { padding-inline: 6px; }
 .track-page .dt-th { color: var(--text-2); font-size: 12.5px; text-transform: none; letter-spacing: 0; font-weight: 500; }
 .track-page .dt-th[aria-sort=descending]:not(.dt-parts), .track-page .dt-th[aria-sort=ascending]:not(.dt-parts) { color: var(--accent); }
 .track-page .dt-th:first-child { padding-left: 40px; }
-.track-page .dt-parts { cursor: default; gap: 4px; }
-.track-page .dt-parts button { padding: 0 3px; height: 32px; white-space: nowrap; border: none; cursor: pointer; background: none; font-weight: 500; }
+.track-page .dt-parts { cursor: default; gap: 2px; }
+.track-page .dt-parts button { padding: 0 1px; height: 32px; white-space: nowrap; border: none; cursor: pointer; background: none; font-weight: 500; }
 .track-page .dt-parts button:hover, .track-page .dt-parts button[aria-pressed=true] { color: var(--accent); }
 .track-page .dt-parts button:first-child { padding-left: 0; }
-.track-page .dt-parts button + button::before { content: '/'; padding-right: 6px; color: var(--text-2); }
+.track-page .dt-parts button + button::before { content: '/'; padding-right: 4px; color: var(--text-2); }
+.track-page:is([data-track=bridges], [data-track=defi]) .dt-parts[data-column=coverage], .track-counts {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; text-align: center;
+}
+.track-page .dt-parts[data-column=coverage] button { white-space: normal; line-height: 1.15; }
+.track-page:is([data-track=bridges], [data-track=defi]) .dt-parts[data-column=coverage] button + button::before { content: none; }
 .track-page .dt-row:focus-visible, .track-page .dt-th:focus-visible { outline-offset: -2px; }
 .track-page .dt-scroll { scroll-padding-top: 42px; }
 .track-name { gap: 8px; min-width: 0; width: 100%; }
@@ -70,13 +97,11 @@
 .track-coverage small { display: block; color: var(--text-2); font-size: 11px; line-height: 1.45; }
 .track-coverage .num { font-size: 13px; }
 .track-quantum { gap: 8px; }
-.track-quantum .num { min-width: 2ch; text-align: right; }
-.track-quantum .metric-tag { font-size: 11.5px; padding: 0 6px; }
+.track-quantum .num { font-weight: 600; min-width: 2ch; text-align: right; }
+
 .track-forms, .track-pair { display: flex; align-items: center; gap: 4px 10px; }
 .track-forms { flex-wrap: wrap; color: var(--text-2); }
-.track-pair .metric-ticks { flex: none; }
-.track-pair .metric-tag { font-size: 11.5px; padding-inline: 5px; }
-.track-pair .num { min-width: 3ch; }
+
 .track-app a { font-size: 17px; font-weight: 600; color: var(--accent); line-height: 1.3; }
 .track-app a:hover, .track-badge:hover { text-decoration: underline; }
 .track-badge, .track-name small {
@@ -87,33 +112,83 @@
 .track-badge { color: var(--accent); background: var(--row-selected); }
 /* Motion animates transform, so center independently of its inline styles. */
 .track-page .compare-bar { inset-inline: 0; margin-inline: auto; width: max-content; transform: none; }
-@container content (max-width: 1060px) {
-  .track-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .track-metrics section { min-height: 110px; padding: 11px 12px; }
-  .track-tools { gap: 9px; }
+
+.track-page .metric-grade { flex-wrap: wrap; row-gap: 0; }
+.track-page .metric-grade b { border-radius: 4px; min-width: 23px; padding-inline: 4px; }
+.track-page .metric-bars { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px 8px; }
+.track-page .metric-bars > span { gap: 4px; }
+.track-page .metric-ticks { gap: 2px; }
+.track-page .metric-ticks i { width: 9px; height: 11px; }
+.track-page .metric-tag { height: auto; font-size: 12px; background: none; border: none; padding: 0; line-height: 1.3; white-space: normal; }
+.track-page .metric-tag.sdk { border: 1px dashed var(--text-2); padding-inline: 4px; }
+.track-pair { flex-wrap: wrap; row-gap: 1px; }
+.track-page .dt-td { line-height: 1.35; }
+.track-page .dt-scroll { overscroll-behavior-y: auto; }
+.track-page .dt-td > .ellipsis { display: block; }
+.track-page .dt-parts button { position: relative; }
+.track-page .dt-parts .dt-sort { position: absolute; top: -5px; right: -4px; font-size: 10px; }
+.track-page .track-coverage small { line-height: 1.1; }
+@container content (max-width: 980px) {
+  .track-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .track-metrics section { padding: 10px 12px; }
+  .track-metrics section:nth-child(3) { border-left: none; }
+  .track-metrics section:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .track-tools { gap: 8px; }
 }
 @container content (max-width: 720px) {
-  .page.track-page { padding: 18px 12px 100px; }
-  .track-title { margin-bottom: 10px; }
-  .track-title h1 { font-size: 26px; }
-  .track-description { margin: 8px 0 10px; font-size: 13px; padding: 8px 10px; }
-  .track-metrics section { padding: 9px; }
+  .page.track-page { padding: 14px 12px 90px; }
+  .track-title { gap: 6px; }
+  .track-page .k-seg { margin-left: 4px; max-width: 100%; }
+  .track-page .k-seg-item { font-size: 12px; padding: 5px 7px; line-height: 1.3; min-height: 36px; }
+  .track-description { margin: 6px 0 10px; line-height: 1.45; }
+  .track-metrics section { padding: 9px; gap: 4px; }
   .track-metrics h2 { font-size: 12px; }
-  .track-figure b { font-size: 23px; }
-  .track-metrics .track-pills { gap: 3px; font-size: 10.5px; }
-  .track-metrics .track-pill { padding: 3px 4px; }
-  .track-tools { margin: 12px 0 8px; }
+  .track-figure b { font-size: 22px; }
+  .track-context { padding: 8px 9px; gap: 6px; }
+  .track-frequent { gap: 4px 10px; }
+  .track-frequent > span { width: 100%; }
+  .track-tools { margin: 10px 0 8px; gap: 6px; }
   .track-search { flex: 1 0 100%; }
-  .track-filters button { font-size: 12px; padding-inline: 9px; }
+  .track-search .k-input { font-size: 16px; height: 39px; }
+  .track-search .k-input::placeholder { font-size: 13px; }
+  .track-filters { gap: 2px; }
+  .track-filters button { font-size: 12px; padding: 6px; min-height: 36px; }
   .track-actions { width: 100%; justify-content: space-between; }
-  .track-page .track-name { gap: 7px; font-size: 12px; }
-  .track-page .dt-th:first-child { padding-left: 37px; }
+  .track-page .track-name { gap: 5px; font-size: 12px; }
+  .track-page .dt-th:first-child { padding-left: 32px; }
   .track-page .compare-bar { padding: 8px; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .track-page .compare-bar .btn { padding-inline: 9px; }
-}
-@container content (max-width: 600px) {
-  .track-page .k-seg { max-width: 100%; border-radius: 18px; }
-  .track-page .k-seg-item { height: auto; min-height: 34px; padding: 3px 8px; font-size: 13px; line-height: 1.2; }
-  .track-page .k-seg-item .num { font-size: 11px; }
   .track-app a { font-size: 14px; }
+  .track-expand { display: block; width: 100%; padding: 8px; font-size: 12px; color: var(--text-2); border: none; background: transparent; border-bottom: 1px solid var(--line); cursor: pointer; }
+  #track-summary[data-expanded="false"] :is(.track-context, .track-breakdown, .track-grades, .track-library ~ .track-library, .track-app .muted) { display: none; }
+  .track-library .ellipsis { white-space: normal; overflow-wrap: anywhere; }
+  .track-page .dt-wide.dt-more::after { width: 12px; }
+}
+
+@media (max-width: 600px) {
+  .track-page .dt-scroll {
+    container-type: inline-size;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline-start: min(48%, 208px);
+  }
+  .track-page .dt-inner {
+    --name-width: min(48cqi, 208px);
+    --detail-width: calc(100cqi - var(--name-width));
+    --grade-width: max(84px, var(--detail-width) * .53);
+    width: max-content;
+  }
+  .track-page .dt-th:is(:nth-child(2), :nth-child(n+4)) { scroll-snap-align: start; }
+  .track-page .dt-wide.dt-more::after { display: none; }
+  .track-page .track-pill { font-size: 11px; padding-inline: 3px; }
+  .track-page .dt-th, .track-page .dt-td { padding-inline: 4px; }
+  .track-page .dt-th { font-size: 12px; gap: 3px; }
+  .track-page .dt-parts[data-column=coverage] { font-size: 11px; }
+  .track-page .dt-parts { gap: 1px; }
+  .track-page .dt-parts button + button::before { padding-right: 2px; }
+  .track-page .track-actions { gap: 4px; font-size: 12px; }
+  .track-actions .btn { padding-inline: 7px; }
+  .track-step { display: flex; }
+  .track-step button { border: none; background: transparent; color: var(--accent); cursor: pointer; width: 36px; height: 36px; font-size: 19px; }
+  .track-step button:disabled { color: var(--text-3); opacity: .55; cursor: default; }
+  .track-step button:enabled:hover { background: var(--row-hover); }
 }

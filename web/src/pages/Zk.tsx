@@ -17,22 +17,22 @@ export default function Zk() {
     ]}
     columns={[
       grade, primitives(t('zk.proof')),
-      { key: 'ai', header: t('zk.ai'), width: 'minmax(165px, 1.3fr)',
+      { key: 'ai', header: t('zk.ai'), width: 'minmax(144px, 1.3fr)',
         sort: ({ ai }) => ai === 'parameter_sensitive' ? 2 : ai ? 1 : 0,
         render: (row) => <AiStatus row={row} /> },
-      { key: 'quantum', header: t('zk.quantum'), width: 'minmax(214px, 1.65fr)',
+      { key: 'quantum', header: t('zk.quantum'), width: 'minmax(166px, 1.55fr)',
         sort: ({ shor }) => shor.length,
         render: (row) => <div className="track-pair">{quantumTags(row).map((key) => key === 'stark'
           ? <RiskTag key={key} kind="unknown" label={t('zk.stark')} />
           : <RiskTag key={key} kind={key} label={t(`zk.${key}`)} />)}</div> },
-      { ...evidence, header: t('zk.role'), width: 'minmax(182px, 1.45fr)',
+      { key: 'role', header: t('zk.roleName'), width: 'minmax(118px, 1.1fr)',
         render: (row) => {
           const roles = zkRoles(row)
-          return <div className="track-pair">
-            <span className="ellipsis" title={roles.join(' · ')}>{t(`purpose.${roles[0] ?? 'other'}`)}</span>
-            {evidence.render(row)}
-          </div>
+          return <span className="ellipsis" title={roles.map(role => t(`purpose.${role}`)).join(' · ')}>
+            {t(`purpose.${roles[0] ?? 'other'}`)}
+          </span>
         } },
+      evidence,
     ]} csv={csv(primitiveField, [t('zk.ai'), ({ ai }) => ai ?? 'unassessed'],
       [t('zk.quantum'), (row) => quantumTags(row).join(' ')], [t('type.col.parts'), (row) => zkRoles(row).join(' ')])} />
 }

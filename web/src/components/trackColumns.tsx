@@ -10,18 +10,18 @@ type CsvField = [string, (row: TrackRow) => Cell]
 export function AiStatus({ row }: { row: TrackRow }) {
   const { t } = useT()
   if (!row.ai) return <RiskTag kind="unknown" label={row.primitives.length ? t('track.noWatch') : t('q.unknown')} />
-  return <span title={[...row.sensitive, ...row.watch].map(primitiveLabel).join(', ')}><RiskTag kind={row.ai} /></span>
+  return <span className="track-ai" title={[...row.sensitive, ...row.watch].map(primitiveLabel).join(', ')}><RiskTag kind={row.ai} /></span>
 }
 
 export function useTrackColumns() {
   const { t, num } = useT()
   const grade: TrackColumn = {
-    key: 'grade', header: t('track.grade'), width: 'minmax(118px, 0.95fr)',
+    key: 'grade', header: t('track.grade'), width: 'minmax(100px, 0.9fr)',
     sort: ({ s }) => s && s.status !== 'unscored' ? s.r : -1,
     render: ({ s, grade }) => <GradeBadge grade={grade} risk={s?.status === 'unscored' ? undefined : s?.r} />,
   }
   const primitives = (header: string): TrackColumn => ({
-    key: 'primitives', header, width: 'minmax(300px, 2.45fr)',
+    key: 'primitives', header, width: 'minmax(210px, 2.35fr)',
     sort: (row) => focusedPrimitives(row).length,
     render: (row) => {
       const items = rankedPrimitives(row)
@@ -33,7 +33,7 @@ export function useTrackColumns() {
     },
   })
   const qs: TrackColumn = {
-    key: 'qs', header: t('track.risk'), width: 'minmax(174px, 1.35fr)',
+    key: 'qs', header: t('track.risk'), width: 'minmax(154px, 1.4fr)',
     sortParts: (['q', 's'] as const).map((key) => ({
       key, label: key.toUpperCase(), title: t(`dim.${key}`),
       sort: ({ s }) => s && s.status !== 'unscored' ? s[key] : -1,
@@ -41,7 +41,7 @@ export function useTrackColumns() {
     render: ({ s }) => <RiskMicroBars score={s} qsOnly values />,
   }
   const quantum: TrackColumn = {
-    key: 'quantum', header: t('track.quantum'), width: 'minmax(186px, 1.5fr)',
+    key: 'quantum', header: t('track.quantum'), width: 'minmax(154px, 1.45fr)',
     sort: ({ s }) => s?.qSurface ?? -1,
     render: (row) => <div className="track-quantum">
       <span className="num" title={t('track.surface')}>{row.s ? num(row.s.qSurface) : t('q.unknown')}</span>
@@ -49,7 +49,7 @@ export function useTrackColumns() {
     </div>,
   }
   const evidence = {
-    key: 'evidence', header: t('track.evidence'), width: 'minmax(106px, 0.85fr)',
+    key: 'evidence', header: t('track.evidence'), width: 'minmax(83px, 0.77fr)',
     sort: ({ mask }) => evidenceLevel(mask), render: ({ mask, s }) => <EvidenceTicks mask={mask} scope={s?.scope} />,
   } satisfies TrackColumn
   const coverage = (...keys: ('contracts' | 'service' | 'onchain')[]): TrackColumn => {
@@ -58,10 +58,10 @@ export function useTrackColumns() {
       sort: ({ p, purposes }: TrackRow) => key === 'onchain' ? p.onchain : purposes[key] ?? 0,
     }))
     return {
-      key: 'coverage', header: '', width: keys.length === 3 ? 'minmax(230px, 1.8fr)' : 'minmax(175px, 1.35fr)',
+      key: 'coverage', header: '', width: keys.length === 3 ? 'minmax(220px, 1.8fr)' : 'minmax(150px, 1.35fr)',
       sortParts: parts,
-      render: (row) => <span className="num" title={parts.map(({ label, sort }) => `${label} ${sort(row)}`).join(' · ')}>
-        {parts.map(({ sort }) => num(sort(row))).join(' / ')}
+      render: (row) => <span className="track-counts num" title={parts.map(({ label, sort }) => `${label} ${sort(row)}`).join(' · ')}>
+        {parts.map(({ key, sort }) => <span key={key}>{num(sort(row))}</span>)}
       </span>,
     }
   }

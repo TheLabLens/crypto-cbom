@@ -93,7 +93,7 @@ export function DataTable<T>({ rows, columns, rowKey, onRow, height, maxHeight, 
   const headRow = (
     <div ref={head} className="dt-head" role="row" style={{ gridTemplateColumns: template }}>
       {columns.map((c, i) => c.sortParts ? (
-        <div key={c.key} role="columnheader" className={`dt-th dt-parts${stickyClass(i)}`} style={stickyStyle(i)}
+        <div key={c.key} role="columnheader" data-column={c.key} className={`dt-th dt-parts${stickyClass(i)}`} style={stickyStyle(i)}
           aria-sort={c.sortParts.some((p) => p.key === sort?.key) ? (sort?.desc ? 'descending' : 'ascending') : 'none'}>
           {c.header}
           {c.sortParts.map((p) => (

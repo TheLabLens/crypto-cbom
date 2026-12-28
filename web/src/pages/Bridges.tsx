@@ -10,15 +10,10 @@ export default function Bridges() {
   return <TrackListPage track="bridges" description={() => t(`bridges.${mode}`)} nameHeader={t('bridges.name')}
     columns={[
       grade, primitives(t('bridges.proof')), quantum, coverage('contracts', 'service', 'onchain'),
-      { key: 'libraries', header: '', width: 'minmax(154px, 1.2fr)',
-        sortParts: [
-          { key: 'alone', label: t('track.alone'), sort: ({ alone }) => alone ?? -1 },
-          { key: evidence.key, label: t('track.evidence'), sort: evidence.sort },
-        ],
-        render: (row) => <div className="track-pair">
-          <span className="num">{row.alone == null ? t('track.unavailable') : num(row.alone)}</span>
-          {evidence.render(row)}
-        </div> },
+      { key: 'alone', header: t('track.alone'), width: 'minmax(70px, .72fr)',
+        sort: ({ alone }) => alone ?? -1,
+        render: ({ alone }) => <span className="num">{alone == null ? t('track.unavailable') : num(alone)}</span> },
+      evidence,
     ]} csv={csv(primitiveField, [t('track.surface'), ({ s }) => s?.qSurface], [t('track.watch'), ({ ai }) => ai],
       [t('purpose.contracts'), ({ purposes }) => purposes.contracts ?? 0], [t('purpose.service'), ({ purposes }) => purposes.service ?? 0],
       [t('stat.onchain'), ({ p }) => p.onchain], [t('track.alone'), ({ alone }) => alone])} />
