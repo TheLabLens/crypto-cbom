@@ -66,7 +66,7 @@ function NodeCard({ idx, atlas, meta, name, close }: {
       {sp ? (zh ? '实现原语' : 'Implemented primitives') : (zh ? '核心原语' : 'Core primitives')}
       <PrimitiveLinks items={primitives()} />
     </div>}
-    <a className="btn primary" href={url}>{zh ? '查看完整档案' : 'View full profile'} →</a>
+    <a className="btn primary" href={url}>{zh ? '查看档案' : 'View profile'} →</a>
   </aside>
 }
 
@@ -182,7 +182,7 @@ function MapView({ atlas, idx, compact }: { atlas: Atlas; idx: Indexed; compact:
           <button key={i} aria-pressed={lens === i} onClick={() => { clear(); setLens(i) }}>{name}</button>)}
       </div>
       <a className="btn primary" href={href(lang, 'atlas')}>
-        <Icon name="atlas" />{compact ? (zh ? '全屏' : 'Full') : (zh ? '进入全屏自由探索星图' : 'Explore full atlas')} →
+        <Icon name="atlas" />{compact ? (zh ? '全屏' : 'Full') : (zh ? '全屏星图' : 'Fullscreen atlas')} →
       </a>
     </div>
     <div className="home-stage" ref={stage} onClick={e => { if (e.target === stage.current) clear() }}>
@@ -292,7 +292,7 @@ function StarView({ atlas, idx, compact, unavailable }: { atlas: Atlas; idx: Ind
           <button key={i} aria-pressed={lens === i} onClick={() => { clear(); setLens(i) }}>{name}</button>)}
       </div>
       <a className="btn primary" href={href(lang, 'atlas')}>
-        <Icon name="atlas" />{compact ? (zh ? '全屏' : 'Full') : (zh ? '进入全屏自由探索星图' : 'Explore full atlas')} →
+        <Icon name="atlas" />{compact ? (zh ? '全屏' : 'Full') : (zh ? '全屏星图' : 'Fullscreen atlas')} →
       </a>
     </div>
     <div className="home-stage home-stars" onPointerEnter={() => setInside(true)} onPointerLeave={() => setInside(false)}>

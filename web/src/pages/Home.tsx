@@ -25,12 +25,10 @@ function Overview({ idx }: { idx?: Indexed }) {
   return <header className="home-overview">
     <div>
       <h1>{zh ? 'Web3 开源密码学清单与风险监测' : 'Web3 open-source cryptography and risk monitor'}</h1>
-      <p>{zh ? '基于开源代码扫描、依赖清单与链上验证，追踪项目使用的密码学原语和加密库。'
-        : 'Based on source code scans, dependency manifests and on-chain verification.'}</p>
     </div>
     <div className="home-stats">
       {stats.map(([label, value, url], i) => <a key={url} href={url}
-        title={i === 3 ? (zh ? '至少有一个项目的某项关键功能只由这个库实现。点击查看全部' : 'At least one project relies on the library alone for a critical function. View all') : undefined}>
+        title={i === 3 ? (zh ? '至少有一个项目的某项关键功能只由这个库实现。' : 'At least one project relies on the library alone for a critical function.') : undefined}>
         <strong className="num">{num(value)}</strong><span>{label}</span>
       </a>)}
     </div>
@@ -49,7 +47,6 @@ function AudienceBar({ idx }: { idx?: Indexed }) {
         return <li key={s.id}>
           <a href={href(lang, s.page)} data-testid={`home-sec-${s.id}`}>
             <span className="home-aud-title"><Icon name={s.page} />{t(`sec.${s.id}.title`)}</span>
-            <span className="home-aud-q">{t(`sec.${s.id}.q`)}</span>
             {fact && <span className="home-aud-fact num">{t(`sec.${s.id}.fact`, Object.fromEntries(Object.entries(fact).map(([k, v]) => [k, num(v)])))}</span>}
             <span className="arrow" aria-hidden="true">→</span>
           </a>
@@ -57,12 +54,12 @@ function AudienceBar({ idx }: { idx?: Indexed }) {
       })}
       <li className="home-aud-hub">
         <a href={href(lang, 'for')}><span className="home-aud-title"><Icon name="for" />{t('nav.for')}</span>
-          <span className="home-aud-q">{t('sec.hub.q')}</span><span className="arrow" aria-hidden="true">→</span></a>
+          <span className="arrow" aria-hidden="true">→</span></a>
       </li>
       <li className="home-aud-articles">
         <a href={latest ? href(lang, 'articles', latest.slug) : href(lang, 'articles')} data-testid="home-articles">
           <span className="home-aud-title"><Icon name="articles" />{t('page.articles')}</span>
-          <span className="home-aud-q">{latest ? latest.title[lang] : t('sec.articles.q')}</span>
+          {latest && <span className="home-aud-q">{latest.title[lang]}</span>}
           {latest && <span className="home-aud-fact">{t('sec.articles.latest', { date: latest.date })}</span>}
           <span className="arrow" aria-hidden="true">→</span></a>
       </li>
@@ -91,7 +88,7 @@ function RiskCard({ model, math = false }: { model: HomeModel; math?: boolean })
   return <article className={`home-risk home-${page}`}>
     <header>
       <h2><Icon name={page} />{title}</h2>
-      <a href={href(lang, page)}>{zh ? '查看完整分析' : 'Full analysis'} →</a>
+      <a href={href(lang, page)}>{zh ? '查看分析' : 'Analysis'} →</a>
     </header>
     <div className="home-measure">
       <strong className="num">{num(count)}</strong><span className="num">/ {num(total)}</span>
@@ -102,10 +99,10 @@ function RiskCard({ model, math = false }: { model: HomeModel; math?: boolean })
       <i style={{ width: share }} />
     </div>
     <p>{math
-      ? (zh ? `关注 ${model.watched.length} 个原语，其中 ${model.sensitive} 个参数敏感，${model.exploratory} 个处于探索观察期。`
+      ? (zh ? `${model.watched.length} 个关注原语中，${model.sensitive} 个参数敏感，${model.exploratory} 个处于探索观察期。`
         : `${model.watched.length} watched primitives · ${model.sensitive} parameter-sensitive · ${model.exploratory} exploratory`)
-      : (zh ? '项目使用了受 Shor 算法威胁的原语。统计不含交易所和托管机构。'
-        : 'Projects using Shor-vulnerable primitives, excluding exchanges and custodians.')}</p>
+      : (zh ? '统计不含交易所和托管机构。'
+        : 'Excludes exchanges and custodians.')}</p>
     <PrimitiveLinks items={math ? model.watched.slice(0, 4) : model.shor} />
     <div className="home-rank">
       <div className="home-ranking-head">

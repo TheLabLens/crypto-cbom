@@ -200,12 +200,12 @@
 .home-map:has(.home-stars) .home-detail { z-index: 4; }
 /* v6: audience entry strip, one frame with ruled cells (design-1 §4.4) */
 .home-audiences ol {
-  list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr);
   border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--bg-raised); overflow: hidden;
 }
 .home-audiences li { border-left: 1px solid var(--line); margin-left: -1px; }
 .home-audiences a {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 3px; align-content: center;
+  display: grid; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 3px; align-content: center;
   height: 100%; padding: 12px 16px; color: var(--text); text-decoration: none;
 }
 .home-audiences a:hover { background: var(--row-hover); }
@@ -217,6 +217,13 @@
 .home-aud-hub .home-aud-title, .home-aud-articles .home-aud-title { font-weight: 500; }
 .home-aud-articles .home-aud-q { color: var(--text); }
 .home-aud-articles .home-aud-fact { color: var(--text-3); }
+@container content (max-width: 1150px) {
+  .home-audiences a { padding-inline: 8px; column-gap: 4px; }
+  .home-aud-title { gap: 4px; text-wrap: balance; }
+}
+@container content (min-width: 980px) {
+  .home-aud-title { white-space: nowrap; }
+}
 @media (max-width: 859px) {
   .home-audiences ol { grid-template-columns: minmax(0, 1fr); }
   .home-audiences li { border-left: 0; margin-left: 0; border-top: 1px solid var(--line); }
