@@ -109,7 +109,7 @@ function RiskCard({ model, math = false }: { model: HomeModel; math?: boolean })
         <strong>Top 5</strong>
         {math ? <span>{zh ? '命中关注原语最多' : 'Most watched primitives'}</span> :
           <div className="home-switch">
-            {[zh ? '暴露面最高' : 'Most exposed', zh ? '抗量子先行' : 'PQC leaders'].map((name, i) =>
+            {[zh ? '暴露面最高' : 'Most exposed', zh ? '含抗量子代码' : 'With PQC'].map((name, i) =>
               <button key={name} aria-pressed={pq === Boolean(i)} onClick={() => setPq(Boolean(i))}>{name}</button>)}
           </div>}
         <span>{math ? (zh ? '命中原语' : 'Matches') : (zh ? '暴露原语数' : 'Exposed')}</span>

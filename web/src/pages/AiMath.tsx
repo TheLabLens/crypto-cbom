@@ -65,7 +65,7 @@ export default function AiMathPage() {
     { key: 'list', header: t('tbl.primitives'), width: 'minmax(200px, 3fr)', render: (r) => <span className="muted small ellipsis">{r.primitives.map((a) => a.name).join(', ')}</span> },
   ]
   return <div className="page">
-    <PageHead kicker={t('nav.risk')} title={t('page.ai-math')} lede={t('ai.lede')}>
+    <PageHead title={t('page.ai-math')} lede={t('ai.lede')}>
       <a className="btn primary" href={href(lang, 'atlas', '', { lens: 'ai_math_watch' })}>{t('ai.atlas')} →</a>
     </PageHead>
     <StatStrip items={[[view.rows.length, t('ai.stat.watched', { total: num(data.summary.projects.length) })],

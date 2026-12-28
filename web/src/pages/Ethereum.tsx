@@ -50,7 +50,7 @@ export default function EthereumPage() {
   const error = main.error ?? (built && 'error' in built ? built.error : undefined)
   const concern = query.get('concern')
   const tab = (TABS as readonly string[]).includes(query.get('tab') ?? '') ? query.get('tab') as Tab : concern ? 'concerns' : 'overview'
-  const head = <PageHead kicker={t('nav.audiences')} title={<><Icon name="ethereum" />{t('page.ethereum')}</>} lede={t('eth.lede')} />
+  const head = <PageHead title={<><Icon name="ethereum" />{t('page.ethereum')}</>} lede={t('eth.lede')} />
   if (error) {
     return <div className="page wide builders ethereum">{head}
       <Notice>{t('common.error')} · {/unsupported version/.test(error.message) ? t('eth.version') : error.message}{' '}

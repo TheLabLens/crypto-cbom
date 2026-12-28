@@ -50,7 +50,7 @@ export default function BuildersPage() {
     [m, versions.data, versions.error])
   const error = main.error ?? (built && 'error' in built ? built.error : undefined)
   const tab = (TABS as readonly string[]).includes(query.get('tab') ?? '') ? query.get('tab') as Tab : 'overview'
-  const head = <PageHead kicker={t('nav.audiences')} title={<><Icon name="builders" />{t('page.builders')}</>} lede={t('bld.lede')} />
+  const head = <PageHead title={<><Icon name="builders" />{t('page.builders')}</>} lede={t('bld.lede')} />
   if (error) {
     return <div className="page wide builders">{head}
       <Notice>{t('common.error')} · {/unsupported version/.test(error.message) ? t('bld.version') : error.message}{' '}

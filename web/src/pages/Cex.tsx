@@ -49,7 +49,7 @@ export default function CexPage() {
   const { query, dropped } = useValidatedQuery('cex', '', ALLOWED)
   const error = main.error ?? (built && 'error' in built ? built.error : undefined)
   const tab = (TABS as readonly string[]).includes(query.get('tab') ?? '') ? query.get('tab') as Tab : 'overview'
-  const head = <PageHead kicker={t('nav.audiences')} title={<><Icon name="cex" />{t('page.cex')}</>} lede={t('cex.lede')} />
+  const head = <PageHead title={<><Icon name="cex" />{t('page.cex')}</>} lede={t('cex.lede')} />
   if (error) {
     return <div className="page wide builders ethereum cex">{head}
       <Notice>{t('common.error')} · {/unsupported version/.test(error.message) ? t('cex.version') : error.message}{' '}

@@ -82,7 +82,7 @@ export default function QuantumPage() {
   const setType = (v: string) => setQuery('type', v)
   return (
     <div className="page">
-      <PageHead kicker={t('nav.risk')} title={t('q.title')} lede={t('q.lede')} />
+      <PageHead title={t('q.title')} lede={t('q.lede')} />
       <RelatedArticles refs={['quantum']} />
       {dropped.length > 0 && <Notice>{t('filter.ignored', { list: droppedText(dropped, lang === 'zh' ? '、' : ', ') })}</Notice>}
       <div className="q-top">
@@ -90,7 +90,7 @@ export default function QuantumPage() {
         <ShareBar testid="q-headline" segments={QSTATES.map((k, i) => ({ key: k, label: t(`qs.${k}.long`), title: t(`qs.${k}`), value: heads[i], color: Q_COLOR[k] }))} />
       </div>
       <div className="panel-pair q-panels">
-        <Panel title={t('q.byCategory')} lede={t('q.byCategory.d')} flush>
+        <Panel title={t('q.byCategory')} flush>
           <Chart option={option} height={80 + data.categories.length * 30} label={t('q.byCategory')}
             table={{ head: [t('tbl.type'), ...QSTATES.map((k) => t(`qs.${k}`))], rows: view.share.map((r) => [r.label, ...QSTATES.map((k) => num(r.counts[k]))]) }} />
         </Panel>

@@ -110,7 +110,7 @@ export default function TypePage({ id }: { id: string }) {
   ]
   return (
     <div className="page">
-      <PageHead kicker={t('nav.types')} title={category(id)} lede={t(`type.${id}.d`)} aside={wideHead ? summary : undefined}>
+      <PageHead title={category(id)} lede={t(`type.${id}.d`)} aside={wideHead ? summary : undefined}>
         <div className="head-actions">
           <a className="btn" href={href(lang, 'projects', '', { type: id })}>{t('type.filter')} <span className="arrow">→</span></a>
           <a className="btn" href={href(lang, 'directory')}>{t('page.directory')}</a>
@@ -136,7 +136,7 @@ export default function TypePage({ id }: { id: string }) {
             <Bars rows={sp.rows.map((r) => ({ key: r.lib, label: libName(r.lib), sub: eco(r.lib), value: r.n, color: 'var(--ev-dep)', href: href(lang, 'library', r.lib) }))} />
           ) : <p className="faint">{t('grp.sp.none')}</p>}
         </Panel>
-        <Panel title={t('eco.top')} lede={t('type.top.d')} actions={<span className="legend compact">{(['vulnerable_shor', 'vulnerable_grover', 'quantum_safe', 'unknown'] as const).map((q) => (
+        <Panel title={t('eco.top')} actions={<span className="legend compact">{(['vulnerable_shor', 'vulnerable_grover', 'quantum_safe', 'unknown'] as const).map((q) => (
           <span key={q} className="legend-item" style={{ color: pal.q[q] }}><span className="swatch" /><span className="muted">{t(`q.${q}`)}</span></span>
         ))}</span>}>
           <Bars rows={stats.top.slice(0, 16).map(([a, n]) => {

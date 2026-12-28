@@ -162,7 +162,6 @@ function AtlasView({ atlas, idx }: { atlas: Atlas; idx: Indexed }) {
       <motion.div className="atlas-progress" initial={false} animate={{ scaleX: progress, opacity: progress >= 1 ? 0 : 1 }} transition={{ duration: 0.3 }} />
 
       <div className="atlas-top">
-        <span className="kicker">{t('page.atlas')}</span>
         <div className="atlas-counts mono">
           {num(counts.projects)} {t('stat.projects')} · {num(graph.meta.filter((m) => m.type === 'library').length)} {t('stat.libraries')} · {num(graph.meta.filter((m) => m.type === 'primitive').length)} {t('stat.primitives')} · {num(graph.links.length)} {t('stat.links')}
         </div>

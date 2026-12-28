@@ -59,16 +59,16 @@ function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
   const idx = useAsync(loadIndexed, [])
   const mode = useStore((st) => st.mode)
   // Sensitivity and constants are reference tables: collapsed in plain mode, open in expert mode (design §13.3).
-  const fold = (value: string, kicker: string, title: string, lede: string, body: () => ReactNode) => (
+  const fold = (value: string, title: string, lede: string, body: () => ReactNode) => (
     <section className="section" id={value}>
       <Accordion key={mode} defaultValue={mode === 'expert' ? [value] : []} items={[{
-        value, head: <span className="acc-head"><span className="kicker">{kicker}</span><span className="acc-title">{title}</span><span className="faint small">{lede}</span></span>, body,
+        value, head: <span className="acc-head"><span className="acc-title">{title}</span><span className="faint small">{lede}</span></span>, body,
       }]} />
     </section>
   )
   return (
     <>
-      <Section kicker={t('ms.k')} title={t('ms.title')} lede={t('ms.lede')}>
+      <Section title={t('ms.title')} lede={t('ms.lede')}>
         <div className="ms-why">
           <h3 className="sub-h">{t('ms.why')}</h3>
           <ol className="limits">{[1, 2, 3, 4].map((n) => <li key={n}>{t(`ms.why${n}`)}</li>)}</ol>
@@ -88,7 +88,7 @@ function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
         </div>
       </Section>
 
-      <Section kicker={t('ms.k.grades')} title={t('ms.grades')} lede={t('ms.grades.d')}>
+      <Section title={t('ms.grades')} lede={t('ms.grades.d')}>
         <div className="ref-axis" role="img" aria-label={bands.map((b) => `${b.g} ${b.lo}–${b.hi}`).join(', ')}>
           <div className="ref-track">
             {bands.map((b) => <span key={b.g} className="ref-band" style={{ left: `${b.lo}%`, width: `${b.hi - b.lo}%`, ['--g' as string]: `var(--grade-${b.g})` }}><b>{b.g}</b></span>)}
@@ -110,7 +110,7 @@ function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
         <p className="faint small">{t('ms.cuts.d')}</p>
       </Section>
 
-      <Section kicker={t('ms.k.dist')} title={t('ms.dist')} lede={t('ms.dist.d', {
+      <Section title={t('ms.dist')} lede={t('ms.dist.d', {
         scored: num(s.distribution.statuses.scored), provisional: num(s.distribution.statuses.provisional),
         unconfirmed: num(s.distribution.statuses.unconfirmed), unscored: num(s.distribution.statuses.unscored),
       })}>
@@ -118,7 +118,7 @@ function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
         <Panel flush>{idx.data ? <GradeByCategory idx={idx.data} height={80 + idx.data.categories.length * 30} /> : <div className="chart-ph" aria-hidden="true" />}</Panel>
       </Section>
 
-      {fold('sensitivity', t('ms.k.sens'), t('ms.sens'), t('ms.sens.d'), () => (<>
+      {fold('sensitivity', t('ms.sens'), t('ms.sens.d'), () => (<>
         <table className="table">
           <thead><tr><th>{t('ms.change')}</th><th className="r">A/B/C/D/E</th><th className="r">{t('ms.changed')}</th><th className="r">{t('ms.samples')}</th></tr></thead>
           <tbody>{SENSITIVITY.map(([k, d, n, sample]) => (
@@ -128,7 +128,7 @@ function ScoringMethod({ s }: { s: Methodology['scoring'] }) {
         <p className="faint small">{t('ms.sens.note', SENSITIVITY_FROM)}</p>
       </>))}
 
-      {fold('constants', t('ms.k.const'), t('ms.const'), t('ms.const.d', { v: s.scoring_version, at: s.generated_at }), () => (
+      {fold('constants', t('ms.const'), t('ms.const.d', { v: s.scoring_version, at: s.generated_at }), () => (
         <table className="table const-table">
           <thead><tr><th>{t('ms.key')}</th><th>{t('ms.value')}</th><th>{t('ms.meaning')}</th></tr></thead>
           <tbody>{Object.entries(s.constants).map(([k, v]) => (

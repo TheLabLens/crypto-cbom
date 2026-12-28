@@ -119,7 +119,7 @@ export default function DirectoryPage() {
   const legend = <>{t('dir.gradeNote', { grades: `${GRADES[0]}–${GRADES[GRADES.length - 1]}` })}{mode === 'plain' && <> {t('dir.legend.bars')}</>}</>
   return (
     <div className="page wide">
-      <PageHead kicker={t('nav.catalog')} title={t('page.directory')} lede={t('dir.lede')} />
+      <PageHead title={t('page.directory')} />
       <Panel flush className="types-panel">
         <DataTable testid="types-table" rows={types} columns={cols} rowKey={(r) => r.cat} onRow={(r) => navigate(href(lang, 'type', r.cat))}
           maxHeight={520} minWidth={980} sticky={1} legend={legend} />
@@ -131,7 +131,6 @@ export default function DirectoryPage() {
               const v = (x.data as { value?: [number, number] })?.value
               if (v) navigate(href(lang, 'projects', '', { type: data.categories[v[1]], purpose: tax.purposes[v[0]] }))
             }} />
-          <p className="faint small">{t('dir.legend')} {t('dir.how')}</p>
         </Panel>
       </Section>
     </div>

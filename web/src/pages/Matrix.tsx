@@ -129,7 +129,7 @@ function MatrixView({ idx }: { idx: Indexed }) {
   return (
     <div className="matrix-page">
       <div className="matrix-bar">
-        <div><span className="kicker">{t('nav.tools')}</span><h1>{t('page.matrix')}</h1></div>
+        <div><h1>{t('page.matrix')}</h1></div>
         <input className="k-input" type="search" placeholder={t('filter.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('filter.search')} />
         <Select label={t('tbl.category')} value={cat} onChange={setCat} options={[{ value: 'all', label: t('filter.all') }, ...idx.categories.map((c) => ({ value: c, label: category(c) }))]} />
         <Segmented label={t('tbl.name')} value={sort} onChange={setSort} options={[{ value: 'count', label: t('tbl.primitives') }, { value: 'name', label: t('tbl.name') }, { value: 'category', label: t('tbl.category') }]} />

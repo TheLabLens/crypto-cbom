@@ -56,7 +56,7 @@ export default function OnchainPage() {
   const chains = new Set(view.targets.map((x) => x.chain))
   return (
     <div className="page">
-      <PageHead kicker={t('nav.explore')} title={t('oc.title')} lede={t('oc.lede')} />
+      <PageHead title={t('oc.title')} lede={t('oc.lede')} />
       <div className="toolbar-row">
         <Select label={t('tbl.chain')} value={chain} onChange={setChain} options={[
           { value: 'all', label: t('filter.all') },

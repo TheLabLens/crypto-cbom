@@ -178,7 +178,7 @@ function MapView({ atlas, idx, compact }: { atlas: Atlas; idx: Indexed; compact:
         </button>)}
       </div>
       <div className="home-switch">
-        {(zh ? ['精选全景', '量子暴露', '单点依赖'] : ['Overview', 'Shor exposure', 'Single points']).map((name, i) =>
+        {(zh ? ['概览', '量子暴露', '单点依赖'] : ['Overview', 'Shor exposure', 'Single points']).map((name, i) =>
           <button key={i} aria-pressed={lens === i} onClick={() => { clear(); setLens(i) }}>{name}</button>)}
       </div>
       <a className="btn primary" href={href(lang, 'atlas')}>
@@ -213,8 +213,8 @@ function MapView({ atlas, idx, compact }: { atlas: Atlas; idx: Indexed; compact:
       </>}
     </div>
     {!compact && <div className="home-map-hint">{lens === 1
-      ? (zh ? '高亮受 Shor 威胁的原语，悬停查看相关项目' : 'Shor-exposed primitives. Hover to trace affected projects.')
-      : (zh ? '悬停追踪依赖链路，点击查看节点档案' : 'Hover to trace dependencies. Click for details.')}</div>}
+      ? (zh ? '悬停查看受 Shor 威胁的相关项目' : 'Hover to see projects exposed to Shor.')
+      : (zh ? '悬停查看依赖链' : 'Hover to trace dependencies.')}</div>}
     {selected !== null && <NodeCard key={selected} atlas={atlas} idx={idx} meta={graph.meta[selected]} name={graph.nodes[selected].label} close={closeCard} />}
   </>
 }
@@ -288,7 +288,7 @@ function StarView({ atlas, idx, compact, unavailable }: { atlas: Atlas; idx: Ind
         </button>)}
       </div>
       <div className="home-switch">
-        {(zh ? ['全景星图', '量子暴露', '单点依赖'] : ['Full atlas', 'Shor exposure', 'Single points']).map((name, i) =>
+        {(zh ? ['完整星图', '量子暴露', '单点依赖'] : ['Full atlas', 'Shor exposure', 'Single points']).map((name, i) =>
           <button key={i} aria-pressed={lens === i} onClick={() => { clear(); setLens(i) }}>{name}</button>)}
       </div>
       <a className="btn primary" href={href(lang, 'atlas')}>
@@ -305,10 +305,10 @@ function StarView({ atlas, idx, compact, unavailable }: { atlas: Atlas; idx: Ind
       </span>}
     </div>
     {!compact && <div className="home-map-hint">{lens === 1
-      ? (zh ? '高亮受 Shor 威胁的原语 · 点击节点追踪依赖' : 'Shor-exposed primitives · click a node to trace it')
-      : lens === 2 ? (zh ? '高亮唯一密码学来源的库及依赖它的项目' : 'Libraries that are a project\'s only crypto source, and those projects')
-      : (zh ? `${num(graph.nodes.length)} 个节点 · ${num(graph.links.length)} 条证据连线 · 拖动平移，Ctrl/⌘ + 滚轮缩放，点击查看档案`
-        : `${num(graph.nodes.length)} nodes · ${num(graph.links.length)} evidence links · drag to pan, Ctrl/⌘ + wheel to zoom, click for details`)}</div>}
+      ? (zh ? '高亮受 Shor 威胁的原语' : 'Shor-exposed primitives')
+      : lens === 2 ? (zh ? '单点依赖库及相关项目' : 'Single-point libraries and dependent projects')
+      : (zh ? `${num(graph.links.length)} 条证据连线 · Ctrl/⌘ + 滚轮缩放`
+        : `${num(graph.links.length)} evidence links · Ctrl/⌘ + wheel to zoom`)}</div>}
     {selected !== null && <NodeCard key={selected} atlas={atlas} idx={idx} meta={graph.meta[selected]} name={graph.nodes[selected].label} close={() => setSelected(null)} />}
   </>
 }

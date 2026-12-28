@@ -230,17 +230,12 @@ export default function BoardPage() {
             <span className="bd-kpi-val val-warn">{model.highRiskPct}% {t('bd.high')}</span>
             <span className="bd-kpi-extra">{num(model.highRiskCount)}/{num(model.scoredCount)}</span>
           </div>
-          <div className="bd-kpi-sub">
-            {t('bd.lowSummary', { a: num(model.gradeCounts.A), b: num(model.gradeCounts.B) })}
-          </div>
+          <div className="bd-kpi-sub">{t('bd.highRiskScope')}</div>
           <div className="bd-kpi-bar" title={GRADES.map((g) => `${g}: ${model.gradeCounts[g]}`).join(' · ')}>
             {GRADES.map((g) => (
               <span key={g} style={{ flexGrow: model.gradeCounts[g], background: `var(--grade-${g})` }} />
             ))}
           </div>
-          <p className="bd-kpi-explain">
-            {t('bd.gradeIntro')}
-          </p>
           <div className="bd-kpi-foot">
             <span className="faint mono">A:{model.gradeCounts.A} B:{model.gradeCounts.B} C:{model.gradeCounts.C} D:{model.gradeCounts.D} E:{model.gradeCounts.E}</span>
             <a href={href(lang, 'scores')}>{t('bd.scores')}</a>
@@ -265,9 +260,6 @@ export default function BoardPage() {
             <span style={{ flexGrow: model.withPq.length, background: 'var(--q-grover)' }} />
             <span style={{ flexGrow: counts.projects - model.shorNoPq.length - model.withPq.length, background: 'var(--q-safe)' }} />
           </div>
-          <p className="bd-kpi-explain">
-            {t('bd.shorIntro')}
-          </p>
           <div className="bd-kpi-foot">
             <span className="faint">{t('bd.fips')}</span>
             <a href={href(lang, 'quantum')}>{t('bd.migration')}</a>
@@ -287,7 +279,6 @@ export default function BoardPage() {
           </div>
           <div className="bd-kpi-sub">{nextLibs}</div>
           <ShareBar count={model.topSp?.n ?? 0} total={counts.projects} color="var(--ev-dep)" />
-          <p className="bd-kpi-explain">{t('bd.libIntro')}</p>
           <div className="bd-kpi-foot">
             <span className="faint">{t('bd.shared')}</span>
             <a href={href(lang, 'single-points')}>{t('bd.allLibs')}</a>
@@ -298,7 +289,6 @@ export default function BoardPage() {
         <article className="bd-kpi kpi-alert">
           <div className="bd-kpi-head">
             <span className="bd-kpi-label">{t('bd.warning')}</span>
-            <span className="bd-pill alert">{t('bd.alert')}</span>
           </div>
           <div className="bd-kpi-main">
             <span className="bd-kpi-val val-danger">
@@ -308,7 +298,6 @@ export default function BoardPage() {
           </div>
           <div className="bd-kpi-sub">{mathTop}</div>
           <ShareBar count={model.withSensitive.length} total={counts.projects} color="var(--grade-E)" />
-          <p className="bd-kpi-explain">{t('bd.mathIntro')}</p>
           <div className="bd-kpi-foot">
             <span className="faint">{t('bd.sdkCount', { n: num(model.sdkCount) })}</span>
             <a href={href(lang, 'ai-math')}>{t('bd.math')}</a>
@@ -321,7 +310,9 @@ export default function BoardPage() {
         <div className="bd-sec-head">
           <div className="bd-sec-title">
             <h2 id="bd-map-heading">{t('bd.mapTitle')}</h2>
-            <span className="bd-pill ok">{t('bd.matched', { n: num(matches.size), m: num(visible.length) })}</span>
+            {(search.trim() || entity) && (
+              <span className="bd-pill ok">{t('bd.matched', { n: num(matches.size), m: num(visible.length) })}</span>
+            )}
           </div>
           <div className="bd-grade-legend">
             <span>{t('bd.scaleKey')}</span>
@@ -549,7 +540,6 @@ export default function BoardPage() {
         <div className="bd-sec-head">
           <div className="bd-sec-title">
             <h2 id="bd-ruler-heading">{t('bd.scale')}</h2>
-            <span className="bd-pill">{t('bd.standard')}</span>
           </div>
           <a className="bd-mini-link" href={href(lang, 'directory')}>
             {t('bd.heatmap')} <span className="arrow">→</span>
@@ -851,7 +841,6 @@ export default function BoardPage() {
         <div className="bd-sec-head">
           <div className="bd-sec-title">
             <h2 id="bd-funnel-heading">{t('bd.funnel')}</h2>
-            <span className="bd-pill info">{t('bd.gapCount', { n: num(model.gapLensCount) })}</span>
           </div>
           <a className="bd-mini-link" href={href(lang, 'lens', 'claim_vs_code_gap')}>
             {t('bd.lens')} <span className="arrow">→</span>

@@ -127,7 +127,7 @@ export default function ArticlesPage({ id }: { id: string }) {
   const article = id ? list.data.find(a => a.slug === id) : undefined
   if (article) return <div className="page articles"><Reader a={article} list={list.data} /></div>
   return <div className="page articles">
-    <PageHead kicker={t('nav.overview')} title={<><Icon name="articles" />{t('page.articles')}</>} lede={t('art.lede')} />
+    <PageHead title={<><Icon name="articles" />{t('page.articles')}</>} lede={t('art.lede')} />
     <p className="muted small art-checked" data-testid="art-checked">{t('art.checked')}</p>
     {id && <Notice>{t('art.unknown', { id })}</Notice>}
     <Index list={list.data} />

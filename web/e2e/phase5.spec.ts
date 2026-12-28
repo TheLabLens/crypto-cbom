@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { SHORTCUTS } from '../src/nav'
 
 const url = process.env.ATLAS_URL || 'http://127.0.0.1:5187/'
 test.use({ launchOptions: { executablePath: process.env.CHROMIUM_PATH, args: ['--enable-unsafe-swiftshader'] } })
@@ -95,9 +96,13 @@ test('command palette exposes current shortcuts and off-menu entities', async ({
   await page.keyboard.press('Meta+k')
   const dialog = page.locator('.cmdk')
   const shortcuts = dialog.locator('[cmdk-group]').first().locator('[cmdk-item]')
-  await expect(shortcuts).toHaveCount(17)
-  for (const label of ['主界面', '链', '钱包', '跨链桥', '密码学库', '自由探索星图', '方法与术语']) {
+  await expect(shortcuts).toHaveCount(SHORTCUTS.length)
+  for (const label of ['主界面', '看板', '文章', '全部身份路径', '链', '钱包', '跨链桥', '密码学库', '自由探索星图', '方法与术语']) {
     await expect(shortcuts.getByText(label, { exact: true })).toBeVisible()
+  }
+  for (const q of ['风险看板', 'Risk Board']) {
+    await dialog.locator('input').fill(q)
+    await expect(shortcuts.getByText('看板', { exact: true })).toBeVisible()
   }
   for (const q of ['alchemy', 'binance', 'fireblocks', 'dilithium', 'pkg:cargo/aes-siv']) {
     await dialog.locator('input').fill(q)

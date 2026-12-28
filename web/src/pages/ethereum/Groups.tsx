@@ -79,7 +79,7 @@ function GroupDetail({ m, g }: { m: Model; g: EthGroup }) {
   const algoName = (id: string) => m.idx.algoById.get(id)?.name ?? id
   return (
     <div className="eth-group" data-testid="eth-group" data-group={g.id}>
-      <Panel kicker={t('eth.tab.groups')} title={g.title[lang]} count={num(g.members.length)}>
+      <Panel title={g.title[lang]} count={num(g.members.length)}>
         <p className="eth-criterion">{g.criterion[lang]}</p>
         <p className="muted small">{t('eth.rule')}: {g.rule_text[lang]}</p>
         {g.include.length > 0 && <ul className="eth-reasons">

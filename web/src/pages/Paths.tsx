@@ -60,7 +60,7 @@ export default function PathsPage({ id }: { id: string }) {
   if (!audience) {
     return (
       <div className="page">
-        <PageHead kicker={t('paths.kicker')} title={t('page.for')} lede={t('paths.lede')} />
+        <PageHead title={t('page.for')} lede={t('paths.lede')} />
         {unknown && <Notice>{t('paths.unknown', { id: unknown })}</Notice>}
         <section className="section first"><AudienceIndex /></section>
       </div>
@@ -104,7 +104,7 @@ function PathView({ a }: { a: Audience }) {
   }
   return (
     <div className="page path-page">
-      <PageHead kicker={t('paths.kicker')} title={t(`aud.${a.id}.title`)} lede={t(`aud.${a.id}.lede`)}>
+      <PageHead title={t(`aud.${a.id}.title`)} lede={t(`aud.${a.id}.lede`)}>
         <p className="path-q">{t(`aud.${a.id}.q`)}</p>
       </PageHead>
       {a.section && <SectionLink page={a.section} />}

@@ -129,7 +129,7 @@ export default function ProjectsPage() {
   })
   return (
     <div className="page wide">
-      <PageHead kicker={t('nav.catalog')} title={t('page.projects')} lede={t('page.projects.d', { n: num(data.summary.projects.length) })} />
+      <PageHead title={t('page.projects')} lede={t('page.projects.d', { n: num(data.summary.projects.length) })} />
       {dropped.length > 0 && <Notice>{t('filter.ignored', { list: droppedText(dropped, lang === 'zh' ? '、' : ', ') })}</Notice>}
       <div className="toolbar-row">
         <input className="k-input" type="search" placeholder={t('filter.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('filter.search')} />

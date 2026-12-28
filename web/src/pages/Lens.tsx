@@ -38,7 +38,7 @@ export function LensWorkspace({ id }: { id?: string }) {
   return (
     <div className="page">
       {/* lens/<id> names its lens in the h1; the overview and an unknown id keep the page title. */}
-      <PageHead kicker={found ? t('page.lenses') : t('nav.risk')} title={found ? found.title[lang] : t('page.lenses')} lede={t('page.lenses.d')} />
+      <PageHead title={found ? found.title[lang] : t('page.lenses')} lede={t('page.lenses.d')} />
       {id && !found && <Notice>{t('lens.unknown', { id })}</Notice>}
       <Panel flush className="lens-select">
         <div className="table-scroll">

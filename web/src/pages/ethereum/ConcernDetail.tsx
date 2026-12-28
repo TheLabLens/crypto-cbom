@@ -46,7 +46,7 @@ export function ConcernDetail({ m, id }: { m: Model; id: string }) {
   return (
     <div className="eth-concern" data-testid="eth-concern" data-concern={c.id}>
       <a className="bld-back" href={back}>← {t('eth.allConcerns')}</a>
-      <Panel kicker={t('eth.concern')} title={c.title[lang]} actions={<MatchBadge match={c.match} />}>
+      <Panel title={c.title[lang]} actions={<MatchBadge match={c.match} />}>
         {!inSection(m.eth, c) && <Notice>{t('eth.cexNote')}</Notice>}
         {CEX_TAB[c.id] && <a className="path-section" href={href(lang, 'cex', '', { tab: CEX_TAB[c.id] })} data-testid="eth-cex-link">
           <span>{t('eth.cexSection')}</span><span className="arrow" aria-hidden="true">→</span></a>}

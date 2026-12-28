@@ -44,7 +44,7 @@ function Address({ value }: { value: string }) {
 }
 
 export default function Applications() {
-  const { lang, t } = useT()
+  const { lang } = useT()
   const zh = lang === 'zh'
   const detail = useRef<HTMLHeadingElement>(null)
   const [showProjects, setShowProjects] = useState(true)
@@ -68,7 +68,7 @@ export default function Applications() {
   }
   const samples = record ? Object.entries(atlas.samples).filter(([,s]) => s.address === current.address) : []
   return <div className="page ap">
-    <PageHead kicker={`Ethereum Mainnet  /  ${t('page.applications')}`} title={<span className="project-heading"><ProjectLogo id="aave-v3" name="Aave V3" size={24} variant="ring" />{zh ? 'Aave V3 应用依赖' : 'Aave V3 market dependencies'}</span>}
+    <PageHead kicker="Ethereum Mainnet" title={<span className="project-heading"><ProjectLogo id="aave-v3" name="Aave V3" size={24} variant="ring" />{zh ? 'Aave V3 应用依赖' : 'Aave V3 market dependencies'}</span>}
       lede={zh ? `${snapshot.markets.length} 个市场登记了 ${symbols.size} 种资产。从 Core 的资产与定价关系追踪仓库、密码库和原语。`
         : `Explore ${symbols.size} assets across four markets. Follow Core connections to repositories, libraries and primitives.`} />
     <ApplicationStars code={showProjects} showCode={setShowProjects} open={(m, address) => {

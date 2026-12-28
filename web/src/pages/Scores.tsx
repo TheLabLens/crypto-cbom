@@ -110,10 +110,10 @@ export default function ScoresPage() {
   }
   return (
     <div className="page wide">
-      <PageHead kicker={t('nav.risk')} title={t('page.scores')} lede={t('sc.lede')} />
+      <PageHead title={t('page.scores')} lede={t('sc.lede')} />
       <StatStrip items={[...GRADES.map((g) => [dist[g], t('grade.aria', { g })] as [number, string]), [ungraded, t('grade.none')], [unscored, t('status.unscored.short')]]} />
       {dropped.length > 0 && <Notice>{t('filter.ignored', { list: droppedText(dropped, lang === 'zh' ? '、' : ', ') })}</Notice>}
-      <Section title={t('sc.scatter')} lede={<>{t('sc.scatter.d')} <Term id="reference-profile">{t('sc.refTerm')}</Term></>}
+      <Section title={t('sc.scatter')} lede={<><Term id="reference-profile">{t('sc.refTerm')}</Term>{t('sc.scatter.d')}</>}
         aside={<span className="focus-pick">
           {focus && <span className="chip" style={{ ['--c' as string]: 'var(--accent)' }}><ProjectName id={focus} name={data.projectById.get(focus)?.name ?? focus} />
             <button type="button" className="chip-x" aria-label={t('cmp.remove', { name: data.projectById.get(focus)?.name ?? focus })} onClick={() => navigate(href(lang, 'scores'), true)}>×</button></span>}

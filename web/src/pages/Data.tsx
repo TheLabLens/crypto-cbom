@@ -62,14 +62,14 @@ export default function DataPage() {
   if (!data) return <Loading error={error} />
   return (
     <div className="page">
-      <PageHead kicker={t('nav.participate')} title={t('d.title')} lede={t('d.lede')}>
+      <PageHead title={t('d.title')} lede={t('d.lede')}>
         <div className="head-actions">
           <a className="btn primary" href={`${REPO}/releases`}>{t('common.download')} <span className="arrow">→</span></a>
           <a className="btn" href={REPO}>{t('common.github')}</a>
           <a className="btn" href={href(lang, 'contribute')}>{t('page.contribute')} →</a>
         </div>
       </PageHead>
-      <Section id="mcp" kicker={t('d.k.mcp')} title={t('d.mcp')} lede={t('d.mcp.d')}>
+      <Section id="mcp" title={t('d.mcp')} lede={t('d.mcp.d')}>
         <CodeBlock code={MCP_INSTALL} label="MCP" />
         <p className="muted small">{t('d.mcp.db')}</p>
         <div className="table-scroll">

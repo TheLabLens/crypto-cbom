@@ -49,7 +49,7 @@ export default function FlowPage() {
   }
   return (
     <div className="page wide">
-      <PageHead kicker={t('nav.tools')} title={t('flow.title')} lede={t('flow.lede')}>
+      <PageHead title={t('flow.title')} lede={t('flow.lede')}>
         <div className="head-actions">
           <a className="btn" href={href(lang, 'matrix')}>{t('page.matrix')} →</a>
           <a className="btn" href={href(lang, 'atlas')}>{t('nav.atlas')} →</a>
