@@ -1,0 +1,41 @@
+{
+  "funders": {
+    "version": 1, "checked": "2026-12-28",
+    "counts": {"libs": 3, "pairs": 5, "s_points": 1891.6, "s_points_shor": 1729.2, "s_share_shor": 91.4,
+               "top10_points": 931.7, "top10_share": 49.3, "spearman": 0.56, "graded": 4, "dropped_s": 2, "dropped_f": 11},
+    "constants": {"lambda_quantum": 0.3, "lambda_library": 0.2, "min_usage": 0.8, "min_damage": 0.3, "max_event_rows": 5,
+                  "fragility": {}, "role_weight": {}},
+    "libs": [["pkg:golang/a", 139.5, 3, 4, 1, ["sr25519"], ["sign"], 1, "1.1.0"],
+             ["pkg:npm/b", 29.6, 1, 9, 2, ["ecdsa-secp256k1"], ["sign"], 1, "5.0.2"],
+             ["pkg:npm/c", 1.0, 1, 2, 0, ["sha-256"], ["hash"], 0, null]],
+    "pq_libs": [["pkg:cargo/ml-dsa", ["ml-dsa-65"], 4, 1, "0.1.2", ["p1"]]],
+    "directions": [
+      {"id": "setup", "kind": "research", "title": {"zh": "设置", "en": "Setup"}, "question": {"zh": "问", "en": "Q"},
+       "gap": {"zh": "缺", "en": "Gap"}, "algos": ["kzg"], "prod": 3, "events": 2, "points": 336.0,
+       "by_event": [["setup:kzg", 2, 206.3], ["setup:groth16", 1, 129.7]], "cats": [["L1", 2]],
+       "projects": [["p1", 200.0], ["p2", 136.0]], "quotes": [], "links": []},
+      {"id": "pq", "kind": "migration", "title": {"zh": "迁移", "en": "Migration"}, "question": {"zh": "问", "en": "Q"},
+       "gap": {"zh": "缺", "en": "Gap"}, "algos": ["ecdsa"], "prod": 4, "events": 4, "points": 5831.4,
+       "by_event": [["quantum", 4, 5831.4]], "cats": [["L1", 3], ["L2", 1]],
+       "projects": [["p1", 30.0]], "quotes": [], "links": []},
+      {"id": "proofs", "kind": "research", "title": {"zh": "证明", "en": "Proofs"}, "question": {"zh": "问", "en": "Q"},
+       "gap": {"zh": "缺", "en": "Gap"}, "algos": ["stark"], "prod": 56, "events": null, "points": null,
+       "by_event": [], "cats": [["L2", 1]], "projects": [["p3", null]], "quotes": [], "links": []}
+    ],
+    "open_questions": [],
+    "grades": [["A", 1, 24, 11, 1, 2, 0, 0], ["B", 1, 32, 34.5, 2, 30, 0, 0], ["C", 0, null, null, null, null, null, null],
+               ["D", 1, 48, 70, 3, 30, 16, 15], ["E", 1, 48, 78, 3, 30, 31, 22]],
+    "grade_cats": {"L1": [1, 0, 0, 1, 1], "L2": [0, 1, 0, 0, 0]},
+    "gaps": [{"id": "maintainers", "text": {"zh": "没有", "en": "None"}}],
+    "posts": []
+  },
+  "summary": {
+    "generated_at": "2026-12-28T00:00:00Z", "counts": {},
+    "algorithms": [{"id": "sr25519", "name": "sr25519", "quantum": "vulnerable_shor"}],
+    "projects": [{"id": "p1", "name": "P1", "category": "L1"}, {"id": "p2", "name": "P2", "category": "L1"}]
+  },
+  "expected": {
+    "order": ["pq", "setup", "proofs"],
+    "overview": {"libs": 3, "top10Share": 49.3, "sShare": 91.4, "topResearch": "setup"}
+  }
+}

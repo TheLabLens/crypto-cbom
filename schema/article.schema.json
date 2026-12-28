@@ -32,7 +32,8 @@
                                 "eth_concern_projects", "eth_concern_outside", "lib_direct_projects",
                                 "carrier_projects", "alone_pairs", "alone_libs_half", "top_libs_alone_pairs",
                                 "algo_impls", "lib_majors", "lib_max_version", "project_count", "quantum_state",
-                                "score_value", "cex_count", "cex_scheme", "cex_repo"]},
+                                "score_value", "cex_count", "cex_scheme", "cex_repo", "fund_count", "fund_lib",
+                                "fund_direction", "fund_grade"]},
               "key": {"type": "string"}, "lib": {"type": "string"}, "algo": {"type": "string"},
               "category": {"type": "string"}, "group": {"type": "string"}, "concern": {"type": "string"},
               "use": {"enum": ["direct", "bundled", "transitive", "unknown"]},
@@ -40,7 +41,10 @@
               "count": {"enum": ["packages", "implementations"]},
               "stat": {"enum": ["projects", "median", "max", "at_least", "exactly", "project",
                                 "algos", "shor", "trusted", "unknown"]},
-              "repo": {"type": "string"}, "col": {"enum": ["chains", "stacks"]},
+              "repo": {"type": "string"},
+              "col": {"enum": ["chains", "stacks", "points", "rank", "alone", "users", "direct", "prod", "events",
+                               "cat", "event_projects", "event_points", "projects", "prims", "libs", "repos"]},
+              "direction": {"type": "string"}, "event": {"type": "string"},
               "at_least": {"type": "integer"}, "project": {"type": "string"},
               "dim": {"enum": ["r", "q", "s", "f", "c"]}, "state": {"enum": ["exposed_nopq", "exposed_pq", "clear"]},
               "grade": {"enum": ["A", "B", "C", "D", "E"]}, "ready": {"type": "boolean"},
@@ -48,7 +52,10 @@
             },
             "additionalProperties": false
           },
-          "link": {"type": "string", "pattern": "^site:[a-z-]+"}
+          "link": {"type": "string", "pattern": "^site:[a-z-]+"},
+          "qualifier": {"type": "object", "additionalProperties": false, "required": ["zh", "en"],
+                        "properties": {"zh": {"type": "string", "minLength": 2, "maxLength": 40},
+                                       "en": {"type": "string", "minLength": 2, "maxLength": 40}}}
         }
       }
     },

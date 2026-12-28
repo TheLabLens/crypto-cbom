@@ -74,6 +74,8 @@ export function Single({ m }: { m: Model }) {
   const release = m.idx.summary.generated_at.slice(0, 10)
   return <>
     <p className="bld-lede">{t('bld.single.lede')} <Term id="single-point" /> · <Term id="risk-points" /></p>
+    <p className="muted small bld-cap" data-testid="bld-single-cap">{t('bld.single.cap')}{' '}
+      <a href={href(lang, 'funders', '', { tab: 'method' })}>{t('bld.single.capLink')} →</a></p>
     <div className="bld-single-summary" data-testid="bld-single-summary">
       <p>{t('bld.single.summary', { pairs: num(summary.pairs), d: num(summary.byKind[0]), half: num(summary.half) })}</p>
       <ShareBar segments={summary.byKind.map((v, k) => ({ key: String(k), label: t(kindKey(k as Kind)), value: v, color: KIND_COLOR[k] }))} />

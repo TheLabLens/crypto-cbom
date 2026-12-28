@@ -1,0 +1,188 @@
+# Funders section (v6 design-5 §5): research and engineering directions mapped to the scoring model's events,
+# to primitives of the catalogue and to passages already verified in ethereum.yaml or cex.yaml.
+# `events` are stored Q/F event ids of score_factors, exact or as a prefix ending in ':'. Every stored Q/F event
+# (except the informational pq: rows) must match exactly one direction, or `cbom export site` fails.
+# Quotes are copied verbatim from ethereum.yaml (concerns, open questions) or cex.yaml; validate checks them.
+checked: "2026-12-28"
+directions:
+  - id: pq-signatures
+    kind: migration
+    title: {zh: 抗量子签名迁移, en: Post-quantum signature migration}
+    question:
+      zh: 现在用椭圆曲线和 RSA 签名的账户、验证者和服务，怎样换成抗量子签名，而不打断正在运行的系统？
+      en: How do accounts, validators and services that sign with elliptic curves or RSA today move to post-quantum signatures without breaking running systems?
+    events: ["quantum"]
+    algos: [bip340, bls-bn254-signature, bls12-381-signature, dsa, ecdsa, ecdsa-p256, ecdsa-p384, ecdsa-p521,
+            ecdsa-secp256k1, ed25519, eddsa-poseidon, frost, gg20, redjubjub, rsa, sr25519]
+    quotes:
+      - post: futures1
+        text: "each piece of the Ethereum protocol that currently depends on elliptic curves will need to have some hash-based or otherwise quantum-resistant replacement. This particularly means that we cannot assume that we will be able to lean on the excellent properties of BLS aggregation to process signatures from a large validator set forever."
+      - post: futures6
+        text: "over time we would need to loosen these bounds, because allowing privacy-preserving applications to work without relayers, and quantum resistance, are both very important."
+    links:
+      - {page: ethereum, query: {tab: concerns, concern: pq-elliptic-curves}}
+      - {page: quantum}
+    gap:
+      zh: 我们看到的是代码里用了哪些签名算法，看不到每条链的账户方案和迁移计划。
+      en: We see which signature algorithms the code uses, not each chain's account scheme or migration plan.
+  - id: pairing-security
+    kind: research
+    title: {zh: 配对友好曲线的安全余量, en: Security margin of pairing-friendly curves}
+    question:
+      zh: 数域筛法的进展会把 BN254、BLS12-381 等配对曲线的实际安全级别压到多低？参数需要怎样调整？
+      en: How far could progress in number-field-sieve attacks lower the real security of BN254, BLS12-381 and other pairing curves, and how should parameters change?
+    events: ["cause:pairing_nfs"]
+    algos: [bls-bn254-signature, bls12-377-pairing, bls12-381-pairing, bls12-381-signature, bn254-pairing,
+            bw6-761-pairing, groth16, kzg]
+    links:
+      - {page: ai-math}
+      - {page: method}
+    gap:
+      zh: 我们记录的是用了哪条曲线，不记录各项目选的安全级别或参数。
+      en: We record which curve is used, not the security level or parameters each project chose.
+  - id: transparent-setup
+    kind: research
+    title: {zh: 无需可信设置的承诺与证明, en: Commitments and proofs without a trusted setup}
+    question:
+      zh: 能否找到抗量子、无需可信设置、又适合分布式出块的 KZG 替代方案？
+      en: Is there a quantum-resistant, setup-free replacement for KZG that suits distributed block building?
+    events: ["setup:"]
+    algos: [groth16, kzg]
+    quotes:
+      - post: futures2
+        text: "We also want to eventually migrate away from KZG to a quantum-resistant, trusted-setup-free alternative. Currently, we do not know of candidates that are friendly to distributed block building."
+      - post: trustedsetup
+        text: "or that quantum computers will make anything based on elliptic curves non-viable ten years from now and we'll be stuck working with trusted-setup-free hash-based protocols."
+    links:
+      - {page: ethereum, query: {tab: concerns, concern: kzg-replacement}}
+      - {page: ethereum, query: {tab: concerns, concern: trusted-setup}}
+      - {page: method}
+    gap:
+      zh: 我们看到哪些项目在用 KZG 或 Groth16，看不到它们用的是哪一次仪式的输出。
+      en: We see which projects ship KZG or Groth16, not whose ceremony output they use.
+  - id: legacy
+    kind: engineering
+    title: {zh: 淘汰遗留算法, en: Retiring legacy algorithms}
+    question:
+      zh: 还在生产代码里的 SHA-1、MD5 和老式分组密码，哪些可以直接移除，哪些要先做兼容迁移？
+      en: Which uses of SHA-1, MD5 and old block ciphers still in production code can simply be removed, and which need a compatibility migration first?
+    events: ["legacy:"]
+    algos: [blowfish, des, idea, md5, rc2, sha-1]
+    links:
+      - {page: method}
+    gap:
+      zh: 我们看不到这些算法用在安全相关的位置还是只用作校验和。
+      en: We cannot see whether these algorithms protect anything or only serve as checksums.
+  - id: algebraic-hashes
+    kind: research
+    title: {zh: 代数哈希的密码分析, en: Cryptanalysis of algebraic hashes}
+    question:
+      zh: Poseidon、MiMC 这类适合证明的哈希，能否经受住代数求解攻击？
+      en: Do proof-friendly hashes such as Poseidon and MiMC withstand algebraic solving attacks?
+    events: ["cause:algebraic_solver"]
+    algos: [mimc, poseidon, poseidon2]
+    quotes:
+      - post: futures4
+        text: "However, Poseidon is relatively immature, and so many do not yet trust it for security."
+      - post: circlestarks
+        text: "provided we're willing to trust Poseidon2 as a hash function, one of the hardest parts of making an efficient ZK-EVM is effectively solved."
+    links:
+      - {page: ethereum, query: {tab: concerns, concern: poseidon-maturity}}
+      - {page: ai-math}
+    gap:
+      zh: 我们不记录各项目选用的轮数和参数。
+      en: We do not record the round numbers or parameters each project chose.
+  - id: nonce-misuse
+    kind: engineering
+    title: {zh: 防止随机数重用, en: Preventing nonce reuse}
+    question:
+      zh: 对随机数重用敏感的算法（AES-GCM、ChaCha20-Poly1305、FROST 等），怎样在库和接口层面避免误用？
+      en: How can libraries and interfaces prevent misuse of nonce-sensitive algorithms such as AES-GCM, ChaCha20-Poly1305 and FROST?
+    events: ["nonce:"]
+    algos: [aes-gcm, ccm, chacha20-poly1305, frost, xsalsa20-poly1305]
+    links:
+      - {page: method}
+    gap:
+      zh: 我们看到算法被调用，看不到随机数是怎样生成的。
+      en: We see the algorithm being called, not how its nonces are generated.
+  - id: math-watch
+    kind: research
+    title: {zh: 在观察名单上的数学假设, en: Mathematical assumptions on the watch list}
+    question:
+      zh: 目录里标为"探索性观察"的原语（目前是 Pedersen 哈希），它们的假设有没有新的攻击进展？
+      en: Is there new attack progress on the assumptions of primitives our catalogue marks as exploratory watch (currently the Pedersen hash)?
+    events: ["math:"]
+    algos: [pedersen-hash]
+    links:
+      - {page: ai-math}
+    gap:
+      zh: 观察名单是我们自己的评估，不是已发表的攻击结果。
+      en: The watch list is our own assessment, not a published attack result.
+  - id: proof-soundness
+    kind: research
+    title: {zh: 哈希型证明系统的可靠性, en: Soundness of hash-based proof systems}
+    question:
+      zh: STARK、FRI 及其后继方案在实际参数下的可靠性有多高？它们能否成为 KZG 和配对证明的替代？
+      en: How sound are STARK, FRI and their successors at the parameters actually used, and can they replace KZG and pairing-based proofs?
+    events: []
+    algos: [basefold, fri, nova-folding, plonk, stark, sumcheck, whir]
+    quotes:
+      - post: futures2
+        text: "The reason why rollups have not gone further is concern about bugs in the code. We need trustless rollups, and so we need to tackle this problem head on."
+      - post: binius
+        text: "Trying to fake a proof two billion times until one gets lucky is absolutely within the range of an attacker's capabilities."
+    links:
+      - {page: ethereum, query: {tab: concerns, concern: proof-system-bugs}}
+      - {page: ethereum, query: {tab: concerns, concern: small-field-soundness}}
+    gap:
+      zh: 目录把这些原语的抗量子性评为"未知"，评分模型对它们没有任何事件，所以这里只能数使用它们的项目。
+      en: Our catalogue rates these primitives "unknown" for quantum security and the scoring model has no events for them, so we can only count the projects that use them.
+  - id: lattice-assumptions
+    kind: research
+    title: {zh: 格假设的可信度, en: Confidence in lattice assumptions}
+    question:
+      zh: 抗量子迁移要依靠的格问题假设，经得起多少分析？
+      en: How much analysis do the lattice assumptions behind the post-quantum migration withstand?
+    events: []
+    algos: [dilithium, falcon, kyber, ml-dsa-44, ml-dsa-65, ml-dsa-87, ml-kem]
+    quotes:
+      - post: obfuscation1
+        text: "Among all quantum-safe primitives, the basic LWE assumption underlying lattices is typically considered less robust than hashes, but more robust than almost anything else (including more complex lattice assumptions)."
+    links:
+      - {page: ethereum, query: {tab: concerns, concern: lattice-assumptions}}
+      - {page: ai-math}
+    gap:
+      zh: 评分模型目前只给这些原语记录信息行（0 风险点），所以没有可以加总的风险点。
+      en: The scoring model records only informational rows (0 points) for these primitives, so there are no points to sum.
+  - id: pq-threshold
+    kind: research
+    title: {zh: 抗量子的门限签名, en: Post-quantum threshold signatures}
+    question:
+      zh: 托管和多方计算用的门限签名，有没有可用的抗量子版本？
+      en: Is there a usable post-quantum version of the threshold signatures that custody and multi-party computation rely on?
+    events: []
+    algos: [frost, gg20]
+    quotes:
+      - post: futures6
+        text: "while some challenges (especially the \"convenience\" challenges) can be solved with incremental techniques such as multi-party computation or EIP-7702, the bulk of the security goals that motivated the original account abstraction proposal can only be solved by going back and solving the original problem: allowing smart contract code to control transaction verification."
+    links:
+      - {page: cex, query: {tab: threshold}}
+    gap:
+      zh: 目录只有 GG20 和 FROST 两个门限协议，其他协议按普通 ECDSA 计；它们的量子事件归在签名迁移方向里。
+      en: Our catalogue lists only two threshold protocols, GG20 and FROST, and counts the others as plain ECDSA; their quantum events sit under the signature migration direction.
+open_questions: [pq-ssle, vdf, encrypted-mempool, blinded-proof-aggregation, wallet-pir]
+gaps:
+  - id: maintainers
+    text: {zh: 维护者人数：我们的数据里没有。, en: "Maintainer counts: not in our data."}
+  - id: funding
+    text: {zh: 已有的资助或企业支持：我们的数据里没有。, en: "Existing grants or corporate backing: not in our data."}
+  - id: audits
+    text: {zh: 审计记录：我们的数据里没有。, en: "Audit history: not in our data."}
+  - id: advisories
+    text: {zh: 安全公告：我们的安全线索表目前为空。, en: "Security advisories: our security-lead table is empty."}
+  - id: upstream
+    text: {zh: 上游仓库活跃度：大多数库的上游仓库不在我们的仓库列表里。, en: "Upstream activity: most libraries' upstream repositories are not in our repository list."}
+  - id: tvl
+    text: {zh: 锁仓价值等市场数据：有意不用，因为它衡量市场规模，不衡量密码学依赖。, en: "Value locked and other market data: deliberately unused, because it measures market size, not cryptographic dependency."}
+  - id: cap
+    text: {zh: 评分只保存每个项目每个维度风险最高的 5 个事件，所以合计是下限。, en: "The scorer stores at most 5 events per project and dimension, so the totals are lower bounds."}

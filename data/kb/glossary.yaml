@@ -438,6 +438,14 @@
     zh: 风险分由事件的规划可能性和失效损失算出。不同事件按"至少发生一个"的概率合成，所以总体风险 R 永远不低于任何一个维度，也不会超过 100。
     en: "Risk points come from each event's planning likelihood and the damage it causes. Events combine as the probability that at least one happens, so the overall risk R is never below any single dimension and never above 100."
   see_also: [planning-likelihood, dimensions]
+- id: modelled-risk-points
+  topic: scoring
+  term: {zh: "建模风险点", en: "Modelled risk points"}
+  short: {zh: "去掉某一个事件后，项目风险分 R 会下降多少。", en: "How much a project's risk score R would drop without one event."}
+  long:
+    zh: 每个事件（例如"只靠一个库实现签名"或"用了需要可信设置的承诺"）都有一个贡献值，即去掉它、其他事件不变时 R 下降的分数，项目页上能看到。资助者专区把这些值加总到库和研究方向上；它们来自评分模型的常数，是模型的度量，不是独立测出的损失。
+    en: "Every event, such as relying on one library for signing or shipping a commitment that needs a trusted setup, has a contribution: the drop in R if that event alone were removed, shown on project pages. The funders section sums these values per library and per research direction. They follow from the scoring model's constants; they are a model measure, not an independently measured loss."
+  see_also: [risk-points, dimensions, single-point]
 - id: quantum-risk
   topic: scoring
   term: {zh: "量子风险（Q）", en: "Quantum risk (Q)"}

@@ -1,0 +1,146 @@
+slug: maintaining-what-migration-replaces
+date: "2026-12-28"
+title:
+  zh: 最被依赖的密码学代码，正是迁移要替换掉的代码
+  en: The most depended-on crypto code is the code a migration retires
+summary:
+  zh: 我们数据里 91.4% 的单库建模风险点落在 Shor 可破的代码上。资助今天的单点很重要，但它只能争取时间；要有出路，还得资助项目将来要迁过去的代码。
+  en: In our data, 91.4% of the single-library modelled risk points sit on Shor-breakable code. Funding today's single points buys time; an exit needs funding for the code projects will migrate to.
+sections: [funders, builders]
+facts:
+  - id: libs
+    label: {zh: "被单独依赖的库（资助者·库）", en: "libraries relied on alone (funders · libraries)"}
+    value: "75"
+    check: {kind: fund_count, key: libs}
+    link: "site:funders?tab=libraries"
+  - id: pairs
+    label: {zh: "单独依赖的（库，项目）配对", en: "(library, project) pairs relied on alone"}
+    value: "291"
+    check: {kind: fund_count, key: pairs}
+    link: "site:funders?tab=libraries"
+  - id: s-points
+    label: {zh: "单库建模风险点合计（摘要行）", en: "single-library modelled risk points (summary line)"}
+    value: "1,891.6"
+    check: {kind: fund_count, key: s_points}
+    link: "site:funders?tab=libraries"
+    qualifier: {zh: 建模风险点, en: modelled risk points}
+  - id: s-points-shor
+    label: {zh: "其中落在 Shor 可破配对上的风险点", en: "of them on Shor-breakable pairs"}
+    value: "1,729.2"
+    check: {kind: fund_count, key: s_points_shor}
+    link: "site:funders?tab=libraries"
+    qualifier: {zh: 建模风险点, en: modelled risk points}
+  - id: s-share-shor
+    label: {zh: "Shor 可破配对所占比例", en: "share on Shor-breakable pairs"}
+    value: "91.4"
+    check: {kind: fund_count, key: s_share_shor}
+    link: "site:funders?tab=libraries"
+    qualifier: {zh: 建模风险点, en: modelled risk points}
+  - id: prod-share-shor
+    label: {zh: "全部生产库使用中涉及 Shor 可破原语的比例", en: "Shor-breakable share of all production library use"}
+    value: "42.1"
+    check: {kind: fund_count, key: prod_share_shor}
+    link: "site:funders?tab=libraries"
+  - id: top10-share
+    label: {zh: "前 10 个库承担的比例", en: "share carried by the top 10 libraries"}
+    value: "49.3"
+    check: {kind: fund_count, key: top10_share}
+    link: "site:funders?tab=libraries"
+    qualifier: {zh: 建模风险点, en: modelled risk points}
+  - id: top10-go
+    label: {zh: "前 10 个库里的 Go 模块", en: "Go modules among the top 10"}
+    value: "5"
+    check: {kind: fund_count, key: top10_go}
+    link: "site:funders?tab=libraries"
+  - id: schnorrkel-points
+    label: {zh: "go-schnorrkel：建模风险点", en: "go-schnorrkel: modelled risk points"}
+    value: "139.5"
+    check: {kind: fund_lib, lib: "pkg:golang/github.com/ChainSafe/go-schnorrkel", col: points}
+    link: "site:funders?tab=libraries"
+    qualifier: {zh: 建模风险点, en: modelled risk points}
+  - id: schnorrkel-alone
+    label: {zh: "go-schnorrkel：单独依赖它的项目", en: "go-schnorrkel: projects relying on it alone"}
+    value: "18"
+    check: {kind: fund_lib, lib: "pkg:golang/github.com/ChainSafe/go-schnorrkel", col: alone}
+    link: "site:funders?tab=libraries"
+  - id: schnorrkel-users
+    label: {zh: "go-schnorrkel：生产环境用户", en: "go-schnorrkel: production users"}
+    value: "20"
+    check: {kind: fund_lib, lib: "pkg:golang/github.com/ChainSafe/go-schnorrkel", col: users}
+    link: "site:funders?tab=libraries"
+  - id: ipa-points
+    label: {zh: "go-ipa：建模风险点", en: "go-ipa: modelled risk points"}
+    value: "132.2"
+    check: {kind: fund_lib, lib: "pkg:golang/github.com/crate-crypto/go-ipa", col: points}
+    link: "site:funders?tab=libraries"
+    qualifier: {zh: 建模风险点, en: modelled risk points}
+  - id: ipa-alone
+    label: {zh: "go-ipa：单独依赖它的项目", en: "go-ipa: projects relying on it alone"}
+    value: "29"
+    check: {kind: fund_lib, lib: "pkg:golang/github.com/crate-crypto/go-ipa", col: alone}
+    link: "site:funders?tab=libraries"
+  - id: verkle-points
+    label: {zh: "go-verkle：建模风险点", en: "go-verkle: modelled risk points"}
+    value: "85.9"
+    check: {kind: fund_lib, lib: "pkg:golang/github.com/ethereum/go-verkle", col: points}
+    link: "site:funders?tab=libraries"
+    qualifier: {zh: 建模风险点, en: modelled risk points}
+  - id: verkle-alone
+    label: {zh: "go-verkle：单独依赖它的项目", en: "go-verkle: projects relying on it alone"}
+    value: "19"
+    check: {kind: fund_lib, lib: "pkg:golang/github.com/ethereum/go-verkle", col: alone}
+    link: "site:funders?tab=libraries"
+  - id: noble-rank
+    label: {zh: "@noble/curves：在库表中的名次", en: "@noble/curves: rank in the libraries table"}
+    value: "13"
+    check: {kind: fund_lib, lib: "pkg:npm/%40noble/curves", col: rank}
+    link: "site:funders?tab=libraries"
+  - id: noble-points
+    label: {zh: "@noble/curves：建模风险点", en: "@noble/curves: modelled risk points"}
+    value: "41.3"
+    check: {kind: fund_lib, lib: "pkg:npm/%40noble/curves", col: points}
+    link: "site:funders?tab=libraries"
+    qualifier: {zh: 建模风险点, en: modelled risk points}
+  - id: noble-users
+    label: {zh: "@noble/curves：生产环境用户", en: "@noble/curves: production users"}
+    value: "139"
+    check: {kind: fund_lib, lib: "pkg:npm/%40noble/curves", col: users}
+    link: "site:funders?tab=libraries"
+  - id: pq-libs
+    label: {zh: "有生产用户的抗量子库（表头计数）", en: "post-quantum libraries with production users (table count)"}
+    value: "7"
+    check: {kind: fund_count, key: pq_libs}
+    link: "site:funders?tab=libraries"
+  - id: circl-users
+    label: {zh: "circl：生产依赖它的项目", en: "circl: projects with it in production"}
+    value: "19"
+    check: {kind: lib_projects, lib: "pkg:golang/github.com/cloudflare/circl"}
+    link: "site:builders?tab=impact&lib=pkg%3Agolang%2Fgithub.com%2Fcloudflare%2Fcircl"
+  - id: libs-method
+    label: {zh: "单点库总数（方法·数据缺口）", en: "single-point libraries (method · data gaps)"}
+    value: "75"
+    check: {kind: fund_count, key: libs}
+    link: "site:funders?tab=method"
+  - id: upstream
+    label: {zh: "上游仓库在我们列表里的单点库", en: "single-point libraries with a known upstream repository"}
+    value: "1"
+    check: {kind: fund_count, key: upstream_known}
+    link: "site:funders?tab=method"
+  - id: repo-url
+    label: {zh: "有仓库地址的单点库", en: "single-point libraries with a repository URL"}
+    value: "33"
+    check: {kind: fund_count, key: with_repo_url}
+    link: "site:funders?tab=method"
+  - id: dropped-s
+    label: {zh: "超出保存上限的单库事件", en: "single-library events beyond the storage cap"}
+    value: "2"
+    check: {kind: fund_count, key: dropped_s}
+    link: "site:funders?tab=method"
+quotes: []
+literals:
+  - {text: "前 10 个", why: "the cut of the top-10 facts (the funders libraries summary line)"}
+  - {text: "top 10", why: "the cut of the top-10 facts (the funders libraries summary line)"}
+  - {text: "sr25519", why: "signature scheme name"}
+  - {text: "secp256k1", why: "curve name"}
+  - {text: "x25519", why: "package name @stablelib/x25519"}
+  - {text: "ml-dsa", why: "Rust crate names ml-dsa and libcrux-ml-dsa"}

@@ -32,7 +32,8 @@ test('every internal target is a known page and external targets carry a URL', (
 
 test('audience sections are known pages', () => {
   for (const a of AUDIENCES) if (a.section) assert.ok((PAGE_IDS as readonly string[]).includes(a.section), a.id)
-  assert.deepEqual(AUDIENCES.filter((a) => a.section).map((a) => a.id), ['exchange', 'researcher', 'engineer'])
+  assert.deepEqual(AUDIENCES.filter((a) => a.section).map((a) => a.id), ['exchange', 'foundation', 'researcher', 'engineer'])
+  assert.equal(AUDIENCES.find((a) => a.id === 'foundation')?.section, 'funders')
 })
 test('examples and entity step targets exist in the fixtures', () => {
   for (const a of AUDIENCES) {

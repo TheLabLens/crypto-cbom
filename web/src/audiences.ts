@@ -37,7 +37,7 @@ export const AUDIENCES: Audience[] = [
     examples: projects('binance', 'okx', 'coinbase', 'kraken', 'bitgo', 'fireblocks'),
   },
   {
-    id: 'foundation', icon: '⬡',
+    id: 'foundation', icon: '⬡', section: 'funders',
     steps: [
       { key: 'l2', to: { page: 'type', id: 'L2' }, testid: 'step-type-l2' },
       { key: 'l1', to: { page: 'type', id: 'L1' } },

@@ -346,6 +346,68 @@ def check_cex_kb(db, path, checker, eth_kb):
     return kb
 
 
+FUND_KINDS = ("research", "migration", "engineering")
+FUND_EVENT = re.compile(r"^(quantum|(cause|setup|nonce|legacy|math):[a-z0-9_.-]*)$")
+
+
+def page_ids():
+    """Page ids of the explorer router (web/src/routes.ts PAGE_IDS)."""
+    text = (ROOT / "web" / "src" / "routes.ts").read_text(encoding="utf-8")
+    return set(re.findall(r"'([a-z-]+)'", text.split("] as const")[0]))
+
+
+def check_funders_kb(db, path, checker, eth_kb, cex_kb, config):
+    """Referential checks of data/kb/funders.yaml (v6 design-5 §5); needs the algorithms, the concerns, open
+    questions and quotes of data/kb/ethereum.yaml (eth_kb) and data/kb/cex.yaml (cex_kb), and the checked scoring
+    configuration (config) for the fragility causes. Matching events to stored score rows happens at export."""
+    from cbom.articles import normalise
+    kb, marks = read_yaml(path)
+    check(checker, kb, marks, path)
+    link = dict(path=path, marks=marks)
+    eth_kb, cex_kb = eth_kb or {}, cex_kb or {}
+    verified = {(q["post"], normalise(q["text"])) for c in eth_kb.get("concerns", []) for q in c["quotes"]}
+    verified |= {(q["post"], normalise(q["text"])) for q in eth_kb.get("open_questions", [])}
+    verified |= {(q["post"], normalise(q["text"])) for q in cex_kb.get("quotes", [])}
+    concerns = {c["id"] for c in eth_kb.get("concerns", [])}
+    questions = {q["id"] for q in eth_kb.get("open_questions", [])}
+    causes = set((config or {}).get("fragility_causes", {}))
+    pages = page_ids()
+    seen = set()
+    for i, d in enumerate(kb["directions"]):
+        parts = ("directions", i)
+        if d["id"] in seen:
+            fail(link, parts, "id", f"duplicate direction {d['id']!r}")
+        seen.add(d["id"])
+        if d["kind"] not in FUND_KINDS:
+            fail(link, parts, "kind", f"kind must be one of {', '.join(FUND_KINDS)}, not {d['kind']!r}")
+        if not d["algos"]:
+            fail(link, parts, "algos", "empty primitive list")
+        for algo in d["algos"]:
+            if not db.execute("SELECT 1 FROM algorithms WHERE algo_id = ?", (algo,)).fetchone():
+                fail(link, parts, "algos", f"unknown algorithm {algo!r}")
+        for j, event in enumerate(d["events"]):
+            if not FUND_EVENT.match(event):
+                fail(link, parts + ("events",), j, f"event {event!r} is not quantum or a cause:/setup:/nonce:/legacy:/math: id")
+            if event.startswith("cause:") and event != "cause:" and event[6:] not in causes:
+                fail(link, parts + ("events",), j, f"unknown fragility cause {event[6:]!r}")
+        for j, q in enumerate(d.get("quotes", [])):
+            if (q["post"], normalise(q["text"])) not in verified:
+                fail(link, parts + ("quotes", j), "text",
+                     f"quote of post {q['post']!r} is not in ethereum.yaml or cex.yaml")
+        for j, ln in enumerate(d.get("links", [])):
+            if ln["page"] not in pages:
+                fail(link, parts + ("links", j), "page", f"unknown page {ln['page']!r}")
+            concern = ln.get("query", {}).get("concern")
+            if concern is not None and concern not in concerns:
+                fail(link, parts + ("links", j), "query", f"unknown concern {concern!r}")
+        if not d.get("quotes") and not d.get("links"):
+            fail(link, parts, "id", f"direction {d['id']!r} needs a quote or a link")
+    for i, q in enumerate(kb["open_questions"]):
+        if q not in questions:
+            fail(link, ("open_questions",), i, f"unknown open question {q!r}")
+    return kb
+
+
 def check_articles(root, checker):
     """data/articles/<slug>/: metadata against the schema, slug equal to the directory, zh.md and en.md present
     and without a leading `# ` title line (the title comes from article.yaml). Facts are checked by pytest after export."""
@@ -372,7 +434,7 @@ def compile_catalogue(db, data_dir=DATA):
     checks = {}
     for kind in ("algorithms", "libs", "project", "scan", "bench", "kb_paths", "code_finding", "onchain_finding", "reach_finding",
                  "native_packages", "code_scan", "scoring", "explain", "glossary", "security_lead", "ethereum", "article",
-                 "cex"):
+                 "cex", "funders"):
         schema = json.loads((SCHEMA / f"{kind}.schema.json").read_text())
         Draft202012Validator.check_schema(schema)
         checks[kind] = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -634,8 +696,10 @@ def compile_catalogue(db, data_dir=DATA):
     path = data_dir / "kb" / "ethereum.yaml"
     eth_kb = check_ethereum_kb(db, path, checks["ethereum"]) if path.exists() else None
     path = data_dir / "kb" / "cex.yaml"
+    cex_kb = check_cex_kb(db, path, checks["cex"], eth_kb) if path.exists() else None
+    path = data_dir / "kb" / "funders.yaml"
     if path.exists():
-        check_cex_kb(db, path, checks["cex"], eth_kb)
+        check_funders_kb(db, path, checks["funders"], eth_kb, cex_kb, config)
     check_articles(data_dir / "articles", checks["article"])
     db.commit()
     return config
