@@ -27,7 +27,7 @@ export const GraphCanvas = forwardRef<GraphHandle, {
   className?: string
   ticks?: number
   ambient?: boolean
-  /** hero: pixel ratio 1 and no bloom (decorative home atlas, design §12.3). */
+  /** Interactive home overview keeps the normal pixel ratio without bloom. */
   quality?: 'full' | 'hero'
   /** false: plain wheel scrolls the page; Ctrl/⌘ + wheel zooms. */
   scrollZoom?: boolean
@@ -40,8 +40,7 @@ export const GraphCanvas = forwardRef<GraphHandle, {
 
   useEffect(() => {
     const options = graph.positions ? { fixed: true }
-      : quality === 'hero' ? { maxDpr: 1, bloom: false }
-      : { maxDpr: graph.links.length > 5000 ? 1.5 : 2, scrollZoom }
+      : { maxDpr: graph.links.length > 5000 ? 1.5 : 2, scrollZoom, overview: quality === 'hero', bloom: quality !== 'hero' }
     let renderer: GraphRenderer
     try {
       renderer = new GraphRenderer(host.current!, options)

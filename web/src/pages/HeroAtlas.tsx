@@ -20,6 +20,10 @@ function NodeCard({ idx, atlas, meta, name, close }: {
 }) {
   const { t, lang, category, family, num } = useT()
   const zh = lang === 'zh'
+  const detailRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    detailRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [])
   const { type, id, extra } = meta
   const p = type === 'project' && idx.projectById.get(id)
   const a = type === 'primitive' && idx.algoById.get(id)
@@ -36,7 +40,7 @@ function NodeCard({ idx, atlas, meta, name, close }: {
     return idx.summary.algorithms.filter(x => implemented.has(x.id))
   }
   const url = type === 'family' ? href(lang, 'primitives') : href(lang, type, id)
-  return <aside className="home-detail" aria-label={name}>
+  return <aside ref={detailRef} className="home-detail" aria-label={name}>
     <header>
       <span>{t(`kind.${type}`)}</span>
       <button type="button" className="tool-btn icon" autoFocus aria-label={t('common.close')} onClick={close}>×</button>
@@ -170,51 +174,53 @@ function MapView({ atlas, idx, compact }: { atlas: Atlas; idx: Indexed; compact:
   }, [selected])
   const { points, rx, ry } = layout
   return <>
-    <div className="home-map-tools">
+    <div className="home-map">
+      <div className="home-map-tools">
+        <div className="home-switch">
+          {(zh ? ['概览', '量子暴露', '单点依赖'] : ['Overview', 'Shor exposure', 'Single points']).map((name, i) =>
+            <button key={i} aria-pressed={lens === i} onClick={() => { clear(); setLens(i) }}>{name}</button>)}
+        </div>
+        <a className="btn primary" href={href(lang, 'atlas')}>
+          <Icon name="atlas" />{compact ? (zh ? '全屏' : 'Full') : (zh ? '全屏星图' : 'Fullscreen atlas')}
+        </a>
+      </div>
+      <div className="home-stage" ref={stage} onClick={e => { if (e.target === stage.current) clear() }}>
+        {rx > 0 && ry > 0 && <>
+          {orbits.map(scale => <i className="home-orbit" key={scale} style={{ width: 2 * rx * scale, height: 2 * ry * scale }} />)}
+          {staticMap ? <svg className="home-static" width="100%" height="100%" aria-hidden="true">
+            {graph.links.map(({ s, t, color, alpha }, i) => <line key={i} x1={points[s].x} y1={points[s].y} x2={points[t].x} y2={points[t].y}
+              stroke={color} opacity={focus ? (focus.links.includes(i) ? 0.85 : alpha * 0.25) : alpha} />)}
+          </svg> : <GraphCanvas ref={canvas} graph={graph} onProgress={highlight} onUnavailable={() => setWebgl(false)} />}
+          {points.map(({ x, y, label, show, above, band, size }, i) =>
+            <button key={i} type="button" className="home-node" data-band={band} data-dim={!!focus && !focus.nodes.has(i)}
+              aria-label={`${t('kind.' + graph.meta[i].type)} · ${graph.nodes[i].label}`} aria-pressed={selected === i}
+              style={{ left: x, top: y, '--radius': `${size}px` } as React.CSSProperties}
+              onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}
+              onFocus={e => { if (e.currentTarget.matches(':focus-visible')) setHover(i) }} onBlur={() => setHover(null)}
+              onClick={e => {
+                trigger.current = e.currentTarget
+                setSelected(i === selected ? null : i)
+                setHover(null)
+              }}>
+              {staticMap && <i />}{show && <span data-above={above}>{label}</span>}
+            </button>)}
+          {hover !== null && hover !== selected && <span className="home-tip" role="tooltip" style={{
+            left: Math.max(94, Math.min(size.width - 94, points[hover].x)), top: points[hover].y < 55 ? points[hover].y + 24 : points[hover].y - 49,
+          }}>{graph.meta[hover].type === 'project'
+            ? <ProjectName id={graph.meta[hover].id} name={graph.nodes[hover].label} />
+            : graph.nodes[hover].label}</span>}
+        </>}
+      </div>
       <div className="home-legend">
         {NODE_TYPE.map((type, i) => <button key={type} data-band={i} aria-pressed={layer === i}
           onClick={() => { clear(); setLayer(layer === i ? null : i); setLens(0) }}>
           <i />{t(`kind.${type}`)}
         </button>)}
       </div>
-      <div className="home-switch">
-        {(zh ? ['概览', '量子暴露', '单点依赖'] : ['Overview', 'Shor exposure', 'Single points']).map((name, i) =>
-          <button key={i} aria-pressed={lens === i} onClick={() => { clear(); setLens(i) }}>{name}</button>)}
-      </div>
-      <a className="btn primary" href={href(lang, 'atlas')}>
-        <Icon name="atlas" />{compact ? (zh ? '全屏' : 'Full') : (zh ? '全屏星图' : 'Fullscreen atlas')} →
-      </a>
+      {!compact && <div className="home-map-hint">{lens === 1
+        ? (zh ? '悬停查看受 Shor 威胁的相关项目' : 'Hover to see projects exposed to Shor.')
+        : (zh ? '悬停查看依赖链' : 'Hover to trace dependencies.')}</div>}
     </div>
-    <div className="home-stage" ref={stage} onClick={e => { if (e.target === stage.current) clear() }}>
-      {rx > 0 && ry > 0 && <>
-        {orbits.map(scale => <i className="home-orbit" key={scale} style={{ width: 2 * rx * scale, height: 2 * ry * scale }} />)}
-        {staticMap ? <svg className="home-static" width="100%" height="100%" aria-hidden="true">
-          {graph.links.map(({ s, t, color, alpha }, i) => <line key={i} x1={points[s].x} y1={points[s].y} x2={points[t].x} y2={points[t].y}
-            stroke={color} opacity={focus ? (focus.links.includes(i) ? 0.85 : alpha * 0.25) : alpha} />)}
-        </svg> : <GraphCanvas ref={canvas} graph={graph} onProgress={highlight} onUnavailable={() => setWebgl(false)} />}
-        {points.map(({ x, y, label, show, above, band, size }, i) =>
-          <button key={i} type="button" className="home-node" data-band={band} data-dim={!!focus && !focus.nodes.has(i)}
-            aria-label={`${t('kind.' + graph.meta[i].type)} · ${graph.nodes[i].label}`} aria-pressed={selected === i}
-            style={{ left: x, top: y, '--radius': `${size}px` } as React.CSSProperties}
-            onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}
-            onFocus={e => { if (e.currentTarget.matches(':focus-visible')) setHover(i) }} onBlur={() => setHover(null)}
-            onClick={e => {
-              trigger.current = e.currentTarget
-              setSelected(i === selected ? null : i)
-              setHover(null)
-            }}>
-            {staticMap && <i />}{show && <span data-above={above}>{label}</span>}
-          </button>)}
-        {hover !== null && hover !== selected && <span className="home-tip" role="tooltip" style={{
-          left: Math.max(94, Math.min(size.width - 94, points[hover].x)), top: points[hover].y < 55 ? points[hover].y + 24 : points[hover].y - 49,
-        }}>{graph.meta[hover].type === 'project'
-          ? <ProjectName id={graph.meta[hover].id} name={graph.nodes[hover].label} />
-          : graph.nodes[hover].label}</span>}
-      </>}
-    </div>
-    {!compact && <div className="home-map-hint">{lens === 1
-      ? (zh ? '悬停查看受 Shor 威胁的相关项目' : 'Hover to see projects exposed to Shor.')
-      : (zh ? '悬停查看依赖链' : 'Hover to trace dependencies.')}</div>}
     {selected !== null && <NodeCard key={selected} atlas={atlas} idx={idx} meta={graph.meta[selected]} name={graph.nodes[selected].label} close={closeCard} />}
   </>
 }
@@ -224,19 +230,18 @@ function StarView({ atlas, idx, compact, unavailable }: { atlas: Atlas; idx: Ind
   const { t, lang, family, num } = useT()
   const zh = lang === 'zh'
   const theme = useStore(s => s.theme)
-  const reduced = useMedia('(prefers-reduced-motion: reduce)')
+  const toolbar = useRef<HTMLDivElement>(null)
   const canvas = useRef<GraphHandle>(null)
   const [hover, setHover] = useState<Hit | null>(null)
   const [selected, setSelected] = useState<number | null>(null)
   const [layer, setLayer] = useState<number | null>(null)
   const [lens, setLens] = useState(0)
-  const [inside, setInside] = useState(false)
   const [progress, setProgress] = useState(0)
   const ringLabels = [t('layer.family'), t('layer.primitive'), t('layer.library'), t('layer.project')]
   const graph = useMemo(() => {
     const g = atlasGraph(atlas, palette(theme), ringLabels, family)
-    // 22k additive links wash the dark centre out under bloom; thin them so the rings stay readable.
-    if (theme === 'dark') g.links.forEach(edge => { edge.alpha *= 0.5 })
+    // Dense overview edges remain traceable at full strength when a node is selected.
+    g.links.forEach(edge => { edge.alpha *= theme === 'dark' ? 0.28 : 0.24 })
     return g
   },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -267,49 +272,56 @@ function StarView({ atlas, idx, compact, unavailable }: { atlas: Atlas; idx: Ind
   }, [focus, progress >= 1])
   // The worker's settled layout spreads past the seeded rings; refit once it is done.
   useEffect(() => { if (progress >= 1) canvas.current?.fit() }, [progress >= 1])
+  const closeCard = () => {
+    setSelected(null)
+    toolbar.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus({ preventScroll: true })
+    toolbar.current?.scrollIntoView({ block: 'nearest' })
+  }
   const clear = () => { setSelected(null); setLayer(null) }
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.defaultPrevented || useStore.getState().searchOpen) return
-      if (selected !== null) setSelected(null)
+      if (selected !== null) closeCard()
       else { clear(); setLens(0) }
     }
     window.addEventListener('keydown', escape)
     return () => window.removeEventListener('keydown', escape)
   }, [selected])
   const meta = hover ? graph.meta[hover.index] : null
-  const ambient = !reduced && !inside && selected === null
   return <>
-    <div className="home-map-tools">
-      <div className="home-legend">
+    <div className="home-map">
+      <div className="home-map-tools" ref={toolbar}>
+        <div className="home-switch">
+          {(zh ? ['完整星图', '量子暴露', '单点依赖'] : ['Full atlas', 'Shor exposure', 'Single points']).map((name, i) =>
+            <button key={i} aria-pressed={lens === i} onClick={() => { clear(); setLens(i) }}>{name}</button>)}
+        </div>
+        <a className="btn primary" href={href(lang, 'atlas')}>
+          <Icon name="atlas" />{compact ? (zh ? '全屏' : 'Full') : (zh ? '全屏星图' : 'Fullscreen atlas')}
+        </a>
+      </div>
+      <div className="home-stage home-stars">
+        <GraphCanvas ref={canvas} graph={graph} quality="hero" scrollZoom={false}
+          onHover={setHover} onProgress={setProgress} onUnavailable={unavailable}
+          onClick={i => { setSelected(i); setLayer(null); if (i === null) setLens(0) }} />
+        {progress < 1 && <div className="home-stars-progress" style={{ width: `${Math.round(progress * 100)}%` }} />}
+        {hover && meta && hover.index !== selected && <span className="home-tip" role="tooltip" style={{ left: `clamp(98px, ${hover.sx}px, 100% - 98px)`, top: hover.sy < 46 ? hover.sy + 16 : hover.sy - 42 }}>
+          {meta.type === 'project' ? <ProjectName id={meta.id} name={graph.nodes[hover.index].label} /> : graph.nodes[hover.index].label}
+        </span>}
+      </div>
+      <div className="home-legend" role="group" aria-label={zh ? '图中节点' : 'Nodes in atlas'}>
+        {!compact && <span>{zh ? '图中节点' : 'Nodes'}</span>}
         {NODE_TYPE.map((type, i) => <button key={type} data-band={i} aria-pressed={layer === i}
           onClick={() => { setSelected(null); setLayer(layer === i ? null : i); setLens(0) }}>
           <i />{t(`kind.${type}`)}{!compact && <b className="num">{num(counts[i])}</b>}
         </button>)}
       </div>
-      <div className="home-switch">
-        {(zh ? ['完整星图', '量子暴露', '单点依赖'] : ['Full atlas', 'Shor exposure', 'Single points']).map((name, i) =>
-          <button key={i} aria-pressed={lens === i} onClick={() => { clear(); setLens(i) }}>{name}</button>)}
-      </div>
-      <a className="btn primary" href={href(lang, 'atlas')}>
-        <Icon name="atlas" />{compact ? (zh ? '全屏' : 'Full') : (zh ? '全屏星图' : 'Fullscreen atlas')} →
-      </a>
+      {!compact && <div className="home-map-hint">{lens === 1
+        ? (zh ? '高亮受 Shor 威胁的原语' : 'Shor-exposed primitives')
+        : lens === 2 ? (zh ? '单点依赖库及相关项目' : 'Single-point libraries and dependent projects')
+        : (zh ? `${num(graph.links.length)} 条证据连线 · Ctrl/⌘ + 滚轮缩放`
+          : `${num(graph.links.length)} evidence links · Ctrl/⌘ + wheel to zoom`)}</div>}
     </div>
-    <div className="home-stage home-stars" onPointerEnter={() => setInside(true)} onPointerLeave={() => setInside(false)}>
-      <GraphCanvas ref={canvas} graph={graph} ambient={ambient} scrollZoom={false}
-        onHover={setHover} onProgress={setProgress} onUnavailable={unavailable}
-        onClick={i => { setSelected(i); setLayer(null); if (i === null) setLens(0) }} />
-      {progress < 1 && <div className="home-stars-progress" style={{ width: `${Math.round(progress * 100)}%` }} />}
-      {hover && meta && hover.index !== selected && <span className="home-tip" role="tooltip" style={{ left: hover.sx, top: hover.sy - 30 }}>
-        {meta.type === 'project' ? <ProjectName id={meta.id} name={graph.nodes[hover.index].label} /> : graph.nodes[hover.index].label}
-      </span>}
-    </div>
-    {!compact && <div className="home-map-hint">{lens === 1
-      ? (zh ? '高亮受 Shor 威胁的原语' : 'Shor-exposed primitives')
-      : lens === 2 ? (zh ? '单点依赖库及相关项目' : 'Single-point libraries and dependent projects')
-      : (zh ? `${num(graph.links.length)} 条证据连线 · Ctrl/⌘ + 滚轮缩放`
-        : `${num(graph.links.length)} evidence links · Ctrl/⌘ + wheel to zoom`)}</div>}
-    {selected !== null && <NodeCard key={selected} atlas={atlas} idx={idx} meta={graph.meta[selected]} name={graph.nodes[selected].label} close={() => setSelected(null)} />}
+    {selected !== null && <NodeCard key={selected} atlas={atlas} idx={idx} meta={graph.meta[selected]} name={graph.nodes[selected].label} close={closeCard} />}
   </>
 }
 export default function HeroAtlas({ idx, fallback }: { idx: Indexed; fallback: ReactNode }) {

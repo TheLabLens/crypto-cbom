@@ -19,7 +19,7 @@ export interface RRing { radius: number; label: string }
 export interface Hit { index: number; sx: number; sy: number }
 /** maxDpr caps the pixel ratio; bloom: false never runs the post-processing passes (home hero). */
 /** scrollZoom: false leaves plain wheel events to the page and zooms only with Ctrl/⌘ (embedded hero). */
-export interface RendererOptions { maxDpr?: number; bloom?: boolean; fixed?: boolean; scrollZoom?: boolean }
+export interface RendererOptions { overview?: boolean; maxDpr?: number; bloom?: boolean; fixed?: boolean; scrollZoom?: boolean }
 /** While the camera moves, only this many of the strongest links are drawn (design §12.2). */
 export const MOTION_LINK_LIMIT = 4000
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -266,7 +266,7 @@ export class GraphRenderer {
       let alpha = l.alpha
       if (this.layerActive && (!this.opts.fixed || alpha > 0)) {
         const incident = this.focus.has(l.s) || this.focus.has(l.t)
-        alpha = incident ? Math.min(0.52, alpha * 2 + 0.08) : alpha * 0.16
+        alpha = incident ? Math.min(0.52, alpha * 2 + (this.opts.overview ? 0.02 : 0.08)) : alpha * 0.16
       }
       if (!this.linkVisible[i]) alpha = 0
       const slot = this.slotOf[i]
@@ -327,6 +327,7 @@ export class GraphRenderer {
   fit(padding = 0.9) {
     let r = 1
     for (let i = 0; i < this.nodes.length; i++) r = Math.max(r, Math.hypot(this.pos[i * 3], this.pos[i * 3 + 1]) + this.nodes[i].size)
+    if (this.opts.overview && this.h < 400) padding = Math.min(padding, 0.865)
     this.tx = 0; this.ty = 0; this.tz = (Math.min(this.w, this.h) / 2 / r) * padding
     this.flying = true
     this.invalidate()
@@ -371,7 +372,10 @@ export class GraphRenderer {
     }
     const g = new LineSegmentsGeometry()
     g.setPositions(pos); g.setColors(col)
-    const m = new LineMaterial(this.opts.fixed
+    const denseOverview = this.opts.overview && this.highlightLinks.length > 80
+    const m = new LineMaterial(denseOverview
+      ? { linewidth: 1, vertexColors: true, transparent: true, opacity: 0.28 }
+      : this.opts.fixed
       ? { linewidth: 1.2, vertexColors: true, transparent: true, opacity: 0.72 }
       : { linewidth: 1.8, vertexColors: true, dashed: true, dashSize: 14, gapSize: 9, transparent: true, opacity: 0.95, worldUnits: false })
     m.resolution.set(this.w, this.h)
@@ -496,8 +500,14 @@ export class GraphRenderer {
   }
 
   private resize() {
+    const previous = Math.min(this.w, this.h)
     const r = this.el.getBoundingClientRect()
     this.w = Math.max(1, r.width); this.h = Math.max(1, r.height)
+    if (this.opts.overview && previous > 1 && this.w > 1 && this.h > 1) {
+      const scale = Math.min(this.w, this.h) / previous
+      this.zoom *= scale
+      this.tz *= scale
+    }
     this.dpr = Math.min(this.opts.maxDpr ?? 2, window.devicePixelRatio || 1)
     this.renderer.setPixelRatio(this.dpr)
     this.renderer.setSize(this.w, this.h, false)
@@ -554,6 +564,7 @@ export class GraphRenderer {
     this.rings.filter((r) => r.radius > 0).forEach((r, i) => {
       const { sx, sy } = this.toScreen(0, r.radius)
       const el = this.ringLabels[i]
+      if (this.opts.overview && el) el.hidden = this.layerActive || this.focus.size > 0
       if (el) el.style.transform = `translate3d(${sx}px, ${sy - 8}px, 0) translate(-50%, -100%)`
     })
     const picks: number[] = []
@@ -571,6 +582,7 @@ export class GraphRenderer {
       picks.push(i)
     }
     picks.sort((a, b) => this.nodes[b].size * this.nodes[b].labelPriority - this.nodes[a].size * this.nodes[a].labelPriority)
+    const labelLimit = this.opts.overview ? Math.max(6, Math.floor(this.w / 36)) : 70
     // Greedy placement: drop labels that would overlap one already placed.
     const placed: [number, number, number, number][] = []
     const keep: number[] = []
@@ -578,9 +590,10 @@ export class GraphRenderer {
       const { sx, sy } = this.toScreen(this.pos[i * 3], this.pos[i * 3 + 1])
       const r = Math.max(4, this.nodes[i].size * this.zoom)
       const w = labelWidth(this.nodes[i].label), x0 = sx - w / 2, y0 = sy + r + 2
+      if (this.opts.overview && (x0 < 4 || x0 + w > this.w - 4 || y0 + 18 > this.h)) continue
       if (placed.some(([a, b, c, d]) => x0 < c && x0 + w > a && y0 < d && y0 + 15 > b)) continue
       placed.push([x0, y0, x0 + w, y0 + 15]); keep.push(i)
-      if (keep.length >= 70) break
+      if (keep.length >= labelLimit) break
     }
     picks.length = 0; picks.push(...keep)
     const max = picks.length
