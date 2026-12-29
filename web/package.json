@@ -6,6 +6,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "capture:readme": "node scripts/capture_readme_previews.mjs",
     "test:e2e": "playwright test",
     "test:unit": "node --test --experimental-strip-types 'src/**/*.test.ts'",
     "test": "npm run test:unit"

@@ -34,11 +34,13 @@
 </p>
 
 <p><a href="https://thelablens.github.io/crypto-cbom/">在线浏览器</a> · <a href="#网站导览">网站导览</a> · <a href="#报告卡与评分">报告卡与评分</a> · <a href="#mcp-服务器">本地 MCP</a> · <a href="#参与贡献">参与贡献</a> · <a href="#快速开始">快速开始</a> · <a href="#架构与数据流">架构</a> · <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/preview-flow-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/preview-flow-light.svg">
-  <img src="assets/preview-flow-light.svg" width="100%" alt="从项目经加密库连到算法原语的三列依赖图">
-</picture>
+<a href="https://thelablens.github.io/crypto-cbom/#/zh">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://thelablens.github.io/crypto-cbom/previews/home-dark-zh.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://thelablens.github.io/crypto-cbom/previews/home-light-zh.png">
+    <img src="https://thelablens.github.io/crypto-cbom/previews/home-light-zh.png" width="100%" alt="打开 Crypto-cbom 首页，查看 WebGL 证据星图、五大板块导航、量子风险与 AI 数学风险卡片">
+  </picture>
+</a>
 
 </div>
 
@@ -193,6 +195,8 @@ cbom export site
 
 cd web && npm ci && npm run dev
 ```
+
+每次部署 Pages 都会自动刷新四张 README 预览图。若要在本地生成，导出网站数据并安装依赖后，在 `web/` 下首次运行 `npx playwright install --only-shell chromium`，再执行 `npm run build && npm run capture:readme`。PNG 文件会生成在 `web/dist/previews/`。
 
 需要全量重新扫描时，将 `CBOM_CACHE` 指向大容量磁盘，依次运行 `cbom fetch --all`、`cbom scan code --all --tiers t0,t2`、`cbom scan reach --all` 和 `cbom bench --confirmed-only`。
 

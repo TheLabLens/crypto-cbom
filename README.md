@@ -34,11 +34,13 @@
 </p>
 
 <p><a href="https://thelablens.github.io/crypto-cbom/">Live Explorer</a> · <a href="#explorer-guide">Explorer Guide</a> · <a href="#report-cards-and-scores">Report Cards</a> · <a href="#mcp-server">MCP</a> · <a href="#contributing">Contributing</a> · <a href="#quick-start">Quick Start</a> · <a href="#how-it-fits-together">Architecture</a> · <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/preview-flow-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/preview-flow-light.svg">
-  <img src="assets/preview-flow-light.svg" width="100%" alt="Projects linked to crypto libraries and the primitives they implement">
-</picture>
+<a href="https://thelablens.github.io/crypto-cbom/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://thelablens.github.io/crypto-cbom/previews/home-dark-en.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://thelablens.github.io/crypto-cbom/previews/home-light-en.png">
+    <img src="https://thelablens.github.io/crypto-cbom/previews/home-light-en.png" width="100%" alt="Open the Crypto-cbom explorer with its WebGL evidence atlas, five audience guides, and quantum and AI math risk cards">
+  </picture>
+</a>
 
 </div>
 
@@ -193,6 +195,8 @@ cbom export site
 
 cd web && npm ci && npm run dev
 ```
+
+Each Pages deployment refreshes the four README images. To reproduce them locally after exporting the site data and installing dependencies, run `npx playwright install --only-shell chromium` once in `web/`, then `npm run build && npm run capture:readme`. The PNGs appear in `web/dist/previews/`.
 
 To rescan, point `CBOM_CACHE` to a large disk and run `cbom fetch --all`, `cbom scan code --all --tiers t0,t2`, `cbom scan reach --all`, and `cbom bench --confirmed-only`.
 
